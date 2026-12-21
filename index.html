@@ -1,188 +1,1154 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>คลังข้อสอบจำลองกลางภาค ม.2/3 SMTE — เทอม 2/2569</title>
-<style>
-  :root {
-    --bg: #f4f6f9;
-    --card: #ffffff;
-    --ink: #1e293b;
-    --muted: #64748b;
-    --line: #e2e8f0;
-    --accent: #1d4ed8;
-    --accent-bg: #eff6ff;
-    --ready: #15803d;
-    --ready-bg: #f0fdf4;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>คลังข้อสอบจำลองกลางภาค ม.2/3 SMTE — เทอม 2/2569</title>
+  <meta name="description" content="คลังแบบทดสอบจำลองสอบกลางภาค ม.2/3 ห้องเรียนพิเศษ SMTE รร.ศึกษานารี (ภาคเรียนที่ 2/2569) คะแนนเต็มวิชาละ 20 คะแนน พร้อมจับเวลาและเฉลยติวเข้ม" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Google Fonts: Prompt & Sarabun with clean system fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- JSON-LD Structured Data (@graph) -->
+  <script type="application/ld+json">
+  {
+    "@context": "about:invalid#zPythonSafez",
+    "@graph": [
+      {
+        "@type": "EducationalOrganization",
+        "@id": "#organization",
+        "name": "ม.2/3 ห้องเรียนพิเศษ SMTE • รร.ศึกษานารี"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "#collectionpage",
+        "name": "คลังแบบทดสอบจำลองสอบกลางภาค (ภาคเรียนที่ 2/2569)",
+        "description": "แตะเลือกรายวิชาที่พร้อมทำเพื่อเริ่มฝึกสอบ • คะแนนเต็มวิชาละ 20 คะแนน พร้อมจับเวลาและเฉลยติวเข้ม",
+        "inLanguage": "th-TH",
+        "publisher": { "@id": "#organization" },
+        "mainEntity": {
+          "@type": "ItemList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "คณิตศาสตร์ 4 (ค22102) — 08:10–09:40 น. • 90 นาที • 40 ข้อ" },
+            { "@type": "ListItem", "position": 2, "name": "ภาษาอังกฤษ 4 (อ22102) — 09:45–10:35 น. • 50 นาที" },
+            { "@type": "ListItem", "position": 3, "name": "เทคโนโลยี 2 (ว22103) — 10:40–11:20 น. • 40 นาที" },
+            { "@type": "ListItem", "position": 4, "name": "ประวัติศาสตร์ 4 (ส22104) — 12:30–13:20 น. • 50 นาที • 40 ข้อ" },
+            { "@type": "ListItem", "position": 5, "name": "วิทยาศาสตร์ 4 (ว22102) — 13:25–14:25 น. • 60 นาที" },
+            { "@type": "ListItem", "position": 6, "name": "สังคมศึกษา 4 (ส22103) — 08:10–09:10 น. • 60 นาที (กำลังจัดทำ)" },
+            { "@type": "ListItem", "position": 7, "name": "ดนตรี–นาฏศิลป์ 2 (ศ22102) — 09:15–09:45 น. • 30 นาที (กำลังจัดทำ)" },
+            { "@type": "ListItem", "position": 8, "name": "คณิตศาสตร์เข้มข้น 4 (ค22202) — 09:50–11:20 น. • 90 นาที (กำลังจัดทำ)" },
+            { "@type": "ListItem", "position": 9, "name": "ภาษาไทย 4 (ท22102) — 12:30–13:20 น. • 50 นาที (กำลังจัดทำ)" }
+          ]
+        }
+      }
+    ]
   }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
-    font-family: "Noto Sans Thai Looped", "Sarabun", "TH Sarabun New", "Leelawadee UI", "Sukhumvit Set", system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.5;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; }
-  header {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 20px;
-    margin-bottom: 18px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-  }
-  .tag {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--accent);
-    background: var(--accent-bg);
-    padding: 3px 10px;
-    border-radius: 999px;
-    margin-bottom: 8px;
-  }
-  h1 { margin: 0 0 6px; font-size: 1.35rem; line-height: 1.35; }
-  .sub { margin: 0; color: var(--muted); font-size: 0.92rem; }
-  h2 {
-    margin: 22px 0 10px;
-    font-size: 1.05rem;
-    padding-left: 10px;
-    border-left: 4px solid var(--accent);
-  }
-  .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
-  @media (min-width: 600px) { .grid { grid-template-columns: 1fr 1fr; } }
-  .item {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    min-height: 92px;
-    padding: 14px 16px;
-    border-radius: 14px;
-    background: var(--card);
-    border: 1.5px solid var(--line);
-    text-decoration: none;
-    color: inherit;
-    transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
-  }
-  a.item:active { transform: scale(0.99); }
-  @media (hover: hover) {
-    a.item:hover {
-      border-color: var(--accent);
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.12);
+  </script>
+
+  <style>
+    :root {
+      --bg: #f1f5fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafd;
+      --border: #dde5f0;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+
+      /* Cram School / SMTE Academy Palette */
+      --brand-navy: #0f2557;
+      --brand-blue: #1d4ed8;
+      --brand-sky: #0284c7;
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: #fef3c7;
+
+      /* Status Colors */
+      --ready-ink: #15803d;
+      --ready-bg: #ecfdf5;
+      --ready-border: #a7f3d0;
+      --wait-ink: #64748b;
+      --wait-bg: #f1f5f9;
+      --wait-border: #cbd5e1;
+
+      /* Subject Theme Accents */
+      --subj-math: #2563eb;
+      --subj-math-bg: #eff6ff;
+      --subj-eng: #7c3aed;
+      --subj-eng-bg: #f5f3ff;
+      --subj-tech: #0891b2;
+      --subj-tech-bg: #ecfeff;
+      --subj-hist: #d97706;
+      --subj-hist-bg: #fffbeb;
+      --subj-sci: #059669;
+      --subj-sci-bg: #ecfdf5;
+      --subj-soc: #4f46e5;
+      --subj-soc-bg: #eef2ff;
+      --subj-art: #db2777;
+      --subj-art-bg: #fdf2f8;
+      --subj-advmath: #1d4ed8;
+      --subj-advmath-bg: #eff6ff;
+      --subj-thai: #b45309;
+      --subj-thai-bg: #fef3c7;
+
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 8px rgba(15, 37, 87, 0.05);
+      --shadow-md: 0 10px 28px rgba(15, 37, 87, 0.09);
+      --shadow-hero: 0 16px 40px rgba(15, 37, 87, 0.18);
+
+      --font-heading: "Prompt", "Noto Sans Thai Looped", "Sarabun", system-ui, -apple-system, sans-serif;
+      --font-body: "Sarabun", "Noto Sans Thai Looped", "TH Sarabun New", "Leelawadee UI", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(29, 78, 216, 0.07) 0%, transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(2, 132, 199, 0.07) 0%, transparent 36%);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    /* Top Academy Identity Strip */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 4px 4px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--brand-navy);
+    }
+
+    .brand-crest {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--brand-navy), var(--brand-blue));
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.22);
+      flex-shrink: 0;
+    }
+
+    .term-pill {
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--brand-blue);
+      background: #e0ecff;
+      border: 1px solid #bfdbfe;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    /* Hero Banner — Cram School Style */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(128deg, #0b1d47 0%, #163a8c 54%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-hero);
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 38px 42px;
+      }
+    }
+
+    .hero-bg-pattern {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.95fr;
+        gap: 32px;
+      }
+    }
+
+    .school-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-heading);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #fef3c7;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(254, 243, 199, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(6px);
+    }
+
+    .school-tag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28);
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.32;
+      margin: 0 0 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      margin: 0 0 20px;
+      font-size: 1rem;
+      color: rgba(241, 245, 249, 0.92);
+      max-width: 580px;
+      line-height: 1.65;
+    }
+
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .highlight-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+      padding: 7px 13px;
+      border-radius: 10px;
+    }
+
+    .hero-illustration {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-illustration svg {
+      width: 100%;
+      max-width: 370px;
+      filter: drop-shadow(0 12px 24px rgba(7, 16, 41, 0.35));
+    }
+
+    /* Exam Day Section */
+    .exam-section {
+      margin-bottom: 32px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .date-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--brand-navy);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(15, 37, 87, 0.16);
+    }
+
+    .date-icon-box.day-two {
+      background: #475569;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: clamp(1.12rem, 2.2vw, 1.3rem);
+      font-weight: 700;
+      color: var(--brand-navy);
+      line-height: 1.3;
+    }
+
+    /* Subject Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Subject Card */
+    .exam-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      color: inherit;
+      text-align: left;
+      font: inherit;
+      width: 100%;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      overflow: hidden;
+    }
+
+    .exam-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--card-accent, var(--brand-blue));
+    }
+
+    button.exam-card {
+      cursor: pointer;
+    }
+
+    button.exam-card:focus-visible {
+      outline: 3px solid var(--accent-amber);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      button.exam-card:hover {
+        transform: translateY(-3px);
+        border-color: var(--card-accent, var(--brand-blue));
+        box-shadow: var(--shadow-md);
+      }
+    }
+
+    button.exam-card:active {
       transform: translateY(-1px);
     }
-  }
-  .item.disabled { opacity: 0.62; background: #f8fafc; cursor: default; }
-  .title { font-weight: 700; font-size: 1rem; margin-bottom: 3px; }
-  .meta { font-size: 0.84rem; color: var(--muted); }
-  .status {
-    margin-top: 10px;
-    align-self: flex-start;
-    font-size: 0.76rem;
-    font-weight: 700;
-    padding: 2px 9px;
-    border-radius: 999px;
-  }
-  .status.ok { color: var(--ready); background: var(--ready-bg); border: 1px solid #bbf7d0; }
-  .status.wait { color: #64748b; background: #f1f5f9; border: 1px solid #cbd5e1; }
-  footer {
-    margin-top: 26px;
-    text-align: center;
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-</style>
-</head>
+
+    .exam-card.disabled {
+      background: var(--surface-soft);
+      border-style: dashed;
+      border-color: #cbd5e1;
+      box-shadow: none;
+      opacity: 0.82;
+      cursor: default;
+    }
+
+    .exam-card.disabled::before {
+      background: #94a3b8;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .subj-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--card-accent-bg, #eff6ff);
+      color: var(--card-accent, var(--brand-blue));
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+    }
+
+    .exam-card.disabled .subj-badge {
+      filter: grayscale(0.45);
+      opacity: 0.85;
+    }
+
+    .card-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .subj-code {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--card-accent, var(--brand-blue));
+      background: var(--card-accent-bg, #eff6ff);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+
+    .exam-card.disabled .subj-code {
+      color: #475569;
+      background: #e2e8f0;
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.06rem;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .meta-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      gap: 8px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .status.ok {
+      color: var(--ready-ink);
+      background: var(--ready-bg);
+      border: 1px solid var(--ready-border);
+    }
+
+    .status.wait {
+      color: var(--wait-ink);
+      background: var(--wait-bg);
+      border: 1px solid var(--wait-border);
+    }
+
+    .action-arrow {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--card-accent, var(--brand-blue));
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.16s ease;
+    }
+
+    @media (hover: hover) {
+      button.exam-card:hover .action-arrow {
+        transform: translateX(3px);
+      }
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 36px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .footer-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Modal for Standalone / GitHub File Navigation */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--surface);
+      border-radius: 20px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.24);
+      animation: popIn 0.16s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-badge {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--brand-blue);
+      background: #eff6ff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      margin: 0 0 6px;
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+
+    .modal-meta {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .modal-file-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+
+    .modal-file-box code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      color: var(--brand-navy);
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--ink-secondary);
+      border-color: #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-primary {
+      background: var(--brand-blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #1e40af;
+    }
+  </style>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
 <body>
-<div class="wrap">
-  <header>
-    <span class="tag">ม.2/3 ห้องเรียนพิเศษ SMTE • รร.ศึกษานารี</span>
-    <h1>คลังแบบทดสอบจำลองสอบกลางภาค (ภาคเรียนที่ 2/2569)</h1>
-    <p class="sub">แตะเลือกรายวิชาที่พร้อมทำเพื่อเริ่มฝึกสอบ • คะแนนเต็มวิชาละ 20 คะแนน พร้อมจับเวลาและเฉลยติวเข้ม</p>
-  </header>
-
-  <h2>วันอังคารที่ 22 ธันวาคม 2569</h2>
-  <div class="grid">
-    <a class="item" href="math4.html">
-      <div>
-        <div class="title">คณิตศาสตร์ 4 (ค22102)</div>
-        <div class="meta">08:10–09:40 น. • 90 นาที • 40 ข้อ</div>
+  <div class="container">
+    <!-- Top Cram School Identity Bar -->
+    <nav class="top-bar" aria-label="ส่วนหัวสถาบันติวสอบ">
+      <div class="brand-mark">
+        <div class="brand-crest" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L2 8L12 13L22 8L12 3Z" stroke="#FCD34D" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M6 10.5V16.5C6 18.2 8.7 19.5 12 19.5C15.3 19.5 18 18.2 18 16.5V10.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="20" cy="13" r="1.5" fill="#FCD34D"/>
+            <path d="M20 8V13" stroke="#FCD34D" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span>SMTE Prep Hub • รร.ศึกษานารี</span>
       </div>
-      <span class="status ok">▶ พร้อมทำข้อสอบ</span>
-    </a>
+      <span class="term-pill">ภาคเรียนที่ 2 / 2569</span>
+    </nav>
 
-    <a class="item" href="eng4.html">
-      <div>
-        <div class="title">ภาษาอังกฤษ 4 (อ22102)</div>
-        <div class="meta">09:45–10:35 น. • 50 นาที</div>
-      </div>
-      <span class="status ok">▶ พร้อมทำข้อสอบ</span>
-    </a>
+    <!-- Hero Banner with Cram School SVG Illustration -->
+    <header class="hero">
+      <!-- Subtle Geometric Grid SVG Background -->
+      <svg class="hero-bg-pattern" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <pattern id="smte-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+            <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#ffffff" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#smte-grid)" />
+      </svg>
 
-    <a class="item" href="tech2.html">
-      <div>
-        <div class="title">เทคโนโลยี 2 (ว22103)</div>
-        <div class="meta">10:40–11:20 น. • 40 นาที</div>
-      </div>
-      <span class="status ok">▶ พร้อมทำข้อสอบ</span>
-    </a>
+      <div class="hero-grid">
+        <div>
+          <div class="school-tag">
+            <span class="school-tag-dot" aria-hidden="true"></span>
+            <span>ม.2/3 ห้องเรียนพิเศษ SMTE • รร.ศึกษานารี</span>
+          </div>
+          <h1>คลังแบบทดสอบจำลองสอบกลางภาค (ภาคเรียนที่ 2/2569)</h1>
+          <p class="hero-sub">
+            แตะเลือกรายวิชาที่พร้อมทำเพื่อเริ่มฝึกสอบ • คะแนนเต็มวิชาละ 20 คะแนน พร้อมจับเวลาและเฉลยติวเข้ม
+          </p>
+          <div class="hero-highlights">
+            <div class="highlight-chip">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="#FCD34D" stroke-width="2"/>
+                <path d="M9 12L11 14L15 10" stroke="#FCD34D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>คะแนนเต็มวิชาละ 20 คะแนน</span>
+            </div>
+            <div class="highlight-chip">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="13" r="8" stroke="#38BDF8" stroke-width="2"/>
+                <path d="M12 9V13L14.5 14.5" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+                <path d="M9 3H15" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>พร้อมจับเวลาและเฉลยติวเข้ม</span>
+            </div>
+          </div>
+        </div>
 
-    <a class="item" href="history4.html">
-      <div>
-        <div class="title">ประวัติศาสตร์ 4 (ส22104)</div>
-        <div class="meta">12:30–13:20 น. • 50 นาที • 40 ข้อ</div>
-      </div>
-      <span class="status ok">▶ พร้อมทำข้อสอบ</span>
-    </a>
+        <!-- Custom Cram School / SMTE SVG Artwork -->
+        <div class="hero-illustration" aria-hidden="true">
+          <svg viewBox="0 0 420 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Soft Glowing Backdrop -->
+            <circle cx="220" cy="145" r="118" fill="#3B82F6" fill-opacity="0.18" />
+            <circle cx="220" cy="145" r="88" fill="#60A5FA" fill-opacity="0.16" />
 
-    <a class="item" href="sci4.html">
-      <div>
-        <div class="title">วิทยาศาสตร์ 4 (ว22102)</div>
-        <div class="meta">13:25–14:25 น. • 60 นาที</div>
+            <!-- Exam Mockup Sheet / Tablet -->
+            <rect x="92" y="42" width="216" height="206" rx="18" fill="#FFFFFF" />
+            <rect x="92" y="42" width="216" height="44" rx="18" fill="#EFF6FF" />
+            <rect x="92" y="68" width="216" height="18" fill="#EFF6FF" />
+            <circle cx="116" cy="64" r="6" fill="#3B82F6" />
+            <circle cx="134" cy="64" r="6" fill="#38BDF8" />
+            <rect x="154" y="59" width="96" height="10" rx="5" fill="#BFDBFE" />
+
+            <!-- Score Badge 20/20 -->
+            <g transform="translate(248, 22)">
+              <rect x="0" y="0" width="92" height="50" rx="14" fill="#F59E0B" />
+              <rect x="3" y="3" width="86" height="44" rx="11" stroke="#FEF3C7" stroke-opacity="0.6" stroke-width="1.5" />
+              <text x="46" y="24" text-anchor="middle" fill="#FFFFFF" font-family="Prompt, sans-serif" font-weight="700" font-size="13">SCORE</text>
+              <text x="46" y="41" text-anchor="middle" fill="#FFFBEB" font-family="Prompt, sans-serif" font-weight="700" font-size="15">20 / 20</text>
+            </g>
+
+            <!-- Multiple Choice Rows on Exam Sheet -->
+            <g transform="translate(114, 104)">
+              <circle cx="10" cy="10" r="9" fill="#DCFCE7" stroke="#16A34A" stroke-width="2" />
+              <path d="M6.5 10L9 12.5L13.5 7.5" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="28" y="5" width="132" height="10" rx="5" fill="#E2E8F0" />
+
+              <circle cx="10" cy="38" r="9" fill="#DCFCE7" stroke="#16A34A" stroke-width="2" />
+              <path d="M6.5 38L9 40.5L13.5 35.5" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="28" y="33" width="110" height="10" rx="5" fill="#E2E8F0" />
+
+              <circle cx="10" cy="66" r="9" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+              <circle cx="10" cy="66" r="4" fill="#2563EB" />
+              <rect x="28" y="61" width="144" height="10" rx="5" fill="#CBD5E1" />
+
+              <rect x="0" y="92" width="84" height="24" rx="8" fill="#1D4ED8" />
+              <rect x="14" y="100" width="56" height="8" rx="4" fill="#FFFFFF" />
+            </g>
+
+            <!-- Floating Stopwatch Badge (Left) -->
+            <g transform="translate(40, 128)">
+              <rect x="0" y="8" width="76" height="76" rx="20" fill="#0F172A" stroke="#38BDF8" stroke-width="2" />
+              <path d="M30 2H46" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" />
+              <circle cx="38" cy="46" r="22" stroke="#E0F2FE" stroke-width="2.5" />
+              <path d="M38 34V46L46 51" stroke="#FCD34D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+
+            <!-- Floating SMTE Atom / Science Emblem (Bottom Right) -->
+            <g transform="translate(278, 166)">
+              <rect x="0" y="0" width="88" height="88" rx="22" fill="#0284C7" />
+              <ellipse cx="44" cy="44" rx="28" ry="11" transform="rotate(-30 44 44)" stroke="#E0F2FE" stroke-width="2.2" />
+              <ellipse cx="44" cy="44" rx="28" ry="11" transform="rotate(30 44 44)" stroke="#E0F2FE" stroke-width="2.2" />
+              <circle cx="44" cy="44" r="6" fill="#FCD34D" />
+            </g>
+
+            <!-- Sparkles -->
+            <path d="M74 62L78 72L88 76L78 80L74 90L70 80L60 76L70 72L74 62Z" fill="#FCD34D" />
+            <path d="M362 96L365 103L372 106L365 109L362 116L359 109L352 106L359 103L362 96Z" fill="#7DD3FC" />
+          </svg>
+        </div>
       </div>
-      <span class="status ok">▶ พร้อมทำข้อสอบ</span>
-    </a>
+    </header>
+
+    <main>
+      <!-- Exam Day 1: Tuesday 22 Dec 2569 -->
+      <section class="exam-section" aria-labelledby="day-tue">
+        <div class="section-header">
+          <div class="date-icon-box" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="5" width="18" height="16" rx="3" stroke="#FFFFFF" stroke-width="2"/>
+              <path d="M3 10H21" stroke="#FFFFFF" stroke-width="2"/>
+              <path d="M8 3V6M16 3V6" stroke="#FCD34D" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2 id="day-tue">วันอังคารที่ 22 ธันวาคม 2569</h2>
+        </div>
+
+        <div class="grid">
+          <!-- 1. คณิตศาสตร์ 4 -->
+          <button type="button" class="exam-card" data-exam-file="math4.html" data-exam-title="คณิตศาสตร์ 4 (ค22102)" data-exam-meta="08:10–09:40 น. • 90 นาที • 40 ข้อ" style="--card-accent: var(--subj-math); --card-accent-bg: var(--subj-math-bg);">
+            <div class="card-top">
+              <div class="subj-badge" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 19L20 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M5 19L12 6L19 19" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M8.5 14H15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="card-info">
+                <span class="subj-code">ค22102</span>
+                <h3 class="card-title">คณิตศาสตร์ 4 (ค22102)</h3>
+                <div class="meta-list">
+                  <span class="meta-item">08:10–09:40 น.</span>
+                  <span>•</span>
+                  <span class="meta-item">90 นาที</span>
+                  <span>•</span>
+                  <span class="meta-item">40 ข้อ</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="status ok">▶ พร้อมทำข้อสอบ</span>
+              <span class="action-arrow" aria-hidden="true">เริ่มทำ →</span>
+            </div>
+          </button>
+
+          <!-- 2. ภาษาอังกฤษ 4 -->
+          <button type="button" class="exam-card" data-exam-file="eng4.html" data-exam-title="ภาษาอังกฤษ 4 (อ22102)" data-exam-meta="09:45–10:35 น. • 50 นาที" style="--card-accent: var(--subj-eng); --card-accent-bg: var(--subj-eng-bg);">
+            <div class="card-top">
+              <div class="subj-badge" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 6C4 4.9 4.9 4 6 4H14C15.1 4 16 4.9 16 6V12C16 13.1 15.1 14 14 14H9L5 17V14H6C4.9 14 4 13.1 4 12V6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M8 9H12M10 7V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M16 10H18C19.1 10 20 10.9 20 12V17C20 18.1 19.1 19 18 19H17V21L14 19H12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="card-info">
+                <span class="subj-code">อ22102</span>
+                <h3 class="card-title">ภาษาอังกฤษ 4 (อ22102)</h3>
+                <div class="meta-list">
+                  <span class="meta-item">09:45–10:35 น.</span>
+                  <span>•</span>
+                  <span class="meta-item">50 นาที</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="status ok">▶ พร้อมทำข้อสอบ</span>
+              <span class="action-arrow" aria-hidden="true">เริ่มทำ →</span>
+            </div>
+          </button>
+
+          <!-- 3. เทคโนโลยี 2 -->
+          <button type="button" class="exam-card" data-exam-file="tech2.html" data-exam-title="เทคโนโลยี 2 (ว22103)" data-exam-meta="10:40–11:20 น. • 40 นาที" style="--card-accent: var(--subj-tech); --card-accent-bg: var(--subj-tech-bg);">
+            <div class="card-top">
+              <div class="subj-badge" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <rect x="7" y="7" width="10" height="10" rx="2" stroke="currentColor" stroke-width="2"/>
+                  <path d="M9 3V7M15 3V7M9 17V21M15 17V21M3 9H7M3 15H7M17 9H21M17 15H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="card-info">
+                <span class="subj-code">ว22103</span>
+                <h3 class="card-title">เทคโนโลยี 2 (ว22103)</h3>
+                <div class="meta-list">
+                  <span class="meta-item">10:40–11:20 น.</span>
+                  <span>•</span>
+                  <span class="meta-item">40 นาที</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="status ok">▶ พร้อมทำข้อสอบ</span>
+              <span class="action-arrow" aria-hidden="true">เริ่มทำ →</span>
+            </div>
+          </button>
+
+          <!-- 4. ประวัติศาสตร์ 4 -->
+          <button type="button" class="exam-card" data-exam-file="history4.html" data-exam-title="ประวัติศาสตร์ 4 (ส22104)" data-exam-meta="12:30–13:20 น. • 50 นาที • 40 ข้อ" style="--card-accent: var(--subj-hist); --card-accent-bg: var(--subj-hist-bg);">
+            <div class="card-top">
+              <div class="subj-badge" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="M3 20H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M5 17H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M6 17V10M10 17V10M14 17V10M18 17V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M4 10L12 5L20 10H4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="card-info">
+                <span class="subj-code">ส22104</span>
+                <h3 class="card-title">ประวัติศาสตร์ 4 (ส22104)</h3>
+                <div class="meta-list">
+                  <span class="meta-item">12:30–13:20 น.</span>
+                  <span>•</span>
+                  <span class="meta-item">50 นาที</span>
+                  <span>•</span>
+                  <span class="meta-item">40 ข้อ</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="status ok">▶ พร้อมทำข้อสอบ</span>
+              <span class="action-arrow" aria-hidden="true">เริ่มทำ →</span>
+            </div>
+          </button>
+
+          <!-- 5. วิทยาศาสตร์ 4 -->
+          <button type="button" class="exam-card" data-exam-file="sci4.html" data-exam-title="วิทยาศาสตร์ 4 (ว22102)" data-exam-meta="13:25–14:25 น. • 60 นาที" style="--card-accent: var(--subj-sci); --card-accent-bg: var(--subj-sci-bg);">
+            <div class="card-top">
+              <div class="subj-badge" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="M9 3H15M10 3V8.5L5.2 16.8C4.4 18.1 5.4 19.8 6.9 19.8H17.1C18.6 19.8 19.6 18.1 18.8 16.8L14 8.5V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M7.5 14.5H16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="card-info">
+                <span class="subj-code">ว22102</span>
+                <h3 class="card-title">วิทยาศาสตร์ 4 (ว22102)</h3>
+                <div class="meta-list">
+                  <span class="meta-item">13:25–14:25 น.</span>
+                  <span>•</span>
+                  <span class="meta-item">60 นาที</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="status ok">▶ พร้อมทำข้อสอบ</span>
+              <span class="action-arrow" aria-hidden="true">เริ่มทำ →</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Exam Day 2: Thursday 24 Dec 2569 -->
+      <section class="exam-section" aria-labelledby="day-thu">
+        <div class="section-header">
+          <div class="date-icon-box day-two" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="5" width="18" height="16" rx="3" stroke="#FFFFFF" stroke-width="2"/>
+              <path d="M3 10H21" stroke="#FFFFFF" stroke-width="2"/>
+              <path d="M8 3V6M16 3V6" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2 id="day-thu">วันพฤหัสบดีที่ 24 ธันวาคม 2569</h2>
+        </div>
+
+        <div class="grid">
+          <!-- 6. สังคมศึกษา 4 -->
+          <div class="exam-card disabled" style="--card-accent: var(--subj-soc); --card-accent-bg: var(--subj-soc-bg);">
+            <div class="card-top">
+              <div class="subj-badge" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                  <ellipse cx="12" cy="12" rx="4" ry="9" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M3.5 12H20.5" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+              </div>
+              <div class="card-info">
+                <span class="subj-code">ส22103</span>
+                <h3 class="card-title">สังคมศึกษา 4 (ส22103)</h3>
+                <div class="meta-list">
+                  <span class="meta-item">08:10–09:10 น.</span>
+                  <span>•</span>
+                  <span class="meta-item">60 นาที</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="status wait">กำลังจัดทำ</span>
+            </div>
+          </div>
+
+          <!-- 7. ดนตรี–นาฏศิลป์ 2 -->
+          <div class="exam-card disabled" style="--card-accent: var(--subj-art); --card-accent-bg: var(--subj-art-bg);">
+            <div class="card-top">
+              <div class="subj-badge" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="M9 18V6L19 4V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="6.5" cy="18" r="2.5" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="16.5" cy="16" r="2.5" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="card-info">
+                <span class="subj-code">ศ22102</span>
+                <h3 class="card-title">ดนตรี–นาฏศิลป์ 2 (ศ22102)</h3>
+                <div class="meta-list">
+                  <span class="meta-item">09:15–09:45 น.</span>
+                  <span>•</span>
+                  <span class="meta-item">30 นาที</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="status wait">กำลังจัดทำ</span>
+            </div>
+          </div>
+
+          <!-- 8. คณิตศาสตร์เข้มข้น 4 -->
+          <div class="exam-card disabled" style="--card-accent: var(--subj-advmath); --card-accent-bg: var(--subj-advmath-bg);">
+            <div class="card-top">
+              <div class="subj-badge" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="M18 5H7L13 12L7 19H18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="card-info">
+                <span class="subj-code">ค22202</span>
+                <h3 class="card-title">คณิตศาสตร์เข้มข้น 4 (ค22202)</h3>
+                <div class="meta-list">
+                  <span class="meta-item">09:50–11:20 น.</span>
+                  <span>•</span>
+                  <span class="meta-item">90 นาที</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="status wait">กำลังจัดทำ</span>
+            </div>
+          </div>
+
+          <!-- 9. ภาษาไทย 4 -->
+          <div class="exam-card disabled" style="--card-accent: var(--subj-thai); --card-accent-bg: var(--subj-thai-bg);">
+            <div class="card-top">
+              <div class="subj-badge" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 5.5C4 4.7 4.7 4 5.5 4H11C12.1 4 13 4.9 13 6V19C13 18.2 12.3 17.5 11.5 17.5H5.5C4.7 17.5 4 16.8 4 16V5.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M20 5.5C20 4.7 19.3 4 18.5 4H13C11.9 4 11 4.9 11 6V19C11 18.2 11.7 17.5 12.5 17.5H18.5C19.3 17.5 20 16.8 20 16V5.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="card-info">
+                <span class="subj-code">ท22102</span>
+                <h3 class="card-title">ภาษาไทย 4 (ท22102)</h3>
+                <div class="meta-list">
+                  <span class="meta-item">12:30–13:20 น.</span>
+                  <span>•</span>
+                  <span class="meta-item">50 นาที</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <span class="status wait">กำลังจัดทำ</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-main">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2L15 8L21 9L16.5 14L17.8 20L12 17L6.2 20L7.5 14L3 9L9 8L12 2Z" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span>ฝึกทำซ้ำและสลับชุดข้อสอบได้ตามต้องการ • เปิดใช้งานผ่านเบราว์เซอร์ได้ทุกอุปกรณ์</span>
+      </div>
+    </footer>
   </div>
 
-  <h2>วันพฤหัสบดีที่ 24 ธันวาคม 2569</h2>
-  <div class="grid">
-    <div class="item disabled">
-      <div>
-        <div class="title">สังคมศึกษา 4 (ส22103)</div>
-        <div class="meta">08:10–09:10 น. • 60 นาที</div>
+  <!-- GitHub Pages / Standalone Relative Navigation Helper Modal -->
+  <div class="modal-backdrop" id="exam-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <span class="modal-badge">พร้อมเริ่มทำข้อสอบ</span>
+      <h3 class="modal-title" id="modal-title">รายวิชา</h3>
+      <p class="modal-meta" id="modal-meta"></p>
+      <div class="modal-file-box">
+        เมื่อนำไฟล์ <code>index.html</code> ไปวางบน <strong>GitHub Pages</strong> ในโฟลเดอร์เดียวกับไฟล์ข้อสอบ ระบบจะเปิดหน้าข้อสอบ <code id="modal-filename">math4.html</code> ทันที
       </div>
-      <span class="status wait">กำลังจัดทำ</span>
-    </div>
-
-    <div class="item disabled">
-      <div>
-        <div class="title">ดนตรี–นาฏศิลป์ 2 (ศ22102)</div>
-        <div class="meta">09:15–09:45 น. • 30 นาที</div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="modal-close">ปิดหน้าต่าง</button>
+        <button type="button" class="btn btn-primary" id="modal-go">เปิดไฟล์ข้อสอบ →</button>
       </div>
-      <span class="status wait">กำลังจัดทำ</span>
-    </div>
-
-    <div class="item disabled">
-      <div>
-        <div class="title">คณิตศาสตร์เข้มข้น 4 (ค22202)</div>
-        <div class="meta">09:50–11:20 น. • 90 นาที</div>
-      </div>
-      <span class="status wait">กำลังจัดทำ</span>
-    </div>
-
-    <div class="item disabled">
-      <div>
-        <div class="title">ภาษาไทย 4 (ท22102)</div>
-        <div class="meta">12:30–13:20 น. • 50 นาที</div>
-      </div>
-      <span class="status wait">กำลังจัดทำ</span>
     </div>
   </div>
 
-  <footer>ฝึกทำซ้ำและสลับชุดข้อสอบได้ตามต้องการ • เปิดใช้งานผ่านเบราว์เซอร์ได้ทุกอุปกรณ์</footer>
-</div>
+  <script>
+    (function () {
+      const modal = document.getElementById("exam-modal");
+      const modalTitle = document.getElementById("modal-title");
+      const modalMeta = document.getElementById("modal-meta");
+      const modalFilename = document.getElementById("modal-filename");
+      const btnClose = document.getElementById("modal-close");
+      const btnGo = document.getElementById("modal-go");
+      let selectedFile = "";
+
+      const isHostedWithSiblingPages = function () {
+        try {
+          const proto = window.location.protocol;
+          const host = window.location.hostname || "";
+          return (
+            proto === "file:" ||
+            host.endsWith("github.io") ||
+            host === "localhost" ||
+            host === "127.0.0.1"
+          );
+        } catch (e) {
+          return false;
+        }
+      };
+
+      document.querySelectorAll("button.exam-card[data-exam-file]").forEach(function (card) {
+        card.addEventListener("click", function () {
+          const targetFile = card.getAttribute("data-exam-file");
+          const title = card.getAttribute("data-exam-title");
+          const meta = card.getAttribute("data-exam-meta");
+
+          if (isHostedWithSiblingPages()) {
+            window.location.href = targetFile;
+            return;
+          }
+
+          selectedFile = targetFile;
+          modalTitle.textContent = title;
+          modalMeta.textContent = meta;
+          modalFilename.textContent = targetFile;
+          modal.classList.add("open");
+          btnGo.focus();
+        });
+      });
+
+      btnGo.addEventListener("click", function () {
+        if (selectedFile) {
+          window.location.href = selectedFile;
+        }
+      });
+
+      btnClose.addEventListener("click", function () {
+        modal.classList.remove("open");
+      });
+
+      modal.addEventListener("click", function (event) {
+        if (event.target === modal) {
+          modal.classList.remove("open");
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && modal.classList.contains("open")) {
+          modal.classList.remove("open");
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
