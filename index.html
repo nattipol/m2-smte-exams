@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>คลังข้อสอบจำลองกลางภาค ม.2/3 SMTE — เทอม 2/2569</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --accent: #1d4ed8;
+    --accent-bg: #eff6ff;
+    --ready: #15803d;
+    --ready-bg: #f0fdf4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    font-family: "Noto Sans Thai Looped", "Sarabun", "TH Sarabun New", "Leelawadee UI", "Sukhumvit Set", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  header {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-bg);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 6px; font-size: 1.35rem; line-height: 1.35; }
+  .sub { margin: 0; color: var(--muted); font-size: 0.92rem; }
+  h2 {
+    margin: 22px 0 10px;
+    font-size: 1.05rem;
+    padding-left: 10px;
+    border-left: 4px solid var(--accent);
+  }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 600px) { .grid { grid-template-columns: 1fr 1fr; } }
+  .item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 92px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+  }
+  a.item:active { transform: scale(0.99); }
+  @media (hover: hover) {
+    a.item:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.12);
+      transform: translateY(-1px);
+    }
+  }
+  .item.disabled { opacity: 0.62; background: #f8fafc; cursor: default; }
+  .title { font-weight: 700; font-size: 1rem; margin-bottom: 3px; }
+  .meta { font-size: 0.84rem; color: var(--muted); }
+  .status {
+    margin-top: 10px;
+    align-self: flex-start;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .status.ok { color: var(--ready); background: var(--ready-bg); border: 1px solid #bbf7d0; }
+  .status.wait { color: #64748b; background: #f1f5f9; border: 1px solid #cbd5e1; }
+  footer {
+    margin-top: 26px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">ม.2/3 ห้องเรียนพิเศษ SMTE • รร.ศึกษานารี</span>
+    <h1>คลังแบบทดสอบจำลองสอบกลางภาค (ภาคเรียนที่ 2/2569)</h1>
+    <p class="sub">แตะเลือกรายวิชาที่พร้อมทำเพื่อเริ่มฝึกสอบ • คะแนนเต็มวิชาละ 20 คะแนน พร้อมจับเวลาและเฉลยติวเข้ม</p>
+  </header>
+
+  <h2>วันอังคารที่ 22 ธันวาคม 2569</h2>
+  <div class="grid">
+    <a class="item" href="math4.html">
+      <div>
+        <div class="title">คณิตศาสตร์ 4 (ค22102)</div>
+        <div class="meta">08:10–09:40 น. • 90 นาที • 40 ข้อ</div>
+      </div>
+      <span class="status ok">▶ พร้อมทำข้อสอบ</span>
+    </a>
+
+    <div class="item disabled">
+      <!-- เมื่อสร้าง eng4.html เสร็จ เปลี่ยน <div class="item disabled"> เป็น <a class="item" href="eng4.html"> -->
+      <div>
+        <div class="title">ภาษาอังกฤษ 4 (อ22102)</div>
+        <div class="meta">09:45–10:35 น. • 50 นาที</div>
+      </div>
+      <span class="status wait">กำลังจัดทำ</span>
+    </div>
+
+    <a class="item" href="tech2.html">
+      <div>
+        <div class="title">เทคโนโลยี 2 (ว22103)</div>
+        <div class="meta">10:40–11:20 น. • 40 นาที</div>
+      </div>
+      <span class="status ok">▶ พร้อมทำข้อสอบ</span>
+    </a>
+
+    <a class="item" href="history4.html">
+      <div>
+        <div class="title">ประวัติศาสตร์ 4 (ส22104)</div>
+        <div class="meta">12:30–13:20 น. • 50 นาที • 40 ข้อ</div>
+      </div>
+      <span class="status ok">▶ พร้อมทำข้อสอบ</span>
+    </a>
+
+    <div class="item disabled">
+      <div>
+        <div class="title">วิทยาศาสตร์ 4 (ว22102)</div>
+        <div class="meta">13:25–14:25 น. • 60 นาที</div>
+      </div>
+      <span class="status wait">กำลังจัดทำ</span>
+    </div>
+  </div>
+
+  <h2>วันพฤหัสบดีที่ 24 ธันวาคม 2569</h2>
+  <div class="grid">
+    <div class="item disabled">
+      <div>
+        <div class="title">สังคมศึกษา 4 (ส22103)</div>
+        <div class="meta">08:10–09:10 น. • 60 นาที</div>
+      </div>
+      <span class="status wait">กำลังจัดทำ</span>
+    </div>
+
+    <div class="item disabled">
+      <div>
+        <div class="title">ดนตรี–นาฏศิลป์ 2 (ศ22102)</div>
+        <div class="meta">09:15–09:45 น. • 30 นาที</div>
+      </div>
+      <span class="status wait">กำลังจัดทำ</span>
+    </div>
+
+    <div class="item disabled">
+      <div>
+        <div class="title">คณิตศาสตร์เข้มข้น 4 (ค22202)</div>
+        <div class="meta">09:50–11:20 น. • 90 นาที</div>
+      </div>
+      <span class="status wait">กำลังจัดทำ</span>
+    </div>
+
+    <div class="item disabled">
+      <div>
+        <div class="title">ภาษาไทย 4 (ท22102)</div>
+        <div class="meta">12:30–13:20 น. • 50 นาที</div>
+      </div>
+      <span class="status wait">กำลังจัดทำ</span>
+    </div>
+  </div>
+
+  <footer>ฝึกทำซ้ำและสลับชุดข้อสอบได้ตามต้องการ • เปิดใช้งานผ่านเบราว์เซอร์ได้ทุกอุปกรณ์</footer>
+</div>
+</body>
+</html>
