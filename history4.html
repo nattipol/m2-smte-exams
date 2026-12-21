@@ -1,0 +1,3117 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>สอบกลางภาค ประวัติศาสตร์ 4 (ส22104) อยุธยา — ม.2 SMTE โรงเรียนศึกษานารี</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — ธีมศิลา-อิฐแดงอยุธยา-ทองโบราณ (100% Offline-Safe)
+       ===================================================================== */
+    :root {
+      color-scheme: light;
+      --bg-page: #FAF8F4;
+      --bg-card: #FFFFFF;
+      --brick: #8B2E1B;
+      --brick-dark: #5E1B0E;
+      --brick-soft: #FDF2EF;
+      --brick-border: #E8C5BC;
+      --gold: #B45309;
+      --gold-bright: #D97706;
+      --gold-soft: #FFFBEB;
+      --gold-border: #F3D999;
+      --ink-blue: #1D4ED8;
+      --ink-blue-soft: #EFF6FF;
+      --green: #15803D;
+      --green-soft: #F0FDF4;
+      --green-border: #86EFAC;
+      --red: #B91C1C;
+      --red-soft: #FEF2F2;
+      --red-border: #FCA5A5;
+      --text-main: #292524;
+      --text-muted: #57534E;
+      --border: #E5DFD5;
+      --shadow-sm: 0 2px 8px rgba(94, 27, 14, 0.06);
+      --shadow-md: 0 8px 24px rgba(94, 27, 14, 0.11);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Sarabun', 'TH Sarabun New', 'Leelawadee UI', 'Tahoma', 'Thonburi', 'Sukhumvit Set', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 16px;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    figure:focus-visible {
+      outline: 3px solid var(--ink-blue);
+      outline-offset: 2px;
+    }
+
+    svg text {
+      font-family: 'Sarabun', 'TH Sarabun New', 'Leelawadee UI', 'Tahoma', 'Thonburi', 'Sukhumvit Set', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+
+    svg text.no-halo {
+      stroke: none;
+    }
+
+    /* =====================================================================
+       2. STICKY TOP CONTROL BAR & START BUTTON
+       ===================================================================== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.97);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 16px 8px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--brick-dark);
+    }
+
+    .brand-pill {
+      background: linear-gradient(135deg, var(--brick), var(--gold));
+      color: #ffffff;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #F3EFE9;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .status-chip.running {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+    .status-chip.finished {
+      background: var(--brick-soft);
+      color: var(--brick-dark);
+      border-color: var(--brick-border);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-start-top {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--green) 0%, #0F766E 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      min-height: 44px;
+      box-shadow: 0 3px 10px rgba(21, 128, 61, 0.28);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn-start-top:active { transform: scale(0.97); }
+    .btn-start-top.hidden { display: none; }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold-border);
+      color: #92400E;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      min-height: 44px;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-pill.warning {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: #F3EFE9;
+      color: var(--brick-dark);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      min-height: 44px;
+      border: 1px solid var(--border);
+      transition: transform 0.1s ease;
+    }
+    .ctrl-btn:active { transform: scale(0.96); }
+    .ctrl-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .ctrl-btn.reset-btn {
+      background: var(--gold-soft);
+      color: #92400E;
+      border-color: var(--gold-border);
+    }
+
+    .set-switcher {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .set-switcher::-webkit-scrollbar { display: none; }
+
+    .set-tab {
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-muted);
+      min-height: 38px;
+      transition: all 0.15s ease;
+    }
+    .set-tab.active {
+      background: var(--brick);
+      border-color: var(--brick);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(139, 46, 27, 0.25);
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .progress-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brick-dark);
+      white-space: nowrap;
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #E7E2D8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--brick), var(--gold));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* =====================================================================
+       3. QUICK NAVIGATOR DRAWER (1-40)
+       ===================================================================== */
+    .nav-drawer {
+      display: none;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px 14px;
+      background: #FAF8F4;
+      border-top: 1px solid var(--border);
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+    .nav-drawer.open { display: block; }
+
+    .nav-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot {
+      width: 12px; height: 12px; border-radius: 4px;
+      border: 1.5px solid #D6CFC3; background: #fff;
+    }
+    .legend-dot.done { background: var(--brick); border-color: var(--brick); }
+    .legend-dot.correct { background: var(--green); border-color: var(--green); }
+    .legend-dot.wrong { background: var(--red); border-color: var(--red); }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+    @media (max-width: 600px) {
+      .nav-grid { grid-template-columns: repeat(8, 1fr); }
+    }
+    @media (max-width: 420px) {
+      .nav-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    .nav-num {
+      min-height: 40px;
+      border-radius: 8px;
+      border: 1.5px solid #D6CFC3;
+      background: #ffffff;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-num.answered { background: var(--brick); border-color: var(--brick); color: #fff; }
+    .nav-num.correct { background: var(--green); border-color: var(--green); color: #fff; }
+    .nav-num.wrong { background: var(--red); border-color: var(--red); color: #fff; }
+
+    /* =====================================================================
+       4. MAIN CONTAINER, HERO BANNER & START GATE SCREEN
+       ===================================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .exam-banner {
+      background: linear-gradient(135deg, var(--brick-dark) 0%, var(--brick) 58%, var(--gold) 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid #F59E0B;
+    }
+    .exam-banner::after {
+      content: "";
+      position: absolute;
+      top: -35px; right: -35px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: rgba(254, 243, 199, 0.12);
+      pointer-events: none;
+    }
+
+    .banner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(254, 243, 199, 0.35);
+      color: #FEF3C7;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .exam-banner h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .exam-banner p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #FDE68A;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .meta-chip {
+      font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 11px;
+      border-radius: 8px;
+      color: #FFFBEB;
+      font-weight: 600;
+    }
+
+    /* Start Gate Card (Locks Questions Until Start Clicked) */
+    .start-gate-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 2px solid var(--gold-border);
+      box-shadow: var(--shadow-md);
+      padding: 26px 22px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .start-gate-card.hidden { display: none; }
+
+    .gate-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--brick-soft);
+      border: 2px solid var(--brick-border);
+      color: var(--brick);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .start-gate-card h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: var(--brick-dark);
+    }
+    .start-gate-card p {
+      margin: 0 auto 16px;
+      max-width: 620px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .gate-rules {
+      text-align: left;
+      max-width: 640px;
+      margin: 0 auto 20px;
+      background: #FCFBF8;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+    }
+    .gate-rules ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+    .gate-rules li { margin-bottom: 5px; }
+
+    .btn-start-hero {
+      width: 100%;
+      max-width: 360px;
+      min-height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--green) 0%, #0F766E 100%);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(21, 128, 61, 0.30);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.12s ease;
+    }
+    .btn-start-hero:active { transform: scale(0.98); }
+
+    /* Exam Workspace (Hidden until started) */
+    .exam-workspace.locked {
+      display: none;
+    }
+
+    /* Timeout Alert Banner */
+    .timeout-banner {
+      display: none;
+      background: var(--red-soft);
+      border: 2px solid var(--red-border);
+      color: var(--red);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .timeout-banner.show { display: block; }
+
+    /* =====================================================================
+       5. SCORE DASHBOARD (POST-SUBMIT)
+       ===================================================================== */
+    .score-dashboard {
+      display: none;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 2px solid var(--gold-border);
+      box-shadow: var(--shadow-md);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+    }
+    .score-dashboard.show {
+      display: block;
+      animation: fadeSlideUp 0.35s ease;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .score-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .score-circle {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brick-dark), var(--brick));
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid #F59E0B;
+      flex-shrink: 0;
+    }
+    .score-circle .big-num { font-size: 29px; font-weight: 700; line-height: 1.05; }
+    .score-circle .sub-num { font-size: 12px; color: #FDE68A; margin-top: 2px; }
+
+    .score-info { flex: 1; min-width: 220px; }
+
+    .grade-badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .grade-excellent { background: #DCFCE7; color: #166534; }
+    .grade-verygood { background: #DBEAFE; color: #1E40AF; }
+    .grade-good { background: #FEF9C3; color: #854D0E; }
+    .grade-review { background: #FEE2E2; color: #991B1B; }
+
+    .score-info h2 { margin: 0 0 4px; font-size: 18px; color: var(--brick-dark); }
+    .score-info p { margin: 0; font-size: 14.5px; color: var(--text-muted); }
+
+    .unit-analysis { margin-top: 16px; }
+    .unit-analysis h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--brick-dark); }
+
+    .u-row { margin-bottom: 10px; }
+    .u-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+    .u-bar-bg {
+      height: 9px;
+      background: #E7E2D8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .u-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .priority-tip {
+      margin-top: 14px;
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #78350F;
+    }
+
+    .dashboard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-primary, .btn-secondary {
+      flex: 1;
+      min-width: 170px;
+      min-height: 50px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease;
+    }
+    .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brick), var(--gold));
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(139, 46, 27, 0.24);
+    }
+    .btn-secondary {
+      background: #F5F2EC;
+      color: var(--brick-dark);
+      border: 1.5px solid #D6CFC3;
+    }
+
+    /* =====================================================================
+       6. FILTER TABS
+       ===================================================================== */
+    .filter-bar {
+      display: none;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .filter-bar.show { display: flex; }
+
+    .filter-tab {
+      flex: 1;
+      min-width: 125px;
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .filter-tab.active {
+      background: var(--brick);
+      border-color: var(--brick);
+      color: #ffffff;
+    }
+    .filter-tab.wrong-tab.active {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    /* =====================================================================
+       7. QUESTION CARD, ADAPTIVE SPLIT LAYOUT & SVG FIGURE
+       ===================================================================== */
+    .question-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 18px 18px;
+      margin-bottom: 16px;
+      scroll-margin-top: 165px;
+      transition: border-color 0.2s ease;
+    }
+    .question-card.highlight-missing {
+      border: 2px solid #EA580C;
+      box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.14);
+    }
+    .question-card.hidden-by-filter { display: none; }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-num-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brick-dark);
+      background: var(--brick-soft);
+      border: 1px solid var(--brick-border);
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .q-unit-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: #92400E;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .q-unit-tag svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .q-body-adaptive {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .q-body-adaptive.has-side-visual {
+        grid-template-columns: 1.12fr 1fr;
+      }
+    }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .visual-figure {
+      margin: 0;
+      background: #FCFBF8;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      cursor: zoom-in;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    @media (hover: hover) {
+      .visual-figure:hover {
+        border-color: var(--gold);
+        box-shadow: 0 4px 12px rgba(180, 83, 9, 0.12);
+      }
+    }
+    .visual-figure svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+    .zoom-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* =====================================================================
+       8. OPTIONS LIST, 2x2 VISUAL GRID & SVG PEN CIRCLING UX
+       ===================================================================== */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .options-list.visual-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 440px) {
+      .options-list.visual-grid-2x2 { gap: 8px; }
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #E2DCD2;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .visual-grid-2x2 .option-btn {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 10px;
+      gap: 8px;
+    }
+    .visual-opt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .visual-opt-svg {
+      background: #FCFBF8;
+      border-radius: 8px;
+      padding: 6px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .visual-opt-svg svg { max-width: 100%; height: auto; display: block; }
+    .visual-opt-caption {
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-main);
+    }
+
+    @media (hover: hover) {
+      .option-btn:hover:not(:disabled) {
+        background: #FAF8F4;
+        border-color: #C7BEB0;
+      }
+      .ctrl-btn:hover:not(:disabled) {
+        background: #E8E2D8;
+      }
+      .set-tab:hover:not(.active) {
+        border-color: var(--brick-border);
+        color: var(--brick-dark);
+      }
+    }
+
+    .option-btn.selected {
+      background: var(--ink-blue-soft);
+      border-color: #93C5FD;
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-btn.state-correct {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+    }
+    .option-btn.state-wrong {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+    }
+
+    .choice-letter-wrap {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .choice-letter {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brick-dark);
+      z-index: 2;
+      position: relative;
+    }
+    .pen-circle-svg {
+      position: absolute;
+      inset: 0;
+      width: 38px;
+      height: 38px;
+      z-index: 1;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .pen-circle-path {
+      fill: none;
+      stroke: var(--ink-blue);
+      stroke-width: 2.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 140;
+      stroke-dashoffset: 140;
+      opacity: 0;
+    }
+    .option-btn.selected .pen-circle-path {
+      opacity: 1;
+      animation: drawCircle 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .option-btn.state-correct .pen-circle-path {
+      stroke: var(--green);
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+    .option-btn.state-wrong .pen-circle-path {
+      stroke: var(--red);
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+    @keyframes drawCircle {
+      0% { stroke-dashoffset: 140; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .option-content { flex: 1; }
+
+    .status-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill-correct { background: #DCFCE7; color: var(--green); }
+    .pill-wrong { background: #FEE2E2; color: var(--red); }
+
+    /* =====================================================================
+       9. 4-DIMENSION TUTORING BOX
+       ===================================================================== */
+    .tutor-toggle-btn {
+      display: none;
+      margin-top: 12px;
+      width: 100%;
+      min-height: 48px;
+      border-radius: 10px;
+      background: #F5F2EC;
+      color: var(--brick-dark);
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 8px 12px;
+      border: 1px solid #D6CFC3;
+    }
+    .tutor-toggle-btn.show { display: block; }
+
+    .tutor-box {
+      display: none;
+      margin-top: 14px;
+      border-radius: 12px;
+      background: #FCFBF8;
+      border: 1.5px solid var(--gold-border);
+      padding: 14px;
+      font-size: 14.5px;
+    }
+    .tutor-box.open {
+      display: block;
+      animation: fadeSlideUp 0.25s ease;
+    }
+
+    .tutor-title {
+      font-weight: 700;
+      color: var(--brick-dark);
+      font-size: 15px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--gold-border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tutor-item {
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 3px solid var(--brick);
+    }
+    .tutor-item:last-child { margin-bottom: 0; }
+    .tutor-item.t-recap { border-left-color: #1D4ED8; }
+    .tutor-item.t-trick { border-left-color: var(--gold); }
+    .tutor-item.t-tip { border-left-color: #15803D; }
+
+    .tutor-item strong {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13.5px;
+      color: var(--brick-dark);
+      margin-bottom: 2px;
+    }
+    .tutor-item strong svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .tutor-item.t-recap strong { color: #1E40AF; }
+    .tutor-item.t-trick strong { color: #92400E; }
+    .tutor-item.t-tip strong { color: #166534; }
+
+    /* =====================================================================
+       10. SUBMIT SECTION, WARNING & MODALS
+       ===================================================================== */
+    .submit-section { margin-top: 24px; text-align: center; }
+
+    .warning-banner {
+      display: none;
+      background: #FFF7ED;
+      border: 1.5px solid #FDBA74;
+      color: #C2410C;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-weight: 600;
+      font-size: 14.5px;
+      text-align: left;
+    }
+    .warning-banner.show { display: block; }
+
+    .warn-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .warn-btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      min-height: 44px;
+    }
+    .warn-jump { background: #EA580C; color: #ffffff; }
+    .warn-force { background: #ffffff; color: #9A3412; border: 1.5px solid #FDBA74; }
+
+    .btn-submit-exam {
+      width: 100%;
+      min-height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--brick-dark) 0%, var(--brick) 55%, var(--gold) 100%);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(139, 46, 27, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-submit-exam:active { transform: scale(0.98); }
+    .btn-submit-exam.hidden { display: none; }
+
+    .empty-filter-msg {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+      background: #ffffff;
+      border-radius: var(--radius);
+      border: 1.5px dashed var(--green-border);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .empty-filter-msg.show { display: block; }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(41, 37, 36, 0.70);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+    .modal-box h3 { margin: 8px 0; font-size: 19px; color: var(--brick-dark); }
+    .modal-box p { margin: 0 0 18px; font-size: 15px; color: var(--text-muted); }
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-btn {
+      flex: 1;
+      min-height: 48px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .modal-cancel { background: #F5F2EC; color: var(--text-main); }
+    .modal-confirm { background: var(--brick); color: #ffffff; }
+
+    .lightbox-box {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 16px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+    .lightbox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lightbox-title { font-weight: 700; color: var(--brick-dark); font-size: 15.5px; }
+    .lightbox-close {
+      background: #F5F2EC;
+      color: var(--brick-dark);
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      min-height: 40px;
+    }
+    .lightbox-content svg { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       SHARED SVG ICON LIBRARY (<defs> / <symbol>)
+       ===================================================================== -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <symbol id="ic-temple" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L9 7h6l-3-5z"/><path d="M7 11h10l-1.5-4h-7L7 11z"/><path d="M4 21h16M6 11v10M10 11v10M14 11v10M18 11v10"/>
+      </symbol>
+      <symbol id="ic-crown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 18h18l-2-10-4.5 4L12 5l-2.5 7L5 8 3 18z"/><path d="M3 21h18"/>
+      </symbol>
+      <symbol id="ic-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/><path d="M9.5 9.5c0-1.4 1.1-2.5 2.5-2.5s2.5 1.1 2.5 2.5c0 2-5 1.5-5 4 0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5M12 5v2M12 17v2"/>
+      </symbol>
+      <symbol id="ic-ship" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 20c2 0 3-1 5-1s3 1 5 1 3-1 5-1 3 1 5 1"/><path d="M4 16l2 3h12l2-3H4z"/><path d="M12 4v12M12 5l6 6h-6"/>
+      </symbol>
+      <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </symbol>
+      <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </symbol>
+      <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </symbol>
+      <symbol id="ic-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+      </symbol>
+      <symbol id="ic-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
+      </symbol>
+      <symbol id="ic-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Sticky Top Control Bar -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-mini">
+          <span class="brand-pill">SMTE ศึกษานารี</span>
+          <span>ประวัติศาสตร์ 4 (ส22104)</span>
+          <span class="status-chip" id="statusChip">รอเริ่มทำข้อสอบ</span>
+        </div>
+        <div class="header-controls">
+          <button type="button" class="btn-start-top" id="startExamTopBtn">▶ เริ่มทำข้อสอบ</button>
+          <div class="timer-pill" id="timerPill" aria-label="เวลาคงเหลือ">
+            <svg width="16" height="16" aria-hidden="true"><use href="#ic-clock"/></svg>
+            <span id="timerText">50:00</span>
+          </div>
+          <button type="button" class="ctrl-btn" id="navToggleBtn" disabled>ข้อ 1–40 ▾</button>
+          <button type="button" class="ctrl-btn reset-btn" id="headerResetBtn">↻ รีเซ็ต / เริ่มใหม่</button>
+        </div>
+      </div>
+
+      <div class="set-switcher" id="setSwitcher">
+        <button type="button" class="set-tab active" data-mode="set1">ชุดที่ 1: มาตรฐาน SMTE (40 ข้อ)</button>
+        <button type="button" class="set-tab" data-mode="set2">ชุดที่ 2: เข้มข้นเปลี่ยนชุดใหม่ (40 ข้อ)</button>
+        <button type="button" class="set-tab" data-mode="random">ชุดสุ่มผสมใหม่ (40 ข้อ)</button>
+      </div>
+
+      <div class="progress-row">
+        <span class="progress-text" id="progressText">ตอบแล้ว 0 / 40 ข้อ</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Navigator Drawer (1-40) -->
+    <div class="nav-drawer" id="navDrawer">
+      <div class="nav-legend">
+        <span class="legend-item"><span class="legend-dot"></span> ยังไม่ตอบ</span>
+        <span class="legend-item"><span class="legend-dot done"></span> ตอบแล้ว</span>
+        <span class="legend-item"><span class="legend-dot correct"></span> ถูก</span>
+        <span class="legend-item"><span class="legend-dot wrong"></span> ผิด</span>
+      </div>
+      <div class="nav-grid" id="navGrid"></div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="exam-banner">
+      <div class="banner-badge">
+        <svg width="14" height="14" aria-hidden="true"><use href="#ic-temple"/></svg>
+        <span>โรงเรียนศึกษานารี • ม.2 ห้องเรียนพิเศษ SMTE • ภาคเรียนที่ 2</span>
+      </div>
+      <h1 id="bannerTitle">แบบทดสอบจำลองกลางภาค ประวัติศาสตร์ 4 (ส22104) — อาณาจักรอยุธยา</h1>
+      <p id="bannerDesc">เฉพาะเนื้อหาอาณาจักรอยุธยาครบ 5 หน่วย • เลือกชุดข้อสอบด้านบนแล้วกดปุ่ม "▶ เริ่มทำข้อสอบ" เพื่อเริ่มจับเวลา 50 นาที</p>
+      <div class="meta-row">
+        <span class="meta-chip">40 ข้อ (ข้อละ 0.5 คะแนน)</span>
+        <span class="meta-chip">คะแนนเต็ม 20.0 คะแนน</span>
+        <span class="meta-chip">เวลาสอบ 50 นาที</span>
+        <span class="meta-chip">คลังข้อสอบ 60 ข้อ + SVG 12 ภาพ</span>
+      </div>
+    </section>
+
+    <!-- Start Gate Screen (Blocks Questions Until User Clicks Start) -->
+    <section class="start-gate-card" id="startGateCard">
+      <div class="gate-icon">
+        <svg width="32" height="32" aria-hidden="true"><use href="#ic-temple"/></svg>
+      </div>
+      <h2>พร้อมเริ่มทำแบบทดสอบหรือยัง?</h2>
+      <p>ระบบได้ล็อกข้อสอบทั้ง 40 ข้อและหยุดเวลาไว้ที่ <strong>50:00 นาที</strong> เพื่อจำลองบรรยากาศสนามสอบจริง คุณสามารถสลับเลือกชุดข้อสอบด้านบนก่อนเริ่มได้</p>
+
+      <div class="gate-rules">
+        <strong>คำชี้แจงการทำข้อสอบ:</strong>
+        <ul>
+          <li>ข้อสอบปรนัย 4 ตัวเลือก จำนวน <strong>40 ข้อ</strong> คะแนนเต็ม <strong>20.0 คะแนน</strong> (ข้อละ 0.5 คะแนน) ครอบคลุม 5 หน่วย หน่วยละ 8 ข้อ</li>
+          <li>แตะหรือคลิกที่ตัวเลือก ก/ข/ค/ง เพื่อวาดวงกลมเลือกคำตอบ สามารถเปลี่ยนใจเลือกใหม่ได้ตลอดก่อนกดยืนยันส่ง</li>
+          <li>แตะหรือคลิกที่ภาพประกอบแผนที่/แผนผังเพื่อขยายดูเต็มจอได้ (กดปุ่ม Esc หรือปุ่มปิดเพื่อกลับ)</li>
+          <li>เมื่อกดปุ่ม <strong>"▶ เริ่มทำข้อสอบ"</strong> เวลาจะเริ่มนับถอยหลังทันที และหากหมดเวลา 00:00 ระบบจะส่งข้อสอบและตรวจคะแนนให้อัตโนมัติ</li>
+        </ul>
+      </div>
+
+      <button type="button" class="btn-start-hero" id="startExamHeroBtn">
+        ▶ เริ่มทำข้อสอบ (จับเวลา 50:00)
+      </button>
+    </section>
+
+    <!-- Exam Workspace (Unlocked after clicking Start) -->
+    <div class="exam-workspace locked" id="examWorkspace">
+      <!-- Timeout Notice -->
+      <div class="timeout-banner" id="timeoutBanner">
+        หมดเวลาทำข้อสอบ (00:00) — ระบบได้ส่งข้อสอบ ล็อกคำตอบทั้งหมด และตรวจคะแนนให้อัตโนมัติแล้วครับ
+      </div>
+
+      <!-- Score Dashboard (Post-Submit) -->
+      <section class="score-dashboard" id="scoreDashboard">
+        <div class="score-hero">
+          <div class="score-circle">
+            <span class="big-num" id="scoreNum">0.0</span>
+            <span class="sub-num">เต็ม 20.0</span>
+          </div>
+          <div class="score-info">
+            <span class="grade-badge" id="gradeBadge">-</span>
+            <h2 id="scoreHeadline">สรุปผลคะแนนสอบ</h2>
+            <p id="scoreSubtext">-</p>
+          </div>
+        </div>
+
+        <div class="unit-analysis">
+          <h3>วิเคราะห์จุดแข็ง–จุดอ่อนแยกตาม 5 หน่วยการเรียนรู้ (หน่วยละ 8 ข้อ / 4.0 คะแนน)</h3>
+          <div id="unitBars"></div>
+          <div class="priority-tip" id="priorityTip"></div>
+        </div>
+
+        <div class="dashboard-actions">
+          <button type="button" class="btn-primary" id="nextSetBtn">↻ เปลี่ยนชุดข้อสอบใหม่</button>
+          <button type="button" class="btn-secondary" id="retrySameBtn">↺ ทำชุดเดิมซ้ำ (สลับช้อยส์)</button>
+        </div>
+      </section>
+
+      <!-- Filter Tabs (Post-Submit) -->
+      <div class="filter-bar" id="filterBar">
+        <button type="button" class="filter-tab wrong-tab" data-filter="wrong" id="tabWrong">เฉพาะข้อที่ผิด (0)</button>
+        <button type="button" class="filter-tab" data-filter="all" id="tabAll">ดูทั้งหมด (40 ข้อ)</button>
+        <button type="button" class="filter-tab" data-filter="correct" id="tabCorrect">เฉพาะข้อที่ถูก (0)</button>
+      </div>
+
+      <div class="empty-filter-msg" id="emptyFilterMsg">
+        ยอดเยี่ยมมาก! คุณทำถูกครบทั้ง 40 ข้อ ได้เต็ม 20.0 / 20.0 คะแนนเลยครับ!
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questionsContainer"></div>
+
+      <!-- Submit Section -->
+      <section class="submit-section">
+        <div class="warning-banner" id="warningBanner"></div>
+        <button type="button" class="btn-submit-exam" id="submitBtn">
+          ✓ ยืนยันส่งข้อสอบ (40 ข้อ • เต็ม 20.0 คะแนน)
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">ยืนยันส่งข้อสอบหรือไม่?</h3>
+      <p id="modalDesc">หลังกดยืนยันแล้ว ระบบจะล็อกคำตอบทั้งหมด (ไม่สามารถแก้ไขได้อีก) และแสดงคะแนนเต็ม 20.0 พร้อมเฉลยติวเข้ม 4 มิติทันที</p>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn modal-cancel" id="modalCancelBtn">กลับไปตรวจทาน</button>
+        <button type="button" class="modal-btn modal-confirm" id="modalConfirmBtn">ยืนยันส่งข้อสอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tap-to-Zoom Lightbox Modal -->
+  <div class="modal-overlay" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-box">
+      <div class="lightbox-header">
+        <span class="lightbox-title" id="lightboxTitle">ภาพประกอบข้อสอบ</span>
+        <button type="button" class="lightbox-close" id="lightboxCloseBtn">✕ ปิด (Esc)</button>
+      </div>
+      <div class="lightbox-content" id="lightboxContent"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===================================================================
+         1. UNIT METADATA (5 หน่วย อาณาจักรอยุธยา ภาคเรียนที่ 2)
+         =================================================================== */
+      var UNITS = [
+        { id: 0, icon: "#ic-temple", name: "หน่วย 1: การสถาปนา ปัจจัยภูมิศาสตร์ & 5 ราชวงศ์" },
+        { id: 1, icon: "#ic-crown",  name: "หน่วย 2: ปฏิรูปการปกครอง จตุสดมภ์ & สังคมศักดินา" },
+        { id: 2, icon: "#ic-coin",   name: "หน่วย 3: เศรษฐกิจ พระคลังสินค้า ภาษี & คลองลัด" },
+        { id: 3, icon: "#ic-ship",   name: "หน่วย 4: ความสัมพันธ์ต่างชาติ & ศิลปวัฒนธรรม" },
+        { id: 4, icon: "#ic-shield", name: "หน่วย 5: ความเสื่อมอำนาจ & เสียกรุง พ.ศ. 2112 / 2310" }
+      ];
+
+      var THAI_LETTERS = ["ก", "ข", "ค", "ง"];
+
+      /* ===================================================================
+         2. INLINE SVG BANK (12 TEXTBOOK DIAGRAMS + 4 ARCHITECTURE CHOICES)
+         =================================================================== */
+      var SVG_BANK = {
+        map_island: '<svg viewBox="0 0 420 210" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="0" y="0" width="420" height="210" rx="10" fill="#F8FAFC"/>' +
+          '<path d="M60,15 C75,65 85,120 110,165 C135,195 260,195 315,175 C355,160 390,185 415,195" fill="none" stroke="#60A5FA" stroke-width="18" stroke-linecap="round"/>' +
+          '<path d="M75,48 C140,32 250,32 325,55" fill="none" stroke="#38BDF8" stroke-width="14" stroke-linecap="round"/>' +
+          '<path d="M395,20 C360,55 345,105 320,168" fill="none" stroke="#3B82F6" stroke-width="16" stroke-linecap="round"/>' +
+          '<path d="M325,55 L322,168" fill="none" stroke="#0284C7" stroke-width="10" stroke-dasharray="6,3"/>' +
+          '<path d="M98,62 C155,44 260,44 314,62 L310,158 C255,176 150,176 105,154 Z" fill="#FEF3C7" stroke="#8B2E1B" stroke-width="2.6"/>' +
+          '<text x="208" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#5E1B0E">เกาะเมืองกรุงศรีอยุธยา</text>' +
+          '<text x="208" y="122" text-anchor="middle" font-size="11" fill="#92400E">(มีน้ำล้อมรอบเป็นปราการธรรมชาติ)</text>' +
+          '<text x="205" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0369A1">แม่น้ำลพบุรี (ทิศเหนือ)</text>' +
+          '<text x="368" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">แม่น้ำป่าสัก</text>' +
+          '<text x="368" y="111" text-anchor="middle" font-size="10.5" fill="#1D4ED8">(ทิศตะวันออก)</text>' +
+          '<text x="48" y="128" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E40AF">แม่น้ำ</text>' +
+          '<text x="48" y="143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E40AF">เจ้าพระยา</text>' +
+          '<text x="210" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E40AF">แม่น้ำเจ้าพระยา (ทิศตะวันตกและทิศใต้ → สู่อ่าวไทย)</text>' +
+          '<text x="290" y="114" text-anchor="end" font-size="10.5" font-weight="700" fill="#0369A1">คลองขื่อหน้า</text>' +
+          '</svg>',
+
+        timeline_5dyn: '<svg viewBox="0 0 430 165" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="0" y="0" width="430" height="165" rx="10" fill="#FCFBF8"/>' +
+          '<text x="215" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#5E1B0E">เส้นเวลา 5 ราชวงศ์แห่งกรุงศรีอยุธยา (พ.ศ. 1893 – 2310 รวม 417 ปี)</text>' +
+          '<line x1="22" y1="86" x2="408" y2="86" stroke="#8B2E1B" stroke-width="3.5"/>' +
+          '<g text-anchor="middle">' +
+          '<circle cx="48" cy="86" r="8" fill="#8B2E1B"/><text x="48" y="56" font-size="11" font-weight="700" fill="#8B2E1B">1. อู่ทอง</text><text x="48" y="70" font-size="10" fill="#57534E">(3 พระองค์)</text><text x="48" y="110" font-size="10.5" font-weight="700" fill="#292524">1893</text>' +
+          '<circle cx="132" cy="86" r="8" fill="#B45309"/><text x="132" y="56" font-size="11" font-weight="700" fill="#B45309">2. สุพรรณภูมิ</text><text x="132" y="70" font-size="10" fill="#57534E">(13 พระองค์)</text><text x="132" y="110" font-size="10.5" font-weight="700" fill="#292524">1913/1952</text>' +
+          '<circle cx="218" cy="86" r="8" fill="#15803D"/><text x="218" y="56" font-size="11" font-weight="700" fill="#15803D">3. สุโขทัย</text><text x="218" y="70" font-size="10" fill="#57534E">(7 พระองค์)</text><text x="218" y="110" font-size="10.5" font-weight="700" fill="#292524">2112</text>' +
+          '<circle cx="302" cy="86" r="8" fill="#1D4ED8"/><text x="302" y="56" font-size="11" font-weight="700" fill="#1D4ED8">4. ปราสาททอง</text><text x="302" y="70" font-size="10" fill="#57534E">(4 พระองค์)</text><text x="302" y="110" font-size="10.5" font-weight="700" fill="#292524">2172</text>' +
+          '<circle cx="384" cy="86" r="8" fill="#7C3AED"/><text x="384" y="56" font-size="11" font-weight="700" fill="#7C3AED">5. บ้านพลูหลวง</text><text x="384" y="70" font-size="10" fill="#57534E">(6 พระองค์)</text><text x="384" y="110" font-size="10.5" font-weight="700" fill="#292524">2231–2310</text>' +
+          '</g>' +
+          '<text x="215" y="145" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">รวมพระมหากษัตริย์ 33 พระองค์ (ไม่นับขุนวรวงศาธิราช)</text>' +
+          '</svg>',
+
+        gov_reform: '<svg viewBox="0 0 430 185" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="6" y="8" width="198" height="170" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8"/>' +
+          '<text x="105" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">อยุธยาตอนต้น (พระเจ้าอู่ทอง)</text>' +
+          '<rect x="45" y="38" width="120" height="24" rx="6" fill="#8B2E1B"/><text x="105" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" class="no-halo">พระมหากษัตริย์</text>' +
+          '<line x1="105" y1="62" x2="105" y2="78" stroke="#92400E" stroke-width="2"/><line x1="30" y1="78" x2="180" y2="78" stroke="#92400E" stroke-width="2"/>' +
+          '<g font-size="10.5" font-weight="700" text-anchor="middle" fill="#292524">' +
+          '<rect x="14" y="88" width="40" height="76" rx="5" fill="#fff" stroke="#D97706"/><text x="34" y="118">กรม</text><text x="34" y="135">เวียง</text>' +
+          '<rect x="60" y="88" width="40" height="76" rx="5" fill="#fff" stroke="#D97706"/><text x="80" y="118">กรม</text><text x="80" y="135">วัง</text>' +
+          '<rect x="106" y="88" width="40" height="76" rx="5" fill="#fff" stroke="#D97706"/><text x="126" y="118">กรม</text><text x="126" y="135">คลัง</text>' +
+          '<rect x="152" y="88" width="40" height="76" rx="5" fill="#fff" stroke="#D97706"/><text x="172" y="118">กรม</text><text x="172" y="135">นา</text>' +
+          '</g>' +
+          '<rect x="216" y="8" width="208" height="170" rx="10" fill="#FDF2EF" stroke="#8B2E1B" stroke-width="1.8"/>' +
+          '<text x="320" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#5E1B0E">ปฏิรูป (พระบรมไตรโลกนาถ)</text>' +
+          '<rect x="260" y="38" width="120" height="24" rx="6" fill="#8B2E1B"/><text x="320" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" class="no-halo">พระมหากษัตริย์</text>' +
+          '<line x1="320" y1="62" x2="320" y2="72" stroke="#8B2E1B" stroke-width="2"/><line x1="268" y1="72" x2="372" y2="72" stroke="#8B2E1B" stroke-width="2"/>' +
+          '<rect x="224" y="78" width="90" height="32" rx="6" fill="#FEE2E2" stroke="#B91C1C"/><text x="269" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991B1B">สมุหกลาโหม</text><text x="269" y="105" text-anchor="middle" font-size="9.5" fill="#7F1D1D">(ฝ่ายทหาร)</text>' +
+          '<rect x="326" y="78" width="90" height="32" rx="6" fill="#DBEAFE" stroke="#1D4ED8"/><text x="371" y="92" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF">สมุหนายก</text><text x="371" y="105" text-anchor="middle" font-size="9.5" fill="#1E3A8A">(ฝ่ายพลเรือน)</text>' +
+          '<line x1="371" y1="110" x2="371" y2="122" stroke="#1D4ED8" stroke-width="1.8"/>' +
+          '<rect x="226" y="124" width="188" height="44" rx="6" fill="#ffffff" stroke="#1D4ED8"/>' +
+          '<text x="320" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">จตุสดมภ์ 4 กรม (ขึ้นกับสมุหนายก)</text>' +
+          '<text x="320" y="159" text-anchor="middle" font-size="10" fill="#334155">นครบาล • ธรรมาธิกรณ์ • โกษาธิบดี • เกษตราธิการ</text>' +
+          '</svg>',
+
+        gov_4cities: '<svg viewBox="0 0 380 195" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="0" y="0" width="380" height="195" rx="10" fill="#FCFBF8"/>' +
+          '<line x1="190" y1="42" x2="190" y2="152" stroke="#B45309" stroke-width="2" stroke-dasharray="4,3"/>' +
+          '<line x1="88" y1="97" x2="292" y2="97" stroke="#B45309" stroke-width="2" stroke-dasharray="4,3"/>' +
+          '<circle cx="190" cy="97" r="32" fill="#8B2E1B" stroke="#F59E0B" stroke-width="3"/>' +
+          '<text x="190" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" class="no-halo">กรุงศรี</text>' +
+          '<text x="190" y="109" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff" class="no-halo">อยุธยา</text>' +
+          '<rect x="135" y="10" width="110" height="34" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/><text x="190" y="25" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">ทิศเหนือ</text><text x="190" y="39" text-anchor="middle" font-size="11.5" font-weight="700" fill="#292524">เมืองลพบุรี</text>' +
+          '<rect x="130" y="150" width="120" height="34" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/><text x="190" y="165" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">ทิศใต้</text><text x="190" y="179" text-anchor="middle" font-size="11.5" font-weight="700" fill="#292524">เมืองพระประแดง</text>' +
+          '<rect x="10" y="76" width="102" height="42" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/><text x="61" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">ทิศตะวันตก</text><text x="61" y="110" text-anchor="middle" font-size="11.5" font-weight="700" fill="#292524">สุพรรณบุรี</text>' +
+          '<rect x="268" y="76" width="102" height="42" rx="8" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/><text x="319" y="93" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">ทิศตะวันออก</text><text x="319" y="110" text-anchor="middle" font-size="11.5" font-weight="700" fill="#292524">นครนายก</text>' +
+          '</svg>',
+
+        gov_phetracha: '<svg viewBox="0 0 420 155" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="0" y="0" width="420" height="155" rx="10" fill="#FCFBF8"/>' +
+          '<text x="210" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#5E1B0E">การถ่วงดุลอำนาจสมัยสมเด็จพระเพทราชา (อยุธยาตอนปลาย)</text>' +
+          '<rect x="14" y="38" width="124" height="102" rx="10" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/><text x="76" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#1E40AF">สมุหนายก</text><text x="76" y="80" text-anchor="middle" font-size="11" fill="#1E3A8A">ดูแลทั้งทหาร &amp; พลเรือน</text><text x="76" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#8B2E1B">หัวเมืองฝ่ายเหนือ</text><text x="76" y="122" text-anchor="middle" font-size="10" fill="#334155">(พิษณุโลก นครสวรรค์)</text>' +
+          '<rect x="148" y="38" width="124" height="102" rx="10" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"/><text x="210" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#991B1B">สมุหกลาโหม</text><text x="210" y="80" text-anchor="middle" font-size="11" fill="#7F1D1D">ดูแลทั้งทหาร &amp; พลเรือน</text><text x="210" y="102" text-anchor="middle" font-size="12" font-weight="700" fill="#8B2E1B">หัวเมืองฝ่ายใต้</text><text x="210" y="122" text-anchor="middle" font-size="10" fill="#334155">(นครศรีธรรมราช)</text>' +
+          '<rect x="282" y="38" width="124" height="102" rx="10" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/><text x="344" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">โกษาธิบดี (พระคลัง)</text><text x="344" y="80" text-anchor="middle" font-size="11" fill="#78350F">ดูแลการค้า &amp; หัวเมือง</text><text x="344" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8B2E1B">ชายทะเลตะวันออก</text><text x="344" y="122" text-anchor="middle" font-size="10" fill="#334155">(ชลบุรี จันทบุรี)</text>' +
+          '</svg>',
+
+        soc_pyramid: '<svg viewBox="0 0 420 195" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="0" y="0" width="420" height="195" rx="10" fill="#FCFBF8"/>' +
+          '<polygon points="165,14 210,48 120,48" fill="#8B2E1B"/><text x="165" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff" class="no-halo">กษัตริย์</text>' +
+          '<polygon points="120,50 210,50 232,80 98,80" fill="#B45309"/><text x="165" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" class="no-halo">เจ้านาย (พระบรมวงศานุวงศ์)</text>' +
+          '<polygon points="98,82 232,82 254,112 76,112" fill="#D97706"/><text x="165" y="101" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" class="no-halo">ขุนนาง (ศักดินา 400–10,000 ไร่)</text>' +
+          '<polygon points="76,114 254,114 276,146 54,146" fill="#FDE68A" stroke="#D97706"/><text x="165" y="134" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350F">ไพร่ (หลวง / สม / ส่วย) — ศักดินา 10–25 ไร่</text>' +
+          '<polygon points="54,148 276,148 298,180 32,180" fill="#E7E2D8" stroke="#A8A29E"/><text x="165" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#44403C">ทาส (7 ประเภท) — ศักดินา 5 ไร่</text>' +
+          '<rect x="315" y="28" width="94" height="145" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>' +
+          '<text x="362" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">พระสงฆ์</text>' +
+          '<text x="362" y="90" text-anchor="middle" font-size="10.5" fill="#57534E">ชนชั้นพิเศษ</text>' +
+          '<text x="362" y="108" text-anchor="middle" font-size="10.5" fill="#57534E">เป็นที่เคารพของ</text>' +
+          '<text x="362" y="124" text-anchor="middle" font-size="10.5" fill="#57534E">ทุกชนชั้น &amp;</text>' +
+          '<text x="362" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8B2E1B">ช่วยเลื่อนฐานะ</text>' +
+          '</svg>',
+
+        econ_tax4: '<svg viewBox="0 0 420 150" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="0" y="0" width="420" height="150" rx="10" fill="#FCFBF8"/>' +
+          '<text x="210" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#5E1B0E">รายได้แผ่นดิน: ภาษีอากร 4 ประเภทสมัยอยุธยา</text>' +
+          '<g text-anchor="middle">' +
+          '<rect x="12" y="36" width="92" height="100" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/><text x="58" y="58" font-size="12.5" font-weight="700" fill="#1E40AF">1. จังกอบ</text><text x="58" y="80" font-size="10.5" fill="#334155">ภาษีผ่านด่าน</text><text x="58" y="96" font-size="10.5" fill="#334155">ขนอนบก-น้ำ</text><text x="58" y="114" font-size="10" font-weight="700" fill="#1D4ED8">(ปากเรือ/10หยิบ1)</text>' +
+          '<rect x="114" y="36" width="92" height="100" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/><text x="160" y="58" font-size="12.5" font-weight="700" fill="#166534">2. อากร</text><text x="160" y="80" font-size="10.5" fill="#334155">เก็บจากอาชีพ</text><text x="160" y="96" font-size="10.5" fill="#334155">ทำนา ทำสวน</text><text x="160" y="114" font-size="10" font-weight="700" fill="#15803D">(อากรค่านา/น้ำ)</text>' +
+          '<rect x="216" y="36" width="92" height="100" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/><text x="262" y="58" font-size="12.5" font-weight="700" fill="#92400E">3. ส่วย</text><text x="262" y="80" font-size="10.5" fill="#334155">สิ่งของ/เงิน</text><text x="262" y="96" font-size="10.5" fill="#334155">ส่งแทนการ</text><text x="262" y="114" font-size="10" font-weight="700" fill="#B45309">(เกณฑ์แรงงาน)</text>' +
+          '<rect x="318" y="36" width="92" height="100" rx="8" fill="#FDF2EF" stroke="#8B2E1B" stroke-width="1.8"/><text x="364" y="58" font-size="12.5" font-weight="700" fill="#8B2E1B">4. ฤชา</text><text x="364" y="80" font-size="10.5" fill="#334155">ค่าธรรมเนียม</text><text x="364" y="96" font-size="10.5" fill="#334155">บริการจากรัฐ</text><text x="364" y="114" font-size="10" font-weight="700" fill="#8B2E1B">(ออกโฉนด/ศาล)</text>' +
+          '</g></svg>',
+
+        econ_warehouse: '<svg viewBox="0 0 420 155" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs><marker id="arrW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#8B2E1B"/></marker></defs>' +
+          '<rect x="0" y="0" width="420" height="155" rx="10" fill="#FCFBF8"/>' +
+          '<rect x="14" y="34" width="108" height="86" rx="9" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/><text x="68" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">ราษฎร / ส่วย</text><text x="68" y="78" text-anchor="middle" font-size="10.5" fill="#334155">ของป่า &amp; แร่</text><text x="68" y="94" text-anchor="middle" font-size="10" fill="#15803D">ไม้ฝาง หนังกวาง</text><text x="68" y="109" text-anchor="middle" font-size="10" fill="#15803D">งาช้าง ดีบุก</text>' +
+          '<line x1="122" y1="77" x2="152" y2="77" stroke="#8B2E1B" stroke-width="2.2" marker-end="url(#arrW)"/>' +
+          '<rect x="154" y="24" width="122" height="106" rx="10" fill="#FDF2EF" stroke="#8B2E1B" stroke-width="2.2"/><text x="215" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5E1B0E">พระคลังสินค้า</text><text x="215" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8B2E1B">(ผูกขาดสินค้าต้องห้าม)</text><text x="215" y="88" text-anchor="middle" font-size="10" fill="#44403C">• ซื้อก่อน/กำหนดราคา</text><text x="215" y="104" text-anchor="middle" font-size="10" fill="#44403C">• ควบคุมอาวุธ-ดินประสิว</text><text x="215" y="120" text-anchor="middle" font-size="10" fill="#44403C">• สังกัดกรมพระคลัง</text>' +
+          '<line x1="276" y1="77" x2="306" y2="77" stroke="#8B2E1B" stroke-width="2.2" marker-end="url(#arrW)"/>' +
+          '<rect x="308" y="34" width="98" height="86" rx="9" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/><text x="357" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E40AF">พ่อค้าต่างชาติ</text><text x="357" y="78" text-anchor="middle" font-size="10.5" fill="#334155">จีน ญี่ปุ่น</text><text x="357" y="94" text-anchor="middle" font-size="10.5" fill="#334155">เปอร์เซีย</text><text x="357" y="110" text-anchor="middle" font-size="10.5" fill="#334155">ยุโรป</text>' +
+          '</svg>',
+
+        econ_money: '<svg viewBox="0 0 380 140" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="0" y="0" width="380" height="140" rx="10" fill="#FCFBF8"/>' +
+          '<g transform="translate(95,62)"><path d="M-38,0 C-38,-28 -18,-36 0,-36 C18,-36 38,-28 38,0 C38,24 22,34 6,34 L2,14 L-2,14 L-6,34 C-22,34 -38,24 -38,0 Z" fill="#E5E7EB" stroke="#374151" stroke-width="2.5"/><circle cx="0" cy="-12" r="9" fill="none" stroke="#8B2E1B" stroke-width="1.8" stroke-dasharray="3,2"/><circle cx="0" cy="4" r="7" fill="none" stroke="#B45309" stroke-width="1.8"/></g>' +
+          '<text x="95" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#5E1B0E">เงินพดด้วง (เงินตราหลัก)</text><text x="95" y="133" text-anchor="middle" font-size="10.5" fill="#57534E">ตอกตราประจำแผ่นดิน &amp; รัชกาล</text>' +
+          '<g transform="translate(275,62)"><ellipse cx="0" cy="0" rx="34" ry="24" fill="#FEF3C7" stroke="#92400E" stroke-width="2.3"/><path d="M-24,0 Q0,8 24,0" fill="none" stroke="#92400E" stroke-width="2.2"/><path d="M-16,-2 L-16,4 M-8,-1 L-8,5 M0,0 L0,6 M8,-1 L8,5 M16,-2 L16,4" stroke="#92400E" stroke-width="1.5"/></g>' +
+          '<text x="275" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">เบี้ยหอย (เงินปลีกย่อย)</text><text x="275" y="133" text-anchor="middle" font-size="10.5" fill="#57534E">ใช้ซื้อขายของเล็กน้อยในตลาด</text>' +
+          '</svg>',
+
+        intl_trade: '<svg viewBox="0 0 420 165" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="0" y="0" width="420" height="165" rx="10" fill="#EFF6FF"/>' +
+          '<circle cx="210" cy="86" r="34" fill="#8B2E1B" stroke="#F59E0B" stroke-width="3"/><text x="210" y="83" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" class="no-halo">อยุธยา</text><text x="210" y="98" text-anchor="middle" font-size="10" fill="#FDE68A" class="no-halo">เมืองท่านานาชาติ</text>' +
+          '<line x1="176" y1="74" x2="90" y2="42" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4,3"/><line x1="176" y1="98" x2="90" y2="128" stroke="#B91C1C" stroke-width="2" stroke-dasharray="4,3"/>' +
+          '<line x1="244" y1="74" x2="330" y2="42" stroke="#15803D" stroke-width="2" stroke-dasharray="4,3"/><line x1="244" y1="98" x2="330" y2="128" stroke="#B45309" stroke-width="2" stroke-dasharray="4,3"/>' +
+          '<rect x="14" y="20" width="112" height="42" rx="8" fill="#fff" stroke="#1D4ED8" stroke-width="1.8"/><text x="70" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#1E40AF">เปอร์เซีย &amp; อินเดีย</text><text x="70" y="54" text-anchor="middle" font-size="10" fill="#475569">เฉกอะหมัด / ผ้าลาย</text>' +
+          '<rect x="14" y="106" width="112" height="42" rx="8" fill="#fff" stroke="#B91C1C" stroke-width="1.8"/><text x="70" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#991B1B">ชาติตะวันตก</text><text x="70" y="140" text-anchor="middle" font-size="10" fill="#475569">โปรตุเกส ฮอลันดา ฝรั่งเศส</text>' +
+          '<rect x="294" y="20" width="112" height="42" rx="8" fill="#fff" stroke="#15803D" stroke-width="1.8"/><text x="350" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">จีน (หมิง–ชิง)</text><text x="350" y="54" text-anchor="middle" font-size="10" fill="#475569">ระบบจิ้มก้อง / สำเภา</text>' +
+          '<rect x="294" y="106" width="112" height="42" rx="8" fill="#fff" stroke="#B45309" stroke-width="1.8"/><text x="350" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">ญี่ปุ่น</text><text x="350" y="140" text-anchor="middle" font-size="10" fill="#475569">ยามาดะ / หนังกวาง</text>' +
+          '</svg>',
+
+        canal_shortcut: '<svg viewBox="0 0 400 155" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="0" y="0" width="400" height="155" rx="10" fill="#F0FDF4"/>' +
+          '<path d="M30,110 C60,110 85,22 200,22 C315,22 340,110 370,110" fill="none" stroke="#93C5FD" stroke-width="18" stroke-linecap="round"/>' +
+          '<line x1="78" y1="102" x2="322" y2="102" stroke="#1D4ED8" stroke-width="12"/>' +
+          '<text x="200" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E40AF">คุ้งแม่น้ำเจ้าพระยาเดิม (อ้อมไกล)</text>' +
+          '<text x="200" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#8B2E1B">คลองลัด (เช่น คลองลัดบางกอก / คลองลัดเกร็ด)</text>' +
+          '<text x="200" y="144" text-anchor="middle" font-size="10.5" fill="#44403C">ย่นระยะทางเรือสินค้า → น้ำไหลแรงจนกลายเป็นแม่น้ำสายหลัก</text>' +
+          '</svg>',
+
+        war_2310: '<svg viewBox="0 0 420 175" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs><marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#B91C1C"/></marker></defs>' +
+          '<rect x="0" y="0" width="420" height="175" rx="10" fill="#FEF2F2"/>' +
+          '<text x="210" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#991B1B">ยุทธวิธีคีมหนีบ 2 ทางของพม่า (เสียกรุงครั้งที่ 2 พ.ศ. 2310)</text>' +
+          '<rect x="16" y="38" width="150" height="44" rx="8" fill="#fff" stroke="#B91C1C" stroke-width="1.8"/><text x="91" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991B1B">ทัพเหนือ: เนเมียวสีหบดี</text><text x="91" y="72" text-anchor="middle" font-size="10" fill="#44403C">ลงมาจากล้านนา → ยึดหัวเมืองเหนือ</text>' +
+          '<path d="M166,60 C215,60 245,74 274,88" fill="none" stroke="#B91C1C" stroke-width="2.6" marker-end="url(#arrRed)"/>' +
+          '<rect x="16" y="108" width="150" height="44" rx="8" fill="#fff" stroke="#B91C1C" stroke-width="1.8"/><text x="91" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991B1B">ทัพใต้: มังมหานรธา</text><text x="91" y="142" text-anchor="middle" font-size="10" fill="#44403C">เข้าด่านเจดีย์สามองค์ → กาญจนบุรี</text>' +
+          '<path d="M166,130 C215,130 245,116 274,104" fill="none" stroke="#B91C1C" stroke-width="2.6" marker-end="url(#arrRed)"/>' +
+          '<circle cx="332" cy="96" r="46" fill="#FEF3C7" stroke="#8B2E1B" stroke-width="2.6" stroke-dasharray="6,3"/><text x="332" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#5E1B0E">กรุงศรีอยุธยา</text><text x="332" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">ถูกล้อม 14 เดือน</text><text x="332" y="120" text-anchor="middle" font-size="9.5" fill="#57534E">(ไม่ถอยแม้ฤดูน้ำหลาก)</text>' +
+          '</svg>',
+
+        opt_arch_yomum: '<svg viewBox="0 0 130 85" preserveAspectRatio="xMidYMid meet"><rect x="24" y="68" width="82" height="10" fill="#E7E2D8" stroke="#8B2E1B" stroke-width="1.8"/><polygon points="36,68 42,54 48,54 52,38 58,38 65,8 72,38 78,38 82,54 88,54 94,68" fill="#FEF3C7" stroke="#8B2E1B" stroke-width="2"/><line x1="48" y1="54" x2="82" y2="54" stroke="#B45309" stroke-width="1.3"/><line x1="56" y1="38" x2="74" y2="38" stroke="#B45309" stroke-width="1.3"/></svg>',
+        opt_arch_prang: '<svg viewBox="0 0 130 85" preserveAspectRatio="xMidYMid meet"><rect x="28" y="68" width="74" height="10" fill="#E7E2D8" stroke="#8B2E1B" stroke-width="1.8"/><path d="M44,68 L44,44 C44,24 54,12 65,10 C76,12 86,24 86,44 L86,68 Z" fill="#FEF3C7" stroke="#8B2E1B" stroke-width="2"/><line x1="65" y1="3" x2="65" y2="10" stroke="#8B2E1B" stroke-width="2"/><path d="M47,42 H83 M49,32 H81 M53,22 H77" stroke="#B45309" stroke-width="1.2"/></svg>',
+        opt_arch_lanka: '<svg viewBox="0 0 130 85" preserveAspectRatio="xMidYMid meet"><rect x="26" y="68" width="78" height="10" fill="#E7E2D8" stroke="#8B2E1B" stroke-width="1.8"/><path d="M40,68 C40,42 50,34 65,34 C80,34 90,42 90,68 Z" fill="#FEF3C7" stroke="#8B2E1B" stroke-width="2"/><rect x="58" y="25" width="14" height="9" fill="#FDE68A" stroke="#8B2E1B" stroke-width="1.5"/><polygon points="65,6 60,25 70,25" fill="#B45309"/></svg>',
+        opt_arch_mondop: '<svg viewBox="0 0 130 85" preserveAspectRatio="xMidYMid meet"><rect x="26" y="68" width="78" height="10" fill="#E7E2D8" stroke="#8B2E1B" stroke-width="1.8"/><rect x="38" y="42" width="54" height="26" fill="#FEF3C7" stroke="#8B2E1B" stroke-width="2"/><polygon points="32,42 65,10 98,42" fill="#8B2E1B"/><line x1="65" y1="3" x2="65" y2="12" stroke="#B45309" stroke-width="2.2"/></svg>'
+      };
+
+      /* ===================================================================
+         3. QUESTION BANK: 60 UNIQUE SMTE AYUTTHAYA QUESTIONS (5 UNITS × 12)
+         =================================================================== */
+      var QUESTION_BANK = [
+        // ==================== หน่วยที่ 1: การสถาปนา ปัจจัยภูมิศาสตร์ & 5 ราชวงศ์ (12 ข้อ) ====================
+        {
+          id: 1, unit: 0, visual: "map_island", layout: "stacked",
+          q: "จากแผนที่เกาะเมืองกรุงศรีอยุธยา การที่สมเด็จพระรามาธิบดีที่ 1 (พระเจ้าอู่ทอง) ทรงเลือกตั้งราชธานีบริเวณนี้ใน พ.ศ. 1893 ได้เปรียบด้านยุทธศาสตร์การป้องกันข้าศึกอย่างไร",
+          options: [
+            "มีแม่น้ำ 3 สาย (เจ้าพระยา ป่าสัก ลพบุรี) และคลองขื่อหน้าล้อมรอบเป็นคูเมืองธรรมชาติ และน้ำหลากท่วมทุ่งในฤดูฝนทำให้ข้าศึกตั้งค่ายล้อมได้ยาก",
+            "ตั้งอยู่บนยอดเขาสูงชันที่ข้าศึกไม่สามารถนำช้างศึกและปืนใหญ่ขึ้นมาได้",
+            "ตั้งอยู่ติดมหาสมุทรอินเดียโดยตรงจึงมีเรือรบต่างชาติช่วยป้องกันตลอดเวลา",
+            "มีทะเลทรายแห้งแล้งล้อมรอบทุกทิศทางทำให้ข้าศึกขาดแคลนน้ำดื่ม"
+          ],
+          ans: 0,
+          reason: "เกาะเมืองอยุธยามีแม่น้ำ 3 สายล้อมรอบ (ขุดคลองขื่อหน้าเชื่อมด้านตะวันออกจนเป็นเกาะสมบูรณ์) เมื่อถึงฤดูน้ำหลากน้ำจะท่วมทุ่งรอบกรุง ทำให้กองทัพข้าศึกตั้งค่ายประชิดไม่ได้ต้องถอยทัพกลับ",
+          recap: "แม่น้ำ 3 สายรอบอยุธยา: เจ้าพระยา (ตะวันตก–ใต้), ลพบุรี (เหนือ), ป่าสัก (ตะวันออก)",
+          trick: "จำ 3 สาย: 'เจ้า-ลพ-ป่า' + คลองขื่อหน้า = เกาะน้ำล้อม ข้าศึกแพ้น้ำหลาก!",
+          tip: "ข้อสอบชอบหลอกชื่อแม่น้ำ เช่น ใส่แม่น้ำท่าจีนหรือแม่น้ำแม่กลองมาปน ให้ตัดทิ้งทันที"
+        },
+        {
+          id: 2, unit: 0,
+          q: "อาณาจักรอยุธยาก่อตัวขึ้นจากการรวมอำนาจของแคว้นสำคัญ 2 แคว้นในลุ่มแม่น้ำเจ้าพระยาตอนล่างผ่านความสัมพันธ์ทางเครือญาติ ได้แก่แคว้นใด",
+          options: [
+            "แคว้นสุพรรณภูมิ (สายราชวงศ์สุพรรณภูมิ) และแคว้นละโว้–อโยธยา (สายราชวงศ์อู่ทอง)",
+            "แคว้นล้านนา และแคว้นล้านช้าง",
+            "แคว้นตามพรลิงก์ และแคว้นศรีวิชัย",
+            "แคว้นหริภุญชัย และแคว้นพะเยา"
+          ],
+          ans: 0,
+          reason: "พระเจ้าอู่ทองทรงผูกสัมพันธไมตรีทางเครือญาติระหว่างแคว้นละโว้–อโยธยา (มีวัฒนธรรมขอม-พุทธ) กับแคว้นสุพรรณภูมิ (มีกำลังคนและอำนาจทหารเข้มแข็ง) ทำให้สถาปนากรุงศรีอยุธยาได้อย่างมั่นคง",
+          recap: "อยุธยา = ละโว้–อโยธยา (วัฒนธรรม/การค้า) + สุพรรณภูมิ (กำลังพล/ทหาร)",
+          trick: "จำคู่ตั้งกรุง: 'สุพรรณภูมิ + ละโว้' → เกิดเป็น 2 ราชวงศ์แรกของอยุธยา",
+          tip: "จำชื่อเดิมก่อนตั้งกรุง: หนองโสน (บึงพระราม) เป็นบริเวณที่สถาปนากรุงศรีอยุธยา พ.ศ. 1893"
+        },
+        {
+          id: 3, unit: 0, visual: "timeline_5dyn", layout: "stacked",
+          q: "จากเส้นเวลา 5 ราชวงศ์แห่งกรุงศรีอยุธยา ราชวงศ์ใดมีจำนวนพระมหากษัตริย์ปกครองมากที่สุด และอาณาจักรอยุธยามีอายุยืนยาวรวมกี่ปี",
+          options: [
+            "ราชวงศ์สุพรรณภูมิ (13 พระองค์) และมีอายุรวม 417 ปี (พ.ศ. 1893–2310)",
+            "ราชวงศ์อู่ทอง (13 พระองค์) และมีอายุรวม 350 ปี",
+            "ราชวงศ์บ้านพลูหลวง (13 พระองค์) และมีอายุรวม 417 ปี",
+            "ราชวงศ์สุโขทัย (10 พระองค์) และมีอายุรวม 400 ปี"
+          ],
+          ans: 0,
+          reason: "ราชวงศ์สุพรรณภูมิมีกษัตริย์มากที่สุดถึง 13 พระองค์ (เช่น ขุนหลวงพะงั่ว, พระบรมไตรโลกนาถ, พระมหาจักรพรรดิ) และกรุงศรีอยุธยามีอายุ 2310 − 1893 = 417 ปี รวม 33 พระองค์",
+          recap: "5 ราชวงศ์: อู่ทอง (3) → สุพรรณภูมิ (13) → สุโขทัย (7) → ปราสาททอง (4) → บ้านพลูหลวง (6) รวม 33 พระองค์",
+          trick: "ท่องลำดับ 5 ราชวงศ์: 'อู่ – สุ – สุ – ปรา – บ้าน'",
+          tip: "ระวัง! อยุธยามี 33 พระองค์ (ไม่นับขุนวรวงศาธิราช)"
+        },
+        {
+          id: 4, unit: 0,
+          q: "ปัจจัยทางภูมิศาสตร์ข้อใดที่ส่งเสริมให้อยุธยากลายเป็น 'เมืองท่าการค้านานาชาติ' (Entrepôt) ที่รุ่งเรืองที่สุดแห่งหนึ่งในเอเชียตะวันออกเฉียงใต้",
+          options: [
+            "ตั้งอยู่ไม่ไกลจากอ่าวไทย เรือสำเภาต่างชาติแล่นเข้าถึงได้สะดวก และเป็นจุดกึ่งกลางเชื่อมเส้นทางเดินเรือระหว่างอินเดียกับจีน",
+            "ตั้งอยู่ลึกเข้าไปในหุบเขาภาคเหนือเพื่อหลบพายุไต้ฝุ่นจากทะเลจีนใต้",
+            "มีเหมืองทองคำและเพชรขนาดใหญ่ที่สุดในโลกอยู่ใจกลางเกาะเมือง",
+            "มีอากาศหนาวเย็นตลอดปีเหมาะแก่การปลูกข้าวสาลีส่งออกยุโรป"
+          ],
+          ans: 0,
+          reason: "ทำเลที่ตั้งใกล้ปากอ่าวไทยแต่ลึกเข้าไปพอปลอดภัยจากโจรสลัด ทำให้เรือสำเภาจากจีน ญี่ปุ่น อินเดีย เปอร์เซีย และยุโรปแวะจอดแลกเปลี่ยนสินค้าและหลบมรสุมได้สะดวก",
+          recap: "จุดเด่นชัยภูมิอยุธยา 3 ด้าน: 1) อู่ข้าวอู่น้ำ 2) เมืองท่าการค้า 3) ปราการธรรมชาติ",
+          trick: "เมืองท่าอยุธยา = ใกล้ทะเลพอค้าขาย + ลึกพอปลอดภัย + กึ่งกลางจีน–อินเดีย",
+          tip: "เรือจากตะวันตก (อินเดีย/ยุโรป) และตะวันออก (จีน/ญี่ปุ่น) ต้องแวะรอเปลี่ยนลมมรสุมที่อยุธยา"
+        },
+        {
+          id: 5, unit: 0,
+          q: "การที่อยุธยาตั้งอยู่ในที่ราบลุ่มแม่น้ำเจ้าพระยาตอนล่างซึ่งมีดินตะกอนทับถมทุกปี ส่งผลโดยตรงต่อความมั่นคงของอาณาจักรในด้านใด",
+          options: [
+            "เป็นแหล่งเกษตรกรรมปลูกข้าวอุดมสมบูรณ์ (อู่ข้าวอู่น้ำ) เลี้ยงประชากรและกองทัพได้เพียงพอจนเหลือส่งออก",
+            "ทำให้เกิดภูเขาไฟระเบิดสร้างแร่เหล็กจำนวนมาก",
+            "ทำให้ประชาชนไม่ต้องประกอบอาชีพเกษตรกรรมแต่หันไปทำเหมืองแร่ทั้งหมด",
+            "ทำให้ไม่สามารถขุดคลองเพื่อการคมนาคมได้"
+          ],
+          ans: 0,
+          reason: "ดินตะกอนแม่น้ำอุดมสมบูรณ์มากทำให้อยุธยาผลิตข้าวได้จำนวนมหาศาล เป็นทั้งเสบียงเลี้ยงไพร่พลยามสงครามและสินค้าส่งออกสำคัญไปยังเมืองใกล้เคียง",
+          recap: "ความอุดมสมบูรณ์ทางอาหารเป็นฐานกำลังของประชากรและเสถียรภาพทางการเมือง",
+          trick: "ที่ราบลุ่ม + น้ำหลากพัดดินตะกอน = อู่ข้าวอู่น้ำ!",
+          tip: "แยกปัจจัยความเจริญให้ชัด 3 หมวด: ภูมิศาสตร์, พระปรีชาสามารถกษัตริย์, และการเปิดรับต่างชาติ"
+        },
+        {
+          id: 6, unit: 0,
+          q: "เหตุใดราชวงศ์อู่ทองและราชวงศ์สุพรรณภูมิจึงมีการผลัดเปลี่ยนอำนาจกันในช่วงต้นกรุงศรีอยุธยา ก่อนที่ราชวงศ์สุพรรณภูมิจะครองอำนาจยาวนาน",
+          options: [
+            "เพราะทั้งสองราชวงศ์เป็นเครือญาติและมีฐานอำนาจของตนเอง จึงเกิดการแย่งชิงอำนาจระหว่างสายละโว้กับสายสุพรรณบุรี จนสมัยสมเด็จพระนครินทราธิราชสายสุพรรณภูมิคุมอำนาจได้เด็ดขาด",
+            "เพราะพม่าเข้ามาแต่งตั้งกษัตริย์ให้ทั้งสองราชวงศ์สลับกันทุก 5 ปี",
+            "เพราะมีกฎหมายรัฐธรรมนูญบังคับให้สลับราชวงศ์ทุกรัชกาล",
+            "เพราะราชวงศ์อู่ทองอพยพย้ายไปตั้งอาณาจักรใหม่ที่เมืองเชียงใหม่"
+          ],
+          ans: 0,
+          reason: "หลังสิ้นพระเจ้าอู่ทอง พระราเมศวรครองราชย์ แต่ขุนหลวงพะงั่ว (สุพรรณภูมิ) ยึดอำนาจ สลับกันไปมาจนเจ้านครอินทร์ (พระนครินทราธิราช) ขึ้นครองราชย์ ราชวงศ์สุพรรณภูมิจึงมั่นคงยาวนาน",
+          recap: "การผลัดเปลี่ยน 2 ราชวงศ์แรกสะท้อนการประสานและแข่งขันอำนาจระหว่างขั้วละโว้กับขั้วสุพรรณภูมิ",
+          trick: "อู่ทอง (ละโว้) ↔ สุพรรณภูมิ (สุพรรณบุรี) สลับกันช่วงต้น → สุพรรณภูมิชนะขาด!",
+          tip: "ราชวงศ์อู่ทองมีเพียง 3 พระองค์: พระเจ้าอู่ทอง, พระราเมศวร, พระรามราชาธิราช"
+        },
+        {
+          id: 7, unit: 0,
+          q: "ข้อใดเรียงลำดับ 'ราชวงศ์ทั้ง 5 ของอาณาจักรอยุธยา' จากอดีตไปปัจจุบันได้ถูกต้องที่สุด",
+          options: [
+            "อู่ทอง → สุพรรณภูมิ → สุโขทัย → ปราสาททอง → บ้านพลูหลวง",
+            "สุพรรณภูมิ → อู่ทอง → สุโขทัย → บ้านพลูหลวง → ปราสาททอง",
+            "อู่ทอง → สุโขทัย → สุพรรณภูมิ → ปราสาททอง → บ้านพลูหลวง",
+            "อู่ทอง → สุพรรณภูมิ → ปราสาททอง → สุโขทัย → บ้านพลูหลวง"
+          ],
+          ans: 0,
+          reason: "ลำดับที่ถูกต้อง 100% คือ 1) อู่ทอง 2) สุพรรณภูมิ 3) สุโขทัย (เริ่มหลังเสียกรุงครั้งที่ 1 พ.ศ. 2112) 4) ปราสาททอง 5) บ้านพลูหลวง (สิ้นสุด พ.ศ. 2310)",
+          recap: "จุดเปลี่ยนสำคัญ: เสียกรุงครั้งที่ 1 (2112) = เข้าสู่ราชวงศ์สุโขทัย | พ.ศ. 2231 = เข้าสู่ราชวงศ์บ้านพลูหลวง",
+          trick: "ท่องคำย่อ: 'อู่ – สุ(พรรณ) – สุ(โข) – ปรา – บ้าน'",
+          tip: "ข้อสอบเรียงลำดับราชวงศ์มักสลับตำแหน่ง 'ปราสาททอง' กับ 'สุโขทัย' ระวังอย่าหลงกล"
+        },
+        {
+          id: 8, unit: 0,
+          q: "การที่อยุธยาสามารถผนวกรวม 'อาณาจักรสุโขทัย' เข้าเป็นส่วนหนึ่งของราชอาณาจักรได้สำเร็จอย่างสันติและสมบูรณ์ที่สุดเกิดขึ้นในรัชสมัยใด",
+          options: [
+            "สมเด็จพระบรมไตรโลกนาถ (ทรงย้ายไปประทับที่เมืองพิษณุโลกนาน 25 ปี)",
+            "สมเด็จพระรามาธิบดีที่ 1 (พระเจ้าอู่ทอง)",
+            "สมเด็จพระนารายณ์มหาราช",
+            "สมเด็จพระเจ้าอยู่หัวบรมโกศ"
+          ],
+          ans: 0,
+          reason: "สมเด็จพระบรมไตรโลกนาถทรงมีพระราชมารดาเป็นเชื้อสายราชวงศ์พระร่วง (สุโขทัย) จึงทรงผนวกสุโขทัยเข้ากับอยุธยาเป็นอันหนึ่งอันเดียวกัน และเสด็จไปครองพิษณุโลกเพื่อดูแลหัวเมืองเหนือ",
+          recap: "ผลของการรวมสุโขทัย: อยุธยาได้กำลังคนทางเหนือ วัฒนธรรมสุโขทัย และขยายอำนาจขึ้นเหนือ",
+          trick: "รวมสุโขทัยสมบูรณ์ + ประทับพิษณุโลก 25 ปี = พระบรมไตรโลกนาถ",
+          tip: "พระบรมไตรโลกนาถเป็นกษัตริย์ที่สำคัญที่สุดในการวางรากฐานอยุธยาตอนกลาง"
+        },
+        {
+          id: 9, unit: 0,
+          q: "คลองขื่อหน้า ซึ่งขุดขึ้นทางด้านทิศตะวันออกของกรุงศรีอยุธยา มีความสำคัญต่อลักษณะภูมิประเทศของราชธานีอย่างไร",
+          options: [
+            "เชื่อมแม่น้ำลพบุรีกับแม่น้ำป่าสักเข้าด้วยกัน ทำให้อยุธยามีลักษณะเป็นเกาะที่มีน้ำล้อมรอบทุกด้านอย่างสมบูรณ์",
+            "เป็นคลองส่งน้ำจากแม่น้ำโขงเข้าสู่ภาคกลาง",
+            "เป็นคลองที่ขุดเพื่อระบายน้ำเค็มจากอ่าวไทยเข้าท่วมนาข้าว",
+            "เป็นเส้นทางเดินทัพม้าของกองทัพพม่า"
+          ],
+          ans: 0,
+          reason: "เดิมด้านตะวันออกของเมืองอยุธยาเป็นแผ่นดินเชื่อมอยู่ การขุดคลองขื่อหน้า (ปัจจุบันคือแม่น้ำป่าสักส่วนที่ไหลผ่านหน้าวัดพนัญเชิง) ทำให้อยุธยากลายเป็นเกาะเมืองสมบูรณ์ป้องกันข้าศึกได้ดีเยี่ยม",
+          recap: "ภูมิปัญญาด้านชลประทานและการป้องกันเมืองของอยุธยา: ใช้คลองเป็นทั้งคูเมืองและเส้นทางคมนาคม",
+          trick: "คลองขื่อหน้า = เชื่อมแม่น้ำด้านตะวันออก → อยุธยาเป็น 'เกาะ' สมบูรณ์!",
+          tip: "ภายหลังน้ำไหลแรงเซาะคลองขื่อหน้าจนกว้างกลายเป็นลำน้ำป่าสักหลัก"
+        },
+        {
+          id: 10, unit: 0,
+          q: "เหตุผลสำคัญที่ทำให้อยุธยาสามารถเปิดรับและผสมผสานวัฒนธรรมจากหลากหลายชนชาติ (ขอม มอญ จีน เปอร์เซีย ตะวันตก) จนเกิดความเจริญรุ่งเรืองคือข้อใด",
+          options: [
+            "มีนโยบายเปิดกว้างทางการค้าและการทูต ให้เสรีภาพในการนับถือศาสนา และจัดสรรพื้นที่ตั้งชุมชนชาวต่างชาตินอกเกาะเมือง",
+            "บังคับให้ชาวต่างชาติทุกคนเปลี่ยนชื่อและห้ามใช้ภาษาเดิมของตน",
+            "ปิดประเทศห้ามชาวต่างชาติเข้ามาค้าขายตลอด 417 ปี",
+            "ตกเป็นอาณานิคมของชาติตะวันตกตั้งแต่สมัยพระเจ้าอู่ทอง"
+          ],
+          ans: 0,
+          reason: "อยุธยาเป็นสังคมพหุวัฒนธรรมที่ให้เสรีภาพทางศาสนาและจัดตั้ง 'หมู่บ้านชาวต่างชาติ' (เช่น หมู่บ้านโปรตุเกส ญี่ปุ่น ฮอลันดา จีน) รอบนอกเกาะเมือง ดึงดูดพ่อค้าและวิทยาการทั่วโลก",
+          recap: "อยุธยา = สังคมเปิด + พหุวัฒนธรรม + เสรีภาพศาสนา",
+          trick: "อยุธยาไม่เคยปิดประเทศ (ต่างจากญี่ปุ่นสมัยเอโดะ) จึงมั่งคั่งจากการค้านานาชาติ",
+          tip: "จำตำแหน่งหมู่บ้านต่างชาติ: ตั้งอยู่ 'นอกเกาะเมือง' ทางตอนใต้เพื่อความปลอดภัยของราชธานี"
+        },
+        {
+          id: 11, unit: 0,
+          q: "พระมหากษัตริย์พระองค์ใดทรงสถาปนาราชวงศ์บ้านพลูหลวง ซึ่งเป็นราชวงศ์สุดท้ายของอาณาจักรอยุธยาใน พ.ศ. 2231",
+          options: [
+            "สมเด็จพระเพทราชา",
+            "สมเด็จพระเจ้าปราสาททอง",
+            "สมเด็จพระมหาธรรมราชา",
+            "สมเด็จพระเจ้าเสือ"
+          ],
+          ans: 0,
+          reason: "พ.ศ. 2231 ปลายรัชกาลสมเด็จพระนารายณ์ เกิดการเปลี่ยนแปลงทางการเมืองขับไล่ทหารฝรั่งเศส สมเด็จพระเพทราชาขึ้นครองราชย์และสถาปนาราชวงศ์บ้านพลูหลวง (ปกครองต่ออีก 79 ปีจนถึง พ.ศ. 2310)",
+          recap: "ผู้สถาปนา 5 ราชวงศ์: 1.พระเจ้าอู่ทอง 2.ขุนหลวงพะงั่ว 3.พระมหาธรรมราชา 4.พระเจ้าปราสาททอง 5.พระเพทราชา",
+          trick: "บ้านพลูหลวง (ราชวงศ์ที่ 5) = พระเพทราชา (พ.ศ. 2231)",
+          tip: "จำผู้สถาปนาแต่ละราชวงศ์ให้แม่น มักออกคู่กับปี พ.ศ. สำคัญ"
+        },
+        {
+          id: 12, unit: 0,
+          q: "หากแบ่งพัฒนาการประวัติศาสตร์อยุธยาออกเป็น 3 ช่วงเวลา ข้อใดจัดช่วงเวลาและลักษณะเด่นได้ถูกต้องที่สุด",
+          options: [
+            "ตอนต้น (วางรากฐาน-ขยายอำนาจ) → ตอนกลาง (ปฏิรูปการปกครอง-รุ่งเรืองการค้ากับตะวันตก) → ตอนปลาย (ลดอิทธิพลตะวันตก-ขัดแย้งภายในจนเสียกรุง)",
+            "ตอนต้น (เสียกรุงครั้งที่ 2) → ตอนกลาง (สถาปนากรุง) → ตอนปลาย (ปฏิรูปจตุสดมภ์)",
+            "ตอนต้น (ค้าขายกับฝรั่งเศส) → ตอนกลาง (รวมแคว้นสุพรรณภูมิ) → ตอนปลาย (สงครามยุทธหัตถี)",
+            "ตอนต้น (ราชวงศ์บ้านพลูหลวง) → ตอนกลาง (ราชวงศ์อู่ทอง) → ตอนปลาย (ราชวงศ์สุโขทัย)"
+          ],
+          ans: 0,
+          reason: "อยุธยาตอนต้น (1893–1991): สร้างปึกแผ่น | ตอนกลาง (1991–2231): ปฏิรูปสมัยพระบรมไตรโลกนาถ ถึงยุคทองการค้าพระนารายณ์ | ตอนปลาย (2231–2310): ราชวงศ์บ้านพลูหลวงจนเสียกรุงครั้งที่ 2",
+          recap: "จุดแบ่ง 3 ยุคอยุธยา: 1893 (ตั้งกรุง) | 1991 (พระบรมไตรโลกนาถ) | 2231 (บ้านพลูหลวง) | 2310 (เสียกรุง)",
+          trick: "ต้น=ตั้งตัว | กลาง=ปฏิรูป+ค้าฝรั่ง | ปลาย=บ้านพลูหลวง+เสียกรุง",
+          tip: "การจำภาพรวม 3 ยุคช่วยให้ตัดช้อยส์ข้อสอบเรียงเหตุการณ์ได้ไวมาก"
+        },
+
+        // ==================== หน่วยที่ 2: การปฏิรูปการปกครอง จตุสดมภ์ & สังคมศักดินา (12 ข้อ) ====================
+        {
+          id: 13, unit: 1,
+          q: "แนวคิดฐานะของพระมหากษัตริย์ในสมัยอยุธยาแตกต่างจากสมัยสุโขทัยในประเด็นใดมากที่สุด",
+          options: [
+            "รับคติ 'สมมติเทพ' (เทวราชา) จากขอมและพราหมณ์–ฮินดู ยกย่องกษัตริย์เป็นอวตารของเทพเจ้า ผสมผสานกับคติธรรมราชา ทำให้มีพระราชพิธีและคำราชาศัพท์ที่เคร่งครัด",
+            "ใช้ระบบพ่อปกครองลูกแบบใกล้ชิดโดยให้ราษฎรมาสั่นกระดิ่งร้องทุกข์หน้าวังทุกวัน",
+            "พระมหากษัตริย์มาจากการเลือกตั้งของขุนนางทุก 4 ปี",
+            "ยกเลิกการอุปถัมภ์พระพุทธศาสนาทั้งหมดและนับถือศาสนาพราหมณ์อย่างเดียว"
+          ],
+          ans: 0,
+          reason: "อยุธยารับคติเทวราชา (สมมติเทพ) จากขอมผ่านพราหมณ์เพื่อสร้างความศักดิ์สิทธิ์และรวมศูนย์อำนาจ มีคำราชาศัพท์และพระราชพิธีถือน้ำพระพิพัฒน์สัตยา แต่ยังคงยึดหลักทศพิธราชธรรม (ธรรมราชา) ควบคู่กัน",
+          recap: "สุโขทัย = พ่อปกครองลูก + ธรรมราชา | อยุธยา = สมมติเทพ (เทวราชา) + ธรรมราชา",
+          trick: "อยุธยา = สมมติเทพ (มีราชาศัพท์-ห้ามมองพระพักตร์) ผสม ธรรมราชา",
+          tip: "ข้อสอบชอบหลอกว่าอยุธยาเลิกธรรมราชา ซึ่งผิด อยุธยาใช้ 'สมมติเทพผสมธรรมราชา'"
+        },
+        {
+          id: 14, unit: 1, visual: "gov_reform", layout: "stacked",
+          q: "จากแผนผังเปรียบเทียบการปกครองส่วนกลาง การปฏิรูปในสมัยสมเด็จพระบรมไตรโลกนาถมีจุดมุ่งหมายสำคัญที่สุดด้านใด",
+          options: [
+            "แยกอำนาจฝ่ายทหาร (สมุหกลาโหม) และฝ่ายพลเรือน (สมุหนายก) ออกจากกันอย่างชัดเจน และรวมศูนย์อำนาจเข้าสู่ส่วนกลาง",
+            "กระจายอำนาจให้เจ้าเมืองลูกหลวงตั้งตนเป็นอิสระได้ตามใจชอบ",
+            "ยกเลิกระบบจตุสดมภ์ทั้งหมดแล้วเปลี่ยนเป็น 12 กระทรวง",
+            "ให้ชาวต่างชาติเข้ามาดำรงตำแหน่งสมุหกลาโหม"
+          ],
+          ans: 0,
+          reason: "อาณาจักรขยายใหญ่ขึ้นมาก สมเด็จพระบรมไตรโลกนาถจึงแยกงานทหาร (สมุหกลาโหม) และพลเรือน (สมุหนายกคุมจตุสดมภ์ 4 กรม) พร้อมเปลี่ยนชื่อจตุสดมภ์ให้เป็นทางการมากขึ้นเพื่อรวมศูนย์อำนาจ",
+          recap: "ชื่อใหม่จตุสดมภ์: เวียง→นครบาล | วัง→ธรรมาธิกรณ์ | คลัง→โกษาธิบดี | นา→เกษตราธิการ",
+          trick: "จำคู่ชื่อใหม่: เวียง-นคร / วัง-ธรรมา / คลัง-โกษา / นา-เกษตร",
+          tip: "กระทรวง 12 กระทรวงเกิดสมัย ร.5 ไม่ใช่สมัยอยุธยา"
+        },
+        {
+          id: 15, unit: 1, visual: "gov_4cities", layout: "side",
+          q: "จากแผนผังเมืองลูกหลวง (เมืองหน้าด่าน) 4 ทิศในสมัยอยุธยาตอนต้น เหตุใดพระเจ้าอู่ทองจึงทรงส่งพระราชโอรสหรือพระญาติสนิทไปปกครองเมืองทั้งสี่นี้",
+          options: [
+            "เพื่อเป็นปราการด่านหน้าป้องกันราชธานีทั้ง 4 ทิศ และป้องกันไม่ให้ขุนนางท้องถิ่นสะสมกำลังกบฏ",
+            "เพื่อเป็นสถานที่ท่องเที่ยวพักผ่อนในฤดูหนาวของราชสำนัก",
+            "เพื่อใช้เป็นคลังเก็บสินค้าต้องห้ามก่อนส่งไปขายยุโรป",
+            "เพื่อเนรเทศเจ้านายที่กระทำความผิดไปอยู่นอกเมือง"
+          ],
+          ans: 0,
+          reason: "เมืองหน้าด่าน 4 ทิศ (เหนือ-ลพบุรี, ตะวันออก-นครนายก, ใต้-พระประแดง, ตะวันตก-สุพรรณบุรี) อยู่ห่างจากอยุธยาไม่เกิน 2 วันเดินเท้า ทำหน้าที่สกัดข้าศึกก่อนถึงกรุง จึงต้องให้ผู้ใกล้ชิดที่ไว้ใจได้ปกครอง",
+          recap: "4 ทิศเมืองลูกหลวง: เหนือ=ลพบุรี | ใต้=พระประแดง | ออก=นครนายก | ตก=สุพรรณบุรี",
+          trick: "จำ 4 ทิศ: 'เหนือ-ลพ / ใต้-ประแดง / ออก-นายก / ตก-สุพรรณ'",
+          tip: "ต่อมาสมัยพระบรมไตรโลกนาถทรง 'ยกเลิกเมืองลูกหลวง' แล้วเปลี่ยนเป็น 'หัวเมืองชั้นใน' แทน"
+        },
+        {
+          id: 16, unit: 1,
+          q: "ในระบบจตุสดมภ์สมัยอยุธยา 'กรมท่า' ซึ่งดูแลการค้าขายกับต่างประเทศและการต้อนรับคณะทูตต่างชาติ สังกัดอยู่ภายใต้กรมใด",
+          options: [
+            "กรมคลัง (กรมโกษาธิบดี)",
+            "กรมเวียง (กรมนครบาล)",
+            "กรมวัง (กรมธรรมาธิกรณ์)",
+            "กรมนา (กรมเกษตราธิการ)"
+          ],
+          ans: 0,
+          reason: "กรมคลัง (โกษาธิบดี) ดูแลทั้งรายได้–รายจ่ายแผ่นดิน การค้าสำเภา (พระคลังสินค้า) และกรมท่าซึ่งติดต่อกับชาวต่างชาติทั้งตะวันตกและตะวันออก",
+          recap: "หน้าที่ 4 กรม: เวียง (ความสงบ), วัง (ราชสำนัก/ศาล), คลัง (การเงิน/ต่างประเทศ), นา (เกษตร/เสบียง)",
+          trick: "ติดต่อต่างชาติ/ค้าขาย = กรมคลัง (โกษาธิบดี — ที่มาตำแหน่ง 'โกษาปาน'!)",
+          tip: "จำไว้ว่า 'กรมวัง' ดูแลเรื่องศาลยุติธรรมด้วย (กรมธรรมาธิกรณ์)"
+        },
+        {
+          id: 17, unit: 1, visual: "gov_phetracha", layout: "stacked",
+          q: "จากแผนผังการปรับโครงสร้างการปกครองสมัยสมเด็จพระเพทราชา เหตุใดพระองค์จึงทรงแบ่งเขตบังคับบัญชาหัวเมืองออกเป็น 3 ส่วน (เหนือ–ใต้–ชายทะเลตะวันออก)",
+          options: [
+            "เพื่อถ่วงดุลอำนาจระหว่างสมุหนายกกับสมุหกลาโหม ไม่ให้อัครมหาเสนาบดีฝ่ายใดมีอำนาจทางทหารหรือพลเรือนผูกขาดแต่เพียงผู้เดียว",
+            "เพื่อเตรียมความพร้อมในการเลือกตั้งผู้ว่าราชการจังหวัด",
+            "เพราะสมุหกลาโหมในสมัยนั้นไม่รู้หนังสือจึงให้ดูแลเฉพาะภาคใต้",
+            "เพื่อยกดินแดนหัวเมืองชายทะเลตะวันออกให้แก่ประเทศฝรั่งเศส"
+          ],
+          ans: 0,
+          reason: "เดิมสมุหกลาโหมคุมทหารทั่วประเทศซึ่งเสี่ยงต่อการก่อกบฏ พระเพทราชาจึงแบ่งพื้นที่รับผิดชอบใหม่ให้คุมทั้งทหารและพลเรือนในเขตของตน เพื่อคานอำนาจกัน",
+          recap: "สมัยพระเพทราชา: เหนือ=สมุหนายก | ใต้=สมุหกลาโหม | ชายทะเลตะวันออก=โกษาธิบดี (พระคลัง)",
+          trick: "พระเพทราชาแบ่ง 3 โซน: 'เหนือ-นายก / ใต้-กลาโหม / ออก-พระคลัง' (ใช้ยาวถึง ร.4!)",
+          tip: "ข้อสอบ SMTE ชอบเปรียบเทียบพระบรมไตรโลกนาถ (แยกหน้าที่) กับพระเพทราชา (แบ่งพื้นที่)"
+        },
+        {
+          id: 18, unit: 1, visual: "soc_pyramid", layout: "side",
+          q: "จากพีระมิดโครงสร้างสังคมศักดินาอยุธยา การตรา 'พระอัยการตำแหน่งนาพลเรือนและนาทหารหัวเมือง' ในสมัยสมเด็จพระบรมไตรโลกนาถ มีวัตถุประสงค์หลักเพื่อสิ่งใด",
+          options: [
+            "กำหนดสิทธิ หน้าที่ ความรับผิดชอบ และระดับค่าปรับไหมในศาลของคนทุกชนชั้นในสังคมอย่างชัดเจนเป็นมาตรฐานเดียวกัน",
+            "แจกโฉนดที่ดินจริงให้ขุนนางทุกคนคนละ 10,000 ไร่ทันทีที่เข้ารับราชการ",
+            "ยกเลิกชนชั้นไพร่และทาสทั้งหมดให้มีความเท่าเทียมกัน",
+            "กำหนดอัตราภาษีที่เก็บจากพ่อค้าชาวจีนและญี่ปุ่น"
+          ],
+          ans: 0,
+          reason: "ศักดินา (หน่วยเป็นไร่) ไม่ใช่การแจกที่ดินจริงตามตัวเลข แต่เป็นตัวเลขกำหนด 'สถานะ สิทธิ หน้าที่ และเกณฑ์ปรับไหมในศาล' เช่น ขุนนางศักดินา 400 ไร่ขึ้นไปมีสิทธิเข้าเฝ้าและตั้งทนายแทนได้",
+          recap: "ศักดินาอยุธยา: มหาอุปราช 100,000 | ขุนนาง 400–10,000 | ไพร่ 10–25 | ทาส 5 ไร่",
+          trick: "ศักดินา = ตัวเลขบอก 'สิทธิ-หน้าที่-ค่าปรับ' (ไม่ใช่แจกที่ดินจริง!)",
+          tip: "จุดหลอกยอดฮิตคือช้อยส์ที่บอกว่า 'แจกที่ดินจริงตามจำนวนไร่' ซึ่งผิด!"
+        },
+        {
+          id: 19, unit: 1,
+          q: "การปกครองหัวเมืองในสมัยสมเด็จพระบรมไตรโลกนาถ แบ่งออกเป็น 3 ระดับ ข้อใดอธิบาย 'เมืองประเทศราช' ได้ถูกต้องที่สุด",
+          options: [
+            "เมืองต่างชาติหรือเมืองชายขอบที่ยอมอ่อนน้อม มีเจ้าเมืองปกครองตนเองตามจารีตเดิม แต่ต้องส่งต้นไม้เงินต้นไม้ทองเป็นบรรณาการและส่งกองทัพช่วยยามศึก",
+            "เมืองที่อยู่รอบกรุงศรีอยุธยาในระยะเดินเท้า 2 วัน และส่งขุนนางจากกรุงไปเป็น 'ผู้รั้ง'",
+            "เมืองที่แบ่งเป็นเมืองเอก โท ตรี จัตวา ภายใต้การปกครองของเจ้าเมืองไทย",
+            "เมืองที่ตั้งอยู่ภายในกำแพงเกาะเมืองกรุงศรีอยุธยา"
+          ],
+          ans: 0,
+          reason: "เมืองประเทศราชปกครองตนเองอย่างอิสระภายใน แต่ต้องแสดงความจงรักภักดีด้วยการส่งเครื่องราชบรรณาการ (ต้นไม้เงินต้นไม้ทอง) และเกณฑ์ทัพช่วยเมื่ออยุธยามีศึก",
+          recap: "3 ระดับหัวเมือง: ชั้นใน (ผู้รั้งจากกรุง) | ชั้นนอก (เอก-โท-ตรี-จัตวา) | ประเทศราช (ต้นไม้เงินต้นไม้ทอง)",
+          trick: "ผู้รั้ง = ชั้นใน | เอก-โท-ตรี-จัตวา = ชั้นนอก | ต้นไม้เงินต้นไม้ทอง = ประเทศราช",
+          tip: "จำชื่อตำแหน่ง 'ผู้รั้ง' คู่กับ 'หัวเมืองชั้นใน' ให้แม่น"
+        },
+        {
+          id: 20, unit: 1,
+          q: "กฎหมายสำคัญฉบับใดที่ตราขึ้นในสมัยสมเด็จพระบรมไตรโลกนาถ เพื่อวางระเบียบราชสำนัก ลำดับศักดิ์เจ้านาย และกฎเกณฑ์การสืบราชสันตติวงศ์",
+          options: [
+            "กฎมณเฑียรบาล",
+            "กฎหมายลักษณะโจร",
+            "กฎหมายลักษณะทาส",
+            "กฎหมายลักษณะผัวเมีย"
+          ],
+          ans: 0,
+          reason: "กฎมณเฑียรบาลเป็นกฎหมายว่าด้วยระเบียบในพระราชวัง พระราชพิธี ลำดับชั้นพระมเหสี–พระราชโอรส (เจ้าฟ้า พระองค์เจ้า) และการสืบราชสมบัติเพื่อลดความขัดแย้งในราชวงศ์",
+          recap: "กฎหมายอยุธยาใช้ 'คัมภีร์พระธรรมศาสตร์' (จากอินเดีย) เป็นแม่บท และมี 'พระราชศาสตร์' เป็นส่วนขยาย",
+          trick: "มณเฑียร = พระราชวัง → กฎมณเฑียรบาล = กฎระเบียบในวังและราชวงศ์",
+          tip: "กฎหมายสมัยอยุธยาต่อมาถูกรวบรวมชำระในสมัย ร.1 เรียกว่า 'กฎหมายตราสามดวง'"
+        },
+        {
+          id: 21, unit: 1,
+          q: "ข้อใดเปรียบเทียบความแตกต่างระหว่าง 'ไพร่หลวง' กับ 'ไพร่สม' ในระบบไพร่สมัยอยุธยาได้ถูกต้องที่สุด",
+          options: [
+            "ไพร่หลวงขึ้นตรงต่อพระมหากษัตริย์ต้องเข้าเวรรับราชการ (เข้าเดือนออกเดือน) ส่วนไพร่สมขึ้นกับมูลนาย (เจ้านาย/ขุนนาง) เพื่อรับใช้มูลนาย",
+            "ไพร่หลวงไม่ต้องทำงานรับใช้รัฐเลย ส่วนไพร่สมต้องเป็นทหารตลอดชีวิต",
+            "ไพร่หลวงเป็นชาวต่างชาติ ส่วนไพร่สมเป็นคนไทย",
+            "ไพร่หลวงมีศักดินา 5 ไร่เท่ากับทาส ส่วนไพร่สมมีศักดินา 400 ไร่"
+          ],
+          ans: 0,
+          reason: "ไพร่แบ่งเป็น 3 ประเภท: 1) ไพร่หลวง (ของหลวง เข้าเวรรับใช้ราชการ 6 เดือน/ปี แบบเข้าเดือนออกเดือน) 2) ไพร่สม (ของมูลนาย งานเบากว่าไพร่หลวง) 3) ไพร่ส่วย (อยู่ไกล ส่งของป่า/แร่แทนแรงงาน)",
+          recap: "การเกณฑ์แรงงานสมัยอยุธยา: เข้าเดือนออกเดือน (ปีละ 6 เดือน)",
+          trick: "ไพร่หลวง = ของหลวง (เข้าเวรหนัก) | ไพร่สม = ของนาย | ไพร่ส่วย = ส่งของแทนแรง",
+          tip: "เพราะไพร่หลวงงานหนักมาก ปลายอยุธยาไพร่จึงหนีไปเป็นไพร่สมหรือทาส ทำให้อำนาจทหารของกษัตริย์อ่อนแอลง"
+        },
+        {
+          id: 22, unit: 1,
+          q: "ในโครงสร้างสังคมอยุธยา 'พระสงฆ์' มีบทบาทสำคัญในฐานะชนชั้นพิเศษอย่างไรต่อการเลื่อนฐานะทางสังคม",
+          options: [
+            "เปิดโอกาสให้ไพร่หรือสามัญชนที่บวชเรียนจนแตกฉานได้รับการศึกษา มีเกียรติยศเป็นที่เคารพของทุกชนชั้น และเมื่อลาสิกขาอาจเข้ารับราชการเป็นขุนนางได้",
+            "บังคับให้ไพร่ทุกคนต้องบวชตลอดชีวิตเพื่อหลีกเลี่ยงการจ่ายภาษี",
+            "ทำหน้าที่เป็นแม่ทัพนำทหารออกรบในสงครามทุกครั้ง",
+            "มีศักดินาสูงกว่าพระมหากษัตริย์ตามกฎหมายตราสามดวง"
+          ],
+          ans: 0,
+          reason: "สังคมอยุธยาไม่ใช่ระบบวรรณะปิดตาย วัดเป็นแหล่งศึกษาเดียวของสามัญชน ไพร่ที่บวชเรียนจนมีความรู้สามารถเลื่อนสถานะเป็นขุนนางหรือพระราชาคณะได้ (Social Mobility)",
+          recap: "พระสงฆ์ = สะพานเชื่อมทุกชนชั้น + ศูนย์กลางการศึกษาและศีลธรรมของสังคมอยุธยา",
+          trick: "อยุธยาเลื่อนชนชั้นได้ 2 ทางหลัก: 1) บวชเรียน (พระสงฆ์) 2) ทำความดีความชอบในศึกสงคราม",
+          tip: "พระมหากษัตริย์และขุนนางต่างให้ความเคารพกราบไหว้พระสงฆ์แม้ท่านจะมีชาติกำเนิดเป็นไพร่"
+        },
+        {
+          id: 23, unit: 1,
+          q: "พระราชพิธี 'ถือน้ำพระพิพัฒน์สัตยา' ที่จัดขึ้นปีละ 2 ครั้งในสมัยอยุธยา มีจุดมุ่งหมายทางการเมืองการปกครองอย่างไร",
+          options: [
+            "สร้างความจงรักภักดีและความเกรงกลัวต่อคำสาปแช่งในหมู่เจ้านายและขุนนาง เพื่อป้องกันการก่อกบฏ",
+            "เพื่อคัดเลือกพ่อค้าต่างชาติเข้ามารับราชการในกรมพระคลัง",
+            "เพื่อประกอบพิธีขอฝนให้ตกต้องตามฤดูกาลก่อนเริ่มทำนา",
+            "เพื่อเฉลิมฉลองชัยชนะหลังการทำสงครามยุทธหัตถีเท่านั้น"
+          ],
+          ans: 0,
+          reason: "เป็นการนำความเชื่อทางศาสนาและไสยศาสตร์ (ลิลิตโองการแช่งน้ำ) มาใช้เป็นเครื่องมือควบคุมทางการเมือง ให้ขุนนางและเจ้าเมืองดื่มน้ำสาบานว่าจะไม่คิดคดทรยศต่อพระมหากษัตริย์",
+          recap: "ลิลิตโองการแช่งน้ำ (สมัยพระเจ้าอู่ทอง) ใช้สวดในพระราชพิธีถือน้ำพระพิพัฒน์สัตยา",
+          trick: "ถือน้ำพระพิพัฒน์สัตยา = ดื่มน้ำสาบาน = กันกบฏ + ใช้ลิลิตโองการแช่งน้ำ",
+          tip: "จัดขึ้นปีละ 2 ครั้ง คือ วันขึ้น 3 ค่ำ เดือน 5 และวันแรม 13 ค่ำ เดือน 10"
+        },
+        {
+          id: 24, unit: 1,
+          q: "นโยบาย 'การสักเลก' (สักข้อมือระบุชื่อมูลนายและเมืองสังกัด) ที่รัฐอยุธยานำมาใช้กับไพร่ชายฉกรรจ์ มีเป้าหมายสำคัญที่สุดข้อใด",
+          options: [
+            "เพื่อขึ้นทะเบียนควบคุมกำลังพล ป้องกันไพร่หลบหนีการเกณฑ์แรงงานและเกณฑ์ทหารยามสงคราม",
+            "เพื่อเป็นแฟชั่นความสวยงามตามความนิยมของชาวตะวันตก",
+            "เพื่อแบ่งแยกผู้นับถือศาสนาพุทธกับศาสนาอิสลาม",
+            "เพื่อใช้แทนเงินพดด้วงในการซื้อขายสินค้าในตลาด"
+          ],
+          ans: 0,
+          reason: "กำลังคนคือหัวใจของเศรษฐกิจและการทหารในยุคโบราณ การสักเลกที่ข้อมือคู่กับบัญชี 'กรมพระสุรัสวดี' ช่วยให้รัฐรู้จำนวนไพร่พลที่แท้จริงและระดมพลได้ทันท่วงที",
+          recap: "กรมพระสุรัสวดี = กรมทะเบียนบัญชีไพร่พลของอาณาจักรอยุธยา",
+          trick: "สักเลก = ทำบัตรประชาชนบนข้อมือไพร่ = กันหนีเกณฑ์ทหาร!",
+          tip: "ไพร่ที่หลบหนีไม่ยอมขึ้นทะเบียนสังกัดมูลนายเรียกว่า 'ไพร่หนีนาย' หรือ 'คนจร'"
+        },
+
+        // ==================== หน่วยที่ 3: เศรษฐกิจ พระคลังสินค้า ภาษี 4 ประเภท เงินตรา & คลองลัด (12 ข้อ) ====================
+        {
+          id: 25, unit: 2, visual: "econ_tax4", layout: "stacked",
+          q: "จากแผนผังภาษีอากร 4 ประเภท หากพ่อค้าชาวจีนนำเรือสำเภาบรรทุกผ้าไหมแล่นผ่านด่านขนอนน้ำเข้ามายังกรุงศรีอยุธยา เจ้าหน้าที่จะจัดเก็บภาษีประเภทใด",
+          options: [
+            "จังกอบ (ภาษีผ่านด่าน วัดจากขนาดปากเรือหรือชักส่วนสินค้า)",
+            "อากร (ภาษีจากการทำไร่ทำนา)",
+            "ส่วย (สิ่งของที่ส่งแทนการเข้าเวรเกณฑ์แรงงาน)",
+            "ฤชา (ค่าธรรมเนียมการออกโฉนดหรือพิจารณาคดี)"
+          ],
+          ans: 0,
+          reason: "จังกอบคือภาษีผ่านด่าน (ขนอนบก–ขนอนน้ำ) เก็บจากสินค้าที่ขนส่งผ่านด่านในอัตรา 10 หยิบ 1 หรือวัดขนาดความกว้างปากเรือสำเภา",
+          recap: "4 ภาษีอยุธยา: จังกอบ (ผ่านด่าน) | อากร (อาชีพ/ผลผลิต) | ส่วย (แทนแรงงาน) | ฤชา (ค่าธรรมเนียมศาล/เอกสาร)",
+          trick: "ผ่านด่าน/ปากเรือ = จังกอบ | ทำนาทำสวน = อากร | แทนเกณฑ์แรง = ส่วย | ขึ้นศาล/ออกใบ = ฤชา",
+          tip: "ข้อสอบ SMTE มักยกสถานการณ์จำลองมาให้ระบุว่าเป็นภาษีชนิดใดใน 4 ชนิดนี้"
+        },
+        {
+          id: 26, unit: 2, visual: "econ_warehouse", layout: "stacked",
+          q: "จากแผนภาพกลไก 'พระคลังสินค้า' เหตุใดรัฐอยุธยาจึงต้องกำหนด 'สินค้าต้องห้าม' (เช่น ไม้ฝาง ไม้กฤษณา หนังกวาง งาช้าง ดีบุก ดินประสิว) ให้ซื้อขายผ่านพระคลังสินค้าเท่านั้น",
+          options: [
+            "เพื่อสร้างรายได้หลักให้แก่แผ่นดิน ควบคุมราคาสินค้าส่งออกสำคัญ และควบคุมอาวุธยุทธภัณฑ์ (เช่น ดินประสิว ปืน) เพื่อความมั่นคงของรัฐ",
+            "เพราะราษฎรชาวอยุธยาไม่รู้จักวิธีนับเงินตราต่างชาติ",
+            "เพื่อห้ามไม่ให้พ่อค้าต่างชาติเข้ามาค้าขายในกรุงศรีอยุธยาอีกต่อไป",
+            "เพราะสินค้าต้องห้ามทั้งหมดเป็นสินค้าผิดกฎหมายที่ห้ามขายให้ใครเลย"
+          ],
+          ans: 0,
+          reason: "ระบบผูกขาดของพระคลังสินค้าช่วยให้รัฐเก็บกำไรจากสินค้าที่ตลาดโลกต้องการสูง (เช่น ไม้ฝาง หนังกวาง ดีบุก) และป้องกันไม่ให้พ่อค้าเอกชนแอบขายดินประสิวหรืออาวุธให้ข้าศึก",
+          recap: "สินค้าต้องห้าม ≠ สินค้าผิดกฎหมาย แต่คือ 'สินค้าที่รัฐสงวนสิทธิ์ผูกขาดซื้อขายแต่เพียงผู้เดียว'",
+          trick: "สินค้าต้องห้าม = ห้ามเอกชนขายกันเอง ต้องขายผ่าน 'พระคลังสินค้า' เพื่อรายได้+ความมั่นคง!",
+          tip: "จำตัวอย่างสินค้าต้องห้ามออกสอบบ่อย: ไม้ฝาง, หนังกวาง, ดีบุก, งาช้าง, นอแรด, ดินประสิว"
+        },
+        {
+          id: 27, unit: 2, visual: "econ_money", layout: "side",
+          q: "จากภาพเงินตราสมัยอยุธยา ข้อใดอธิบายการใช้งานของ 'เงินพดด้วง' และ 'เบี้ยหอย' ได้ถูกต้องที่สุด",
+          options: [
+            "เงินพดด้วงทำจากโลหะเงินเป็นเงินตราหลักของรัฐสำหรับซื้อขายมูลค่าสูง ส่วนเบี้ยหอยใช้เป็นเงินปลีกย่อยซื้อของราคาถูกในชีวิตประจำวัน",
+            "เบี้ยหอยใช้ซื้อขายเรือสำเภากับต่างชาติ ส่วนเงินพดด้วงใช้ซื้อผักในตลาดสดเท่านั้น",
+            "ทั้งเงินพดด้วงและเบี้ยหอยทำจากกระดาษที่นำเข้ามาจากประเทศจีน",
+            "เงินพดด้วงเริ่มผลิตใช้ครั้งแรกในสมัยรัชกาลที่ 5 แห่งกรุงรัตนโกสินทร์"
+          ],
+          ans: 0,
+          reason: "เงินพดด้วงทำจากแท่งเงินบริสุทธิ์ทุบงอเป็นก้อนกลมตอกตราประจำแผ่นดินและรัชกาล (หน่วย บาท สลึง เฟื้อง) ส่วนเบี้ยหอยใช้แทนเงินทอนปลีกย่อย (800 เบี้ย = 1 เฟื้อง)",
+          recap: "มาตราเงินไทยโบราณ: 1 บาท = 4 สลึง = 8 เฟื้อง | เบี้ยหอยใช้แทนเศษสตางค์",
+          trick: "พดด้วง = เงินตราหลัก | เบี้ยหอย = เศษสตางค์ซื้อของตลาดสด",
+          tip: "เงินพดด้วงมีใช้ตั้งแต่สมัยสุโขทัย อยุธยา ธนบุรี จนถึงรัตนโกสินทร์ตอนต้น (เลิกใช้สมัย ร.5)"
+        },
+        {
+          id: 28, unit: 2, visual: "canal_shortcut", layout: "stacked",
+          q: "จากแผนภาพภูมิปัญญา 'การขุดคลองลัดแม่น้ำเจ้าพระยา' ในสมัยอยุธยา (เช่น คลองลัดบางกอก สมัยพระไชยราชาธิราช และคลองลัดเกร็ด สมัยพระเจ้าท้ายสระ) ก่อให้เกิดผลดีสำคัญที่สุดด้านใด",
+          options: [
+            "ช่วยย่นระยะทางและเวลาการเดินเรือสินค้าจากปากอ่าวไทยเข้าสู่กรุงศรีอยุธยา ทำให้การค้าขายสะดวกรวดเร็วขึ้นมาก",
+            "เพื่อกักเก็บน้ำจืดไว้ใช้ในการทำนาเกลือ",
+            "เพื่อเปลี่ยนทิศทางแม่น้ำเจ้าพระยาให้ไหลย้อนขึ้นไปทางภาคเหนือ",
+            "เพื่อปิดกั้นไม่ให้เรือสำเภาต่างชาติแล่นเข้ามายังกรุงศรีอยุธยาได้"
+          ],
+          ans: 0,
+          reason: "แม่น้ำเจ้าพระยาเดิมคดเคี้ยวเป็นคุ้งน้ำอ้อมไกลมาก การขุดคลองลัดตัดตรงช่วยลดเวลาเดินเรือได้หลายชั่วโมง และต่อมากระแสน้ำกัดเซาะคลองลัดจนกว้างกลายเป็นลำน้ำเจ้าพระยาสายหลักในปัจจุบัน",
+          recap: "คลองลัดสำคัญ: คลองลัดบางกอก (พระไชยราชาธิราช), คลองลัดเกร็ด (พระเจ้าท้ายสระ — เกิดเป็นเกาะเกร็ด)",
+          trick: "ขุดคลองลัด = ตัดคุ้งน้ำอ้อม → เรือสินค้าแล่นไว → ค้าขายรุ่งเรือง!",
+          tip: "คลองลัดโคกขาม (คลองมหาชัย) ก็ขุดเพื่อแก้ปัญหาความคดเคี้ยวและอันตรายของเรือ"
+        },
+        {
+          id: 29, unit: 2,
+          q: "หากชาวบ้านต้องการขอออกเอกสารสิทธิ์ที่ดิน หรือยื่นฟ้องร้องคดีความต่อศาลหลวงในสมัยอยุธยา จะต้องชำระค่าใช้จ่ายให้แก่รัฐในรูปแบบภาษีใด",
+          options: [
+            "ฤชา (ค่าธรรมเนียมบริการจากทางราชการ)",
+            "จังกอบ (ภาษีผ่านด่านสินค้า)",
+            "ส่วย (สิ่งของแทนการเกณฑ์แรงงาน)",
+            "อากร (ภาษีเก็บจากผลผลิตทางการเกษตร)"
+          ],
+          ans: 0,
+          reason: "ฤชา คือค่าธรรมเนียมที่รัฐเรียกเก็บจากราษฎรเมื่อมาขอรับบริการจากทางราชการ เช่น ค่าธรรมเนียมศาล ค่าปรับไหม ค่าออกโฉนดหรือตราสารต่าง ๆ",
+          recap: "แยกให้ชัด: อากร (เก็บทุกปีจากอาชีพ/ที่นา) vs ฤชา (จ่ายเฉพาะตอนมาติดต่อขอรับบริการจากรัฐ)",
+          trick: "ฤชา = ค่าธรรมเนียมราชการ (ขึ้นศาล/ออกเอกสาร)",
+          tip: "คำว่า 'ค่าฤชาธรรมเนียม' ยังคงมีใช้ในกฎหมายศาลยุติธรรมไทยจนถึงปัจจุบัน!"
+        },
+        {
+          id: 30, unit: 2,
+          q: "การที่ชาวบ้านในหัวเมืองห่างไกลนำ 'ดีบุก ไม้ฝาง หรือดินประสิว' มาส่งให้แก่ราชสำนักอยุธยาแทนการเดินทางมาเข้าเวรเกณฑ์แรงงาน เรียกเงินหรือสิ่งของนี้ว่าอะไร",
+          options: [
+            "ส่วย (และผู้ส่งเรียกว่า ไพร่ส่วย)",
+            "จังกอบ",
+            "ฤชา",
+            "บรรณาการจิ้มก้อง"
+          ],
+          ans: 0,
+          reason: "ไพร่ที่อาศัยอยู่ห่างไกลราชธานีไม่สะดวกเดินทางมาเข้าเวรแรงงาน จึงส่งสิ่งของมีค่าในท้องถิ่น (เช่น ดีบุกจากภาคใต้ มูลค้างคาวทำดินประสิว ของป่า) แทน เรียกว่า 'ส่วย'",
+          recap: "ระบบส่วยช่วยให้ราชธานีได้สินค้าต้องห้ามป้อนเข้าสู่ 'พระคลังสินค้า' เพื่อส่งออกทำกำไรต่อ",
+          trick: "ส่งของป่า/แร่ แทนแรงงาน = ส่วย (ไพร่ส่วย)",
+          tip: "ความเชื่อมโยง: ไพร่ส่วย → ส่งของให้รัฐ → พระคลังสินค้าขายต่างชาติ!"
+        },
+        {
+          id: 31, unit: 2,
+          q: "สินค้าส่งออกสำคัญจากอยุธยาที่พ่อค้าชาวญี่ปุ่นและจีนนิยมซื้อผ่านพระคลังสินค้าเพื่อนำไปทำสีและเครื่องหนังในสมัยอยุธยาคือข้อใด",
+          options: [
+            "ไม้ฝาง (ทำสีย้อมแดง) และหนังกวาง",
+            "เครื่องจักรไอน้ำและถ่านหิน",
+            "น้ำมันปิโตรเลียมและก๊าซธรรมชาติ",
+            "นาฬิกาไขลานและกระจกเงา"
+          ],
+          ans: 0,
+          reason: "อยุธยาอุดมด้วยทรัพยากรป่าไม้ สินค้าส่งออกยอดนิยมคือ ไม้ฝาง (ย้อมผ้าสีแดง), หนังกวาง (ญี่ปุ่นซื้อไปทำชุดเกราะซามูไรและเครื่องหนัง), ดีบุก, ข้าว, งาช้าง และพริกไทย",
+          recap: "สินค้าส่งออกอยุธยา = ข้าว + ของป่า + แร่ดีบุก | สินค้านำเข้า = ผ้าไหมจีน, เครื่องกระเบื้อง, อาวุธปืนยุโรป",
+          trick: "ญี่ปุ่นชอบ 'หนังกวาง' | จีนชอบ 'ไม้ฝาง-ข้าว-ของป่า' | ยุโรปชอบ 'ดีบุก-พริกไทย'",
+          tip: "ตัดช้อยส์สินค้ายุคอุตสาหกรรม (เครื่องจักรไอน้ำ/น้ำมัน) ทิ้งได้ทันที"
+        },
+        {
+          id: 32, unit: 2,
+          q: "ในระบบภาษี 'อากร' สมัยอยุธยา ข้อใดคือตัวอย่างของภาษีประเภทอากรทั้งหมด",
+          options: [
+            "อากรค่านา (เก็บจากชาวนา), อากรค่าน้ำ (เก็บจากการจับสัตว์น้ำ), อากรตลาด และอากรบ่อนเบี้ย",
+            "ภาษีผ่านด่านขนอนน้ำและค่าธรรมเนียมขึ้นศาลหลวง",
+            "การส่งแร่ดีบุกและมูลค้างคาวแทนการเข้าเวรแรงงาน",
+            "เครื่องราชบรรณาการต้นไม้เงินต้นไม้ทองจากเมืองประเทศราช"
+          ],
+          ans: 0,
+          reason: "อากรคือภาษีที่รัฐเก็บจากผลประโยชน์ในการประกอบอาชีพของราษฎร เช่น ทำนา ทำสวน จับปลา ค้าขายในตลาด หรือการได้รับสัมปทานต้มเหล้า–บ่อนเบี้ย",
+          recap: "อากร = เก็บจาก 'อาชีพ/ผลผลิต' ของราษฎร (เช่น อากรค่านา, อากรสวน, อากรค่าน้ำ)",
+          trick: "เห็นคำว่า 'ค่านา / ค่าน้ำ / ตลาด / สวน' = อากร!",
+          tip: "อยุธยาตอนปลายเริ่มให้เอกชนประมูลเก็บอากรบางชนิด (ระบบเจ้าภาษีนายอากรยุคแรก)"
+        },
+        {
+          id: 33, unit: 2,
+          q: "การที่อยุธยามี 'ตลาดบกและตลาดน้ำ' กระจายอยู่ทั้งภายในและรอบนอกเกาะเมืองมากกว่า 60 แห่ง (เช่น ย่านป่าตอง ป่าถ่าน ป่าผ้าเหลือง) สะท้อนภาพเศรษฐกิจในระดับใด",
+          options: [
+            "เศรษฐกิจภายในประเทศมีความคึกคัก มีการแลกเปลี่ยนผลผลิตเกษตร หัตถกรรมเฉพาะย่าน และสินค้านำเข้าอย่างกว้างขวางในหมู่ราษฎร",
+            "อยุธยาไม่มีการค้าขายกับต่างประเทศเลย ต้องพึ่งพาตลาดในบ้านเท่านั้น",
+            "ราษฎรทุกคนถูกบังคับให้เลิกทำนาแล้วมาเป็นพ่อค้าทั้งหมด",
+            "การซื้อขายในตลาดน้ำทั้งหมดต้องได้รับอนุญาตจากกษัตริย์ยุโรป"
+          ],
+          ans: 0,
+          reason: "คำให้การขุนหลวงหาวัดบันทึกชื่อตลาดบก–ตลาดน้ำในอยุธยามากมาย สะท้อนความเชี่ยวชาญเฉพาะด้านของชุมชนช่างฝีมือและความมั่งคั่งของเศรษฐกิจระดับชุมชน",
+          recap: "เศรษฐกิจอยุธยาแข็งแกร่ง 2 ขา: การค้าภายใน (เกษตร+ตลาดชุมชน) และ การค้าต่างประเทศ (พระคลังสินค้า+สำเภา)",
+          trick: "ชื่อย่าน 'ป่า...' ในอยุธยา (เช่น ป่าตอง ป่าถ่าน) ไม่ใช่ป่าไม้ แต่คือ 'ย่านตลาดขายสินค้าเฉพาะอย่าง'",
+          tip: "จำความหมายคำว่า 'ป่า' ในชื่อย่านการค้าอยุธยา มักออกเป็นเกร็ดความรู้ประวัติศาสตร์"
+        },
+        {
+          id: 34, unit: 2,
+          q: "เหตุใด 'ข้าว' จึงถือเป็นสินค้าควบคุมสำคัญของอาณาจักรอยุธยาที่จะอนุญาตให้ส่งออกต่างประเทศได้เฉพาะในปีที่ผลผลิตอุดมสมบูรณ์เท่านั้น",
+          options: [
+            "เพราะข้าวเป็นอาหารหลักและเสบียงยุทธศาสตร์สำคัญของประชากรและกองทัพ หากส่งออกมากเกินไปอาจเกิดทุพภิกขภัย (ข้าวยากหมากแพง) ยามสงคราม",
+            "เพราะพ่อค้าชาวจีนและฮอลันดาไม่นิยมบริโภคข้าวจากอยุธยา",
+            "เพราะข้าวไม่สามารถบรรทุกใส่เรือสำเภาได้",
+            "เพราะพระคลังสินค้าไม่มีโกดังสำหรับเก็บข้าวเปลือก"
+          ],
+          ans: 0,
+          reason: "ข้าวคือปัจจัยความมั่นคงสูงสุดของรัฐโบราณ ราชสำนักจึงควบคุมการส่งออกข้าวอย่างเข้มงวด ปีใดฝนแล้งหรือมีศึกสงครามจะสั่งห้ามส่งออกข้าวเด็ดขาด",
+          recap: "การควบคุมข้าวสะท้อนการบริหารจัดการความมั่นคงทางอาหารของรัฐอยุธยา",
+          trick: "ข้าว = เสบียงยุทธศาสตร์ → เหลือกินถึงยอมให้ส่งออก!",
+          tip: "กรมนาทำหน้าที่ดูแลฉางหลวงสำหรับเก็บข้าวเปลือกไว้ใช้ยามศึกและยามข้าวยากหมากแพง"
+        },
+        {
+          id: 35, unit: 2,
+          q: "การที่กรมท่าในสมัยอยุธยาแบ่งออกเป็น 'กรมท่าซ้าย' และ 'กรมท่าขวา' มีหน้าที่รับผิดชอบการค้ากับชาติใดตามลำดับ",
+          options: [
+            "กรมท่าซ้ายดูแลการค้ากับชาติตะวันออก (เช่น จีน ญี่ปุ่น) ส่วนกรมท่าขวาดูแลการค้ากับชาติตะวันตกและเอเชียใต้ (เช่น อินเดีย เปอร์เซีย ยุโรป)",
+            "กรมท่าซ้ายดูแลการเกษตรในภาคเหนือ ส่วนกรมท่าขวาดูแลการประมงในภาคใต้",
+            "กรมท่าซ้ายดูแลเฉพาะเรือรบ ส่วนกรมท่าขวาดูแลเฉพาะเรือพระราชพิธี",
+            "กรมท่าซ้ายดูแลเฉพาะพ่อค้าไทย ส่วนกรมท่าขวาดูแลเฉพาะพ่อค้าพม่า"
+          ],
+          ans: 0,
+          reason: "เมื่อมองจากอยุธยาลงสู่อ่าวไทย ด้านซ้ายมือคือทิศตะวันออก (จีน ญี่ปุ่น) จึงให้ขุนนางเชื้อสายจีนดูแลกรมท่าซ้าย ด้านขวามือคือทิศตะวันตก (อินเดีย เปอร์เซีย ยุโรป) จึงให้ขุนนางเชื้อสายเปอร์เซีย/แขกดูแลกรมท่าขวา",
+          recap: "กรมท่าซ้าย = จีน/ญี่ปุ่น (ตะวันออก) | กรมท่าขวา = แขก/เปอร์เซีย/ฝรั่ง (ตะวันตก)",
+          trick: "หันหน้าออกอ่าวไทย: ซ้าย=ตะวันออก (จีน) | ขวา=ตะวันตก (แขก-ฝรั่ง)",
+          tip: "เฉกอะหมัด (ต้นตระกูลบุนนาค) เคยดำรงตำแหน่งเจ้ากรมท่าขวาในสมัยพระเจ้าทรงธรรม"
+        },
+        {
+          id: 36, unit: 2,
+          q: "ในระบบทาส 7 ประเภทสมัยอยุธยา เหตุใดจึงกล่าวได้ว่า 'ทาสสินไถ่' มีสถานะและโอกาสในการเป็นไทที่ดีกว่าทาสในยุโรปหรืออเมริกาสมัยโบราณ",
+          options: [
+            "เพราะทาสสินไถ่เกิดจากการขายตัวเพื่อใช้หนี้ มีกฎหมายคุ้มครองชีวิต และสามารถนำเงินมาไถ่ถอนตนเองกลับคืนเป็นไพร่ (เสรีชน) ได้ตลอดเวลา",
+            "เพราะทาสสินไถ่ได้รับการยกเว้นไม่ต้องทำงานใด ๆ ให้แก่นายเงิน",
+            "เพราะทาสสินไถ่มีสิทธิขึ้นครองราชย์เป็นเจ้าเมืองได้ทันที",
+            "เพราะทาสสินไถ่ได้รับเงินเดือนจากกรมพระคลังทุกเดือน"
+          ],
+          ans: 0,
+          reason: "ทาสในสังคมไทยโบราณส่วนใหญ่คือ 'ทาสสินไถ่' นายเงินไม่มีสิทธิฆ่าทาสตามอำเภอใจ และเมื่อหาเงินมาคืนครบตามค่าตัวก็สามารถไถ่ตัวเป็นอิสระได้",
+          recap: "ทาส 7 ประเภท เช่น ทาสสินไถ่, ทาสในเรือนเบี้ย (ลูกทาสที่เกิดในบ้านนาย), ทาสเชลย",
+          trick: "ทาสสินไถ่ = ขายตัวใช้หนี้ → หาเงินมาไถ่คืนเป็นไทได้ (มีกฎหมายคุ้มครอง)",
+          tip: "ระบบทาสและไพร่ถูกยกเลิกอย่างสมบูรณ์ในสมัยรัชกาลที่ 5 แห่งกรุงรัตนโกสินทร์"
+        },
+
+        // ==================== หน่วยที่ 4: ความสัมพันธ์ระหว่างประเทศ ยุคทองการทูต & ศิลปวัฒนธรรม (12 ข้อ) ====================
+        {
+          id: 37, unit: 3, visual: "intl_trade", layout: "stacked",
+          q: "ชาติตะวันตกชาติแรกที่เข้ามาเจริญสัมพันธไมตรีและทำสัญญาการค้ากับกรุงศรีอยุธยาใน พ.ศ. 2054 (สมัยสมเด็จพระรามาธิบดีที่ 2) คือชาติใด และนำวิทยาการใดเข้ามา",
+          options: [
+            "โปรตุเกส — นำเทคโนโลยีการหล่อปืนใหญ่ อาวุธปืนไฟ การสร้างป้อมปราการแบบตะวันตก และทหารอาสา",
+            "ฝรั่งเศส — นำการสร้างรถไฟและเรือกลไฟ",
+            "ฮอลันดา — นำระบบการพิมพ์หนังสือพิมพ์รายวัน",
+            "อังกฤษ — นำการสร้างคลองสุเอซ"
+          ],
+          ans: 0,
+          reason: "หลังโปรตุเกสยึดมะละกาได้ใน พ.ศ. 2054 อัลบูเคอร์กีส่ง 'ดูอาร์เต เฟอร์นันเดซ' เป็นทูตมาอยุธยา โปรตุเกสจึงเป็นชาติยุโรปชาติแรกที่เข้ามา และช่วยสอนการทำปืนไฟ–ป้อมปราการให้ไทย",
+          recap: "ลำดับชาติตะวันตกเข้าอยุธยา: 1.โปรตุเกส (2054) → 2.สเปน → 3.ฮอลันดา (2147) → 4.อังกฤษ (2155) → 5.ฝรั่งเศส (2205)",
+          trick: "ชาติแรก = โปรตุเกส (2054 พระรามาธิบดีที่ 2) → ปืนไฟ + ทหารอาสา!",
+          tip: "ท้าวทองกีบม้า (มารี กีมาร์) เชื้อสายโปรตุเกส-ญี่ปุ่น-เบงกอล นำสูตรขนมตระกูลทองเข้ามาในสมัยพระนารายณ์"
+        },
+        {
+          id: 38, unit: 3,
+          q: "เหตุใดสมเด็จพระนารายณ์มหาราชจึงทรงเจริญสัมพันธไมตรีอย่างใกล้ชิดกับ 'ฝรั่งเศส' (พระเจ้าหลุยส์ที่ 14) และส่งคณะทูตนำโดย 'โกษาปาน' ไปยังพระราชวังแวร์ซาย",
+          options: [
+            "เพื่อถ่วงดุลอำนาจกับฮอลันดา (VOC) ที่เคยส่งเรือรบมาปิดปากอ่าวไทยบังคับทำสัญญาผูกขาดการค้าหนังกวาง",
+            "เพื่อขอยืมเงินจากฝรั่งเศสมาสร้างกำแพงเมืองจีน",
+            "เพราะฝรั่งเศสเป็นชาติตะวันตกชาติแรกที่เดินทางมาถึงอยุธยา",
+            "เพื่อยกกรุงศรีอยุธยาให้เป็นอาณานิคมของฝรั่งเศส"
+          ],
+          ans: 0,
+          reason: "พ.ศ. 2207 ฮอลันดา (VOC) นำเรือรบมาปิดปากอ่าวไทยบีบให้ไทยทำสัญญาไม่เป็นธรรม พระนารายณ์จึงใช้ 'การทูตถ่วงดุลอำนาจ' ดึงฝรั่งเศสมาคานอำนาจฮอลันดา",
+          recap: "พระนารายณ์ + โกษาปาน (เจ้าพระยาโกษาธิบดี ปาน) + คอนสแตนติน ฟอลคอน = ยุคทองการทูตอยุธยา–ฝรั่งเศส",
+          trick: "ฮอลันดาปิดอ่าว (เกเร) → พระนารายณ์ดึง 'ฝรั่งเศส' มาคานอำนาจ!",
+          tip: "จำให้แม่น: โกษาปานเป็นทูตไปฝรั่งเศส พ.ศ. 2229 และได้รับการชื่นชมเรื่องปฏิภาณไหวพริบอย่างมาก"
+        },
+        {
+          id: 39, unit: 3,
+          q: "การที่อาณาจักรอยุธยาส่งคณะทูตไป 'จิ้มก้อง' (ถวายเครื่องราชบรรณาการ) แก่จักรพรรดิจีนสมัยราชวงศ์หมิงและชิง สะท้อนกลยุทธ์ด้านใดของราชสำนักไทย",
+          options: [
+            "เป็นกลยุทธ์ทางการค้าแบบรัฐต่อรัฐ เพื่อให้เรือสำเภาไทยได้สิทธิพิเศษเข้าไปค้าขายในจีนโดยได้รับการยกเว้นภาษีและได้กำไรมหาศาล",
+            "เป็นการยอมตกเป็นเมืองขึ้นและเสียเอกราชทางทหารให้แก่จีน",
+            "เพื่อขอให้จีนส่งกองทัพมาช่วยรบในสงครามยุทธหัตถี",
+            "เพราะอยุธยาขาดแคลนข้าวสารจึงต้องขอรับบริจาคจากจีนทุกปี"
+          ],
+          ans: 0,
+          reason: "จีนถือว่าตนเป็นศูนย์กลางโลกและห้ามค้าขายเสรี อยุธยาจึงยอมทำตามพิธีการจิ้มก้องเพื่อแลกกับ 'กำไรการค้ามหาศาล' เพราะจีนจะมอบของตอบแทนมูลค่าสูงกว่าและอนุญาตให้เรือสำเภาไทยขายสินค้าได้โดยปลอดภาษี",
+          recap: "จิ้มก้อง = ยอมอ่อนน้อมในพิธีการ แต่ได้ประโยชน์ทางเศรษฐกิจสูงสุด",
+          trick: "จิ้มก้องจีน = กลยุทธ์การค้าได้กำไร (ไม่ใช่เสียเอกราช!)",
+          tip: "ข้อสอบชอบหลอกว่าจิ้มก้องคือการเสียเอกราช อย่าหลงเลือกเด็ดขาด"
+        },
+        {
+          id: 40, unit: 3, choiceType: "visual",
+          q: "สถาปัตยกรรมที่เป็นเอกลักษณ์โดดเด่นของ 'สมัยอยุธยาตอนปลาย' ซึ่งพัฒนาการย่อมุมของฐานและองค์เจดีย์ให้ดูอ่อนช้อยงดงาม (นิยมมากในสมัยพระเจ้าปราสาททองถึงพระเจ้าอยู่หัวบรมโกศ) ตรงกับภาพใด",
+          options: [
+            { svg: "opt_arch_yomum", label: "เจดีย์ย่อมุมไม้สิบสอง" },
+            { svg: "opt_arch_prang", label: "พระปรางค์ (อิทธิพลขอม)" },
+            { svg: "opt_arch_lanka", label: "เจดีย์ทรงลังกา (ระฆังคว่ำ)" },
+            { svg: "opt_arch_mondop", label: "มณฑป" }
+          ],
+          ans: 0,
+          reason: "เจดีย์ย่อมุมไม้สิบสองเป็นเอกลักษณ์ทางสถาปัตยกรรมที่โดดเด่นของสมัยอยุธยาตอนกลาง–ปลาย (เช่น เจดีย์วัดภูเขาทอง เจดีย์ศรีสุริโยทัย) ต่างจากพระปรางค์ (ตอนต้น) และเจดีย์ทรงลังกา (ตอนกลาง)",
+          recap: "พัฒนาการสถาปัตยกรรมอยุธยา: ตอนต้น=พระปรางค์ (วัดมหาธาตุ/ราชบูรณะ) | ตอนกลาง=เจดีย์ทรงลังกา (วัดพระศรีสรรเพชญ์) | ตอนปลาย=เจดีย์ย่อมุมไม้สิบสอง + ฐานอ่อนโค้งสำเภา",
+          trick: "ต้น=ปรางค์ | กลาง=ลังกา | ปลาย=ย่อมุมไม้สิบสอง!",
+          tip: "มณฑปมักใช้ประดิษฐานรอยพระพุทธบาท (เช่น พระมณฑปวัดพระพุทธบาท จ.สระบุรี)"
+        },
+        {
+          id: 41, unit: 3,
+          q: "บุคคลชาวต่างชาติคู่ใดที่เข้ามารับราชการจนมีบทบาทสำคัญอย่างสูงในราชสำนักอยุธยา",
+          options: [
+            "ยามาดะ นางามาสะ (ออกญาเสนาภิมุข ชาวญี่ปุ่น) และเฉกอะหมัด (ต้นตระกูลบุนนาค ชาวเปอร์เซีย)",
+            "มาร์โค โปโล (ชาวอิตาลี) และแม่ทัพเจิ้งเหอ (ชาวจีน)",
+            "เซอร์จอห์น เบาว์ริง (ชาวอังกฤษ) และแมทธิว เปร์รี (ชาวอเมริกัน)",
+            "พระเจ้าบุเรงนอง (ชาวพม่า) และอะแซหวุ่นกี้ (ชาวพม่า)"
+          ],
+          ans: 0,
+          reason: "ยามาดะ นางามาสะ เป็นหัวหน้ากองอาสาญี่ปุ่นได้เป็นออกญาเสนาภิมุข (สมัยพระเจ้าทรงธรรม) ส่วนเฉกอะหมัดเป็นพ่อค้าชาวเปอร์เซียที่ได้รับแต่งตั้งเป็นเจ้ากรมท่าขวาและสมุหนายก (ต้นสกุลบุนนาค)",
+          recap: "ขุนนางต่างชาติเด่นในอยุธยา: ยามาดะ (ญี่ปุ่น), เฉกอะหมัด (เปอร์เซีย), คอนสแตนติน ฟอลคอน/ออกญาวิไชเยนทร์ (กรีก)",
+          trick: "ญี่ปุ่น=ยามาดะ | เปอร์เซีย=เฉกอะหมัด (บุนนาค) | กรีก=ฟอลคอน (วิไชเยนทร์)",
+          tip: "เซอร์จอห์น เบาว์ริง มาไทยในสมัยรัชกาลที่ 4 (กรุงรัตนโกสินทร์) ไม่ใช่สมัยอยุธยา"
+        },
+        {
+          id: 42, unit: 3,
+          q: "ตำราเรียนภาษาไทยเล่มแรกของไทยที่แต่งขึ้นในสมัยสมเด็จพระนารายณ์มหาราช โดย 'พระโหราธิบดี' เพื่อรับมืออิทธิพลภาษาและศาสนาของชาวตะวันตกคือเรื่องใด",
+          options: [
+            "จินดามณี",
+            "ลิลิตยวนพ่าย",
+            "มหาชาติคำหลวง",
+            "กาพย์เห่เรือ"
+          ],
+          ans: 0,
+          reason: "ในสมัยพระนารายณ์ คณะบาทหลวงฝรั่งเศสตั้งโรงเรียนสอนภาษาฝรั่งเศส พระโหราธิบดีจึงแต่ง 'จินดามณี' เป็นแบบเรียนภาษาไทยเล่มแรก สอนอักขรวิธี การผันวรรณยุกต์ และฉันทลักษณ์",
+          recap: "วรรณกรรมเด่นอยุธยา: ลิลิตโองการแช่งน้ำ (อู่ทอง) | มหาชาติคำหลวง–ลิลิตยวนพ่าย (บรมไตรโลกนาถ) | จินดามณี (นารายณ์) | กาพย์เห่เรือ (บรมโกศ)",
+          trick: "จินดามณี = แบบเรียนไทยเล่มแรก = พระโหราธิบดี (สมัยพระนารายณ์)",
+          tip: "จำผู้แต่งคู่ชื่อเรื่องให้แม่น ออกสอบทั้งวิชาประวัติศาสตร์และภาษาไทย!"
+        },
+        {
+          id: 43, unit: 3,
+          q: "วรรณกรรมชิ้นใดที่ได้รับการยกย่องว่าเป็นสุดยอดแห่งกวีนิพนธ์สมัยอยุธยาตอนปลาย (รัชกาลพระเจ้าอยู่หัวบรมโกศ) ประพันธ์โดย 'เจ้าฟ้าธรรมธิเบศร (เจ้าฟ้ากุ้ง)'",
+          options: [
+            "กาพย์เห่เรือ และกาพย์ห่อโคลงประพาสธารทองแดง",
+            "ลิลิตโองการแช่งน้ำ",
+            "จินดามณี",
+            "ไตรภูมิพระร่วง"
+          ],
+          ans: 0,
+          reason: "เจ้าฟ้าธรรมธิเบศร (เจ้าฟ้ากุ้ง) ทรงเป็นกวีเอกแห่งอยุธยาตอนปลาย ทรงนิพนธ์กาพย์เห่เรือที่ยังใช้ขับเห่ในพระราชพิธีพยุหยาตราทางชลมารคจนถึงปัจจุบัน",
+          recap: "รัชกาลพระเจ้าอยู่หัวบรมโกศถือเป็น 'ยุคทองทางวรรณกรรมและศิลปะครั้งสุดท้าย' ของอยุธยา",
+          trick: "เจ้าฟ้ากุ้ง (ธรรมธิเบศร) = กาพย์เห่เรือ = อยุธยาตอนปลาย",
+          tip: "ไตรภูมิพระร่วง เป็นวรรณกรรมสมัยสุโขทัย (พระมหาธรรมราชาที่ 1 ลิไท) ไม่ใช่อยุธยา"
+        },
+        {
+          id: 44, unit: 3,
+          q: "เหตุใดใน พ.ศ. 2231 (ปลายรัชกาลสมเด็จพระนารายณ์) จึงเกิดการเปลี่ยนแปลงทางการเมืองครั้งใหญ่ที่นำไปสู่การขับไล่ทหารฝรั่งเศสและประหารคอนสแตนติน ฟอลคอน",
+          options: [
+            "เพราะขุนนางไทยส่วนใหญ่ไม่พอใจที่ฟอลคอนมีอำนาจมากเกินไป และเกรงว่าทหารฝรั่งเศสที่เข้ามาประจำการที่ป้อมบางกอกและมะริดจะยึดอำนาจและเปลี่ยนศาสนา",
+            "เพราะฝรั่งเศสไม่ยอมซื้อข้าวสารและดีบุกจากกรุงศรีอยุธยา",
+            "เพราะคณะทูตของโกษาปานไม่ได้รับอนุญาตให้เข้าเฝ้าพระเจ้าหลุยส์ที่ 14",
+            "เพราะฮอลันดาส่งกองทัพบกมายึดกรุงศรีอยุธยาได้สำเร็จ"
+          ],
+          ans: 0,
+          reason: "ฝรั่งเศสส่งกองทหารพร้อมบาทหลวงเข้ามาตั้งป้อมที่บางกอกและมะริด ประกอบกับความพยายามชักจูงให้พระนารายณ์เข้ารีต ทำให้ขุนนางไทยนำโดยพระเพทราชาเกิดความวิตกเรื่องเอกราชและศาสนา จึงเข้ายึดอำนาจขับไล่ฝรั่งเศส",
+          recap: "ผลจากเหตุการณ์ พ.ศ. 2231: อยุธยาตอนปลายลดความสัมพันธ์กับชาติตะวันตกลงอย่างมาก แต่ยังคงค้าขายกับจีนตามปกติ",
+          trick: "พ.ศ. 2231 = ขับไล่ฝรั่งเศส (ห่วงเอกราช+ศาสนา) → เปลี่ยนเป็นราชวงศ์บ้านพลูหลวง",
+          tip: "เหตุการณ์นี้เป็นจุดเปลี่ยนสำคัญจากอยุธยาตอนกลางเข้าสู่อยุธยาตอนปลาย"
+        },
+        {
+          id: 45, unit: 3,
+          q: "การส่ง 'คณะพระสมณทูตไทย' นำโดยพระอุบาลีไปฟื้นฟูพระพุทธศาสนาใน 'ศรีลังกา' จนเกิดนิกาย 'สยามวงศ์' เกิดขึ้นในรัชสมัยใด",
+          options: [
+            "สมเด็จพระเจ้าอยู่หัวบรมโกศ",
+            "สมเด็จพระรามาธิบดีที่ 1 (พระเจ้าอู่ทอง)",
+            "สมเด็จพระนเรศวรมหาราช",
+            "สมเด็จพระเจ้าเอกทัศ"
+          ],
+          ans: 0,
+          reason: "ในสมัยพระเจ้าอยู่หัวบรมโกศ พุทธศาสนาในอยุธยารุ่งเรืองมาก จนกษัตริย์ศรีลังกาส่งทูตมาขอพระสงฆ์ไทยไปช่วยอุปสมบทฟื้นฟูศาสนา เกิดเป็นนิกาย 'สยามวงศ์' ที่ยังสืบทอดในศรีลังกาจนปัจจุบัน",
+          recap: "สุโขทัยรับ 'ลังกาวงศ์' จากศรีลังกา → อยุธยาตอนปลาย (บรมโกศ) ส่ง 'สยามวงศ์' กลับไปช่วยศรีลังกา!",
+          trick: "บรมโกศ = ส่งพระอุบาลีไปศรีลังกา = เกิดนิกาย 'สยามวงศ์'",
+          tip: "นี่คือความภาคภูมิใจทางศาสนาและวัฒนธรรมที่ออกสอบบ่อยมากในระดับ ม.2"
+        },
+        {
+          id: 46, unit: 3,
+          q: "วรรณกรรมเรื่อง 'ลิลิตยวนพ่าย' ซึ่งแต่งขึ้นในสมัยสมเด็จพระบรมไตรโลกนาถ มีเนื้อหาสำคัญเกี่ยวกับเหตุการณ์ประวัติศาสตร์ใด",
+          options: [
+            "สดุดีพระเกียรติยศของสมเด็จพระบรมไตรโลกนาถในการทำสงครามชนะกองทัพพระเจ้าติโลกราชแห่งล้านนา (เชียงใหม่)",
+            "บันทึกการเดินทางไปเจริญสัมพันธไมตรีที่ประเทศฝรั่งเศสของโกษาปาน",
+            "เล่าเรื่องสงครามยุทธหัตถีของสมเด็จพระนเรศวรมหาราช",
+            "สอนหลักไวยากรณ์และอักขรวิธีภาษาไทย"
+          ],
+          ans: 0,
+          reason: "คำว่า 'ยวน' ในที่นี้หมายถึงชาวโยนก (ล้านนา/เชียงใหม่) ลิลิตยวนพ่ายจึงเป็นวรรณคดีเฉลิมพระเกียรติที่บันทึกสงครามระหว่างอยุธยา (พระบรมไตรโลกนาถ) กับล้านนา (พระเจ้าติโลกราช)",
+          recap: "สมัยพระบรมไตรโลกนาถมี 2 วรรณกรรมเด่น: มหาชาติคำหลวง (ศาสนา) และ ลิลิตยวนพ่าย (สงครามล้านนา)",
+          trick: "ยวน = โยนก (ล้านนา) → ลิลิตยวนพ่าย = อยุธยาชนะล้านนา (พระบรมไตรโลกนาถ)",
+          tip: "อย่าสับสนคำว่า 'ยวน' (โยนก/ล้านนา) กับ 'ญวน' (เวียดนาม)"
+        },
+        {
+          id: 47, unit: 3,
+          q: "ข้อใดคือบทบาทสำคัญของ 'เจ้าพระยาโกษาธิบดี (ปาน)' หรือโกษาปาน ที่สร้างชื่อเสียงให้แก่อยุธยาในเวทีโลก",
+          options: [
+            "เป็นราชทูตไทยไปเจริญสัมพันธไมตรี ณ ราชสำนักฝรั่งเศส (พระเจ้าหลุยส์ที่ 14) ด้วยปฏิภาณไหวพริบและความสง่างามจนชาวฝรั่งเศสยกย่องอย่างสูง",
+            "เป็นแม่ทัพนำชาวบ้านบางระจันต่อสู้กับพม่า 7 ครั้ง",
+            "เป็นผู้แต่งหนังสือจินดามณีและกาพย์เห่เรือ",
+            "เป็นผู้สถาปนาราชวงศ์ปราสาททอง"
+          ],
+          ans: 0,
+          reason: "โกษาปาน (น้องชายของเจ้าพระยาโกษาธิบดี เหล็ก) เป็นหัวหน้าคณะทูตไทยไปฝรั่งเศสใน พ.ศ. 2229 ท่านมีมารยาทงาม ฉลาดเฉลียว และจดบันทึกความเจริญของฝรั่งเศสไว้อย่างละเอียด",
+          recap: "โกษาปาน = สุดยอดนักการทูตแห่งอยุธยา (พ.ศ. 2229 พระราชวังแวร์ซาย ฝรั่งเศส)",
+          trick: "โกษาปาน = ทูตไปฝรั่งเศส (พระเจ้าหลุยส์ที่ 14) สมัยพระนารายณ์",
+          tip: "ระวังสับสนระหว่าง 'โกษาเหล็ก' (พี่ชาย แม่ทัพ) กับ 'โกษาปาน' (น้องชาย ราชทูต)"
+        },
+        {
+          id: 48, unit: 3,
+          q: "พระนารายณ์ราชนิเวศน์ (เมืองลพบุรี) ที่สมเด็จพระนารายณ์มหาราชโปรดให้สร้างขึ้นโดยมีช่างชาวฝรั่งเศสและอิตาลีร่วมออกแบบ สะท้อนภูมิปัญญาและการเมืองด้านใด",
+          options: [
+            "การผสมผสานสถาปัตยกรรมไทย–ตะวันตก–เปอร์เซีย (ซุ้มประตูโค้งแหลม ระบบท่อประปา) และใช้ลพบุรีเป็นราชธานีแห่งที่สองเพื่อความปลอดภัยจากเรือรบต่างชาติ",
+            "การปิดกั้นไม่ยอมรับวิทยาการด้านสถาปัตยกรรมจากชาวต่างชาติ",
+            "การย้ายเมืองหลวงไปตั้งริมทะเลอ่าวไทยอย่างถาวร",
+            "การสร้างป้อมปราการเพื่อป้องกันการรุกรานจากอาณาจักรสุโขทัย"
+          ],
+          ans: 0,
+          reason: "ลพบุรีอยู่ลึกเข้าไปในแผ่นดินปลอดภัยจากเรือรบฮอลันดาที่อาจบุกเข้ามาทางเจ้าพระยา พระนารายณ์จึงสร้างพระราชวังลพบุรีพร้อมระบบประปาและหอดูดาว (วัดสันเปาโล) แสดงถึงความทันสมัยของอยุธยา",
+          recap: "ลพบุรี = ราชธานีสำรอง + ศูนย์กลางดาราศาสตร์และการทูตสมัยสมเด็จพระนารายณ์มหาราช",
+          trick: "พระนารายณ์สร้างวังลพบุรี = หลบเรือรบฮอลันดา + มีระบบประปา & หอดูดาว!",
+          tip: "พระนารายณ์ทรงทอดพระเนตรจันทรุปราคาร่วมกับบาทหลวงฝรั่งเศสที่ลพบุรีใน พ.ศ. 2228"
+        },
+
+        // ==================== หน่วยที่ 5: ความเสื่อมอำนาจ สงครามเสียกรุงครั้งที่ 1-2 & การวิเคราะห์ (12 ข้อ) ====================
+        {
+          id: 49, unit: 4,
+          q: "เหตุการณ์สำคัญ 3 เหตุการณ์ในความสัมพันธ์ระหว่างอยุธยากับพม่าสมัยราชวงศ์ตองอู ข้อใดเรียงลำดับปี พ.ศ. ได้ถูกต้อง",
+          options: [
+            "เสียกรุงครั้งที่ 1 (พ.ศ. 2112) → พระนเรศวรประกาศอิสรภาพ (พ.ศ. 2127) → สงครามยุทธหัตถี (พ.ศ. 2135)",
+            "พระนเรศวรประกาศอิสรภาพ (พ.ศ. 2112) → เสียกรุงครั้งที่ 1 (พ.ศ. 2127) → สงครามยุทธหัตถี (พ.ศ. 2135)",
+            "สงครามยุทธหัตถี (พ.ศ. 2112) → เสียกรุงครั้งที่ 1 (พ.ศ. 2127) → ประกาศอิสรภาพ (พ.ศ. 2135)",
+            "เสียกรุงครั้งที่ 1 (พ.ศ. 2127) → สงครามยุทธหัตถี (พ.ศ. 2135) → ประกาศอิสรภาพ (พ.ศ. 2112)"
+          ],
+          ans: 0,
+          reason: "พ.ศ. 2112 เสียกรุงครั้งที่ 1 ให้พระเจ้าบุเรงนอง → ตกเป็นเมืองขึ้น 15 ปี → พ.ศ. 2127 พระนเรศวรหลั่งทักษิโณทกประกาศอิสรภาพที่เมืองแครง → พ.ศ. 2135 ทรงชนะสงครามยุทธหัตถีเหนือพระมหาอุปราชาที่หนองสาหร่าย",
+          recap: "จำ 3 ปีทอง: 2112 (เสียกรุง 1) + 15 ปี = 2127 (ประกาศอิสรภาพ) + 8 ปี = 2135 (ยุทธหัตถี)",
+          trick: "จำเลข: 12 (เสีย) → 27 (กู้) → 35 (ยุทธหัตถี)",
+          tip: "ผลของสงครามยุทธหัตถี พ.ศ. 2135 ทำให้อยุธยาว่างเว้นจากศึกพม่ายาวนานกว่า 150 ปี!"
+        },
+        {
+          id: 50, unit: 4, visual: "war_2310", layout: "stacked",
+          q: "จากแผนภาพสงครามเสียกรุงครั้งที่ 2 พ.ศ. 2310 ยุทธวิธีของกองทัพพม่าราชวงศ์คองบองแตกต่างจากการรุกรานในอดีตอย่างไรจนทำให้อยุธยาพ่ายแพ้",
+          options: [
+            "ใช้ยุทธวิธีคีมหนีบ 2 เส้นทาง (เนเมียวสีหบดีทางเหนือ + มังมหานรธาทางใต้) ตัดเสบียงและกำลังหนุนจากหัวเมือง และตั้งค่ายล้อมกรุงไม่ถอยทัพแม้ถึงฤดูน้ำหลาก",
+            "ยกทัพมาทางเรือเพียงเส้นทางเดียวผ่านอ่าวไทยและตีเมืองแตกภายใน 3 วัน",
+            "ใช้เครื่องบินทิ้งระเบิดทำลายกำแพงกรุงศรีอยุธยา",
+            "ส่งทูตมาเจรจาขอซื้อกรุงศรีอยุธยาด้วยเงินพดด้วง"
+          ],
+          ans: 0,
+          reason: "เดิมอยุธยาอาศัยฤดูน้ำหลากไล่พม่ากลับ แต่ พ.ศ. 2308–2310 พม่าเตรียมการมาอย่างดี บุกตีหัวเมืองรอบนอกตัดกำลังช่วยเหลือก่อน ใช้คีมหนีบ 2 ทาง และเตรียมเรือ–เสบียงตั้งค่ายล้อมกรุงนาน 14 เดือนไม่ยอมถอยแม้ยามน้ำท่วม",
+          recap: "แม่ทัพพม่า 2 สาย พ.ศ. 2310: เหนือ = เนเมียวสีหบดี | ใต้ = มังมหานรธา (รัชกาลพระเจ้ามังระ ราชวงศ์คองบอง)",
+          trick: "คีมหนีบ 2310: 'เหนือ-เนเมียว / ใต้-มังมหา' + ล้อม 14 เดือนไม่กลัวน้ำหลาก!",
+          tip: "แยกให้ชัด: เสียกรุงครั้งที่ 1 (2112) = ราชวงศ์ตองอู (บุเรงนอง) | ครั้งที่ 2 (2310) = ราชวงศ์คองบอง (พระเจ้ามังระ)"
+        },
+        {
+          id: 51, unit: 4,
+          q: "สาเหตุสำคัญจาก 'ภายใน' ที่ทำให้กรุงศรีอยุธยาอ่อนแอลงอย่างหนักในช่วงปลายสมัยราชวงศ์บ้านพลูหลวงจนเสียกรุงครั้งที่ 2 พ.ศ. 2310 คือข้อใด",
+          options: [
+            "ความแตกสามัคคีจากการชิงราชสมบัติบ่อยครั้ง ระบบไพร่เสื่อมโทรม (ไพร่หลวงหนีไปเป็นไพร่สม/ทาส) และว่างเว้นสงครามใหญ่นานกว่า 150 ปีจนขาดประสบการณ์รบ",
+            "การที่อยุธยามีประชากรเพิ่มขึ้นมากเกินไปจนไม่มีที่อยู่อาศัย",
+            "การที่อยุธยายกเลิกการค้าขายกับจีนและทำลายเรือสำเภาทั้งหมด",
+            "การเกิดแผ่นดินไหวครั้งใหญ่ทำลายพระราชวังก่อนพม่ามาถึง"
+          ],
+          ans: 0,
+          reason: "ปัจจัยภายใน 3 ประการที่ร้ายแรงที่สุด: 1) แย่งชิงอำนาจในราชวงศ์บ้านพลูหลวงบ่อยครั้ง 2) ระบบไพร่พัง (ไพร่หลวงลดลงมาก ระดมพลไม่ได้) 3) ขาดแม่ทัพที่เชี่ยวชาญเพราะสงบสุขยาวนาน",
+          recap: "เสียกรุง 2310 = ภายในอ่อนแอ (ชิงบัลลังก์+ระบบไพร่เสื่อม+ขาดประสบการณ์รบ) × ภายนอกแข็งแกร่ง (พม่าคองบองปรับกลยุทธ์)",
+          trick: "3 ปัจจัยเสื่อมในบ้าน: 'แตกสามัคคี + ไพร่หลวงหาย + ลืมวิธีรบ'",
+          tip: "ข้อสอบวิเคราะห์ SMTE มักเน้นว่า 'ปัจจัยภายใน' สำคัญไม่แพ้ปัจจัยภายนอก"
+        },
+        {
+          id: 52, unit: 4,
+          q: "วีรกรรมของ 'ชาวบ้านบางระจัน' (แขวงเมืองวิเศษไชยชาญ) ในสงครามเสียกรุงครั้งที่ 2 พ.ศ. 2308–2309 สะท้อนคุณค่าทางประวัติศาสตร์ในด้านใดชัดเจนที่สุด",
+          options: [
+            "ความรักชาติ ความสามัคคี และความกล้าหาญของสามัญชนที่รวมพลังต่อต้านกองทัพพม่าได้นานถึง 5 เดือน ชนะพม่าถึง 7 ครั้งแม้มีอาวุธจำกัด",
+            "ความเข้มแข็งของระบบการส่งกำลังบำรุงปืนใหญ่จากกรุงศรีอยุธยา",
+            "ความสำเร็จของการเจรจาทางการทูตระหว่างชาวบ้านกับแม่ทัพพม่า",
+            "การใช้กองทัพเรือขนาดใหญ่ปิดล้อมค่ายพม่า"
+          ],
+          ans: 0,
+          reason: "ชาวบ้านบางระจันนำโดยผู้นำท้องถิ่นและมีพระอาจารย์ธรรมโชติเป็นศูนย์รวมจิตใจ รวมใจสู้พม่าได้ถึง 5 เดือน ช่วยถ่วงเวลาให้กรุงศรีอยุธยาเตรียมรับศึก",
+          recap: "ค่ายบางระจัน: สู้พม่า 5 เดือน ชนะ 7 ครั้ง แตกครั้งที่ 8 เมื่อพม่าเปลี่ยนมาใช้ปืนใหญ่ยิงจากระยะไกล (สุกี้พระนายกอง)",
+          trick: "บางระจัน = พลังสามัคคีสามัญชน (5 เดือน / ชนะ 7 ครั้ง / พระอาจารย์ธรรมโชติ)",
+          tip: "กรุงศรีอยุธยาไม่ได้ส่งปืนใหญ่ไปช่วยบางระจันเพราะเกรงพม่าจะชิงปืนระหว่างทาง"
+        },
+        {
+          id: 53, unit: 4,
+          q: "วีรกรรมของ 'สมเด็จพระสุริโยทัย' ในสงครามพระเจ้าตะเบ็งชะเวตี้ (พ.ศ. 2091 รัชกาลสมเด็จพระมหาจักรพรรดิ) มีความสำคัญต่อประวัติศาสตร์ไทยอย่างไร",
+          options: [
+            "ทรงปลอมพระองค์เป็นชายขับช้างเข้าขวางพระเจ้าแปรเพื่อปกป้องสมเด็จพระมหาจักรพรรดิจนสิ้นพระชนม์บนคอช้าง สะท้อนความเสียสละเพื่อแผ่นดิน",
+            "ทรงนำกองทัพเรือไปตีเมืองหงสาวดีได้สำเร็จ",
+            "ทรงเป็นผู้ประดิษฐ์ปืนใหญ่และตำราพิชัยสงครามฉบับแรก",
+            "ทรงเป็นหัวหน้าคณะทูตเดินทางไปเจรจาสงบศึกกับฝรั่งเศส"
+          ],
+          ans: 0,
+          reason: "ในศึกพระเจ้าตะเบ็งชะเวตี้ ช้างทรงของสมเด็จพระมหาจักรพรรดิเสียทีแก่พระเจ้าแปร สมเด็จพระสุริโยทัยจึงขับช้างเข้าขวางจนถูกพระแสงของ้าวสิ้นพระชนม์ ถือเป็นแบบอย่างความกล้าหาญของสตรีไทย",
+          recap: "สมเด็จพระสุริโยทัย = พระมเหสีสมเด็จพระมหาจักรพรรดิ (พ.ศ. 2091) สิ้นพระชนม์ที่ทุ่งมะขามหย่อง",
+          trick: "พระสุริโยทัย = ขับช้างขวางพระเจ้าแปรช่วยพระมหาจักรพรรดิ (ทุ่งมะขามหย่อง)",
+          tip: "จำชื่อคู่รบให้แม่น: คู่ต่อสู้คือ 'พระเจ้าแปร' (ไม่ใช่พระมหาอุปราชาซึ่งเป็นศึกพระนเรศวร)"
+        },
+        {
+          id: 54, unit: 4,
+          q: "ความเสียหายจากการเสียกรุงศรีอยุธยาครั้งที่ 2 (พ.ศ. 2310) แตกต่างจากการเสียกรุงครั้งที่ 1 (พ.ศ. 2112) อย่างชัดเจนในประเด็นใด",
+          options: [
+            "ครั้งที่ 2 พม่าเผาทำลายบ้านเมือง วัดวาอาราม พระราชวัง และกวาดต้อนผู้คน–ทรัพย์สินไปจนหมดสิ้น ทำให้ไม่สามารถบูรณะอยุธยาเป็นราชธานีได้อีก ส่วนครั้งที่ 1 พม่าเพียงยึดเป็นเมืองขึ้นโดยไม่เผาทำลายกรุง",
+            "ครั้งที่ 1 พม่าเผาทำลายกรุงจนหมดสิ้น ส่วนครั้งที่ 2 พม่าช่วยสร้างวัดใหม่ให้ไทย",
+            "ครั้งที่ 2 อยุธยาตกเป็นเมืองขึ้นพม่านานถึง 15 ปี ส่วนครั้งที่ 1 กู้เอกราชได้ใน 7 เดือน",
+            "ทั้งสองครั้งไม่มีความแตกต่างกันเลย"
+          ],
+          ans: 0,
+          reason: "พ.ศ. 2112 พระเจ้าบุเรงนองต้องการให้อโยธยาเป็นเมืองขึ้นจึงแต่งตั้งพระมหาธรรมราชาปกครองต่อ แต่ พ.ศ. 2310 พม่าต้องการทำลายศักยภาพไทยให้สิ้นซากจึงจุดไฟเผาทำลายพระราชวัง วัด และเอกสารตำราเกือบทั้งหมด",
+          recap: "เทียบ 2 ครั้ง: ครั้งที่ 1 (2112, ตองอู, ไม่เผา, ขึ้น 15 ปี) vs ครั้งที่ 2 (2310, คองบอง, เผาเรียบ, กู้ได้ใน 7 เดือน)",
+          trick: "ครั้ง 1 = ไม่เผา (ยึดเป็นเมืองขึ้น) | ครั้ง 2 = เผาเรียบ (ต้องย้ายไปธนบุรี)",
+          tip: "นี่คือโจทย์เปรียบเทียบระดับวิเคราะห์ที่ครู SMTE ชอบออกมาก!"
+        },
+        {
+          id: 55, unit: 4,
+          q: "เหตุใด 'พระยาวชิรปราการ (สิน)' หรือสมเด็จพระเจ้าตากสินมหาราช จึงทรงตัดสินพระทัยตีฝ่าวงล้อมพม่าออกจากกรุงศรีอยุธยาไปยังหัวเมืองชายทะเลตะวันออกก่อนกรุงแตกใน พ.ศ. 2310",
+          options: [
+            "ทรงประเมินสถานการณ์แล้วเห็นว่ากรุงศรีอยุธยาขาดเอกภาพและไม่อาจต้านทานพม่าได้ จึงต้องรักษากำลังพลไว้ไปตั้งหลักรวบรวมไพร่พลกลับมากู้เอกราช",
+            "ทรงต้องการหลบหนีไปตั้งถิ่นฐานค้าขายอยู่ที่ประเทศจีนอย่างถาวร",
+            "ทรงได้รับคำสั่งจากพระเจ้ามังระให้ไปปกครองเมืองจันทบุรี",
+            "ทรงไม่พอใจที่ไม่ได้รับแต่งตั้งเป็นสมุหนายก"
+          ],
+          ans: 0,
+          reason: "พระยาวชิรปราการเห็นความอ่อนแอและการขาดเอกภาพในการบัญชาการรบในกรุง จึงนำทหารกล้าราว 500 คนตีฝ่าวงล้อมพม่าไปทางตะวันออก (ระยอง–จันทบุรี) ซึ่งเป็นพื้นที่อุดมสมบูรณ์เพื่อสะสมกำลังกลับมากู้ชาติ",
+          recap: "การตีฝ่าวงล้อมก่อนกรุงแตก 3 เดือน เป็นการตัดสินใจเชิงยุทธศาสตร์ที่ทำให้กู้เอกราชสำเร็จภายใน 7 เดือนหลังเสียกรุง!",
+          trick: "ตีฝ่าวงล้อม = ถอยเพื่อตั้งหลักกู้ชาติ (ไม่ใช่หนีเอาตัวรอด!)",
+          tip: "กรุงศรีอยุธยาเสียกรุงครั้งที่ 2 เมื่อวันที่ 7 เมษายน พ.ศ. 2310 (รัชกาลสมเด็จพระเจ้าเอกทัศ)"
+        },
+        {
+          id: 56, unit: 4,
+          q: "เหตุใด 'ระบบไพร่ที่เสื่อมโทรมลง' ในปลายสมัยอยุธยาจึงส่งผลร้ายแรงโดยตรงต่อความพ่ายแพ้ในสงคราม พ.ศ. 2310",
+          options: [
+            "เพราะไพร่หลวงหลบหนีไปเป็นไพร่สมของขุนนางหรือขายตัวเป็นทาส ทำให้พระมหากษัตริย์ขาดแคลนกำลังทหารหลักในการป้องกันพระนคร",
+            "เพราะไพร่ทุกคนร่ำรวยเกินไปจนไม่ยอมซื้ออาวุธ",
+            "เพราะจำนวนไพร่หลวงเพิ่มขึ้นมากเกินไปจนไม่มีที่ยืนบนกำแพงเมือง",
+            "เพราะไพร่ทั้งหมดถูกส่งไปเป็นทูตที่ประเทศฝรั่งเศส"
+          ],
+          ans: 0,
+          reason: "เมื่อไพร่หลวง (ทหารหลักของกษัตริย์) หนีไปสังกัดขุนนาง (ไพร่สม) หรือเป็นทาสเพื่อเลี่ยงงานหนัก ทำให้เมื่อพม่ายกทัพมา ราชสำนักไม่สามารถระดมกำลังทหารที่มีวินัยได้เพียงพอ",
+          recap: "โครงสร้างสังคม (ระบบไพร่) เชื่อมโยงโดยตรงกับความมั่นคงทางการทหารของรัฐโบราณ",
+          trick: "ไพร่หลวงลด → ทหารของหลวงน้อย → สู้พม่าไม่ได้!",
+          tip: "เห็นความเชื่อมโยงข้ามหน่วย: หน่วย 2 (ระบบไพร่) คือรากของเหตุการณ์ในหน่วย 5 (เสียกรุง)"
+        },
+        {
+          id: 57, unit: 4,
+          q: "พระราชกรณียกิจด้านการทหารของ 'สมเด็จพระนเรศวรมหาราช' ที่ทรงเปลี่ยนยุทธวิธีรบจาก 'ฝ่ายตั้งรับในกำแพงเมือง' มาเป็น 'ฝ่ายรุกนอกเมือง' ส่งผลดีต่ออยุธยาอย่างไร",
+          options: [
+            "ทำลายขวัญกำลังใจข้าศึกก่อนเข้าประชิดพระนคร ขยายพระราชอาณาเขตกว้างไกลที่สุด และสร้างความยำเกรงให้พม่าไม่กล้ามารุกรานนานกว่า 150 ปี",
+            "ทำให้กรุงศรีอยุธยาต้องเสียเมืองลูกหลวงทั้ง 4 ทิศให้แก่เขมร",
+            "ทำให้ต้องยกเลิกการใช้ช้างศึกและม้าศึกทั้งหมด",
+            "ทำให้พ่อค้าชาวจีนเลิกเข้ามาค้าขายในอยุธยา"
+          ],
+          ans: 0,
+          reason: "พระนเรศวรทรงใช้ยุทธวิธีเชิงรุกและสงครามกองโจรตัดเสบียงข้าศึก เช่น การรบที่ทุ่งบางแก้วและการชนช้างยุทธหัตถี ทำให้อยุธยากลับมาเป็นมหาอำนาจอันดับ 1 ในภูมิภาค",
+          recap: "พระนเรศวรมหาราช = ประกาศอิสรภาพ (2127) + ยุทธหัตถี (2135) + ยุทธวิธีเชิงรุก",
+          trick: "พระนเรศวร = เลิกตั้งรับอุดอู้ เปลี่ยนเป็น 'รุกนอกเมือง' จนพม่าขยาด 150 ปี!",
+          tip: "การรบเชิงรุกของพระนเรศวรตรงข้ามกับความอ่อนแอที่เอาแต่ตั้งรับในกรุงช่วงเสียกรุงครั้งที่ 2"
+        },
+        {
+          id: 58, unit: 4,
+          q: "ปัจจัยใดที่ทำให้ 'กรุงศรีอยุธยาเสียกรุงครั้งที่ 1 ใน พ.ศ. 2112' แก่พระเจ้าบุเรงนองแห่งพม่า",
+          options: [
+            "ความแตกสามัคคีภายในระหว่างกรุงศรีอยุธยากับหัวเมืองเหนือ (พิษณุโลก) ประกอบกับมีไส้ศึกเปิดประตูเมืองให้พม่า",
+            "พม่าใช้ยุทธวิธีคีมหนีบ 2 ทางโดยเนเมียวสีหบดีและมังมหานรธา",
+            "กองทัพฝรั่งเศสยกพลขึ้นบกที่ป้อมบางกอกช่วยพม่า",
+            "อยุธยาว่างเว้นสงครามมานานกว่า 150 ปี"
+          ],
+          ans: 0,
+          reason: "พ.ศ. 2112 เกิดความขัดแย้งระหว่างพระมหินทราธิราชกับพระมหาธรรมราชา (เจ้าเมืองพิษณุโลก) ทำให้กำลังหัวเมืองเหนือไม่ได้ช่วยอยุธยา และเกิดไส้ศึก (พระยาจักรี) ลอบเปิดประตูเมือง",
+          recap: "เสียกรุงครั้งที่ 1 (2112): ขัดแย้งอยุธยา–พิษณุโลก + ไส้ศึกเปิดประตูเมือง (พระเจ้าบุเรงนอง)",
+          trick: "ครั้ง 1 (2112) = บุเรงนอง + แตกคอกับพิษณุโลก + ไส้ศึกเปิดประตู",
+          tip: "อย่าสลับสาเหตุครั้งที่ 1 (ไส้ศึก/พิษณุโลก) กับครั้งที่ 2 (คีมหนีบ 2 ทาง/ไพร่หลวงหาย)"
+        },
+        {
+          id: 59, unit: 4,
+          q: "พระมหากษัตริย์พระองค์ใดทรงเป็นพระมหากษัตริย์พระองค์สุดท้ายแห่งอาณาจักรอยุธยา ก่อนเสียกรุงครั้งที่ 2 เมื่อวันที่ 7 เมษายน พ.ศ. 2310",
+          options: [
+            "สมเด็จพระที่นั่งสุริยาศน์อมรินทร์ (สมเด็จพระเจ้าเอกทัศ)",
+            "สมเด็จพระเจ้าอุทุมพร (ขุนหลวงหาวัด)",
+            "สมเด็จพระเจ้าอยู่หัวบรมโกศ",
+            "สมเด็จพระมหาธรรมราชา"
+          ],
+          ans: 0,
+          reason: "สมเด็จพระเจ้าเอกทัศ (พระที่นั่งสุริยาศน์อมรินทร์) ทรงครองราชย์ตั้งแต่ พ.ศ. 2301 จนถึงวันเสียกรุงศรีอยุธยาครั้งที่ 2 วันที่ 7 เมษายน พ.ศ. 2310 ปิดฉากอาณาจักรอยุธยา 417 ปี",
+          recap: "กษัตริย์องค์แรก = พระเจ้าอู่ทอง (1893) | กษัตริย์องค์สุดท้าย = พระเจ้าเอกทัศ (2310)",
+          trick: "แรก = อู่ทอง | สุดท้าย = เอกทัศ (7 เมษายน 2310)",
+          tip: "สมเด็จพระเจ้าอุทุมพร (ขุนหลวงหาวัด) เป็นพระอนุชาที่สละราชสมบัติออกผนวชให้พระเจ้าเอกทัศ"
+        },
+        {
+          id: 60, unit: 4,
+          q: "บทเรียนทางประวัติศาสตร์ที่สำคัญที่สุดจากการเสียกรุงศรีอยุธยาครั้งที่ 2 พ.ศ. 2310 ซึ่งสามารถนำมาประยุกต์ใช้ในการพัฒนาประเทศชาติได้ทุกยุคสมัยคือข้อใด",
+          options: [
+            "ความสามัคคีของคนในชาติ ความซื่อสัตย์สุจริตของผู้นำ และการไม่ประมาทหมั่นปรับตัวพัฒนาตนเองอยู่เสมอคือรากฐานของความมั่นคง",
+            "การปิดประเทศไม่ติดต่อค้าขายกับต่างชาติคือทางรอดเพียงทางเดียว",
+            "การพึ่งพาปราการธรรมชาติเพียงอย่างเดียวโดยไม่ต้องฝึกฝนกำลังพลก็เพียงพอแล้ว",
+            "การแย่งชิงอำนาจทางการเมืองเป็นเรื่องปกติที่ไม่ส่งผลกระทบต่อความมั่นคงของชาติ"
+          ],
+          ans: 0,
+          reason: "อยุธยาล่มสลายเพราะความแตกแยกภายใน ความประมาทจากการว่างศึกนาน และการยึดติดวิธีรับมือแบบเดิม (รอน้ำหลาก) ทั้งที่ยุทธวิธีข้าศึกเปลี่ยนไปแล้ว บทเรียนนี้จึงสอนเรื่องสามัคคี ไม่ประมาท และรู้จักปรับตัว",
+          recap: "หัวใจการเรียนประวัติศาสตร์: เรียนรู้อดีตเพื่อเข้าใจปัจจุบันและไม่ทำผิดพลาดซ้ำในอนาคต",
+          trick: "บทเรียน 2310 = 'สามัคคี + ไม่ประมาท + รู้จักปรับตัว'",
+          tip: "ข้อสอบปลายหน่วย 5 มักปิดท้ายด้วยคำถามวิเคราะห์ 'บทเรียนทางประวัติศาสตร์' ให้อิงเหตุผลเชิงสร้างสรรค์"
+        }
+      ];
+
+      /* ===================================================================
+         4. APP STATE & CONFIG
+         =================================================================== */
+      var MODE_CONFIG = {
+        set1: {
+          title: "แบบทดสอบกลางภาค ประวัติศาสตร์ 4 (ส22104) — ชุดที่ 1: มาตรฐาน SMTE",
+          desc: "อาณาจักรอยุธยาครบ 5 หน่วย (ข้อ 1–8 ของแต่ละหน่วย = 40 ข้อ) • กดปุ่ม '▶ เริ่มทำข้อสอบ' เพื่อเริ่มจับเวลา 50 นาที"
+        },
+        set2: {
+          title: "แบบทดสอบกลางภาค ประวัติศาสตร์ 4 (ส22104) — ชุดที่ 2: เข้มข้นเปลี่ยนชุดใหม่",
+          desc: "อาณาจักรอยุธยาครบ 5 หน่วย (ข้อ 5–12 ของแต่ละหน่วย = 40 ข้อ เพิ่มโจทย์ใหม่ 20 ข้อ) • สลับช้อยส์ ก–ง ใหม่ทั้งหมด"
+        },
+        random: {
+          title: "แบบทดสอบกลางภาค ประวัติศาสตร์ 4 (ส22104) — ชุดสุ่มผสมใหม่",
+          desc: "สุ่มใหม่ 40 ข้อจากคลัง 60 ข้อ (คละครบ 5 หน่วย หน่วยละ 8 ข้อเท่ากันทุกครั้ง) พร้อมสลับลำดับตัวเลือก ก–ง"
+        }
+      };
+
+      var MODE_ORDER = ["set1", "set2", "random"];
+      var TOTAL_SECONDS = 50 * 60; // 50 minutes
+
+      var currentMode = "set1";
+      var activeQuestions = [];
+      var userAnswers = {};
+      var examState = "idle"; // "idle" | "running" | "submitted"
+      var currentFilter = "all";
+
+      var secondsLeft = TOTAL_SECONDS;
+      var timerInterval = null;
+
+      /* ===================================================================
+         5. DOM REFERENCES
+         =================================================================== */
+      var statusChip = document.getElementById("statusChip");
+      var startExamTopBtn = document.getElementById("startExamTopBtn");
+      var startExamHeroBtn = document.getElementById("startExamHeroBtn");
+      var startGateCard = document.getElementById("startGateCard");
+      var examWorkspace = document.getElementById("examWorkspace");
+      var timeoutBanner = document.getElementById("timeoutBanner");
+
+      var setSwitcher = document.getElementById("setSwitcher");
+      var bannerTitle = document.getElementById("bannerTitle");
+      var bannerDesc = document.getElementById("bannerDesc");
+      var timerPill = document.getElementById("timerPill");
+      var timerText = document.getElementById("timerText");
+      var navToggleBtn = document.getElementById("navToggleBtn");
+      var navDrawer = document.getElementById("navDrawer");
+      var navGrid = document.getElementById("navGrid");
+      var headerResetBtn = document.getElementById("headerResetBtn");
+      var progressText = document.getElementById("progressText");
+      var progressFill = document.getElementById("progressFill");
+      var questionsContainer = document.getElementById("questionsContainer");
+      var submitBtn = document.getElementById("submitBtn");
+      var warningBanner = document.getElementById("warningBanner");
+      var scoreDashboard = document.getElementById("scoreDashboard");
+      var filterBar = document.getElementById("filterBar");
+      var emptyFilterMsg = document.getElementById("emptyFilterMsg");
+
+      var confirmModal = document.getElementById("confirmModal");
+      var modalTitle = document.getElementById("modalTitle");
+      var modalDesc = document.getElementById("modalDesc");
+      var modalCancelBtn = document.getElementById("modalCancelBtn");
+      var modalConfirmBtn = document.getElementById("modalConfirmBtn");
+
+      var lightboxModal = document.getElementById("lightboxModal");
+      var lightboxTitle = document.getElementById("lightboxTitle");
+      var lightboxContent = document.getElementById("lightboxContent");
+      var lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+
+      var nextSetBtn = document.getElementById("nextSetBtn");
+      var retrySameBtn = document.getElementById("retrySameBtn");
+
+      /* ===================================================================
+         6. UTILITIES
+         =================================================================== */
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function formatTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function formatHalfScore(num) {
+        return num.toFixed(1);
+      }
+
+      /* ===================================================================
+         7. BUILD 40-QUESTION EXAM SET (8 PER UNIT)
+         =================================================================== */
+      function buildExamSet(mode) {
+        var selected = [];
+        for (var u = 0; u < 5; u++) {
+          var unitPool = QUESTION_BANK.filter(function (q) { return q.unit === u; });
+          if (mode === "set1") {
+            selected = selected.concat(unitPool.slice(0, 8));
+          } else if (mode === "set2") {
+            selected = selected.concat(unitPool.slice(4, 12));
+          } else {
+            selected = selected.concat(shuffleArray(unitPool).slice(0, 8));
+          }
+        }
+
+        return selected.map(function (qItem, idx) {
+          var indexed = qItem.options.map(function (opt, origIdx) {
+            return { data: opt, isCorrect: origIdx === qItem.ans };
+          });
+          var shuffled = shuffleArray(indexed);
+          var correctIdx = 0;
+          for (var k = 0; k < shuffled.length; k++) {
+            if (shuffled[k].isCorrect) { correctIdx = k; break; }
+          }
+          return {
+            id: qItem.id,
+            unit: qItem.unit,
+            visual: qItem.visual || null,
+            layout: qItem.layout || "stacked",
+            choiceType: qItem.choiceType || "text",
+            q: qItem.q,
+            reason: qItem.reason,
+            recap: qItem.recap,
+            trick: qItem.trick,
+            tip: qItem.tip,
+            num: idx + 1,
+            shuffledOptions: shuffled.map(function (o) { return o.data; }),
+            correctIdx: correctIdx
+          };
+        });
+      }
+
+      /* ===================================================================
+         8. TIMER CONTROLS (GATED — STARTS ONLY ON BUTTON CLICK)
+         =================================================================== */
+      function stopTimer() {
+        if (timerInterval !== null) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        secondsLeft = TOTAL_SECONDS;
+        timerPill.classList.remove("warning");
+        timerText.textContent = formatTime(secondsLeft);
+
+        timerInterval = setInterval(function () {
+          if (examState !== "running") {
+            stopTimer();
+            return;
+          }
+          if (secondsLeft > 0) {
+            secondsLeft--;
+            timerText.textContent = formatTime(secondsLeft);
+            if (secondsLeft <= 300) {
+              timerPill.classList.add("warning");
+            }
+          }
+          if (secondsLeft <= 0) {
+            stopTimer();
+            timeoutBanner.classList.add("show");
+            gradeAndLockExam();
+          }
+        }, 1000);
+      }
+
+      /* ===================================================================
+         9. PREPARE EXAM (IDLE / START GATE STATE) & START EXAM
+         =================================================================== */
+      function prepareExam(mode) {
+        currentMode = mode;
+        examState = "idle";
+        stopTimer();
+        secondsLeft = TOTAL_SECONDS;
+        timerText.textContent = formatTime(secondsLeft);
+        timerPill.classList.remove("warning");
+
+        var cfg = MODE_CONFIG[mode];
+        bannerTitle.textContent = cfg.title;
+        bannerDesc.textContent = cfg.desc;
+
+        var tabs = document.querySelectorAll(".set-tab");
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].classList.toggle("active", tabs[i].getAttribute("data-mode") === mode);
+        }
+
+        // Update top status & buttons
+        statusChip.textContent = "รอเริ่มทำข้อสอบ";
+        statusChip.className = "status-chip";
+        startExamTopBtn.classList.remove("hidden");
+        navToggleBtn.disabled = true;
+        navDrawer.classList.remove("open");
+
+        // Lock workspace behind Start Gate
+        startGateCard.classList.remove("hidden");
+        examWorkspace.classList.add("locked");
+        timeoutBanner.classList.remove("show");
+        scoreDashboard.classList.remove("show");
+        filterBar.classList.remove("show");
+        emptyFilterMsg.classList.remove("show");
+        warningBanner.classList.remove("show");
+        submitBtn.classList.remove("hidden");
+
+        // Build questions in memory & reset answers
+        activeQuestions = buildExamSet(mode);
+        userAnswers = {};
+        currentFilter = "all";
+
+        renderQuestions();
+        renderNavGrid();
+        updateProgress();
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function startExamNow() {
+        if (examState !== "idle") return;
+        examState = "running";
+
+        statusChip.textContent = "กำลังทำข้อสอบ";
+        statusChip.className = "status-chip running";
+        startExamTopBtn.classList.add("hidden");
+        navToggleBtn.disabled = false;
+
+        startGateCard.classList.add("hidden");
+        examWorkspace.classList.remove("locked");
+
+        startTimer();
+
+        var firstCard = document.getElementById("q-card-0");
+        if (firstCard) {
+          firstCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      /* ===================================================================
+         10. RENDER QUESTIONS & NAVIGATOR
+         =================================================================== */
+      function renderQuestions() {
+        var html = activeQuestions.map(function (q, qIdx) {
+          var uMeta = UNITS[q.unit];
+          var hasSide = q.visual && q.layout === "side";
+
+          var visualBlock = "";
+          if (q.visual && SVG_BANK[q.visual]) {
+            visualBlock =
+              '<figure class="visual-figure" tabindex="0" role="button" aria-label="ขยายภาพประกอบข้อที่ ' + q.num + '" data-zoom-key="' + q.visual + '" data-zoom-title="ภาพประกอบข้อที่ ' + q.num + '">' +
+                SVG_BANK[q.visual] +
+                '<span class="zoom-hint">แตะ/คลิกที่ภาพเพื่อขยายเต็มจอ</span>' +
+              '</figure>';
+          }
+
+          var isVisualChoice = q.choiceType === "visual";
+          var optionsHtml = q.shuffledOptions.map(function (opt, optIdx) {
+            var penSvg =
+              '<span class="choice-letter-wrap">' +
+                '<span class="choice-letter">' + THAI_LETTERS[optIdx] + '</span>' +
+                '<svg class="pen-circle-svg" viewBox="0 0 44 44" aria-hidden="true">' +
+                  '<path class="pen-circle-path" d="M23,4 C11,3 4,12 4,22 C4,33 13,40 24,39 C35,38 41,30 40,19 C39,9 31,4 20,6" />' +
+                '</svg>' +
+              '</span>';
+
+            if (isVisualChoice) {
+              return (
+                '<button type="button" class="option-btn" data-q="' + qIdx + '" data-opt="' + optIdx + '">' +
+                  '<div class="visual-opt-head">' + penSvg + '<span class="status-pill" style="display:none;"></span></div>' +
+                  '<div class="visual-opt-svg">' + (SVG_BANK[opt.svg] || "") + '</div>' +
+                  '<div class="visual-opt-caption">' + opt.label + '</div>' +
+                '</button>'
+              );
+            }
+
+            return (
+              '<button type="button" class="option-btn" data-q="' + qIdx + '" data-opt="' + optIdx + '">' +
+                penSvg +
+                '<span class="option-content">' + opt + '</span>' +
+                '<span class="status-pill" style="display:none;"></span>' +
+              '</button>'
+            );
+          }).join("");
+
+          return (
+            '<article class="question-card" id="q-card-' + qIdx + '" data-q="' + qIdx + '">' +
+              '<div class="q-header">' +
+                '<span class="q-num-badge">ข้อที่ ' + q.num + ' (0.5 คะแนน)</span>' +
+                '<span class="q-unit-tag"><svg aria-hidden="true"><use href="' + uMeta.icon + '"/></svg><span>' + uMeta.name + '</span></span>' +
+              '</div>' +
+              '<div class="q-body-adaptive ' + (hasSide ? "has-side-visual" : "") + '">' +
+                '<p class="q-text">' + q.q + '</p>' +
+                visualBlock +
+              '</div>' +
+              '<div class="options-list ' + (isVisualChoice ? "visual-grid-2x2" : "") + '">' + optionsHtml + '</div>' +
+              '<button type="button" class="tutor-toggle-btn" data-toggle="' + qIdx + '">เปิดดูเฉลยติวเข้ม 4 มิติ</button>' +
+              '<div class="tutor-box" id="tutor-box-' + qIdx + '">' +
+                '<div class="tutor-title"><svg width="17" height="17" aria-hidden="true"><use href="#ic-book"/></svg><span>เฉลยติวเข้ม 4 มิติ SMTE (ข้อที่ ' + q.num + ')</span></div>' +
+                '<div class="tutor-item"><strong><svg aria-hidden="true"><use href="#ic-target"/></svg> 1. เหตุผลและวิธีคิด</strong><span>' + q.reason + '</span></div>' +
+                '<div class="tutor-item t-recap"><strong><svg aria-hidden="true"><use href="#ic-bulb"/></svg> 2. สรุปติวเสริม (แก่นสำคัญ)</strong><span>' + q.recap + '</span></div>' +
+                '<div class="tutor-item t-trick"><strong><svg aria-hidden="true"><use href="#ic-spark"/></svg> 3. ทริคตัดช้อยส์ / สูตรจำ SMTE</strong><span>' + q.trick + '</span></div>' +
+                '<div class="tutor-item t-tip"><strong><svg aria-hidden="true"><use href="#ic-shield"/></svg> 4. คำแนะนำและจุดระวังในห้องสอบ</strong><span>' + q.tip + '</span></div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        questionsContainer.innerHTML = html;
+      }
+
+      function renderNavGrid() {
+        navGrid.innerHTML = activeQuestions.map(function (q, idx) {
+          return '<button type="button" class="nav-num" data-jump="' + idx + '" id="nav-num-' + idx + '">' + q.num + '</button>';
+        }).join("");
+      }
+
+      function updateProgress() {
+        var doneCount = Object.keys(userAnswers).length;
+        progressText.textContent = "ตอบแล้ว " + doneCount + " / 40 ข้อ";
+        progressFill.style.width = ((doneCount / 40) * 100) + "%";
+      }
+
+      /* ===================================================================
+         11. INTERACTIONS (CIRCLING, LIGHTBOX, KEYBOARD ESC)
+         =================================================================== */
+      function openLightbox(key, title) {
+        if (key && SVG_BANK[key]) {
+          lightboxTitle.textContent = title;
+          lightboxContent.innerHTML = SVG_BANK[key];
+          lightboxModal.classList.add("open");
+        }
+      }
+
+      questionsContainer.addEventListener("click", function (e) {
+        var fig = e.target.closest(".visual-figure");
+        if (fig) {
+          openLightbox(fig.getAttribute("data-zoom-key"), fig.getAttribute("data-zoom-title"));
+          return;
+        }
+
+        var toggleBtn = e.target.closest(".tutor-toggle-btn");
+        if (toggleBtn) {
+          var idx = toggleBtn.getAttribute("data-toggle");
+          var box = document.getElementById("tutor-box-" + idx);
+          var isOpen = box.classList.toggle("open");
+          toggleBtn.textContent = isOpen ? "ซ่อนเฉลยติวเข้ม" : "เปิดดูเฉลยติวเข้ม 4 มิติ";
+          return;
+        }
+
+        var btn = e.target.closest(".option-btn");
+        if (!btn || examState !== "running") return;
+
+        var qIdx = Number(btn.getAttribute("data-q"));
+        var optIdx = Number(btn.getAttribute("data-opt"));
+        userAnswers[qIdx] = optIdx;
+
+        var card = document.getElementById("q-card-" + qIdx);
+        card.classList.remove("highlight-missing");
+
+        var allBtns = card.querySelectorAll(".option-btn");
+        for (var i = 0; i < allBtns.length; i++) {
+          if (i === optIdx) {
+            allBtns[i].classList.remove("selected");
+            void allBtns[i].offsetWidth;
+            allBtns[i].classList.add("selected");
+          } else {
+            allBtns[i].classList.remove("selected");
+          }
+        }
+
+        var navNum = document.getElementById("nav-num-" + qIdx);
+        if (navNum) navNum.classList.add("answered");
+
+        updateProgress();
+        if (Object.keys(userAnswers).length === 40) {
+          warningBanner.classList.remove("show");
+        }
+      });
+
+      // Keyboard accessibility for SVG Lightbox & Modals
+      questionsContainer.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          var fig = e.target.closest(".visual-figure");
+          if (fig) {
+            e.preventDefault();
+            openLightbox(fig.getAttribute("data-zoom-key"), fig.getAttribute("data-zoom-title"));
+          }
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          lightboxModal.classList.remove("open");
+          confirmModal.classList.remove("open");
+        }
+      });
+
+      lightboxCloseBtn.addEventListener("click", function () { lightboxModal.classList.remove("open"); });
+      lightboxModal.addEventListener("click", function (e) {
+        if (e.target === lightboxModal) lightboxModal.classList.remove("open");
+      });
+
+      /* ===================================================================
+         12. SUBMIT, LOCK & GRADE
+         =================================================================== */
+      function openSubmitModal(missingCount) {
+        if (missingCount > 0) {
+          modalTitle.textContent = "ยังไม่ได้ตอบ " + missingCount + " ข้อ — ยืนยันส่งเลยหรือไม่?";
+          modalDesc.textContent = "ข้อที่เว้นว่างจะถูกนับเป็น 0 คะแนน และหลังกดยืนยันจะล็อกคำตอบทั้งหมดไม่สามารถแก้ไขได้อีก";
+        } else {
+          modalTitle.textContent = "ยืนยันส่งข้อสอบทั้ง 40 ข้อหรือไม่?";
+          modalDesc.textContent = "หลังกดยืนยันแล้ว ระบบจะล็อกคำตอบทั้งหมด (แก้ไขไม่ได้อีก) และแสดงคะแนนเต็ม 20.0 พร้อมเฉลยติวเข้ม 4 มิติทันที";
+        }
+        confirmModal.classList.add("open");
+      }
+
+      submitBtn.addEventListener("click", function () {
+        if (examState !== "running") return;
+        var missingNums = [];
+        var firstMissing = -1;
+
+        for (var i = 0; i < activeQuestions.length; i++) {
+          if (userAnswers[i] === undefined) {
+            missingNums.push(i + 1);
+            if (firstMissing === -1) firstMissing = i;
+          }
+        }
+
+        if (missingNums.length > 0) {
+          warningBanner.innerHTML =
+            '<div>คุณยังไม่ได้ตอบข้อสอบ <strong>' + missingNums.length + ' ข้อ</strong> ได้แก่ข้อ: ' + missingNums.join(", ") + '</div>' +
+            '<div class="warn-actions">' +
+              '<button type="button" class="warn-btn warn-jump" id="jumpMissingBtn">ไปที่ข้อที่เว้นว่างข้อแรก (ข้อ ' + (firstMissing + 1) + ')</button>' +
+              '<button type="button" class="warn-btn warn-force" id="forceSubmitBtn">ส่งข้อสอบเลย</button>' +
+            '</div>';
+          warningBanner.classList.add("show");
+
+          var targetCard = document.getElementById("q-card-" + firstMissing);
+          if (targetCard) targetCard.classList.add("highlight-missing");
+
+          document.getElementById("jumpMissingBtn").addEventListener("click", function () {
+            if (targetCard) targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+          document.getElementById("forceSubmitBtn").addEventListener("click", function () {
+            openSubmitModal(missingNums.length);
+          });
+          return;
+        }
+
+        openSubmitModal(0);
+      });
+
+      modalCancelBtn.addEventListener("click", function () { confirmModal.classList.remove("open"); });
+      modalConfirmBtn.addEventListener("click", function () {
+        confirmModal.classList.remove("open");
+        gradeAndLockExam();
+      });
+
+      function gradeAndLockExam() {
+        examState = "submitted";
+        stopTimer();
+        statusChip.textContent = "ส่งข้อสอบแล้ว";
+        statusChip.className = "status-chip finished";
+        warningBanner.classList.remove("show");
+        submitBtn.classList.add("hidden");
+
+        var correctCount = 0;
+        var unitStats = UNITS.map(function (u) {
+          return { name: u.name, correct: 0, total: 0 };
+        });
+
+        activeQuestions.forEach(function (q, qIdx) {
+          var chosen = userAnswers[qIdx];
+          var isRight = chosen === q.correctIdx;
+          unitStats[q.unit].total++;
+          if (isRight) {
+            correctCount++;
+            unitStats[q.unit].correct++;
+          }
+
+          var card = document.getElementById("q-card-" + qIdx);
+          card.classList.remove("highlight-missing");
+          card.setAttribute("data-result", isRight ? "correct" : "wrong");
+
+          var btns = card.querySelectorAll(".option-btn");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].disabled = true;
+            btns[i].classList.remove("selected");
+            var pill = btns[i].querySelector(".status-pill");
+
+            if (i === q.correctIdx) {
+              btns[i].classList.add("state-correct");
+              pill.textContent = "✓ เฉลย";
+              pill.className = "status-pill pill-correct";
+              pill.style.display = "inline-block";
+            } else if (i === chosen && !isRight) {
+              btns[i].classList.add("state-wrong");
+              pill.textContent = "✗ ที่เลือก";
+              pill.className = "status-pill pill-wrong";
+              pill.style.display = "inline-block";
+            }
+          }
+
+          var tutorBox = document.getElementById("tutor-box-" + qIdx);
+          var toggleBtn = card.querySelector(".tutor-toggle-btn");
+          if (!isRight) {
+            tutorBox.classList.add("open");
+          } else {
+            toggleBtn.classList.add("show");
+          }
+
+          var navNum = document.getElementById("nav-num-" + qIdx);
+          if (navNum) {
+            navNum.classList.remove("answered");
+            navNum.classList.add(isRight ? "correct" : "wrong");
+          }
+        });
+
+        renderScoreDashboard(correctCount, unitStats);
+        setupFilterTabs(correctCount);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderScoreDashboard(correctCount, unitStats) {
+        var score = correctCount * 0.5;
+        var scoreStr = formatHalfScore(score);
+        var pct = Math.round((correctCount / 40) * 100);
+        var usedSec = TOTAL_SECONDS - secondsLeft;
+
+        document.getElementById("scoreNum").textContent = scoreStr;
+        var gradeBadge = document.getElementById("gradeBadge");
+        var scoreHeadline = document.getElementById("scoreHeadline");
+        var scoreSubtext = document.getElementById("scoreSubtext");
+
+        var gText = "", gClass = "", msg = "";
+        if (score >= 18) {
+          gText = "ระดับ SMTE: ยอดเยี่ยม (A+)";
+          gClass = "grade-excellent";
+          msg = "สุดยอดมากครับ! แม่นยำทั้งเหตุการณ์สำคัญ การปกครอง เศรษฐกิจ และบทวิเคราะห์อาณาจักรอยุธยา พร้อมเก็บเต็มในห้องสอบจริงแล้ว!";
+        } else if (score >= 15) {
+          gText = "ระดับ SMTE: ดีมาก (A)";
+          gClass = "grade-verygood";
+          msg = "ทำได้ดีมากครับ! เก็บรายละเอียดทริคในข้อที่พลาดอีกนิดเดียวก็จะได้คะแนนเต็ม 20.0 แน่นอน";
+        } else if (score >= 12) {
+          gText = "ระดับ SMTE: ดี (B)";
+          gClass = "grade-good";
+          msg = "พื้นฐานดีแล้วครับ ลองอ่านกล่องติว 4 มิติในข้อที่ผิดและซ้อมชุดที่ 2 เพื่อเพิ่มความแม่นยำนะครับ";
+        } else {
+          gText = "ระดับ SMTE: ควรทบทวนเพิ่ม";
+          gClass = "grade-review";
+          msg = "ไม่เป็นไรเลยครับ! การซ้อมก่อนสอบช่วยให้เห็นจุดอ่อนชัดเจน อ่านเฉลยด้านล่างทีละข้อแล้วสู้ใหม่อีกรอบครับ";
+        }
+
+        gradeBadge.textContent = gText;
+        gradeBadge.className = "grade-badge " + gClass;
+        scoreHeadline.textContent = "ได้ " + scoreStr + " / 20.0 คะแนน (ถูก " + correctCount + "/40 ข้อ • " + pct + "%) • ใช้เวลา " + formatTime(usedSec) + " นาที";
+        scoreSubtext.textContent = msg;
+
+        var weakest = unitStats[0];
+        var lowestRatio = 2;
+
+        var barsHtml = unitStats.map(function (st) {
+          var ratio = st.total > 0 ? st.correct / st.total : 1;
+          if (ratio < lowestRatio) {
+            lowestRatio = ratio;
+            weakest = st;
+          }
+          var barPct = Math.round(ratio * 100);
+          var unitScore = formatHalfScore(st.correct * 0.5);
+          var color = barPct >= 80 ? "#15803D" : (barPct >= 50 ? "#B45309" : "#B91C1C");
+          return (
+            '<div class="u-row">' +
+              '<div class="u-label-row">' +
+                '<span>' + st.name + '</span>' +
+                '<span style="color:' + color + '; white-space:nowrap;">' + st.correct + '/' + st.total + ' ข้อ (' + unitScore + '/4.0 คะแนน)</span>' +
+              '</div>' +
+              '<div class="u-bar-bg"><div class="u-bar-fill" style="width:' + barPct + '%; background:' + color + ';"></div></div>' +
+            '</div>'
+          );
+        }).join("");
+
+        document.getElementById("unitBars").innerHTML = barsHtml;
+
+        var priorityTip = document.getElementById("priorityTip");
+        if (correctCount === 40) {
+          priorityTip.innerHTML = "<strong>คำแนะนำ:</strong> ทำถูกครบทั้ง 40 ข้อ! ลองกดเปลี่ยนเป็น <strong>ชุดที่ 2 (เข้มข้นเปลี่ยนชุดใหม่)</strong> เพื่อฝึกโจทย์อีก 20 ข้อใหม่ในคลังได้เลยครับ";
+        } else {
+          priorityTip.innerHTML = "<strong>หน่วยที่ควรทบทวนด่วนที่สุด:</strong> <u>" + weakest.name + "</u> (ถูก " + weakest.correct + "/" + weakest.total + " ข้อ) แนะนำให้ดูเฉลยติวเข้ม 4 มิติในข้อที่ผิดด้านล่างและจำทริคตัดช้อยส์ให้แม่นครับ";
+        }
+
+        scoreDashboard.classList.add("show");
+      }
+
+      function setupFilterTabs(correctCount) {
+        var wrongCount = 40 - correctCount;
+        document.getElementById("tabWrong").textContent = "เฉพาะข้อที่ผิด (" + wrongCount + ")";
+        document.getElementById("tabAll").textContent = "ดูทั้งหมด (40 ข้อ)";
+        document.getElementById("tabCorrect").textContent = "เฉพาะข้อที่ถูก (" + correctCount + ")";
+        filterBar.classList.add("show");
+        applyFilter(wrongCount > 0 ? "wrong" : "all");
+      }
+
+      function applyFilter(filterType) {
+        currentFilter = filterType;
+        var tabs = document.querySelectorAll(".filter-tab");
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].classList.toggle("active", tabs[i].getAttribute("data-filter") === filterType);
+        }
+
+        var visibleCount = 0;
+        var cards = document.querySelectorAll(".question-card");
+        for (var j = 0; j < cards.length; j++) {
+          var res = cards[j].getAttribute("data-result");
+          var show = (filterType === "all") || (filterType === res);
+          cards[j].classList.toggle("hidden-by-filter", !show);
+          if (show) visibleCount++;
+        }
+
+        emptyFilterMsg.classList.toggle("show", visibleCount === 0 && filterType === "wrong");
+      }
+
+      /* ===================================================================
+         13. TOP CONTROLS & NAVIGATION EVENTS
+         =================================================================== */
+      startExamTopBtn.addEventListener("click", startExamNow);
+      startExamHeroBtn.addEventListener("click", startExamNow);
+
+      setSwitcher.addEventListener("click", function (e) {
+        var tab = e.target.closest(".set-tab");
+        if (!tab) return;
+        prepareExam(tab.getAttribute("data-mode"));
+      });
+
+      filterBar.addEventListener("click", function (e) {
+        var tab = e.target.closest(".filter-tab");
+        if (!tab) return;
+        applyFilter(tab.getAttribute("data-filter"));
+      });
+
+      navToggleBtn.addEventListener("click", function () {
+        if (examState === "idle") return;
+        navDrawer.classList.toggle("open");
+      });
+
+      navGrid.addEventListener("click", function (e) {
+        var btn = e.target.closest(".nav-num");
+        if (!btn) return;
+        var idx = Number(btn.getAttribute("data-jump"));
+        if (examState === "submitted" && currentFilter !== "all") applyFilter("all");
+        navDrawer.classList.remove("open");
+        var card = document.getElementById("q-card-" + idx);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      function switchNextMode() {
+        var nextIdx = (MODE_ORDER.indexOf(currentMode) + 1) % MODE_ORDER.length;
+        prepareExam(MODE_ORDER[nextIdx]);
+      }
+
+      headerResetBtn.addEventListener("click", function () { prepareExam(currentMode); });
+      retrySameBtn.addEventListener("click", function () { prepareExam(currentMode); });
+      nextSetBtn.addEventListener("click", switchNextMode);
+
+      window.addEventListener("DOMContentLoaded", function () {
+        prepareExam("set1");
+      });
+    })();
+  </script>
+</body>
+</html>
