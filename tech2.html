@@ -1,0 +1,3099 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>สอบกลางภาค เทคโนโลยี 2 (ว22103) Python & แนวคิดเชิงคำนวณ — ม.2 SMTE โรงเรียนศึกษานารี</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — Coding & Computational Lab Aesthetic (100% Offline)
+       ===================================================================== */
+    :root {
+      color-scheme: light;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --slate: #0f172a;
+      --indigo: #1e3a8a;
+      --cyan: #0284c7;
+      --cyan-soft: #f0f9ff;
+      --cyan-border: #bae6fd;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --emerald: #15803d;
+      --emerald-soft: #f0fdf4;
+      --emerald-border: #86efac;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --crimson: #b91c1c;
+      --crimson-soft: #fef2f2;
+      --crimson-border: #fca5a5;
+      --purple: #6d28d9;
+      --ink-pen: #dc2626;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #dbe4ee;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.10);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans Thai Looped", "Sarabun", "TH Sarabun New", "Leelawadee UI", "Sukhumvit Set", "Tahoma", system-ui, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 16px;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    figure:focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    code, .mono {
+      font-family: "Cascadia Code", "Consolas", "SF Mono", "Menlo", "Courier New", monospace;
+    }
+
+    .inline-code {
+      font-family: "Cascadia Code", "Consolas", "SF Mono", "Menlo", "Courier New", monospace;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+      font-weight: 600;
+    }
+
+    svg text {
+      font-family: "Noto Sans Thai Looped", "Sarabun", "TH Sarabun New", "Leelawadee UI", "Sukhumvit Set", "Tahoma", system-ui, sans-serif;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+    svg text.no-halo { stroke: none; }
+
+    /* =====================================================================
+       2. TOP STICKY CONTROL BAR & GATED TIMER
+       ===================================================================== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.97);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 16px 8px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--slate);
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      background: linear-gradient(135deg, var(--slate), var(--indigo));
+      color: #ffffff;
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .status-chip.running {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+    .status-chip.finished {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-color: var(--cyan-border);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-top-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--teal) 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      min-height: 48px;
+      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.28);
+      transition: transform 0.12s ease;
+    }
+    .btn-top-action.mode-submit {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--cyan) 100%);
+    }
+    .btn-top-action.mode-reset {
+      background: linear-gradient(135deg, var(--amber) 0%, #d97706 100%);
+    }
+    .btn-top-action:active { transform: scale(0.97); }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--cyan-soft);
+      border: 1.5px solid var(--cyan-border);
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      min-height: 48px;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-pill.warn-orange {
+      background: var(--amber-soft);
+      border-color: #f59e0b;
+      color: var(--amber);
+      animation: pulseWarn 1.2s infinite;
+    }
+    .timer-pill.warn-red {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      color: var(--crimson);
+      animation: pulseWarn 0.75s infinite;
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: #f1f5f9;
+      color: var(--slate);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      min-height: 48px;
+      border: 1px solid var(--border);
+    }
+    .ctrl-btn:active { transform: scale(0.96); }
+    .ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .ctrl-btn.reset-mini {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .progress-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--indigo);
+      white-space: nowrap;
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--indigo), var(--cyan), var(--teal));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* =====================================================================
+       3. QUESTION NAVIGATOR DRAWER (1-40)
+       ===================================================================== */
+    .nav-drawer {
+      display: none;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px 14px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+    .nav-drawer.open { display: block; }
+
+    .nav-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot {
+      width: 12px; height: 12px; border-radius: 4px;
+      border: 1.5px solid #cbd5e1; background: #fff;
+    }
+    .legend-dot.done { background: var(--indigo); border-color: var(--indigo); }
+    .legend-dot.correct { background: var(--emerald); border-color: var(--emerald); }
+    .legend-dot.wrong { background: var(--crimson); border-color: var(--crimson); }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+    @media (max-width: 600px) { .nav-grid { grid-template-columns: repeat(8, 1fr); } }
+    @media (max-width: 420px) { .nav-grid { grid-template-columns: repeat(5, 1fr); } }
+
+    .nav-num {
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-num.answered { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+    .nav-num.correct { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .nav-num.wrong { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+
+    /* =====================================================================
+       4. MAIN CONTAINER, HERO BANNER & START GATE
+       ===================================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .exam-banner {
+      background: linear-gradient(135deg, var(--slate) 0%, var(--indigo) 56%, var(--cyan) 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid #2dd4bf;
+    }
+    .exam-banner::after {
+      content: "";
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 170px; height: 170px;
+      border-radius: 50%;
+      background: rgba(45, 212, 191, 0.14);
+      pointer-events: none;
+    }
+
+    .banner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(186, 230, 253, 0.35);
+      color: #e0f2fe;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .exam-banner h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .exam-banner p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #dbeafe;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .meta-chip {
+      font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 11px;
+      border-radius: 8px;
+      color: #f8fafc;
+      font-weight: 600;
+    }
+
+    /* Start Gate Card */
+    .start-gate-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 2px solid var(--cyan-border);
+      box-shadow: var(--shadow-md);
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .start-gate-card.hidden { display: none; }
+
+    .calib-badge {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid var(--teal-border);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .start-gate-card h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: var(--slate);
+    }
+    .start-gate-card p {
+      margin: 0 auto 16px;
+      max-width: 680px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .set-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 780px;
+      margin: 0 auto 18px;
+    }
+    @media (max-width: 640px) { .set-selector-grid { grid-template-columns: 1fr; } }
+
+    .set-card-btn {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      transition: all 0.15s ease;
+      min-height: 76px;
+    }
+    .set-card-btn.active {
+      background: var(--cyan-soft);
+      border-color: var(--cyan);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+    }
+    .set-card-title {
+      display: block;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--slate);
+      margin-bottom: 3px;
+    }
+    .set-card-btn.active .set-card-title { color: var(--indigo); }
+    .set-card-sub {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .gate-rules {
+      text-align: left;
+      max-width: 780px;
+      margin: 0 auto 20px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+    }
+    .gate-rules ul { margin: 6px 0 0; padding-left: 20px; }
+    .gate-rules li { margin-bottom: 5px; }
+
+    .btn-start-hero {
+      width: 100%;
+      max-width: 380px;
+      min-height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--teal) 100%);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.30);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-start-hero:active { transform: scale(0.98); }
+
+    .exam-workspace.locked { display: none; }
+
+    .timeout-banner {
+      display: none;
+      background: var(--crimson-soft);
+      border: 2px solid var(--crimson-border);
+      color: var(--crimson);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .timeout-banner.show { display: block; }
+
+    /* =====================================================================
+       5. 2D SCORE DASHBOARD
+       ===================================================================== */
+    .score-dashboard {
+      display: none;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 2px solid var(--cyan-border);
+      box-shadow: var(--shadow-md);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+    }
+    .score-dashboard.show {
+      display: block;
+      animation: fadeSlideUp 0.35s ease;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .score-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .score-circle {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--slate), var(--indigo), var(--cyan));
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid #bae6fd;
+      flex-shrink: 0;
+    }
+    .score-circle .big-num { font-size: 30px; font-weight: 700; line-height: 1.05; }
+    .score-circle .sub-num { font-size: 12px; color: #e0f2fe; margin-top: 2px; }
+
+    .score-info { flex: 1; min-width: 220px; }
+
+    .grade-badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .grade-excellent { background: #dcfce7; color: #166534; }
+    .grade-verygood { background: #dbeafe; color: #1e40af; }
+    .grade-good { background: #fef9c3; color: #854d0e; }
+    .grade-review { background: #fee2e2; color: #991b1b; }
+
+    .score-info h2 { margin: 0 0 4px; font-size: 18px; color: var(--slate); }
+    .score-info p { margin: 0; font-size: 14.5px; color: var(--text-muted); }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    @media (min-width: 720px) { .analysis-grid { grid-template-columns: 1.3fr 1fr; } }
+
+    .analysis-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .analysis-panel h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--indigo);
+    }
+
+    .u-row { margin-bottom: 10px; }
+    .u-row:last-child { margin-bottom: 0; }
+    .u-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+    .u-bar-bg {
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .u-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .priority-tip {
+      margin-top: 14px;
+      background: var(--cyan-soft);
+      border-left: 4px solid var(--cyan);
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: var(--slate);
+    }
+
+    .dashboard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-primary, .btn-secondary {
+      flex: 1;
+      min-width: 170px;
+      min-height: 50px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--slate);
+      border: 1.5px solid #cbd5e1;
+    }
+
+    /* =====================================================================
+       6. FILTER TABS
+       ===================================================================== */
+    .filter-bar {
+      display: none;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .filter-bar.show { display: flex; }
+
+    .filter-tab {
+      flex: 1;
+      min-width: 125px;
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .filter-tab.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+    }
+    .filter-tab.wrong-tab.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    /* =====================================================================
+       7. QUESTION CARD, CODE BLOCK & SVG FIGURE
+       ===================================================================== */
+    .question-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+      margin-bottom: 16px;
+      scroll-margin-top: 135px;
+      transition: border-color 0.2s ease;
+    }
+    .question-card.highlight-missing {
+      border: 2px solid #ea580c;
+      box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.14);
+    }
+    .question-card.hidden-by-filter { display: none; }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-badges-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .q-num-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--indigo);
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .diff-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .diff-easy { background: #dcfce7; color: #166534; }
+    .diff-med  { background: #fef3c7; color: #92400e; }
+    .diff-hard { background: #fee2e2; color: #991b1b; }
+
+    .q-unit-tag {
+      font-size: 12px;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .q-body-adaptive {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .q-body-adaptive.has-side-visual { grid-template-columns: 1.12fr 1fr; }
+    }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* Dark-Slate Python Code Block */
+    .py-code-card {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      border: 1.5px solid #334155;
+      overflow: hidden;
+      text-align: left;
+    }
+    .py-code-bar {
+      background: #1e293b;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #94a3b8;
+      font-family: "Cascadia Code", "Consolas", "SF Mono", "Menlo", monospace;
+    }
+    .py-dots { display: inline-flex; gap: 5px; }
+    .py-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .py-code-body {
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-family: "Cascadia Code", "Consolas", "SF Mono", "Menlo", "Courier New", monospace;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .code-line { display: flex; gap: 12px; white-space: pre; }
+    .ln { color: #64748b; user-select: none; min-width: 20px; text-align: right; }
+    .kw { color: #38bdf8; font-weight: 700; }
+    .fn { color: #c084fc; }
+    .st { color: #4ade80; }
+    .nm { color: #fbbf24; }
+    .cm { color: #94a3b8; font-style: italic; }
+
+    /* SVG Visual Figure + Tap-to-Zoom */
+    .visual-figure {
+      margin: 0;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      cursor: zoom-in;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    @media (hover: hover) {
+      .visual-figure:hover {
+        border-color: var(--cyan);
+        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.12);
+      }
+    }
+    .visual-figure svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+    .zoom-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* =====================================================================
+       8. OPTIONS LIST, 2x2 VISUAL GRID & SVG PEN CIRCLE UX
+       ===================================================================== */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .options-list.visual-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 440px) { .options-list.visual-grid-2x2 { gap: 8px; } }
+
+    .option-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #dbe4ee;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .visual-grid-2x2 .option-btn {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 10px;
+      gap: 8px;
+    }
+    .visual-opt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .visual-opt-svg {
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 6px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .visual-opt-svg svg { max-width: 100%; height: auto; display: block; }
+    .visual-opt-caption {
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-main);
+    }
+
+    @media (hover: hover) {
+      .option-btn:hover:not(:disabled) { background: #f8fafc; border-color: #94a3b8; }
+      .ctrl-btn:hover:not(:disabled) { background: #e2e8f0; }
+      .set-card-btn:hover:not(.active) { border-color: var(--cyan-border); }
+    }
+
+    .option-btn.selected { background: var(--cyan-soft); border-color: #7dd3fc; }
+    .option-btn:disabled { cursor: default; }
+    .option-btn.state-correct { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .option-btn.state-wrong { background: var(--crimson-soft); border-color: var(--crimson-border); }
+
+    .choice-letter-wrap {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .choice-letter {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--indigo);
+      z-index: 2;
+      position: relative;
+    }
+    .pen-circle-svg {
+      position: absolute;
+      inset: 0;
+      width: 38px;
+      height: 38px;
+      z-index: 1;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .pen-circle-path {
+      fill: none;
+      stroke: var(--ink-pen);
+      stroke-width: 2.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 140;
+      stroke-dashoffset: 140;
+      opacity: 0;
+    }
+    .option-btn.selected .pen-circle-path {
+      opacity: 1;
+      animation: drawCircle 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .option-btn.state-correct .pen-circle-path { stroke: var(--emerald); opacity: 1; stroke-dashoffset: 0; }
+    .option-btn.state-wrong .pen-circle-path { stroke: var(--crimson); opacity: 1; stroke-dashoffset: 0; }
+    @keyframes drawCircle {
+      0% { stroke-dashoffset: 140; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .option-content { flex: 1; }
+
+    .status-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill-correct { background: #dcfce7; color: var(--emerald); }
+    .pill-wrong { background: #fee2e2; color: var(--crimson); }
+
+    /* =====================================================================
+       9. 4-DIMENSION TUTOR BOX + 100% VISUAL SOLUTION MINI-SVG
+       ===================================================================== */
+    .tutor-toggle-btn {
+      display: none;
+      margin-top: 12px;
+      width: 100%;
+      min-height: 48px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+    }
+    .tutor-toggle-btn.show { display: block; }
+
+    .tutor-box {
+      display: none;
+      margin-top: 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1.5px solid var(--cyan-border);
+      padding: 14px;
+      font-size: 14.5px;
+    }
+    .tutor-box.open {
+      display: block;
+      animation: fadeSlideUp 0.25s ease;
+    }
+
+    .tutor-title {
+      font-weight: 700;
+      color: var(--slate);
+      font-size: 15px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .tutor-item {
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 3px solid var(--indigo);
+    }
+    .tutor-item:last-child { margin-bottom: 0; }
+    .tutor-item.t-recap { border-left-color: var(--teal); }
+    .tutor-item.t-trick { border-left-color: var(--amber); }
+    .tutor-item.t-tip   { border-left-color: var(--purple); }
+
+    .tutor-item strong {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--indigo);
+      margin-bottom: 2px;
+    }
+    .tutor-item strong svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .tutor-item.t-recap strong { color: var(--teal); }
+    .tutor-item.t-trick strong { color: var(--amber); }
+    .tutor-item.t-tip strong   { color: var(--purple); }
+
+    .tutor-visual-wrap {
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+    .tutor-visual-wrap svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* =====================================================================
+       10. SUBMIT FOOTER & MODALS
+       ===================================================================== */
+    .submit-section { margin-top: 24px; text-align: center; }
+
+    .btn-submit-exam {
+      width: 100%;
+      min-height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--slate) 0%, var(--indigo) 55%, var(--cyan) 100%);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-submit-exam:active { transform: scale(0.98); }
+    .btn-submit-exam.hidden { display: none; }
+
+    .empty-filter-msg {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+      background: #ffffff;
+      border-radius: var(--radius);
+      border: 1.5px dashed var(--emerald-border);
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .empty-filter-msg.show { display: block; }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 22px 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+    .modal-box h3 { margin: 4px 0 8px; font-size: 19px; color: var(--slate); }
+    .modal-box p { margin: 0 0 14px; font-size: 15px; color: var(--text-muted); }
+
+    .unanswered-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin: 0 0 16px;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+    .jump-chip {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 38px;
+    }
+
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-btn {
+      flex: 1;
+      min-height: 48px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .modal-cancel { background: #f1f5f9; color: var(--text-main); }
+    .modal-confirm { background: var(--indigo); color: #ffffff; }
+
+    .lightbox-box {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 16px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+    .lightbox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lightbox-title { font-weight: 700; color: var(--slate); font-size: 15.5px; }
+    .lightbox-close {
+      background: #f1f5f9;
+      color: var(--slate);
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      min-height: 44px;
+    }
+    .lightbox-content svg { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- SHARED SVG DEFINITIONS -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <pattern id="hatchCyan" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="8" height="8" fill="#e0f2fe"/>
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#0284c7" stroke-width="1.3" opacity="0.45"/>
+      </pattern>
+      <pattern id="hatchDark" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+        <rect width="8" height="8" fill="#cbd5e1"/>
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#334155" stroke-width="1.5" opacity="0.6"/>
+      </pattern>
+      <marker id="arrNavy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="#0f172a"/>
+      </marker>
+      <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="#0d9488"/>
+      </marker>
+      <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+      </marker>
+      <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </symbol>
+      <symbol id="ic-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+      </symbol>
+      <symbol id="ic-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+      </symbol>
+      <symbol id="ic-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>
+      </symbol>
+      <symbol id="ic-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+      </symbol>
+      <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- TOP STICKY CONTROL BAR -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-mini">
+          <span class="brand-pill">เทคโนโลยี 2 • ว22103 • ม.2 SMTE</span>
+          <span class="status-chip" id="statusChip">รอเริ่มทำข้อสอบ</span>
+        </div>
+        <div class="header-controls">
+          <div class="timer-pill" id="timerPill" aria-label="เวลาคงเหลือ">
+            <svg width="16" height="16" aria-hidden="true"><use href="#ic-clock"/></svg>
+            <span id="timerText">40:00</span>
+          </div>
+          <button type="button" class="ctrl-btn" id="navToggleBtn" disabled>ข้อ 1–40 ▾</button>
+          <button type="button" class="ctrl-btn reset-mini" id="headerResetBtn">↻ รีเซ็ต / เริ่มใหม่</button>
+          <button type="button" class="btn-top-action" id="topActionBtn">▶ เริ่มทำข้อสอบ</button>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <span class="progress-text" id="progressText">ตอบแล้ว 0 / 40 ข้อ</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Question Navigator (1-40) -->
+    <div class="nav-drawer" id="navDrawer">
+      <div class="nav-legend">
+        <span class="legend-item"><span class="legend-dot"></span> ยังไม่ตอบ</span>
+        <span class="legend-item"><span class="legend-dot done"></span> ตอบแล้ว</span>
+        <span class="legend-item"><span class="legend-dot correct"></span> ถูก</span>
+        <span class="legend-item"><span class="legend-dot wrong"></span> ผิด</span>
+      </div>
+      <div class="nav-grid" id="navGrid"></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <section class="exam-banner">
+      <div class="banner-badge">
+        <svg width="14" height="14" aria-hidden="true"><use href="#ic-code"/></svg>
+        <span>โรงเรียนศึกษานารี • ม.2 ห้องเรียนพิเศษ SMTE • วันอังคารที่ 22 ธ.ค. 2569 (10:40–11:20 น.)</span>
+      </div>
+      <h1>แบบทดสอบจำลองกลางภาค วิชาเทคโนโลยี 2 (ว22103) — Python &amp; แนวคิดเชิงคำนวณ</h1>
+      <p>ภาคเรียนที่ 2 ปีการศึกษา 2569 • คลังข้อสอบ 60 ข้อ ทวนคำตอบ Python 3 ครบ 100% + แผนภาพ SVG ระดับตำราเรียน + เฉลยติวเข้ม 4 มิติ</p>
+      <div class="meta-row">
+        <span class="meta-chip">40 ข้อ (ข้อละ 0.5 คะแนน)</span>
+        <span class="meta-chip">คะแนนเต็ม 20.0 คะแนน</span>
+        <span class="meta-chip">เวลาสอบ 40 นาที</span>
+        <span class="meta-chip">100% Offline-Safe</span>
+      </div>
+    </section>
+
+    <!-- START GATE CARD -->
+    <section class="start-gate-card" id="startGateCard">
+      <span class="calib-badge">เกณฑ์ความยาก SMTE Midterm 35 : 40 : 25 (ง่าย 21 • ปานกลาง 24 • ยาก 15 ในคลัง 60 ข้อ)</span>
+      <h2>เลือกชุดข้อสอบและกดปุ่มเริ่มทำข้อสอบ</h2>
+      <p>ระบบล็อกข้อสอบทั้ง 40 ข้อและหยุดเวลาไว้ที่ <strong>40:00 นาที</strong> คุณสามารถเลือกเปลี่ยนชุดข้อสอบด้านล่างก่อนกดเริ่มได้เลย</p>
+
+      <div class="set-selector-grid" id="setSelectorGrid">
+        <button type="button" class="set-card-btn active" data-mode="set1">
+          <span class="set-card-title">ชุดที่ 1: มาตรฐาน SMTE (40 ข้อ)</span>
+          <span class="set-card-sub">หน่วยละ 10 ข้อ (ข้อที่ 1–10 ของแต่ละหน่วย) ครบทุกแนวหลักสูตร</span>
+        </button>
+        <button type="button" class="set-card-btn" data-mode="set2">
+          <span class="set-card-title">ชุดที่ 2: เข้มข้นเปลี่ยนชุดใหม่ (40 ข้อ)</span>
+          <span class="set-card-sub">เพิ่มข้อใหม่ 20 ข้อที่ไม่ซ้ำชุดที่ 1 (ข้อที่ 6–15 ของแต่ละหน่วย)</span>
+        </button>
+        <button type="button" class="set-card-btn" data-mode="random">
+          <span class="set-card-title">ชุดสุ่มผสมใหม่ (40 ข้อ)</span>
+          <span class="set-card-sub">สุ่มใหม่ 10 ข้อต่อหน่วยจากคลัง 60 ข้อ พร้อมสลับตัวเลือก ก–ง</span>
+        </button>
+      </div>
+
+      <div class="gate-rules">
+        <strong>ขอบเขตเนื้อหา 4 หน่วย (หน่วยละ 10 ข้อ = 40 ข้อ / เต็ม 20.0 คะแนน):</strong>
+        <ul>
+          <li><strong>หน่วยที่ 1: แนวคิดเชิงคำนวณ 4 องค์ประกอบ (10 ข้อ)</strong> — Decomposition, Pattern, Abstraction, Algorithm (บริบท PM2.5, โดรน, BTS/MRT)</li>
+          <li><strong>หน่วยที่ 2: อัลกอริทึม รหัสลำลอง ผังงาน &amp; ตารางตรรกะ (10 ข้อ)</strong> — สัญลักษณ์ Flowchart, ไล่ผังงาน, กริดหุ่นยนต์, Binary Search, Sorting</li>
+          <li><strong>หน่วยที่ 3: พื้นฐานภาษา Python &amp; ตัวดำเนินการ (10 ข้อ)</strong> — ตัวแปร, `int/float/str/bool`, `input()`, `//`, `%`, `**`, Slicing, ตรรกะ</li>
+          <li><strong>หน่วยที่ 4: โครงสร้างควบคุม List ฟังก์ชัน &amp; การหาบั๊ก (10 ข้อ)</strong> — `if/elif/else`, `for/range`, `while`, `break/continue`, Nested Loop, `def`</li>
+        </ul>
+      </div>
+
+      <button type="button" class="btn-start-hero" id="startExamHeroBtn">
+        ▶ เริ่มทำข้อสอบ (จับเวลา 40:00)
+      </button>
+    </section>
+
+    <!-- EXAM WORKSPACE (LOCKED UNTIL START) -->
+    <div class="exam-workspace locked" id="examWorkspace">
+      <div class="timeout-banner" id="timeoutBanner">
+        หมดเวลาทำข้อสอบ (00:00) — ระบบได้ส่งข้อสอบ ล็อกคำตอบทั้งหมด และตรวจคะแนนให้อัตโนมัติแล้วครับ
+      </div>
+
+      <!-- 2D SCORE DASHBOARD -->
+      <section class="score-dashboard" id="scoreDashboard">
+        <div class="score-hero">
+          <div class="score-circle">
+            <span class="big-num" id="scoreNum">0.0</span>
+            <span class="sub-num">เต็ม 20.0</span>
+          </div>
+          <div class="score-info">
+            <span class="grade-badge" id="gradeBadge">-</span>
+            <h2 id="scoreHeadline">สรุปผลคะแนนสอบ</h2>
+            <p id="scoreSubtext">-</p>
+          </div>
+        </div>
+
+        <div class="analysis-grid">
+          <div class="analysis-panel">
+            <h3>วิเคราะห์คะแนนแยกตาม 4 หน่วยการเรียนรู้ (หน่วยละ 10 ข้อ)</h3>
+            <div id="unitBars"></div>
+          </div>
+          <div class="analysis-panel">
+            <h3>วิเคราะห์คะแนนตามระดับความยาก (ง่าย / ปานกลาง / ยาก)</h3>
+            <div id="diffBars"></div>
+          </div>
+        </div>
+
+        <div class="priority-tip" id="priorityTip"></div>
+
+        <div class="dashboard-actions">
+          <button type="button" class="btn-primary" id="nextSetBtn">↻ เปลี่ยนชุดข้อสอบใหม่</button>
+          <button type="button" class="btn-secondary" id="retrySameBtn">↺ ทำชุดเดิมซ้ำ (สลับช้อยส์ ก–ง)</button>
+        </div>
+      </section>
+
+      <!-- FILTER TABS -->
+      <div class="filter-bar" id="filterBar">
+        <button type="button" class="filter-tab" data-filter="all" id="tabAll">ดูทั้งหมด (40)</button>
+        <button type="button" class="filter-tab wrong-tab" data-filter="wrong" id="tabWrong">ดูเฉพาะข้อที่ผิด (0)</button>
+        <button type="button" class="filter-tab" data-filter="correct" id="tabCorrect">ดูเฉพาะข้อที่ถูก (0)</button>
+      </div>
+
+      <div class="empty-filter-msg" id="emptyFilterMsg">
+        ยอดเยี่ยมมาก! คุณทำถูกครบทั้ง 40 ข้อ ได้คะแนนเต็ม 20.0 / 20.0 คะแนน!
+      </div>
+
+      <!-- QUESTIONS LIST -->
+      <div id="questionsContainer"></div>
+
+      <!-- BOTTOM SUBMIT BUTTON -->
+      <section class="submit-section">
+        <button type="button" class="btn-submit-exam" id="submitExamBottomBtn">
+          ✓ ยืนยันส่งข้อสอบ (40 ข้อ • เต็ม 20.0 คะแนน)
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <!-- SUBMIT CONFIRMATION MODAL -->
+  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">ยืนยันส่งข้อสอบหรือไม่?</h3>
+      <p id="modalDesc">-</p>
+      <div class="unanswered-list" id="unansweredList"></div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn modal-cancel" id="modalCancelBtn">กลับไปตรวจทาน</button>
+        <button type="button" class="modal-btn modal-confirm" id="modalConfirmBtn">ยืนยันส่งข้อสอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAP-TO-ZOOM LIGHTBOX MODAL -->
+  <div class="modal-overlay" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-box">
+      <div class="lightbox-header">
+        <span class="lightbox-title" id="lightboxTitle">ภาพประกอบข้อสอบ</span>
+        <button type="button" class="lightbox-close" id="lightboxCloseBtn">✕ ปิด (Esc)</button>
+      </div>
+      <div class="lightbox-content" id="lightboxContent"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===================================================================
+         1. UNIT METADATA
+         =================================================================== */
+      var UNITS = [
+        { id: 0, short: "หน่วย 1: แนวคิดเชิงคำนวณ",          full: "หน่วยที่ 1: แนวคิดเชิงคำนวณ 4 องค์ประกอบ" },
+        { id: 1, short: "หน่วย 2: อัลกอริทึม & ผังงาน",       full: "หน่วยที่ 2: อัลกอริทึม รหัสลำลอง ผังงาน & ตารางตรรกะ" },
+        { id: 2, short: "หน่วย 3: พื้นฐาน Python & ตัวดำเนินการ", full: "หน่วยที่ 3: พื้นฐานภาษา Python ตัวแปร ชนิดข้อมูล & ตัวดำเนินการ" },
+        { id: 3, short: "หน่วย 4: โครงสร้างควบคุม & ดีบัก",    full: "หน่วยที่ 4: โครงสร้างควบคุม List ฟังก์ชัน & การหาบั๊ก" }
+      ];
+
+      var THAI_LETTERS = ["ก", "ข", "ค", "ง"];
+
+      /* ===================================================================
+         2. INLINE SVG BANK (TEXTBOOK-GRADE DIAGRAMS + 2x2 VISUAL CHOICES)
+         =================================================================== */
+      var SVG_BANK = {
+        // 1) BTS/MRT Abstraction Map (Unit 1)
+        ct_bts_map: '<svg viewBox="0 0 420 175" preserveAspectRatio="xMidYMid meet"><rect width="420" height="175" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/><text x="210" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">แผนที่เส้นทางรถไฟฟ้า (ตัดรายละเอียดอาคารและต้นไม้ออก)</text><line x1="40" y1="78" x2="380" y2="78" stroke="#15803d" stroke-width="6" stroke-linecap="round"/><line x1="210" y1="36" x2="210" y2="152" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/><circle cx="80" cy="78" r="7" fill="#fff" stroke="#15803d" stroke-width="3"/><circle cx="145" cy="78" r="7" fill="#fff" stroke="#15803d" stroke-width="3"/><circle cx="210" cy="78" r="10" fill="#fef08a" stroke="#0f172a" stroke-width="3"/><circle cx="285" cy="78" r="7" fill="#fff" stroke="#15803d" stroke-width="3"/><circle cx="350" cy="78" r="7" fill="#fff" stroke="#15803d" stroke-width="3"/><circle cx="210" cy="132" r="7" fill="#fff" stroke="#0284c7" stroke-width="3"/><g font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle"><text x="80" y="60">หมอชิต</text><text x="145" y="60">อนุสาวรีย์ฯ</text><text x="210" y="56" fill="#b45309">สยาม (จุดเปลี่ยนสาย)</text><text x="285" y="60">อโศก</text><text x="350" y="60">อ่อนนุช</text><text x="280" y="136" fill="#0284c7">สนามไชย</text></g></svg>',
+
+        // 2) Geometric Pattern Sequence (Unit 1)
+        ct_pattern_sq: '<svg viewBox="0 0 420 135" preserveAspectRatio="xMidYMid meet"><rect width="420" height="135" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/><text x="210" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">แบบรูปการจัดวางแผ่นกระเบื้องรูปสี่เหลี่ยมจัตุรัส</text><g fill="url(#hatchCyan)" stroke="#0284c7" stroke-width="2"><rect x="35" y="75" width="22" height="22"/><rect x="110" y="75" width="22" height="22"/><rect x="132" y="75" width="22" height="22"/><rect x="110" y="53" width="22" height="22"/><rect x="205" y="75" width="22" height="22"/><rect x="227" y="75" width="22" height="22"/><rect x="249" y="75" width="22" height="22"/><rect x="205" y="53" width="22" height="22"/><rect x="205" y="31" width="22" height="22"/></g><g font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle"><text x="46" y="118">รูปที่ 1 (1 แผ่น)</text><text x="132" y="118">รูปที่ 2 (3 แผ่น)</text><text x="238" y="118">รูปที่ 3 (5 แผ่น)</text><text x="352" y="76" font-size="16" fill="#dc2626">รูปที่ 10 = ?</text></g></svg>',
+
+        // 3) Flowchart Selection (Unit 2)
+        fc_select: '<svg viewBox="0 0 360 205" preserveAspectRatio="xMidYMid meet"><rect width="360" height="205" rx="10" fill="#ffffff"/><rect x="125" y="8" width="110" height="26" rx="13" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/><text x="180" y="25" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">เริ่มต้น</text><line x1="180" y1="34" x2="180" y2="48" stroke="#0f172a" stroke-width="2" marker-end="url(#arrNavy)"/><polygon points="122,50 248,50 238,76 112,76" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/><text x="180" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">รับค่า x = 15</text><line x1="180" y1="76" x2="180" y2="90" stroke="#0f172a" stroke-width="2" marker-end="url(#arrNavy)"/><polygon points="180,92 248,118 180,144 112,118" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="180" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">x % 2 == 0 ?</text><line x1="112" y1="118" x2="68" y2="118" stroke="#15803d" stroke-width="2"/><line x1="68" y1="118" x2="68" y2="152" stroke="#15803d" stroke-width="2" marker-end="url(#arrNavy)"/><text x="88" y="111" font-size="11" font-weight="700" fill="#15803d">จริง</text><rect x="20" y="154" width="96" height="32" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/><text x="68" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">y = x + 10</text><line x1="248" y1="118" x2="292" y2="118" stroke="#dc2626" stroke-width="2"/><line x1="292" y1="118" x2="292" y2="152" stroke="#dc2626" stroke-width="2" marker-end="url(#arrNavy)"/><text x="272" y="111" font-size="11" font-weight="700" fill="#dc2626">เท็จ</text><rect x="244" y="154" width="96" height="32" rx="4" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/><text x="292" y="174" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">y = x * 2</text></svg>',
+
+        // 4) Flowchart Loop Accumulator (Unit 2)
+        fc_loop: '<svg viewBox="0 0 360 230" preserveAspectRatio="xMidYMid meet"><rect width="360" height="230" rx="10" fill="#ffffff"/><rect x="125" y="8" width="110" height="26" rx="13" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/><text x="180" y="25" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">เริ่มต้น</text><line x1="180" y1="34" x2="180" y2="48" stroke="#0f172a" stroke-width="2" marker-end="url(#arrNavy)"/><rect x="102" y="50" width="156" height="28" rx="4" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/><text x="180" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">S = 0 , i = 2</text><line x1="180" y1="78" x2="180" y2="92" stroke="#0f172a" stroke-width="2" marker-end="url(#arrNavy)"/><polygon points="180,94 245,120 180,146 115,120" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="180" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">i ≤ 8 ?</text><line x1="180" y1="146" x2="180" y2="168" stroke="#15803d" stroke-width="2" marker-end="url(#arrNavy)"/><text x="194" y="160" font-size="11" font-weight="700" fill="#15803d">จริง</text><rect x="92" y="170" width="176" height="32" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/><text x="180" y="190" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">S = S + i , i = i + 2</text><path d="M92,186 L46,186 L46,86 L176,86" fill="none" stroke="#0f172a" stroke-width="2" marker-end="url(#arrNavy)"/><line x1="245" y1="120" x2="282" y2="120" stroke="#dc2626" stroke-width="2" marker-end="url(#arrNavy)"/><text x="262" y="113" font-size="11" font-weight="700" fill="#dc2626">เท็จ</text><polygon points="286,106 348,106 338,134 276,134" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="312" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">แสดง S</text></svg>',
+
+        // 5) 2D Robot Grid Pathfinding (Unit 2)
+        grid_robot: '<svg viewBox="0 0 340 195" preserveAspectRatio="xMidYMid meet"><rect width="340" height="195" rx="10" fill="#ffffff"/><text x="170" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">ตารางเดินหุ่นยนต์ (ห้ามผ่านช่องแรเงา • เดินได้ทีละ 1 ช่อง)</text><g transform="translate(70,32)">' +
+          '<rect x="0" y="0" width="200" height="150" fill="#f8fafc" stroke="#0f172a" stroke-width="2.2"/>' +
+          '<line x1="50" y1="0" x2="50" y2="150" stroke="#94a3b8" stroke-width="1.2"/><line x1="100" y1="0" x2="100" y2="150" stroke="#94a3b8" stroke-width="1.2"/><line x1="150" y1="0" x2="150" y2="150" stroke="#94a3b8" stroke-width="1.2"/>' +
+          '<line x1="0" y1="50" x2="200" y2="50" stroke="#94a3b8" stroke-width="1.2"/><line x1="0" y1="100" x2="200" y2="100" stroke="#94a3b8" stroke-width="1.2"/>' +
+          // Obstacles at (1,0), (1,1), (3,1)
+          '<rect x="50" y="0" width="50" height="50" fill="url(#hatchDark)" stroke="#334155" stroke-width="1.5"/>' +
+          '<rect x="50" y="50" width="50" height="50" fill="url(#hatchDark)" stroke="#334155" stroke-width="1.5"/>' +
+          '<rect x="150" y="50" width="50" height="50" fill="url(#hatchDark)" stroke="#334155" stroke-width="1.5"/>' +
+          // Start at (0,0), Goal at (3,0)
+          '<circle cx="25" cy="25" r="14" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/><text x="25" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">เริ่ม</text>' +
+          '<circle cx="175" cy="25" r="14" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="175" y="29" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">เป้า</text>' +
+          '</g></svg>',
+
+        // 6) Binary Search Sorted Array (Unit 2)
+        arr_bsearch: '<svg viewBox="0 0 420 115" preserveAspectRatio="xMidYMid meet"><rect width="420" height="115" rx="10" fill="#ffffff"/><text x="210" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">รายการข้อมูลเรียงลำดับแล้ว 7 จำนวน (ค้นหาเลข 34 ด้วย Binary Search)</text><g transform="translate(20,34)" font-size="13" font-weight="700" text-anchor="middle">' +
+          '<rect x="0" y="0" width="54" height="42" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.8"/><text x="27" y="26">5</text><text x="27" y="60" font-size="10.5" fill="#64748b">[0]</text>' +
+          '<rect x="54" y="0" width="54" height="42" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.8"/><text x="81" y="26">12</text><text x="81" y="60" font-size="10.5" fill="#64748b">[1]</text>' +
+          '<rect x="108" y="0" width="54" height="42" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.8"/><text x="135" y="26">19</text><text x="135" y="60" font-size="10.5" fill="#64748b">[2]</text>' +
+          '<rect x="162" y="0" width="54" height="42" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/><text x="189" y="26" fill="#92400e">26</text><text x="189" y="60" font-size="10.5" fill="#b45309">[3] กลาง</text>' +
+          '<rect x="216" y="0" width="54" height="42" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.8"/><text x="243" y="26">34</text><text x="243" y="60" font-size="10.5" fill="#64748b">[4]</text>' +
+          '<rect x="270" y="0" width="54" height="42" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.8"/><text x="297" y="26">41</text><text x="297" y="60" font-size="10.5" fill="#64748b">[5]</text>' +
+          '<rect x="324" y="0" width="54" height="42" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.8"/><text x="351" y="26">58</text><text x="351" y="60" font-size="10.5" fill="#64748b">[6]</text>' +
+          '</g></svg>',
+
+        // 7) Python String Indexing Box (Unit 3)
+        py_str_idx: '<svg viewBox="0 0 420 120" preserveAspectRatio="xMidYMid meet"><rect width="420" height="120" rx="10" fill="#ffffff"/><text x="210" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e3a8a">โครงสร้างดัชนี (Index) ของข้อความ s = "PYTHON"</text><g transform="translate(48,34)" text-anchor="middle">' +
+          '<g font-size="15" font-weight="700" fill="#0f172a">' +
+          '<rect x="0" y="0" width="54" height="40" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/><text x="27" y="26">P</text>' +
+          '<rect x="54" y="0" width="54" height="40" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/><text x="81" y="26">Y</text>' +
+          '<rect x="108" y="0" width="54" height="40" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/><text x="135" y="26">T</text>' +
+          '<rect x="162" y="0" width="54" height="40" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/><text x="189" y="26">H</text>' +
+          '<rect x="216" y="0" width="54" height="40" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/><text x="243" y="26">O</text>' +
+          '<rect x="270" y="0" width="54" height="40" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/><text x="297" y="26">N</text>' +
+          '</g><g font-size="11" font-weight="700" fill="#0d9488"><text x="27" y="56">0</text><text x="81" y="56">1</text><text x="135" y="56">2</text><text x="189" y="56">3</text><text x="243" y="56">4</text><text x="297" y="56">5</text></g>' +
+          '<g font-size="11" font-weight="700" fill="#dc2626"><text x="27" y="74">-6</text><text x="81" y="74">-5</text><text x="135" y="74">-4</text><text x="189" y="74">-3</text><text x="243" y="74">-2</text><text x="297" y="74">-1</text></g></g></svg>',
+
+        // --- 2x2 VISUAL GRID OPTIONS (4 QUESTIONS) ---
+        // Set A: Flowchart symbols (Unit 2)
+        opt_fc_dec:  '<svg viewBox="0 0 130 62"><polygon points="65,6 116,31 65,56 14,31" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/><text x="65" y="35" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">เงื่อนไข</text></svg>',
+        opt_fc_proc: '<svg viewBox="0 0 130 62"><rect x="18" y="13" width="94" height="36" rx="3" fill="#f0fdfa" stroke="#0d9488" stroke-width="2.2"/><text x="65" y="35" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">ประมวลผล</text></svg>',
+        opt_fc_io:   '<svg viewBox="0 0 130 62"><polygon points="28,13 114,13 102,49 16,49" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/><text x="65" y="35" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">รับ/แสดงค่า</text></svg>',
+        opt_fc_term: '<svg viewBox="0 0 130 62"><rect x="18" y="15" width="94" height="32" rx="16" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.2"/><text x="65" y="35" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">เริ่มต้น/จบ</text></svg>',
+
+        // Set B: Nested loop star patterns (Unit 4)
+        opt_star_tri: '<svg viewBox="0 0 130 66"><rect width="130" height="66" rx="6" fill="#0f172a"/><g font-family="monospace" font-size="12" font-weight="700" fill="#4ade80" class="no-halo"><text x="20" y="20" class="no-halo">*</text><text x="20" y="36" class="no-halo">* *</text><text x="20" y="52" class="no-halo">* * *</text></g></svg>',
+        opt_star_rev: '<svg viewBox="0 0 130 66"><rect width="130" height="66" rx="6" fill="#0f172a"/><g font-family="monospace" font-size="12" font-weight="700" fill="#38bdf8" class="no-halo"><text x="20" y="20" class="no-halo">* * *</text><text x="20" y="36" class="no-halo">* *</text><text x="20" y="52" class="no-halo">*</text></g></svg>',
+        opt_star_sq:  '<svg viewBox="0 0 130 66"><rect width="130" height="66" rx="6" fill="#0f172a"/><g font-family="monospace" font-size="12" font-weight="700" fill="#fbbf24" class="no-halo"><text x="20" y="20" class="no-halo">* * *</text><text x="20" y="36" class="no-halo">* * *</text><text x="20" y="52" class="no-halo">* * *</text></g></svg>',
+        opt_star_row: '<svg viewBox="0 0 130 66"><rect width="130" height="66" rx="6" fill="#0f172a"/><g font-family="monospace" font-size="12" font-weight="700" fill="#f87171" class="no-halo"><text x="14" y="38" class="no-halo">* * * * * *</text></g></svg>',
+
+        // Set C: CT 4 Pillars visual icons (Unit 1)
+        opt_ct_dec: '<svg viewBox="0 0 130 62"><rect x="44" y="6" width="42" height="16" rx="4" fill="#1e3a8a"/><line x1="65" y1="22" x2="28" y2="40" stroke="#0f172a" stroke-width="1.8"/><line x1="65" y1="22" x2="65" y2="40" stroke="#0f172a" stroke-width="1.8"/><line x1="65" y1="22" x2="102" y2="40" stroke="#0f172a" stroke-width="1.8"/><rect x="14" y="40" width="28" height="16" rx="4" fill="#bae6fd" stroke="#0284c7"/><rect x="51" y="40" width="28" height="16" rx="4" fill="#bae6fd" stroke="#0284c7"/><rect x="88" y="40" width="28" height="16" rx="4" fill="#bae6fd" stroke="#0284c7"/></svg>',
+        opt_ct_pat: '<svg viewBox="0 0 130 62"><circle cx="24" cy="31" r="10" fill="#0284c7"/><rect x="42" y="21" width="20" height="20" fill="#f59e0b"/><circle cx="80" cy="31" r="10" fill="#0284c7"/><rect x="98" y="21" width="20" height="20" fill="#f59e0b"/></svg>',
+        opt_ct_abs: '<svg viewBox="0 0 130 62"><polygon points="24,10 106,10 78,34 52,34" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/><rect x="52" y="34" width="26" height="20" rx="4" fill="#0d9488"/><text x="65" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" class="no-halo">แก่น</text></svg>',
+        opt_ct_alg: '<svg viewBox="0 0 130 62"><rect x="10" y="21" width="26" height="20" rx="4" fill="#dbeafe" stroke="#1e3a8a"/><line x1="36" y1="31" x2="50" y2="31" stroke="#0f172a" stroke-width="2" marker-end="url(#arrNavy)"/><rect x="52" y="21" width="26" height="20" rx="4" fill="#dbeafe" stroke="#1e3a8a"/><line x1="78" y1="31" x2="92" y2="31" stroke="#0f172a" stroke-width="2" marker-end="url(#arrNavy)"/><rect x="94" y="21" width="26" height="20" rx="4" fill="#dcfce7" stroke="#15803d"/></svg>',
+
+        // Set D: Python Data Types visual cards (Unit 3)
+        opt_dt_float: '<svg viewBox="0 0 130 62"><rect x="14" y="12" width="102" height="38" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="65" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#0369a1">5.0 (float)</text></svg>',
+        opt_dt_int:   '<svg viewBox="0 0 130 62"><rect x="14" y="12" width="102" height="38" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><text x="65" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e">5 (int)</text></svg>',
+        opt_dt_str:   '<svg viewBox="0 0 130 62"><rect x="14" y="12" width="102" height="38" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><text x="65" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">"5" (str)</text></svg>',
+        opt_dt_bool:  '<svg viewBox="0 0 130 62"><rect x="14" y="12" width="102" height="38" rx="8" fill="#f3e8ff" stroke="#6d28d9" stroke-width="2"/><text x="65" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6">True (bool)</text></svg>'
+      };
+
+      /* ===================================================================
+         3. 100% VISUAL SOLUTION MINI-SVGs FOR EVERY TUTOR BOX
+         =================================================================== */
+      var SOL_SVG = {
+        sol_ct: '<svg viewBox="0 0 360 64" preserveAspectRatio="xMidYMid meet"><rect x="10" y="14" width="78" height="36" rx="7" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.6"/><text x="49" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">แบ่งย่อย</text><rect x="98" y="14" width="78" height="36" rx="7" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><text x="137" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400e">หารูปแบบ</text><rect x="186" y="14" width="78" height="36" rx="7" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.6"/><text x="225" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">นามธรรม</text><rect x="274" y="14" width="78" height="36" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.6"/><text x="313" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">อัลกอริทึม</text></svg>',
+        sol_fc: '<svg viewBox="0 0 360 64" preserveAspectRatio="xMidYMid meet"><rect x="14" y="18" width="66" height="28" rx="14" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.6"/><text x="47" y="36" text-anchor="middle" font-size="10" font-weight="700">Start</text><line x1="80" y1="32" x2="104" y2="32" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arrNavy)"/><polygon points="140,12 174,32 140,52 106,32" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/><text x="140" y="36" text-anchor="middle" font-size="9.5" font-weight="700">เงื่อนไข</text><line x1="174" y1="32" x2="198" y2="32" stroke="#15803d" stroke-width="1.8" marker-end="url(#arrNavy)"/><rect x="200" y="18" width="144" height="28" rx="5" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/><text x="272" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">ไล่ตามลูกศรทีละรอบ (Trace)</text></svg>',
+        sol_bsearch: '<svg viewBox="0 0 360 64" preserveAspectRatio="xMidYMid meet"><rect x="14" y="18" width="140" height="28" rx="6" fill="#e2e8f0" stroke="#64748b"/><text x="84" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b">ตัดทิ้งครึ่งหนึ่ง</text><line x1="160" y1="32" x2="192" y2="32" stroke="#0284c7" stroke-width="2.2" marker-end="url(#arrNavy)"/><rect x="196" y="18" width="150" height="28" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/><text x="271" y="36" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">ค้นหาต่อในครึ่งที่เหลือ</text></svg>',
+        sol_pemdas: '<svg viewBox="0 0 360 64" preserveAspectRatio="xMidYMid meet"><rect x="10" y="16" width="54" height="32" rx="6" fill="#fee2e2" stroke="#dc2626"/><text x="37" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">( )</text><line x1="64" y1="32" x2="78" y2="32" stroke="#0f172a" stroke-width="1.6"/><rect x="78" y="16" width="54" height="32" rx="6" fill="#fef3c7" stroke="#b45309"/><text x="105" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">**</text><line x1="132" y1="32" x2="146" y2="32" stroke="#0f172a" stroke-width="1.6"/><rect x="146" y="16" width="96" height="32" rx="6" fill="#e0f2fe" stroke="#0284c7"/><text x="194" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">*  /  //  %</text><line x1="242" y1="32" x2="256" y2="32" stroke="#0f172a" stroke-width="1.6"/><rect x="256" y="16" width="92" height="32" rx="6" fill="#dcfce7" stroke="#15803d"/><text x="302" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">+  −</text></svg>',
+        sol_trace: '<svg viewBox="0 0 360 64" preserveAspectRatio="xMidYMid meet"><rect x="12" y="14" width="102" height="36" rx="7" fill="#0f172a"/><text x="63" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#38bdf8" class="no-halo">ค่าเริ่มต้น</text><line x1="114" y1="32" x2="136" y2="32" stroke="#0f172a" stroke-width="2" marker-end="url(#arrNavy)"/><rect x="138" y="14" width="96" height="36" rx="7" fill="#0f172a"/><text x="186" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#fbbf24" class="no-halo">อัปเดตตัวแปร</text><line x1="234" y1="32" x2="256" y2="32" stroke="#0f172a" stroke-width="2" marker-end="url(#arrNavy)"/><rect x="258" y="14" width="90" height="36" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/><text x="303" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">ผลลัพธ์</text></svg>'
+      };
+
+      /* ===================================================================
+         4. 60 UNIQUE, 100% VERIFIED PYTHON 3 & CT QUESTIONS (4 UNITS × 15)
+            Difficulty: 21 Easy (35%), 24 Medium (40%), 15 Hard (25%)
+         =================================================================== */
+      var QUESTION_BANK = [
+        // ==================== หน่วยที่ 1: แนวคิดเชิงคำนวณ 4 องค์ประกอบ (15 ข้อ: 6E, 6M, 3H) ====================
+        {
+          id: 1, unit: 0, diff: "ง่าย", solSvg: "sol_ct",
+          q: "ทีมนักเรียน SMTE ต้องการพัฒนาระบบแจ้งเตือนค่าฝุ่น PM2.5 ในโรงเรียน จึงแบ่งงานใหญ่ออกเป็น 4 ส่วนย่อย ได้แก่ ส่วนเซ็นเซอร์วัดฝุ่น ส่วนส่งข้อมูล Wi-Fi ส่วนแสดงผลหน้าจอ และส่วนแจ้งเตือนผ่านแอป การกระทำนี้ตรงกับองค์ประกอบใดของแนวคิดเชิงคำนวณ",
+          options: [
+            "การแบ่งปัญหาใหญ่เป็นปัญหาย่อย (Decomposition)",
+            "การพิจารณารูปแบบ (Pattern Recognition)",
+            "การคิดเชิงนามธรรม (Abstraction)",
+            "การออกแบบอัลกอริทึม (Algorithm Design)"
+          ],
+          ans: 0,
+          reason: "การแตกโครงงานหรือปัญหาที่ซับซ้อนออกเป็นส่วนย่อย ๆ เพื่อให้แต่ละคนช่วยกันจัดการและพัฒนาได้ง่ายขึ้น คือ การแบ่งปัญหาใหญ่เป็นปัญหาย่อย (Decomposition)",
+          recap: "4 องค์ประกอบ CT: แบ่งย่อย (Decomp) | หารูปแบบซ้ำ (Pattern) | ตัดส่วนไม่จำเป็น (Abstract) | วางลำดับขั้น (Algo)",
+          trick: "เห็นคีย์เวิร์ด 'แบ่งงานใหญ่เป็นส่วนย่อย / แยกส่วนประกอบ' → ตอบ Decomposition ทันที!",
+          tip: "จำศัพท์ภาษาอังกฤษทั้ง 4 คำคู่กับความหมายไทยเสมอ เพราะข้อสอบ SMTE มักใส่ศัพท์อังกฤษกำกับ"
+        },
+        {
+          id: 2, unit: 0, diff: "ง่าย", visual: "ct_bts_map", layout: "stacked", solSvg: "sol_ct",
+          q: "จากแผนที่เส้นทางรถไฟฟ้า BTS/MRT ที่แสดงเฉพาะชื่อสถานี สีสายรถไฟฟ้า และจุดเปลี่ยนสาย โดยตัดรายละเอียดอาคาร ร้านค้า และต้นไม้รอบข้างออกทั้งหมด เป็นตัวอย่างของแนวคิดเชิงคำนวณข้อใด",
+          options: [
+            "การคิดเชิงนามธรรม (Abstraction)",
+            "การแบ่งปัญหาใหญ่เป็นปัญหาย่อย (Decomposition)",
+            "การพิจารณารูปแบบ (Pattern Recognition)",
+            "การออกแบบอัลกอริทึม (Algorithm Design)"
+          ],
+          ans: 0,
+          reason: "Abstraction คือการคัดกรองรายละเอียดที่ไม่จำเป็นต่อการแก้ปัญหาออก แล้วคงไว้เฉพาะสาระสำคัญ (ชื่อสถานีและจุดเชื่อมต่อ) ทำให้ผู้โดยสารวางแผนการเดินทางได้ง่ายที่สุด",
+          recap: "Abstraction = โฟกัสเฉพาะแก่นสำคัญ ตัดสิ่งที่ไม่เกี่ยวข้องออก",
+          trick: "เห็นคำว่า 'ตัดรายละเอียดที่ไม่จำเป็นออก / คงไว้เฉพาะสาระสำคัญ' = Abstraction!",
+          tip: "แผนที่รถไฟฟ้าเป็นตัวอย่างคลาสสิกที่สุดของ Abstraction ในหลักสูตร สสวท."
+        },
+        {
+          id: 3, unit: 0, diff: "ง่าย", solSvg: "sol_ct",
+          q: "เจ้าหน้าที่สาธารณสุขวิเคราะห์ข้อมูลค่าฝุ่น PM2.5 ในกรุงเทพฯ ย้อนหลัง 5 ปี แล้วพบว่าค่าฝุ่นมักพุ่งสูงเกินมาตรฐานในช่วงเดือนธันวาคมถึงกุมภาพันธ์ของทุกปี จึงเตรียมแผนแจกหน้ากากอนามัยล่วงหน้า สอดคล้องกับองค์ประกอบใด",
+          options: [
+            "การพิจารณารูปแบบ (Pattern Recognition)",
+            "การคิดเชิงนามธรรม (Abstraction)",
+            "การแบ่งปัญหาใหญ่เป็นปัญหาย่อย (Decomposition)",
+            "การเขียนโปรแกรมเชิงวัตถุ"
+          ],
+          ans: 0,
+          reason: "การสังเกตเห็นแนวโน้มหรือความคล้ายคลึงที่เกิดขึ้นซ้ำ ๆ ในข้อมูลย้อนหลังเพื่อนำไปคาดการณ์ล่วงหน้า คือ การพิจารณารูปแบบ (Pattern Recognition)",
+          recap: "Pattern Recognition = หาความเหมือน/ความซ้ำ/แนวโน้ม เพื่อทำนายและลดเวลาแก้ปัญหา",
+          trick: "คีย์เวิร์ด 'เกิดซ้ำทุกปี / แนวโน้มเหมือนเดิม' = Pattern Recognition",
+          tip: "เชื่อมโยงข่าวปัจจุบัน (PM2.5) เข้ากับหลักการวิเคราะห์ข้อมูล"
+        },
+        {
+          id: 4, unit: 0, diff: "ง่าย", solSvg: "sol_ct",
+          q: "การเขียนขั้นตอนวิธีชงชาเขียวทีละลำดับตั้งแต่ต้มน้ำ ตวงผงชา ชงให้ละลาย เติมนม และใส่น้ำแข็ง เพื่อให้พนักงานทุกคนชงได้รสชาติเหมือนกันทุกแก้ว ตรงกับองค์ประกอบใด",
+          options: [
+            "การออกแบบอัลกอริทึม (Algorithm Design)",
+            "การคิดเชิงนามธรรม (Abstraction)",
+            "การพิจารณารูปแบบ (Pattern Recognition)",
+            "การแบ่งปัญหาใหญ่เป็นปัญหาย่อย (Decomposition)"
+          ],
+          ans: 0,
+          reason: "อัลกอริทึมคือลำดับขั้นตอนการแก้ปัญหาที่ชัดเจน แน่นอน ทำตามแล้วได้ผลลัพธ์เหมือนกันทุกครั้ง",
+          recap: "Algorithm Design = วางลำดับขั้นตอนที่ชัดเจน มีจุดเริ่มและจุดจบ",
+          trick: "เห็นคำว่า 'ขั้นตอนทีละลำดับ / ทำตามแล้วได้ผลเหมือนกัน' = Algorithm Design",
+          tip: "อัลกอริทึมใช้ได้กับทุกเรื่องในชีวิตประจำวัน ไม่จำเป็นต้องเป็นโค้ดคอมพิวเตอร์เสมอไป"
+        },
+        {
+          id: 5, unit: 0, diff: "ง่าย", choiceType: "visual", solSvg: "sol_ct",
+          q: "ภาพสัญลักษณ์ใดต่อไปนี้สื่อถึง 'การคิดเชิงนามธรรม (Abstraction)' ที่คัดกรองรายละเอียดไม่จำเป็นออกเหลือเพียงแก่นสำคัญ",
+          options: [
+            { svg: "opt_ct_abs", label: "กรวยคัดกรองเหลือแก่นสำคัญ" },
+            { svg: "opt_ct_dec", label: "แตกงานใหญ่เป็นงานย่อย" },
+            { svg: "opt_ct_pat", label: "ลำดับรูปทรงซ้ำกัน" },
+            { svg: "opt_ct_alg", label: "ลำดับขั้นตอนลูกศร" }
+          ],
+          ans: 0,
+          reason: "กรวยคัดกรองสื่อถึงการกรองรายละเอียดส่วนเกินออกให้เหลือเฉพาะสาระสำคัญ (Abstraction) ส่วนภาพอื่นคือ Decomposition, Pattern และ Algorithm ตามลำดับ",
+          recap: "จำภาพจำ 4 องค์ประกอบ: แตกกิ่ง=Decomp, ลายซ้ำ=Pattern, กรวยกรอง=Abstract, ลูกศรขั้น=Algo",
+          trick: "เห็นกรวยกรองเหลือ 'แก่น' = Abstraction ทันที!",
+          tip: "การจำด้วยภาพช่วยแยกแยะ 4 องค์ประกอบได้แม่นยำไม่สับสน"
+        },
+        {
+          id: 6, unit: 0, diff: "ง่าย", visual: "ct_pattern_sq", layout: "stacked", solSvg: "sol_ct",
+          q: "จากภาพแบบรูปการจัดวางแผ่นกระเบื้องรูปที่ 1, 2 และ 3 หากจัดวางต่อด้วยรูปแบบเดียวกัน รูปที่ 10 จะต้องใช้แผ่นกระเบื้องทั้งหมดกี่แผ่น",
+          options: ["19 แผ่น", "20 แผ่น", "21 แผ่น", "18 แผ่น"],
+          ans: 0,
+          reason: "รูปที่ 1 = 1 แผ่น, รูปที่ 2 = 3 แผ่น, รูปที่ 3 = 5 แผ่น (เพิ่มขึ้นทีละ 2) สูตรทั่วไปคือ 2n − 1 ดังนั้นรูปที่ 10 = 2(10) − 1 = 19 แผ่น",
+          recap: "การหารูปแบบ (Pattern) นำไปสู่การสร้างสูตรทั่วไป (Generalization) เพื่อหาพจน์ที่ n ได้ทันที",
+          trick: "สูตรเลขคี่ลำดับที่ n = 2n − 1 → รูปที่ 10 = 20 − 1 = 19 แผ่น!",
+          tip: "ตรวจสูตรกับ 3 รูปแรกเสมอ: n=1→1, n=2→3, n=3→5 ถูกต้อง!"
+        },
+        {
+          id: 7, unit: 0, diff: "ปานกลาง", solSvg: "sol_ct",
+          q: "หากต้องการออกแบบระบบ 'โดรนส่งเวชภัณฑ์ฉุกเฉิน' จากโรงพยาบาลไปยังหมู่บ้านบนภูเขา ข้อมูลใดต่อไปนี้ที่ควรถูก 'ตัดออก' ตามหลักการคิดเชิงนามธรรม (Abstraction)",
+          options: [
+            "สีของหลังคาบ้านชาวบ้านและชื่อรุ่นโทรศัพท์ของคนขับรถพยาบาล",
+            "พิกัด GPS จุดหมายปลายทางและความสูงของภูเขา",
+            "น้ำหนักของกล่องเวชภัณฑ์และปริมาณแบตเตอรี่คงเหลือของโดรน",
+            "ความเร็วลมและสภาพอากาศตามเส้นทางบิน"
+          ],
+          ans: 0,
+          reason: "สีหลังคาและรุ่นโทรศัพท์ไม่ส่งผลต่อการคำนวณเส้นทางบินและความปลอดภัยของโดรน จึงควรตัดทิ้ง ส่วนพิกัด น้ำหนัก แบตเตอรี่ และลม เป็นสาระสำคัญที่ต้องเก็บไว้",
+          recap: "Abstraction ที่ดีต้องรู้ว่า 'อะไรควรเก็บ' และ 'อะไรควรตัดออก' ให้ตรงเป้าหมายของปัญหา",
+          trick: "ถามตัวเองว่า 'ถ้าไม่รู้ข้อมูลนี้ โดรนยังบินไปส่งยาได้ไหม?' → สีหลังคาไม่เกี่ยว ตัดทิ้งเลย!",
+          tip: "ข้อสอบ SMTE มักถามกลับด้านว่า 'ข้อมูลใดควรตัดออก' อ่านโจทย์ให้ละเอียด"
+        },
+        {
+          id: 8, unit: 0, diff: "ปานกลาง", solSvg: "sol_ct",
+          q: "ร้านขนส่งพัสดุคิดค่าส่งดังนี้: น้ำหนัก 1 กก. = 35 บาท, 2 กก. = 45 บาท, 3 กก. = 55 บาท, 4 กก. = 65 บาท หากนำหลักการหารูปแบบมาสร้างสูตรคิดค่าส่งสำหรับพัสดุหนัก n กิโลกรัม ข้อใดถูกต้อง",
+          options: ["10n + 25 บาท", "35n บาท", "10n + 35 บาท", "25n + 10 บาท"],
+          ans: 0,
+          reason: "น้ำหนักเพิ่ม 1 กก. ราคาเพิ่ม 10 บาท (ค่าคงที่ต่อ กก. = 10n) แทน n = 1: 10(1) + 25 = 35 บาท, แทน n = 2: 10(2) + 25 = 45 บาท ตรงทุกกรณี",
+          recap: "Pattern Recognition ช่วยแปลงตารางข้อมูลให้เป็นสมการคณิตศาสตร์เพื่อนำไปเขียนโค้ด Python",
+          trick: "ลองแทน n = 1 และ n = 2 ลงในช้อยส์! 10(1)+25=35 และ 10(2)+25=45 ตรงเป๊ะ!",
+          tip: "ระวังกับดัก 10n + 35 (แทน n=1 จะได้ 45 ซึ่งผิด)"
+        },
+        {
+          id: 9, unit: 0, diff: "ปานกลาง", solSvg: "sol_ct",
+          q: "ข้อใดเปรียบเทียบความแตกต่างระหว่าง 'Decomposition' กับ 'Abstraction' ได้ถูกต้องที่สุด",
+          options: [
+            "Decomposition คือการแยกปัญหาใหญ่เป็นส่วนย่อย ๆ ส่วน Abstraction คือการคัดกรองรายละเอียดไม่จำเป็นออกให้เหลือเฉพาะสาระสำคัญ",
+            "Decomposition คือการตัดข้อมูลที่ไม่จำเป็นทิ้ง ส่วน Abstraction คือการแยกงานให้เพื่อนทำ",
+            "ทั้งสองคำมีความหมายเหมือนกันทุกประการ ต่างกันแค่ภาษาที่ใช้",
+            "Decomposition ใช้เฉพาะในวิชาคณิตศาสตร์ ส่วน Abstraction ใช้เฉพาะในวิชาศิลปะ"
+          ],
+          ans: 0,
+          reason: "Decomposition = แตกใหญ่ให้เป็นเล็ก (Break down) | Abstraction = กรองสิ่งรกตาออกเหลือแก่น (Filter out irrelevant details)",
+          recap: "แยกให้ชัด: แตกชิ้นส่วน = Decomposition | กรองทิ้งส่วนไม่เกี่ยว = Abstraction",
+          trick: "De-comp = แยกส่วนประกอบ | Abstract = สรุปย่อเหลือแก่น",
+          tip: "นี่คือ 2 องค์ประกอบที่นักเรียนสับสนกันมากที่สุดในห้องสอบ"
+        },
+        {
+          id: 10, unit: 0, diff: "ปานกลาง", solSvg: "sol_ct",
+          q: "ในการพัฒนา 'ถังขยะคัดแยกขยะอัจฉริยะ' ด้วยกล้อง AI นักเรียนแบ่งการทำงานเป็น 3 ขั้นตอนย่อย: 1) ถ่ายภาพขยะ 2) จำแนกประเภทขยะ 3) สั่งมอเตอร์เปิดฝาช่องที่ถูกต้อง จากนั้นจึงเขียนลำดับคำสั่งควบคุมมอเตอร์ทีละขั้น การกระทำทั้งสองส่วนนี้ใช้แนวคิดใดตามลำดับ",
+          options: [
+            "Decomposition และ Algorithm Design",
+            "Abstraction และ Pattern Recognition",
+            "Pattern Recognition และ Decomposition",
+            "Algorithm Design และ Abstraction"
+          ],
+          ans: 0,
+          reason: "การแบ่งระบบใหญ่เป็น 3 ขั้นตอนย่อยคือ Decomposition และการเขียนลำดับคำสั่งควบคุมมอเตอร์ทีละขั้นคือ Algorithm Design",
+          recap: "ในการแก้ปัญหาจริง เรามักใช้ทั้ง 4 องค์ประกอบร่วมกันเป็นลำดับ",
+          trick: "แบ่งเป็น 3 ส่วนย่อย (Decomp) → เขียนคำสั่งทีละขั้น (Algo)",
+          tip: "อ่านลำดับคำถามให้ตรงกับลำดับคำตอบ ('ตามลำดับ')"
+        },
+        {
+          id: 11, unit: 0, diff: "ปานกลาง", solSvg: "sol_ct",
+          q: "พิจารณาข้อมูลการจองสนามกีฬาโรงเรียน: นักเรียนต้องการจัดตารางซ้อมให้ไม่ชนกัน จึงเลือกบันทึกเฉพาะ 'ชื่อชมรม, วัน, ช่วงเวลา และหมายเลขสนาม' โดยไม่บันทึก 'สีเสื้อชมรมและจำนวนลูกบอล' แนวคิดนี้คือข้อใด",
+          options: [
+            "การคิดเชิงนามธรรม (Abstraction)",
+            "การแบ่งปัญหาใหญ่เป็นปัญหาย่อย (Decomposition)",
+            "การพิจารณารูปแบบ (Pattern Recognition)",
+            "การทดสอบและแก้ไขข้อผิดพลาด"
+          ],
+          ans: 0,
+          reason: "การเลือกเก็บเฉพาะข้อมูลที่จำเป็นต่อการจัดตารางไม่ให้ชนกัน และตัดสีเสื้อ–จำนวนลูกบอลทิ้ง เป็นการใช้ Abstraction",
+          recap: "Abstraction ในการออกแบบตารางข้อมูล = เลือกเฉพาะคอลัมน์ (Attributes) ที่จำเป็นต่อปัญหา",
+          trick: "เห็นคำว่า 'เลือกบันทึกเฉพาะ... โดยไม่บันทึก...' = Abstraction 100%!",
+          tip: "หลักการนี้คือพื้นฐานของการออกแบบฐานข้อมูล (Database) ในระดับสูง"
+        },
+        {
+          id: 12, unit: 0, diff: "ปานกลาง", solSvg: "sol_ct",
+          q: "ลำดับตัวเลขต่อไปนี้มีความสัมพันธ์ตามรูปแบบใด: 2, 6, 12, 20, 30, ___ จำนวนถัดไปคือข้อใด",
+          options: ["42", "40", "38", "44"],
+          ans: 0,
+          reason: "ผลต่างระหว่างพจน์คือ +4, +6, +8, +10 ดังนั้นผลต่างถัดไปคือ +12 → 30 + 12 = 42 (หรือสูตร n(n+1): 6×7 = 42)",
+          recap: "Pattern Recognition ในอนุกรม: หาผลต่างชั้นที่ 1 หรือจัดรูปเป็นผลคูณ n(n+1)",
+          trick: "ดูส่วนเพิ่ม: +4, +6, +8, +10 → ตัวต่อไป +12 → 30 + 12 = 42!",
+          tip: "สูตร n(n+1) เจอบ่อยมากในข้อสอบแข่งขันคณิต–คอมพ์"
+        },
+        {
+          id: 13, unit: 0, diff: "ยาก", solSvg: "sol_ct",
+          q: "นักเรียน 4 คนร่วมกันสร้างเกมทายคำศัพท์ภาษาอังกฤษใน Python ใครต่อไปนี้ใช้ 'การพิจารณารูปแบบ (Pattern Recognition)' ได้ตรงประเด็นที่สุด",
+          options: [
+            "ฟ้าสังเกตว่าหน้าจอตรวจคำตอบของทุกด่านมีโครงสร้างเหมือนกัน จึงเขียนเป็นฟังก์ชันเดียวแล้วเรียกใช้ซ้ำทุกด่าน",
+            "มินแบ่งงานให้เพื่อน 4 คนแยกกันทำหน้าปก ระบบเสียง ฐานข้อมูลคำศัพท์ และระบบคะแนน",
+            "ต้นตัดรายละเอียดกราฟิกพื้นหลังที่ซับซ้อนออกเพื่อให้แสดงผลบนจอเล็กได้ชัดขึ้น",
+            "บีมเขียนลำดับขั้นตอนการสุ่มคำศัพท์และหักคะแนนเมื่อตอบผิดทีละบรรทัด"
+          ],
+          ans: 0,
+          reason: "การสังเกตเห็นความเหมือนกันของทุกด่านแล้วนำมารวมเป็นฟังก์ชันใช้ซ้ำ (Code Reuse) คือการประยุกต์ Pattern Recognition ในการเขียนโปรแกรม ส่วน มิน=Decomp, ต้น=Abstract, บีม=Algo",
+          recap: "Pattern Recognition ในการเขียนโค้ด → นำไปสู่การใช้ Loop หรือ Function แทนการเขียนโค้ดซ้ำ ๆ",
+          trick: "เห็นคำว่า 'เหมือนกันทุกด่าน → เขียนฟังก์ชันใช้ซ้ำ' = Pattern Recognition!",
+          tip: "โจทย์ SMTE ระดับยากมักให้เปรียบเทียบ 4 คนที่ทำครบทั้ง 4 องค์ประกอบ"
+        },
+        {
+          id: 14, unit: 0, diff: "ยาก", solSvg: "sol_ct",
+          q: "ในระบบนำทาง GPS ที่คำนวณเส้นทางที่เร็วที่สุดจากบ้านไปโรงเรียนศึกษานารี ข้อมูลชุดใดคือ 'แบบจำลองเชิงนามธรรม (Abstract Model)' ที่เหมาะสมที่สุด",
+          options: [
+            "โหนดแทนทางแยก + เส้นเชื่อมแทนถนนที่มีค่าน้ำหนักเป็นเวลาเดินทางเฉลี่ย",
+            "ภาพถ่ายความละเอียดสูงของป้ายร้านค้าทุกแห่งตลอดสองข้างทาง",
+            "รายชื่อเจ้าของรถยนต์ทุกคันที่จอดอยู่ในบริเวณโรงเรียน",
+            "ประวัติการก่อสร้างถนนทุกสายตั้งแต่ พ.ศ. 2500"
+          ],
+          ans: 0,
+          reason: "แบบจำลองกราฟ (โหนด=ทางแยก, เส้นเชื่อม=ถนน+เวลา) คือการทำ Abstraction ของแผนที่จริงให้คอมพิวเตอร์สามารถรันอัลกอริทึมหาเส้นทางที่สั้น/เร็วที่สุดได้",
+          recap: "Graph Model (Nodes + Weighted Edges) คือตัวอย่าง Abstraction ขั้นสูงของระบบแผนที่ GPS",
+          trick: "คอมพิวเตอร์คำนวณจาก 'ทางแยก + เวลาเดินทาง' ไม่ได้คำนวณจากภาพป้ายร้านค้า!",
+          tip: "แนวคิดนี้เชื่อมโยงกับอัลกอริทึมหาเส้นทางสั้นสุดในวิทยาการคอมพิวเตอร์"
+        },
+        {
+          id: 15, unit: 0, diff: "ยาก", solSvg: "sol_ct",
+          q: "หากต้องการออกแบบระบบ 'แจ้งเตือนน้ำท่วมฉับพลัน' ในชุมชน ข้อใดเรียงลำดับการใช้แนวคิดเชิงคำนวณ 4 ขั้นตอนได้สมเหตุสมผลที่สุด",
+          options: [
+            "แบ่งระบบเป็นส่วนวัดระดับน้ำ–ประมวลผล–แจ้งเตือน → คัดกรองเก็บเฉพาะระดับน้ำและอัตราฝนตก → หารูปแบบระดับน้ำก่อนท่วมจากสถิติเก่า → เขียนลำดับขั้นการส่งสัญญาณเตือนภัย",
+            "เขียนโค้ดเตือนภัยทันที → ตัดข้อมูลระดับน้ำออก → แบ่งงานให้เพื่อน → หารูปแบบ",
+            "หารูปแบบสีของเรือ → เขียนอัลกอริทึม → ตัดเซ็นเซอร์ออก → แบ่งงาน",
+            "ไม่ต้องแบ่งปัญหาและไม่ต้องคัดกรองข้อมูล ให้เก็บข้อมูลทุกอย่างในหมู่บ้านลงฐานข้อมูล"
+          ],
+          ans: 0,
+          reason: "ลำดับที่เหมาะสมคือ แบ่งระบบย่อย (Decomp) → คัดกรองข้อมูลสำคัญ (Abstract) → วิเคราะห์เกณฑ์จากสถิติเดิม (Pattern) → ออกแบบลำดับขั้นตอนการทำงาน (Algo)",
+          recap: "Decomp → Abstract → Pattern → Algorithm เป็นลำดับการคิดที่เป็นระบบที่สุดในการสร้างนวัตกรรม",
+          trick: "เช็กขั้นตอนสุดท้ายต้องจบด้วย 'เขียนลำดับขั้น/อัลกอริทึม' เพื่อนำไปสร้างระบบจริง",
+          tip: "ตัดช้อยส์ที่บอกให้ 'ตัดข้อมูลสำคัญออก' หรือ 'เก็บทุกอย่างโดยไม่กรอง' ทิ้งทันที"
+        },
+
+        // ==================== หน่วยที่ 2: อัลกอริทึม รหัสลำลอง ผังงาน & ตารางตรรกะ (15 ข้อ: 5E, 6M, 4H) ====================
+        {
+          id: 16, unit: 1, diff: "ง่าย", choiceType: "visual", solSvg: "sol_fc",
+          q: "ในการเขียนผังงาน (Flowchart) หากต้องการตรวจสอบเงื่อนไขว่า 'ค่าฝุ่น PM2.5 มากกว่า 37.5 หรือไม่' เพื่อแยกการทำงานเป็น 2 ทาง (จริง/เท็จ) ต้องใช้สัญลักษณ์ใด",
+          options: [
+            { svg: "opt_fc_dec",  label: "สี่เหลี่ยมข้าวหลามตัด (Decision)" },
+            { svg: "opt_fc_proc", label: "สี่เหลี่ยมผืนผ้า (Process)" },
+            { svg: "opt_fc_io",   label: "สี่เหลี่ยมด้านขนาน (Input/Output)" },
+            { svg: "opt_fc_term", label: "แคปซูล (Terminator)" }
+          ],
+          ans: 0,
+          reason: "รูปสี่เหลี่ยมข้าวหลามตัด (Decision) ใช้สำหรับตรวจสอบเงื่อนไขและแยกทิศทางการทำงานออกเป็นทางเลือก จริง (True) และ เท็จ (False)",
+          recap: "4 สัญลักษณ์หลัก: แคปซูล(เริ่ม/จบ), ด้านขนาน(รับ/แสดง), ผืนผ้า(คำนวณ), ข้าวหลามตัด(เงื่อนไข)",
+          trick: "ข้าวหลามตัดมีมุมแหลมซ้าย–ขวาไว้แยกทางเลือก ใช่/ไม่ใช่!",
+          tip: "ออกสอบแทบทุกปี จำชื่อและหน้าที่ทั้ง 4 รูปให้แม่น 100%"
+        },
+        {
+          id: 17, unit: 1, diff: "ง่าย", solSvg: "sol_fc",
+          q: "โครงสร้างควบคุมการทำงานพื้นฐานของอัลกอริทึมและผังงานมี 3 รูปแบบหลัก ได้แก่ข้อใด",
+          options: [
+            "แบบลำดับ (Sequence), แบบทางเลือก (Selection), และแบบวนซ้ำ (Iteration)",
+            "แบบสุ่ม, แบบย้อนกลับ, และแบบข้ามขั้น",
+            "แบบอินพุต, แบบเอาต์พุต, และแบบหน่วยความจำ",
+            "แบบข้อความ, แบบตาราง, และแบบกราฟ"
+          ],
+          ans: 0,
+          reason: "อัลกอริทึมทุกชนิดสร้างจาก 3 โครงสร้างพื้นฐาน คือ ทำงานเรียงทีละขั้น (Sequence), ตัดสินใจเลือกทาง (Selection), และทำซ้ำตามเงื่อนไข (Iteration/Loop)",
+          recap: "จำย่อ: ลำดับ – เลือก – วน (Sequence – Selection – Iteration)",
+          trick: "ถ้าผังงานมีลูกศรวนกลับขึ้นด้านบน = มีโครงสร้าง 'วนซ้ำ (Iteration)'",
+          tip: "ใน Python: Selection คือ if/elif/else และ Iteration คือ for/while"
+        },
+        {
+          id: 18, unit: 1, diff: "ง่าย", visual: "fc_select", layout: "side", solSvg: "sol_fc",
+          q: "จากผังงานโครงสร้างแบบทางเลือก (Selection) ในภาพ เมื่อรับค่า x = 15 สุดท้ายตัวแปร y จะมีค่าเท่าใด",
+          options: ["30", "25", "15", "0"],
+          ans: 0,
+          reason: "ตรวจเงื่อนไข 15 % 2 == 0 (15 หาร 2 เหลือเศษ 1 ไม่เท่ากับ 0 → เท็จ) จึงเดินไปฝั่ง 'เท็จ' คำนวณ y = x * 2 = 15 * 2 = 30",
+          recap: "x % 2 == 0 เป็นเงื่อนไขมาตรฐานสำหรับตรวจสอบ 'เลขคู่' (ถ้าเท็จคือเลขคี่)",
+          trick: "15 เป็นเลขคี่ → ไปทาง 'เท็จ' → 15 × 2 = 30!",
+          tip: "ระวัง! ฝั่ง 'จริง' (15+10=25) เป็นตัวลวงสำหรับคนที่ดูเงื่อนไขกลับด้าน"
+        },
+        {
+          id: 19, unit: 1, diff: "ง่าย", solSvg: "sol_fc",
+          q: "ข้อใดเรียงลำดับ 'รหัสลำลอง (Pseudocode)' สำหรับคำนวณพื้นที่รูปสามเหลี่ยมได้ถูกต้องและไม่มีขั้นตอนเกินความจำเป็น",
+          options: [
+            "1) รับค่าความยาวฐาน (b) และความสูง (h) → 2) คำนวณ area = 0.5 * b * h → 3) แสดงค่า area",
+            "1) แสดงค่า area → 2) รับค่าฐาน (b) → 3) คำนวณ area = 0.5 * b * h",
+            "1) รับค่าสีของสามเหลี่ยม → 2) คำนวณ area = b + h → 3) จบการทำงาน",
+            "1) คำนวณ area = 0.5 * b * h → 2) รับค่า b และ h → 3) แสดงค่า b"
+          ],
+          ans: 0,
+          reason: "หลักการทำงานของคอมพิวเตอร์ต้องเป็น IPO: รับข้อมูลเข้า (Input) → ประมวลผล (Process) → แสดงผลลัพธ์ (Output) และสูตรพื้นที่สามเหลี่ยมคือ 0.5 × ฐาน × สูง",
+          recap: "ลำดับอัลกอริทึมคำนวณ: Input → Process → Output เสมอ",
+          trick: "ห้ามคำนวณก่อนรับค่า และห้ามแสดงผลก่อนคำนวณ!",
+          tip: "แนวข้อสอบศึกษานารี SMTE ชอบทดสอบลำดับ Pseudocode และการตัด Input ที่ไม่จำเป็น"
+        },
+        {
+          id: 20, unit: 1, diff: "ง่าย", solSvg: "sol_bsearch",
+          q: "เงื่อนไขสำคัญที่สุดที่ 'ต้องมีก่อน' จึงจะสามารถใช้การค้นหาแบบทวิภาค (Binary Search) กับรายการข้อมูลได้คือข้อใด",
+          options: [
+            "ข้อมูลในรายการต้องถูก 'เรียงลำดับ' (เช่น น้อยไปมาก หรือ มากไปน้อย) ไว้เรียบร้อยแล้ว",
+            "ข้อมูลในรายการต้องมีจำนวนสมาชิกเป็นเลขคู่เท่านั้น",
+            "ข้อมูลในรายการต้องเป็นตัวอักษรภาษาอังกฤษเท่านั้น",
+            "ข้อมูลในรายการต้องมีค่าซ้ำกันทุกตัว"
+          ],
+          ans: 0,
+          reason: "Binary Search ใช้วิธีเทียบกับตัวกลางแล้วตัดข้อมูลทิ้งทีละครึ่ง ซึ่งจะทำได้ถูกต้องก็ต่อเมื่อข้อมูลถูกเรียงลำดับไว้ก่อนแล้วเท่านั้น",
+          recap: "Linear Search (ไม่ต้องเรียง ไล่ทีละตัว) vs Binary Search (ต้องเรียงก่อน แบ่งครึ่งไวมาก!)",
+          trick: "Binary Search = แบ่งครึ่งทิ้ง → ข้อมูลต้อง 'เรียงลำดับแล้ว' เท่านั้น!",
+          tip: "ถ้าข้อมูลยังไม่เรียงลำดับ ต้องใช้ Linear Search หรือนำไปเรียง (Sort) ก่อน"
+        },
+        {
+          id: 21, unit: 1, diff: "ปานกลาง", visual: "fc_loop", layout: "side", solSvg: "sol_fc",
+          q: "จากผังงานแบบวนซ้ำ (Loop) ในภาพ เมื่อทำงานจนออกจากลูป ค่าของตัวแปร S ที่แสดงออกทางหน้าจอมีค่าเท่าใด",
+          options: ["20", "12", "30", "10"],
+          ans: 0,
+          reason: "ไล่ทีละรอบ: เริ่ม S=0, i=2 | รอบ 1 (2≤8 จริง): S=2, i=4 | รอบ 2 (4≤8 จริง): S=6, i=6 | รอบ 3 (6≤8 จริง): S=12, i=8 | รอบ 4 (8≤8 จริง): S=20, i=10 | รอบ 5 (10≤8 เท็จ): ออก แสดง S = 20",
+          recap: "ผังงานนี้หาผลบวกเลขคู่ 2 + 4 + 6 + 8 = 20",
+          trick: "สังเกตเงื่อนไข 'i ≤ 8' แปลว่ารวม 8 ด้วย! (ถ้า '< 8' จะหยุดที่ 6 ได้ 12)",
+          tip: "เขียนตารางทดค่า S และ i สั้น ๆ ข้างกระดาษจะไม่มีทางพลาดเลย"
+        },
+        {
+          id: 22, unit: 1, diff: "ปานกลาง", visual: "grid_robot", layout: "side", solSvg: "sol_fc",
+          q: "จากตารางเดินหุ่นยนต์ในภาพ หุ่นยนต์เริ่มต้นที่ช่อง 'เริ่ม' ต้องการเดินไปยังช่อง 'เป้า' โดยเดินได้ทีละ 1 ช่อง (ขึ้น/ลง/ซ้าย/ขวา) และห้ามเข้าช่องแรเงา จำนวนก้าวที่ 'น้อยที่สุด' ในการไปถึงเป้าหมายคือกี่ก้าว",
+          options: ["7 ก้าว", "5 ก้าว", "6 ก้าว", "9 ก้าว"],
+          ans: 0,
+          reason: "เส้นทางสั้นสุดต้องอ้อมสิ่งกีดขวาง: ลง(1) → ลง(2) → ขวา(3) → ขวา(4) → ขึ้น(5) → ขึ้น(6) → ขวา(7) ถึงเป้าหมายพอดี รวม 7 ก้าว",
+          recap: "การหาเส้นทางสั้นสุดบนกริดที่มีสิ่งกีดขวางต้องนับจำนวนรอยต่อของช่องที่เดินผ่าน (ไม่ใช่จำนวนช่องรวมจุดเริ่ม)",
+          trick: "นับจำนวนลูกศรที่ขยับ: ลง 2 + ขวา 2 + ขึ้น 2 + ขวา 1 = 7 ก้าว!",
+          tip: "ระวังอย่านับช่อง 'เริ่ม' เป็นก้าวที่ 1 (ช่องเริ่มคือ 0 ก้าว)"
+        },
+        {
+          id: 23, unit: 1, diff: "ปานกลาง", visual: "arr_bsearch", layout: "stacked", solSvg: "sol_bsearch",
+          q: "จากรายการข้อมูล 7 จำนวนที่เรียงลำดับแล้วในภาพ หากใช้ Binary Search เพื่อค้นหาเลข '34' จะต้องทำการเปรียบเทียบทั้งหมดกี่ครั้งจึงจะพบ",
+          options: ["3 ครั้ง", "2 ครั้ง", "4 ครั้ง", "5 ครั้ง"],
+          ans: 0,
+          reason: "ครั้งที่ 1: เทียบตัวกลางดัชนี [3] = 26 (34 > 26 ตัดซ้ายทิ้ง เหลือ [4..6]: 34, 41, 58) | ครั้งที่ 2: เทียบตัวกลาง [5] = 41 (34 < 41 ตัดขวาทิ้ง เหลือ [4]: 34) | ครั้งที่ 3: เทียบ [4] = 34 พบพอดี! รวม 3 ครั้ง",
+          recap: "สูตรหาดัชนีกลาง: mid = (low + high) // 2",
+          trick: "ไล่ mid ทีละขั้น: [3]=26 → [5]=41 → [4]=34 รวม 3 ครั้ง (เร็วกว่า Linear Search ที่ต้องเทียบ 5 ครั้ง!)",
+          tip: "ในรายการ 7 ตัว Binary Search ใช้การเปรียบเทียบมากที่สุดไม่เกิน 3 ครั้งเสมอ"
+        },
+        {
+          id: 24, unit: 1, diff: "ปานกลาง", solSvg: "sol_fc",
+          q: "ในผังงานแบบวนซ้ำ (ข้อก่อนหน้า) หากผู้เขียนโปรแกรมลืมใส่คำสั่ง 'i = i + 2' ไว้ภายในลูป จะเกิดผลลัพธ์ใดขึ้นเมื่อสั่งรันโปรแกรม",
+          options: [
+            "เกิดการวนซ้ำไม่รู้จบ (Infinite Loop) เพราะค่า i ยังคงเป็น 2 ทำให้เงื่อนไข i ≤ 8 เป็นจริงตลอดกาล",
+            "โปรแกรมจะแสดงค่า S = 20 ตามปกติ",
+            "โปรแกรมจะหยุดทำงานทันทีในรอบแรกและแสดงค่า 0",
+            "คอมพิวเตอร์จะเพิ่มค่า i ให้อัตโนมัติเอง"
+          ],
+          ans: 0,
+          reason: "เมื่อไม่มีคำสั่งอัปเดตตัวแปร i ค่า i จะค้างอยู่ที่ 2 ตลอดไป เงื่อนไข 2 ≤ 8 จึงเป็นจริงเสมอ ทำให้เกิด Infinite Loop",
+          recap: "องค์ประกอบของลูปที่สมบูรณ์: 1) ค่าเริ่มต้น 2) เงื่อนไขหยุด 3) คำสั่งอัปเดตตัวแปร",
+          trick: "ลืมอัปเดตตัวนับ i → เงื่อนไขจริงตลอดกาล → Infinite Loop!",
+          tip: "เป็นจุดผิดพลาด (Logic Error) ที่พบบ่อยที่สุดในการเขียน while loop"
+        },
+        {
+          id: 25, unit: 1, diff: "ปานกลาง", solSvg: "sol_bsearch",
+          q: "ในการจัดเรียงตัวเลข [9, 4, 7, 2] จากน้อยไปมากด้วยวิธี 'Bubble Sort' (สลับคู่ที่ติดกันถ้าตัวซ้ายมากกว่าตัวขวา) เมื่อจบ 'รอบที่ 1' (Pass 1) ลำดับตัวเลขจะเป็นอย่างไร",
+          options: ["[4, 7, 2, 9]", "[2, 4, 7, 9]", "[4, 9, 7, 2]", "[4, 2, 7, 9]"],
+          ans: 0,
+          reason: "Pass 1: เทียบ (9,4) สลับ → [4, 9, 7, 2] | เทียบ (9,7) สลับ → [4, 7, 9, 2] | เทียบ (9,2) สลับ → [4, 7, 2, 9] (ตัวมากสุดคือ 9 ลอยไปอยู่ท้ายสุด)",
+          recap: "Bubble Sort รอบที่ 1 จะดันตัวเลขที่มีค่า 'มากที่สุด' ไปอยู่ตำแหน่งขวาสุดเสมอ",
+          trick: "Bubble = ฟองอากาศลอยขึ้นบน → รอบแรกเลขมากสุด (9) ต้องไปอยู่ท้ายสุด [4, 7, 2, 9]!",
+          tip: "อย่าเพิ่งตอบ [2, 4, 7, 9] เพราะโจทย์ถามผลหลังจบ 'รอบที่ 1' เท่านั้น"
+        },
+        {
+          id: 26, unit: 1, diff: "ปานกลาง", solSvg: "sol_fc",
+          q: "การเขียนผังงานสำหรับ 'ระบบคิดค่าจอดรถ': จอดไม่เกิน 2 ชม. ฟรี, เกิน 2 ชม. แต่ไม่เกิน 5 ชม. คิด 40 บาท, เกิน 5 ชม. คิด 100 บาท ต้องใช้สัญลักษณ์ Decision (ข้าวหลามตัด) อย่างน้อยกี่อัน",
+          options: ["2 อัน", "1 อัน", "3 อัน", "4 อัน"],
+          ans: 0,
+          reason: "มี 3 ทางเลือก ใช้ Decision 2 อันก็เพียงพอ: อันที่ 1 เช็ก 'ชม. ≤ 2?' (ถ้าจริง=ฟรี) ถ้าเท็จไปอันที่ 2 เช็ก 'ชม. ≤ 5?' (ถ้าจริง=40, ถ้าเท็จ=100)",
+          recap: "กฎทั่วไป: ถ้ามี k ทางเลือก ใช้โครงสร้าง Decision (if/elif/else) อย่างน้อย k − 1 เงื่อนไข",
+          trick: "3 ทางเลือก → ใช้ข้าวหลามตัด 3 − 1 = 2 อัน!",
+          tip: "เหมือนโครงสร้าง if ... elif ... else ที่มีเงื่อนไขแค่ 2 จุดแต่แยกได้ 3 กรณี"
+        },
+        {
+          id: 27, unit: 1, diff: "ยาก", solSvg: "sol_bsearch",
+          q: "หากมีรายชื่อนักเรียนที่เรียงลำดับตามรหัสประจำตัวแล้วจำนวน 15 คน การค้นหาด้วย 'Binary Search' ในกรณีเลวร้ายที่สุด (Worst Case) จะใช้การเปรียบเทียบมากที่สุดกี่ครั้ง (เทียบกับ Linear Search ที่ใช้ 15 ครั้ง)",
+          options: ["4 ครั้ง", "3 ครั้ง", "5 ครั้ง", "8 ครั้ง"],
+          ans: 0,
+          reason: "แบ่งครึ่งทีละรอบ: 15 → (เทียบ 1 เหลือ 7) → (เทียบ 2 เหลือ 3) → (เทียบ 3 เหลือ 1) → (เทียบ 4 พบ/ไม่พบ) รวมมากที่สุด 4 ครั้ง (เพราะ 2⁴ − 1 = 15)",
+          recap: "จำนวนครั้งสูงสุดของ Binary Search สำหรับ N ข้อมูล คือ ⌊log₂(N)⌋ + 1 (เช่น N=7→3, N=15→4, N=31→5)",
+          trick: "จำตาราง 2ⁿ: 7→3 ครั้ง | 15→4 ครั้ง | 31→5 ครั้ง | 63→6 ครั้ง!",
+          tip: "Binary Search ประหยัดเวลาได้มหาศาลเมื่อข้อมูลมีขนาดใหญ่"
+        },
+        {
+          id: 28, unit: 1, diff: "ยาก", solSvg: "sol_fc",
+          q: "ในเกมตรรกะ มีกล่อง 3 ใบ (A, B, C) ที่มีป้ายติดอยู่ดังนี้: กล่อง A เขียนว่า 'ทองอยู่ในนี้', กล่อง B เขียนว่า 'ทองไม่ได้อยู่ในนี้', กล่อง C เขียนว่า 'ทองไม่ได้อยู่ใน A' หากมีป้ายที่เขียน 'ความจริงเพียง 1 ป้ายเท่านั้น' ทองอยู่ในกล่องใด",
+          options: ["กล่อง B", "กล่อง A", "กล่อง C", "ไม่สามารถสรุปได้"],
+          ans: 0,
+          reason: "ทดสอบทีละกรณี:\n• ถ้าทองอยู่ A → ป้าย A จริง, ป้าย B จริง (จริง 2 ป้าย ผิดเงื่อนไข)\n• ถ้าทองอยู่ B → ป้าย A เท็จ, ป้าย B เท็จ, ป้าย C จริง (จริง 1 ป้าย ตรงเงื่อนไข!)\n• ถ้าทองอยู่ C → ป้าย B จริง, ป้าย C จริง (จริง 2 ป้าย ผิดเงื่อนไข)",
+          recap: "ตารางความจริง (Truth Table): สมมติคำตอบทีละกรณีแล้วนับจำนวนประโยคที่เป็นจริง",
+          trick: "ลองแทน 'ทองอยู่ B': A(เท็จ), B(เท็จ), C(จริง) → จริงแค่ 1 ป้าย ตรงเป๊ะ!",
+          tip: "โจทย์ตารางตรรกะแนวนี้เป็นข้อสอบคัดแยกยอดฮิตของห้อง SMTE ศึกษานารี"
+        },
+        {
+          id: 29, unit: 1, diff: "ยาก", solSvg: "sol_fc",
+          q: "พิจารณารหัสลำลอง: (1) รับค่า a, b, c (2) max = a (3) ถ้า b > max ให้ max = b (4) ถ้า c > max ให้ max = c (5) แสดงค่า max หากเปลี่ยนบรรทัดที่ (4) เป็น 'มิฉะนั้นถ้า (elif) c > max ให้ max = c' อัลกอริทึมนี้จะทำงานผิดพลาดเมื่อป้อนข้อมูลชุดใด",
+          options: ["a = 5, b = 10, c = 20", "a = 20, b = 10, c = 5", "a = 10, b = 5, c = 20", "a = 10, b = 20, c = 5"],
+          ans: 0,
+          reason: "ถ้าใช้ elif: เมื่อ a=5, b=10, c=20 บรรทัด (3) 10 > 5 เป็นจริง จึงตั้ง max = 10 แล้ว 'ข้าม' บรรทัด (4) elif ไปเลย ทำให้แสดงผล 10 แทนที่จะเป็น 20!",
+          recap: "การหาค่าสูงสุดจาก 3 ตัวต้องใช้ 'if แยกอิสระ' เพื่อตรวจสอบทั้ง b และ c ไม่ใช่ใช้ elif",
+          trick: "elif จะทำงานเมื่อ if แรกเป็นเท็จเท่านั้น → ถ้า b > a จริง มันจะไม่ยอมตรวจ c!",
+          tip: "ข้อสอบ SMTE ชอบถามหา 'ชุดข้อมูลทดสอบ (Test Case)' ที่ทำให้โปรแกรมเกิดบั๊ก"
+        },
+        {
+          id: 30, unit: 1, diff: "ยาก", solSvg: "sol_fc",
+          q: "นักเรียน 4 คน (ก้อย, กัส, ปลา, กวาง) ยืนเข้าแถวเรียงตามความสูง: กัสสูงกว่าปลา, ก้อยสูงกว่ากัส, และปลาสูงกว่ากวาง ข้อใดเรียงลำดับความสูงจาก 'มากไปน้อย' ได้ถูกต้อง",
+          options: ["ก้อย, กัส, ปลา, กวาง", "กัส, ก้อย, ปลา, กวาง", "ก้อย, ปลา, กัส, กวาง", "กวาง, ปลา, กัส, ก้อย"],
+          ans: 0,
+          reason: "เชื่อมความสัมพันธ์: ก้อย > กัส และ กัส > ปลา และ ปลา > กวาง รวมกันได้ ก้อย > กัส > ปลา > กวาง",
+          recap: "การเรียงลำดับเชิงตรรกะ (Transitive Logic): เขียนสัญลักษณ์ > เชื่อมต่อกันทีละคู่",
+          trick: "เขียนเส้นสั้น ๆ: ก้อย > กัส > ปลา > กวาง แล้วเช็กว่าโจทย์ถาม 'มากไปน้อย'",
+          tip: "โจทย์แนวนี้เคยออกจริงในข้อสอบ SMTE โรงเรียนศึกษานารี!"
+        },
+
+        // ==================== หน่วยที่ 3: พื้นฐานภาษา Python ตัวแปร ชนิดข้อมูล & ตัวดำเนินการ (15 ข้อ: 5E, 6M, 4H) ====================
+        {
+          id: 31, unit: 2, diff: "ง่าย", solSvg: "sol_trace",
+          q: "ข้อใดเป็นการตั้งชื่อตัวแปร (Variable) ในภาษา Python ที่ 'ถูกต้อง' ตามกฎไวยากรณ์ทั้งหมด",
+          options: ["total_score2", "2nd_place", "student-name", "class"],
+          ans: 0,
+          reason: "กฎชื่อตัวแปร Python: ขึ้นต้นด้วยตัวอักษรหรือ _ เท่านั้น (ห้ามเลขนำหน้า), ใช้ได้เฉพาะ A-Z, a-z, 0-9, _ (ห้ามขีดกลาง - หรือเว้นวรรค), และห้ามซ้ำคำสงวน (class)",
+          recap: "3 ข้อห้ามตั้งชื่อตัวแปร Python: ห้ามเลขนำหน้า, ห้ามเว้นวรรค/ขีดกลาง, ห้ามคำสงวน (if, for, class, True)",
+          trick: "ตัดตัวผิดทีละข้อ: 2nd_place (เลขนำ), student-name (ขีดกลาง), class (คำสงวน) → เหลือ total_score2!",
+          tip: "ขีดล่าง (_) ใช้ได้และนิยมมากใน Python (Snake Case) แต่ขีดกลาง (-) ใช้ไม่ได้เพราะเป็นเครื่องหมายลบ"
+        },
+        {
+          id: 32, unit: 2, diff: "ง่าย", choiceType: "visual", solSvg: "sol_pemdas",
+          q: "ในภาษา Python 3 เมื่อสั่งรันคำสั่ง <span class='inline-code'>x = 10 / 2</span> ตัวแปร <span class='inline-code'>x</span> จะเก็บค่าและมีชนิดข้อมูล (Data Type) ตรงกับภาพใด",
+          options: [
+            { svg: "opt_dt_float", label: "5.0 (float)" },
+            { svg: "opt_dt_int",   label: "5 (int)" },
+            { svg: "opt_dt_str",   label: '"5" (str)' },
+            { svg: "opt_dt_bool",  label: "True (bool)" }
+          ],
+          ans: 0,
+          reason: "ใน Python 3 เครื่องหมายหารเดี่ยว '/' (True Division) จะคืนค่าเป็นชนิดจำนวนทศนิยม (float) เสมอแม้จะหารลงตัว ดังนั้น 10 / 2 จึงได้ 5.0 (float)",
+          recap: "10 / 2 → 5.0 (float) | 10 // 2 → 5 (int)",
+          trick: "จำกฎเหล็ก Python 3: หารเดี่ยว '/' ได้ float (.0) เสมอ!",
+          tip: "ถ้าต้องการผลหารเป็นจำนวนเต็ม int ต้องใช้หารปัดเศษ '//'"
+        },
+        {
+          id: 33, unit: 2, diff: "ง่าย", solSvg: "sol_pemdas",
+          code: [
+            'a = <span class="nm">15</span> // <span class="nm">4</span>',
+            'b = <span class="nm">15</span> % <span class="nm">4</span>',
+            '<span class="fn">print</span>(a + b)'
+          ],
+          q: "จากโค้ดภาษา Python ข้างต้น เมื่อสั่งรันจะแสดงผลลัพธ์ใดออกทางหน้าจอ",
+          options: ["6", "7", "3.75", "19"],
+          ans: 0,
+          reason: "15 // 4 = 3 (หารปัดเศษทิ้ง เพราะ 4×3 = 12) และ 15 % 4 = 3 (เหลือเศษ 3) ดังนั้น a + b = 3 + 3 = 6",
+          recap: "// คือการหารเอาเฉพาะส่วนจำนวนเต็ม | % (Modulo) คือการหารเอาเศษ",
+          trick: "15 หาร 4 ได้ 3 เศษ 3 → a = 3, b = 3 → 3 + 3 = 6!",
+          tip: "ตัวดำเนินการ % ใช้เช็กเลขคู่–คี่ (n % 2 == 0) หรือเช็กการหารลงตัวบ่อยมาก"
+        },
+        {
+          id: 34, unit: 2, diff: "ง่าย", solSvg: "sol_trace",
+          code: [
+            'x = <span class="fn">input</span>()  <span class="cm"># ผู้ใช้พิมพ์ 12</span>',
+            'y = <span class="fn">input</span>()  <span class="cm"># ผู้ใช้พิมพ์ 8</span>',
+            '<span class="fn">print</span>(x + y)'
+          ],
+          q: "หากผู้ใช้ป้อนเลข 12 และ 8 ตามลำดับ โปรแกรม Python ข้างต้นจะแสดงผลลัพธ์ใด",
+          options: ["128", "20", "12 8", "เกิดข้อผิดพลาด (Error)"],
+          ans: 0,
+          reason: "ฟังก์ชัน input() ใน Python คืนค่าเป็นข้อความ (str) เสมอ ดังนั้น '12' + '8' จึงเป็นการต่อข้อความ (String Concatenation) ได้ '128' ไม่ใช่การบวกเลข",
+          recap: "input() คืนค่าเป็น str เสมอ! ถ้าต้องการบวกเลขต้องแปลงด้วย int(input()) หรือ float(input())",
+          trick: "กับดักอันดับ 1 ของ Python ม.2! เห็น input() ไม่มี int() ครอบ → เอามาต่อกันเป็น '128'!",
+          tip: "ระวังอย่าเผลอบวกเลขเป็น 20 โดยไม่ได้ดูว่ามี int() ครอบ input() หรือไม่"
+        },
+        {
+          id: 35, unit: 2, diff: "ง่าย", solSvg: "sol_trace",
+          code: [
+            '<span class="fn">print</span>(<span class="st">"SMTE"</span>, <span class="nm">2026</span>, sep=<span class="st">"-"</span>)'
+          ],
+          q: "คำสั่ง print() ข้างต้นจะแสดงผลลัพธ์ใดออกทางหน้าจอ",
+          options: ["SMTE-2026", "SMTE 2026", "SMTE2026", "SMTE-2026-"],
+          ans: 0,
+          reason: "พารามิเตอร์ sep=\"-\" กำหนดตัวคั่นระหว่างข้อมูลแต่ละตัวใน print() จากเดิมที่เป็นช่องว่าง ให้เปลี่ยนเป็นเครื่องหมายขีดกลาง (-) จึงแสดง SMTE-2026",
+          recap: "sep = ตัวคั่นระหว่างข้อมูล (ค่าเริ่มต้นคือช่องว่าง) | end = ตัวปิดท้ายบรรทัด (ค่าเริ่มต้นคือขึ้นบรรทัดใหม่ \\n)",
+          trick: "sep คั่น 'ระหว่าง' 2 ตัวเท่านั้น (ไม่เติมท้ายสุด!)",
+          tip: "แยก sep (คั่นกลาง) กับ end (ปิดท้าย) ให้แม่น"
+        },
+        {
+          id: 36, unit: 2, diff: "ปานกลาง", solSvg: "sol_pemdas",
+          code: [
+            'res = <span class="nm">3</span> + <span class="nm">4</span> * <span class="nm">2</span> ** <span class="nm">3</span>',
+            '<span class="fn">print</span>(res)'
+          ],
+          q: "จากลำดับความสำคัญของตัวดำเนินการใน Python ผลลัพธ์ของ res คือข้อใด",
+          options: ["35", "56", "343", "27"],
+          ans: 0,
+          reason: "ลำดับความสำคัญ: ทำยกกำลัง (**) ก่อน → 2 ** 3 = 8 จากนั้นทำคูณ (*) → 4 * 8 = 32 สุดท้ายบวก (+) → 3 + 32 = 35",
+          recap: "ลำดับ PEMDAS ใน Python: ( ) → ** → *, /, //, % → +, −",
+          trick: "ทำจากแรงสุดไปเบาสุด: 2³=8 → 4×8=32 → 3+32=35!",
+          tip: "ห้ามทำเรียงจากซ้ายไปขวา (3+4=7 แล้วคูณ 8 ได้ 56 เป็นตัวลวง!)"
+        },
+        {
+          id: 37, unit: 2, diff: "ปานกลาง", visual: "py_str_idx", layout: "stacked", solSvg: "sol_trace",
+          code: [
+            's = <span class="st">"PYTHON"</span>',
+            '<span class="fn">print</span>(s[<span class="nm">1</span>:<span class="nm">4</span>] + s[-<span class="nm">1</span>])'
+          ],
+          q: "จากภาพดัชนีข้อความและโค้ด Python ข้างต้น จะแสดงผลลัพธ์ใดออกทางหน้าจอ",
+          options: ["YTHN", "YTHON", "PYTHN", "THON"],
+          ans: 0,
+          reason: "s[1:4] ตัดข้อความตั้งแต่ดัชนี 1 ถึง 3 (ไม่รวมดัชนี 4) ได้ 'YTH' และ s[-1] คือตัวอักษรตัวสุดท้าย 'N' นำมาต่อกันได้ 'YTHN'",
+          recap: "String Slicing s[start:stop]: เริ่มที่ start หยุด 'ก่อน' stop (ไม่รวมตัวที่ stop)",
+          trick: "s[1:4] เอาแค่ index 1, 2, 3 (Y, T, H) + ตัวท้าย [-1] (N) = YTHN!",
+          tip: "กฎ 'ไม่รวมตัว stop' เหมือนกับ range(start, stop) เป๊ะเลย"
+        },
+        {
+          id: 38, unit: 2, diff: "ปานกลาง", solSvg: "sol_trace",
+          code: [
+            '<span class="fn">print</span>(<span class="st">"Hi"</span> * <span class="nm">3</span> + <span class="st">"!"</span>)'
+          ],
+          q: "ผลลัพธ์ของคำสั่งข้างต้นคือข้อใด",
+          options: ["HiHiHi!", "Hi3!", "HiHiHi!!!", "Error"],
+          ans: 0,
+          reason: "เครื่องหมาย * กับข้อความคือการทำซ้ำ (ทำก่อน +): 'Hi' * 3 = 'HiHiHi' แล้วค่อยต่อด้วย '!' ได้ 'HiHiHi!'",
+          recap: "String * int = ทำซ้ำข้อความตามจำนวนครั้ง (* มีลำดับสำคัญสูงกว่า +)",
+          trick: "'Hi' * 3 ได้ HiHiHi แล้วเติม ! ท้ายสุดตัวเดียว = HiHiHi!",
+          tip: "ถ้ามีวงเล็บ ('Hi' + '!') * 3 ถึงจะได้ 'Hi!Hi!Hi!'"
+        },
+        {
+          id: 39, unit: 2, diff: "ปานกลาง", solSvg: "sol_pemdas",
+          code: [
+            'x = <span class="nm">5</span>',
+            'y = <span class="nm">10</span>',
+            '<span class="fn">print</span>(x &lt; y <span class="kw">and not</span> (y == <span class="nm">10</span>) <span class="kw">or</span> x == <span class="nm">5</span>)'
+          ],
+          q: "นิพจน์ตรรกะข้างต้นให้ผลลัพธ์เป็นค่าใด",
+          options: ["True", "False", "5", "Error"],
+          ans: 0,
+          reason: "ลำดับตรรกะ: not > and > or\n1) (y == 10) เป็น True → not True เป็น False\n2) x < y (True) and False → False\n3) False or (x == 5 คือ True) → True",
+          recap: "ลำดับความสำคัญตัวดำเนินการตรรกะ: not → and → or",
+          trick: "เห็น 'or x == 5' อยู่ท้ายสุดซึ่งเป็น True → ไม่ว่าข้างหน้าจะเป็นอะไร True or อะไรก็ได้ True เสมอ!",
+          tip: "การเช็ก 'or True' ท้ายสุดช่วยประหยัดเวลาในห้องสอบได้มาก"
+        },
+        {
+          id: 40, unit: 2, diff: "ปานกลาง", solSvg: "sol_trace",
+          code: [
+            'a = <span class="nm">10</span>',
+            'b = <span class="nm">20</span>',
+            'a = b',
+            'b = a',
+            '<span class="fn">print</span>(a, b)'
+          ],
+          q: "นักเรียนต้องการสลับค่าระหว่างตัวแปร a กับ b จึงเขียนโค้ดดังข้างต้น ผลลัพธ์ที่พิมพ์ออกมาจริงคือข้อใด",
+          options: ["20 20", "20 10", "10 20", "10 10"],
+          ans: 0,
+          reason: "บรรทัดที่ 3: a = b ทำให้ค่าเดิมของ a (10) ถูกทับด้วย 20 ทันที (ตอนนี้ a=20, b=20) บรรทัดที่ 4: b = a จึงได้ 20 เท่าเดิม ผลลัพธ์คือ 20 20 (สลับไม่สำเร็จ!)",
+          recap: "วิธีสลับค่าที่ถูกต้องใน Python: ใช้ a, b = b, a หรือใช้ตัวแปรพัก temp = a; a = b; b = temp",
+          trick: "บรรทัด a = b ทำลายเลข 10 หายไปแล้ว! ดังนั้นทั้งคู่จึงกลายเป็น 20 20",
+          tip: "Python มีความสามารถพิเศษสลับค่าใน 1 บรรทัด: a, b = b, a"
+        },
+        {
+          id: 41, unit: 2, diff: "ปานกลาง", solSvg: "sol_trace",
+          code: [
+            'name = <span class="st">"Mew"</span>',
+            'score = <span class="nm">19.5</span>',
+            '<span class="fn">print</span>(<span class="st">f"{name}: {score:.0f}"</span>)'
+          ],
+          q: "เมื่อใช้ f-string ดังโค้ดข้างต้น และทราบว่า Python ใช้การปัดเศษแบบ Round Half to Even ผลลัพธ์ที่แสดงคือข้อใด",
+          options: ["Mew: 20", "Mew: 19", "Mew: 19.5", "name: score"],
+          ans: 0,
+          reason: "f-string แทนค่าตัวแปรในวงเล็บปีกกา {name} = Mew และ {score:.0f} แสดงทศนิยม 0 ตำแหน่ง โดย 19.5 ปัดเข้าหาเลขคู่ที่ใกล้ที่สุดคือ 20 จึงแสดง 'Mew: 20'",
+          recap: "f-string: f\"{ตัวแปร:.2f}\" แสดงทศนิยม 2 ตำแหน่ง, :.0f แสดงจำนวนเต็ม",
+          trick: "19.5 ปัดเป็นจำนวนเต็ม (:.0f) ได้ 20 → Mew: 20",
+          tip: "f-string เป็นวิธีจัดรูปแบบข้อความที่ทันสมัยและออกสอบบ่อยใน Python 3"
+        },
+        {
+          id: 42, unit: 2, diff: "ยาก", solSvg: "sol_pemdas",
+          code: [
+            '<span class="fn">print</span>(<span class="nm">2</span> ** <span class="nm">3</span> ** <span class="nm">2</span>)'
+          ],
+          q: "ผลลัพธ์ของนิพจน์ยกกำลังซ้อนกันใน Python ข้างต้นมีค่าเท่าใด",
+          options: ["512", "64", "12", "256"],
+          ans: 0,
+          reason: "ตัวดำเนินการยกกำลัง (**) ใน Python คำนวณจาก 'ขวาไปซ้าย' (Right-associative) ดังนั้น 2 ** (3 ** 2) = 2 ** 9 = 512 (ไม่ใช่ (2 ** 3) ** 2 = 64)",
+          recap: "กฎพิเศษ Python: เครื่องหมาย ** เป็นตัวเดียวที่ทำจาก 'ขวาไปซ้าย'!",
+          trick: "จำไว้แม่น ๆ: 2 ** 3 ** 2 = 2 ** 9 = 512 (ตัวลวง 64 ดักคนที่ทำซ้ายไปขวา!)",
+          tip: "โจทย์ข้อนี้เป็นข้อคัดแยกระดับยาก (SMTE/สอวน.) ยอดนิยม"
+        },
+        {
+          id: 43, unit: 2, diff: "ยาก", solSvg: "sol_pemdas",
+          code: [
+            '<span class="fn">print</span>(-<span class="nm">7</span> // <span class="nm">2</span>)'
+          ],
+          q: "ในภาษา Python ผลลัพธ์ของการหารปัดเศษลง (Floor Division) ของจำนวนลบ -7 // 2 เท่ากับข้อใด",
+          options: ["-4", "-3", "-3.5", "3"],
+          ans: 0,
+          reason: "-7 ÷ 2 = -3.5 และเครื่องหมาย // ใน Python จะปัดเศษ 'ลงไปทางค่าน้อยกว่า' (Floor toward −∞) ซึ่งจำนวนเต็มที่น้อยกว่า -3.5 คือ -4",
+          recap: "Floor Division (//) ปัดลงเสมอ: 7 // 2 = 3 (ปัดจาก 3.5 ลงมา 3) | -7 // 2 = -4 (ปัดจาก -3.5 ลงไป -4)",
+          trick: "บนเส้นจำนวน -4 อยู่ทางซ้าย (น้อยกว่า) -3.5 → ปัดลงได้ -4!",
+          tip: "ระวัง! -3 อยู่ทางขวาของ -3.5 (มากกว่า) จึงไม่ใช่การปัดลง"
+        },
+        {
+          id: 44, unit: 2, diff: "ยาก", solSvg: "sol_trace",
+          code: [
+            'a = <span class="nm">5</span>',
+            'b = <span class="st">"5"</span>',
+            '<span class="fn">print</span>(a == b, a == <span class="fn">int</span>(b))'
+          ],
+          q: "ผลลัพธ์ของการเปรียบเทียบค่าต่างชนิดข้อมูลใน Python ข้างต้นคือข้อใด",
+          options: ["False True", "True True", "False False", "Error"],
+          ans: 0,
+          reason: "5 (int) กับ '5' (str) เป็นคนละชนิดข้อมูลกัน ดังนั้น a == b จึงได้ False (ไม่ Error) ส่วน int(b) แปลง '5' เป็น 5 (int) ทำให้ a == int(b) ได้ True",
+          recap: "ใน Python: 5 == '5' ได้ False (ไม่ error) แต่ 5 + '5' จะเกิด TypeError!",
+          trick: "เทียบ == ต่างชนิดได้ False | แปลง int('5') แล้วเท่ากันได้ True → False True",
+          tip: "จำความต่าง: == ต่างชนิดไม่พัง (ได้ False) แต่ + หรือ < ต่างชนิดจะพัง (TypeError)"
+        },
+        {
+          id: 45, unit: 2, diff: "ยาก", solSvg: "sol_trace",
+          code: [
+            'x = <span class="nm">4</span>',
+            'x += <span class="nm">2</span> * <span class="nm">3</span>',
+            'x %= <span class="nm">4</span>',
+            '<span class="fn">print</span>(x)'
+          ],
+          q: "จากตัวดำเนินการกำหนดค่าแบบย่อ (Compound Assignment) ข้างต้น ค่าสุดท้ายของ x คือข้อใด",
+          options: ["2", "6", "10", "0"],
+          ans: 0,
+          reason: "1) x = 4\n2) x += 2 * 3 หมายถึง x = x + (2 * 3) = 4 + 6 = 10\n3) x %= 4 หมายถึง x = 10 % 4 = 2 (10 หาร 4 ได้ 2 เศษ 2)",
+          recap: "x += expr คือ x = x + (expr) | x %= 4 คือ x = x % 4",
+          trick: "คิดด้านขวาให้เสร็จก่อนเสมอ: 4 + 6 = 10 → 10 % 4 เหลือเศษ 2!",
+          tip: "ฝึกไล่ตัวแปรทีละบรรทัดจะไม่สับสนกับเครื่องหมาย +=, -=, *=, %="
+        },
+
+        // ==================== หน่วยที่ 4: โครงสร้างควบคุม List ฟังก์ชัน & การหาบั๊ก (15 ข้อ: 5E, 6M, 4H) ====================
+        {
+          id: 46, unit: 3, diff: "ง่าย", solSvg: "sol_trace",
+          code: [
+            'score = <span class="nm">78</span>',
+            '<span class="kw">if</span> score &gt;= <span class="nm">80</span>:',
+            '    <span class="fn">print</span>(<span class="st">"A"</span>)',
+            '<span class="kw">elif</span> score &gt;= <span class="nm">70</span>:',
+            '    <span class="fn">print</span>(<span class="st">"B"</span>)',
+            '<span class="kw">elif</span> score &gt;= <span class="nm">60</span>:',
+            '    <span class="fn">print</span>(<span class="st">"C"</span>)',
+            '<span class="kw">else</span>:',
+            '    <span class="fn">print</span>(<span class="st">"F"</span>)'
+          ],
+          q: "เมื่อกำหนด score = 78 โปรแกรมตัดเกรดข้างต้นจะแสดงผลลัพธ์ใด",
+          options: ["B", "B และ C", "A", "C"],
+          ans: 0,
+          reason: "ตรวจจากบนลงล่าง: 78 >= 80 (เท็จ) → 78 >= 70 (จริง!) พิมพ์ 'B' แล้วออกจากชุด if-elif-else ทันที ไม่ตรวจเงื่อนไขถัดไป",
+          recap: "if-elif-else จะทำงานเพียง 'บล็อกแรกที่เป็นจริง' แค่บล็อกเดียวเท่านั้น",
+          trick: "เจอ elif แรกที่เป็นจริง → ทำแล้วเด้งออกทันที (ไม่พิมพ์ C ต่อ!)",
+          tip: "ถ้าเปลี่ยน elif เป็น if แยกกัน ถึงจะพิมพ์ทั้ง B และ C"
+        },
+        {
+          id: 47, unit: 3, diff: "ง่าย", solSvg: "sol_trace",
+          code: [
+            '<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">4</span>):',
+            '    <span class="fn">print</span>(i, end=<span class="st">" "</span>)'
+          ],
+          q: "คำสั่งวนซ้ำ for loop ข้างต้นจะแสดงผลลัพธ์ใดออกทางหน้าจอ",
+          options: ["0 1 2 3", "1 2 3 4", "0 1 2 3 4", "1 2 3"],
+          ans: 0,
+          reason: "range(4) สร้างลำดับจำนวนเต็มตั้งแต่ 0 ถึง 3 (4 จำนวน: 0, 1, 2, 3 ไม่รวม 4) และ end=\" \" ทำให้พิมพ์เรียงในบรรทัดเดียวกันคั่นด้วยช่องว่าง",
+          recap: "range(n) เริ่มที่ 0 เสมอ และหยุดที่ n − 1",
+          trick: "กฎเหล็ก range(n): เริ่ม 0, ไม่รวม n → range(4) = 0 1 2 3!",
+          tip: "ระวังตัวลวง 1 2 3 4 ซึ่งเป็นความเข้าใจผิดที่พบบ่อยที่สุด"
+        },
+        {
+          id: 48, unit: 3, diff: "ง่าย", solSvg: "sol_trace",
+          code: [
+            'nums = [<span class="nm">10</span>, <span class="nm">20</span>, <span class="nm">30</span>]',
+            'nums.append(<span class="nm">40</span>)',
+            '<span class="fn">print</span>(<span class="fn">len</span>(nums), nums[<span class="nm">2</span>])'
+          ],
+          q: "จากคำสั่งจัดการลิสต์ (List) ข้างต้น จะแสดงผลลัพธ์ใดออกทางหน้าจอ",
+          options: ["4 30", "4 20", "3 30", "4 40"],
+          ans: 0,
+          reason: "หลัง append(40) ลิสต์คือ [10, 20, 30, 40] มีความยาว len(nums) = 4 และดัชนี [2] (นับจาก 0: [0]=10, [1]=20, [2]=30) คือ 30",
+          recap: "append(x) เพิ่มสมาชิกต่อท้ายลิสต์ | len() นับจำนวนสมาชิก | ดัชนีเริ่มที่ 0",
+          trick: "นับ index เริ่ม 0 เสมอ: [0]=10, [1]=20, [2]=30 → ตอบ 4 30!",
+          tip: "อย่าเผลอนับ [2] เป็นตัวที่ 2 (20)"
+        },
+        {
+          id: 49, unit: 3, diff: "ง่าย", solSvg: "sol_trace",
+          code: [
+            's = <span class="nm">0</span>',
+            '<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">1</span>, <span class="nm">6</span>):',
+            '    s = s + i',
+            '<span class="fn">print</span>(s)'
+          ],
+          q: "ผลลัพธ์ของตัวแปร s ที่แสดงออกทางหน้าจอคือข้อใด",
+          options: ["15", "21", "10", "5"],
+          ans: 0,
+          reason: "range(1, 6) ให้ค่า i = 1, 2, 3, 4, 5 (ไม่รวม 6) ผลรวม s = 1 + 2 + 3 + 4 + 5 = 15",
+          recap: "ตัวแปรสะสมค่า (Accumulator) เช่น s = 0 แล้ว s = s + i ในลูป ใช้หาผลรวม",
+          trick: "1 + 2 + 3 + 4 + 5 = 15 (อย่าเผลอบวก 6 เข้าไปเป็น 21!)",
+          tip: "จำไว้เสมอว่าตัวเลขตัวที่สองของ range(1, 6) ไม่ถูกนำมารวม"
+        },
+        {
+          id: 50, unit: 3, diff: "ง่าย", solSvg: "sol_trace",
+          code: [
+            '<span class="kw">def</span> <span class="fn">double</span>(n):',
+            '    <span class="kw">return</span> n * <span class="nm">2</span>',
+            '<span class="fn">print</span>(<span class="fn">double</span>(<span class="nm">7</span>) + <span class="nm">3</span>)'
+          ],
+          q: "จากการสร้างและเรียกใช้ฟังก์ชันข้างต้น ผลลัพธ์ที่แสดงคือข้อใด",
+          options: ["17", "14", "20", "10"],
+          ans: 0,
+          reason: "double(7) ส่งค่า 7*2 = 14 กลับมาด้วยคำสั่ง return จากนั้นนำไปบวก 3 ได้ 14 + 3 = 17",
+          recap: "ฟังก์ชันที่มี return สามารถนำผลลัพธ์ไปคำนวณต่อในนิพจน์อื่นได้",
+          trick: "แทนค่า double(7) ด้วย 14 → 14 + 3 = 17!",
+          tip: "หากฟังก์ชันใช้ print() แทน return จะคืนค่า None ทำให้บวก 3 ต่อไม่ได้ (TypeError)"
+        },
+        {
+          id: 51, unit: 3, diff: "ปานกลาง", solSvg: "sol_trace",
+          code: [
+            '<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">10</span>, <span class="nm">0</span>, -<span class="nm">3</span>):',
+            '    <span class="fn">print</span>(i, end=<span class="st">" "</span>)'
+          ],
+          q: "คำสั่ง for loop แบบนับถอยหลังข้างต้นจะแสดงผลลัพธ์ใด",
+          options: ["10 7 4 1", "10 7 4 1 -2", "10 7 4", "10 8 6 4 2"],
+          ans: 0,
+          reason: "เริ่มที่ 10 ลดทีละ 3 (step = -3) หยุดก่อนถึง 0 (ต้อง > 0): 10 → 7 → 4 → 1 (ตัวต่อไปคือ -2 ซึ่งน้อยกว่า 0 จึงหยุด)",
+          recap: "range(start, stop, -step): นับถอยหลัง หยุดเมื่อค่า ≤ stop",
+          trick: "ลดทีละ 3 ไปเรื่อย ๆ ตราบใดที่ยัง > 0: 10, 7, 4, 1 จบ!",
+          tip: "เช็กตัวสุดท้ายเสมอว่า 1 > 0 (ยังอยู่ในช่วง) แต่ -2 ไม่ใช่"
+        },
+        {
+          id: 52, unit: 3, diff: "ปานกลาง", solSvg: "sol_trace",
+          code: [
+            '<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">1</span>, <span class="nm">6</span>):',
+            '    <span class="kw">if</span> i == <span class="nm">3</span>:',
+            '        <span class="kw">continue</span>',
+            '    <span class="kw">if</span> i == <span class="nm">5</span>:',
+            '        <span class="kw">break</span>',
+            '    <span class="fn">print</span>(i, end=<span class="st">" "</span>)'
+          ],
+          q: "จากโค้ดที่ใช้ทั้ง continue และ break ข้างต้น ผลลัพธ์ที่พิมพ์ออกทางหน้าจอคือข้อใด",
+          options: ["1 2 4", "1 2 3 4", "1 2", "1 2 4 5"],
+          ans: 0,
+          reason: "i=1 พิมพ์ 1 | i=2 พิมพ์ 2 | i=3 เจอ continue ข้ามไปรอบต่อไป (ไม่พิมพ์ 3) | i=4 พิมพ์ 4 | i=5 เจอ break ออกจากลูปทันที (ไม่พิมพ์ 5) → ได้ 1 2 4",
+          recap: "continue = ข้ามเฉพาะรอบนี้ไปรอบถัดไป | break = หยุดและออกจากลูปทันที",
+          trick: "continue ข้ามเลข 3, break หยุดที่เลข 5 → เหลือ 1 2 4!",
+          tip: "ความต่างระหว่าง break กับ continue ออกสอบ ม.2 แทบทุกครั้ง"
+        },
+        {
+          id: 53, unit: 3, diff: "ปานกลาง", solSvg: "sol_trace",
+          code: [
+            'n = <span class="nm">1</span>',
+            'count = <span class="nm">0</span>',
+            '<span class="kw">while</span> n &lt; <span class="nm">20</span>:',
+            '    n = n * <span class="nm">2</span>',
+            '    count += <span class="nm">1</span>',
+            '<span class="fn">print</span>(n, count)'
+          ],
+          q: "จากโค้ด while loop ข้างต้น เมื่อจบการทำงานจะแสดงค่าของ n และ count เป็นเท่าใด",
+          options: ["32 5", "16 4", "32 4", "20 5"],
+          ans: 0,
+          reason: "ไล่ทีละรอบ:\n• รอบ 1 (1<20): n=2, count=1\n• รอบ 2 (2<20): n=4, count=2\n• รอบ 3 (4<20): n=8, count=3\n• รอบ 4 (8<20): n=16, count=4\n• รอบ 5 (16<20): n=32, count=5\n• ตรวจ 32<20 (เท็จ) → ออก พิมพ์ 32 5",
+          recap: "while loop ตรวจเงื่อนไขก่อนเข้ารอบเสมอ เมื่อ n=16 ยังน้อยกว่า 20 จึงทำอีก 1 รอบเป็น 32",
+          trick: "ระวังกับดัก off-by-one! ตอน n=16 ยังเข้าลูปได้อีก 1 รอบ → จบที่ 32 (5 รอบ)!",
+          tip: "ไล่เลขกำลังของ 2: 2, 4, 8, 16, 32 (5 ตัว)"
+        },
+        {
+          id: 54, unit: 3, diff: "ปานกลาง", choiceType: "visual", solSvg: "sol_trace",
+          code: [
+            '<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">1</span>, <span class="nm">4</span>):',
+            '    <span class="fn">print</span>(<span class="st">"* "</span> * i)'
+          ],
+          q: "จากโค้ดวนซ้ำแสดงรูปแบบดาวข้างต้น ผลลัพธ์บนหน้าจอจะตรงกับภาพใด",
+          options: [
+            { svg: "opt_star_tri", label: "สามเหลี่ยมเพิ่มทีละแถว (1, 2, 3)" },
+            { svg: "opt_star_rev", label: "สามเหลี่ยมหัวกลับ (3, 2, 1)" },
+            { svg: "opt_star_sq",  label: "สี่เหลี่ยม 3×3" },
+            { svg: "opt_star_row", label: "บรรทัดเดียว 6 ดวง" }
+          ],
+          ans: 0,
+          reason: "i = 1 พิมพ์ '* ' (1 ดวง) แล้วขึ้นบรรทัดใหม่ | i = 2 พิมพ์ '* * ' (2 ดวง) | i = 3 พิมพ์ '* * * ' (3 ดวง) ได้รูปสามเหลี่ยมมุมฉากเพิ่มทีละแถว",
+          recap: "print() ปกติจะขึ้นบรรทัดใหม่ให้ทุกครั้งเมื่อจบ 1 รอบของลูป",
+          trick: "i วิ่ง 1 → 2 → 3 แสดงว่าจำนวนดาวแต่ละบรรทัดเพิ่มขึ้นจาก 1 เป็น 3!",
+          tip: "ถ้าต้องการสามเหลี่ยมหัวกลับ ต้องใช้ range(3, 0, -1)"
+        },
+        {
+          id: 55, unit: 3, diff: "ปานกลาง", solSvg: "sol_trace",
+          code: [
+            'pm = [<span class="nm">28</span>, <span class="nm">45</span>, <span class="nm">32</span>, <span class="nm">52</span>, <span class="nm">37</span>]',
+            'alert = <span class="nm">0</span>',
+            '<span class="kw">for</span> val <span class="kw">in</span> pm:',
+            '    <span class="kw">if</span> val &gt; <span class="nm">37.5</span>:',
+            '        alert += <span class="nm">1</span>',
+            '<span class="fn">print</span>(alert)'
+          ],
+          q: "โค้ดตรวจสอบค่าฝุ่น PM2.5 เกินมาตรฐาน (37.5) ข้างต้น จะแสดงผลลัพธ์เป็นเท่าใด",
+          options: ["2", "3", "1", "5"],
+          ans: 0,
+          reason: "วนตรวจค่าในลิสต์ทีละตัวว่า > 37.5 หรือไม่: 28(เท็จ), 45(จริง+1), 32(เท็จ), 52(จริง+1), 37(เท็จเพราะ 37 ไม่มากกว่า 37.5) รวม alert = 2",
+          recap: "การวนลูปนับจำนวนสมาชิกที่ตรงเงื่อนไข (Counting Pattern): alert += 1",
+          trick: "เช็กเลข 37 ให้ดี! 37 น้อยกว่า 37.5 จึงไม่นับ → นับแค่ 45 กับ 52 = 2!",
+          tip: "โจทย์สถานการณ์จริง (PM2.5) ผสม list + for + if เป็นแนว SMTE ยุคใหม่"
+        },
+        {
+          id: 56, unit: 3, diff: "ปานกลาง", solSvg: "sol_trace",
+          code: [
+            'x = <span class="nm">10</span>',
+            '<span class="kw">if</span> x &gt; <span class="nm">5</span>:',
+            '    <span class="fn">print</span>(<span class="st">"A"</span>, end=<span class="st">""</span>)',
+            '<span class="kw">if</span> x &gt; <span class="nm">8</span>:',
+            '    <span class="fn">print</span>(<span class="st">"B"</span>, end=<span class="st">""</span>)',
+            '<span class="kw">else</span>:',
+            '    <span class="fn">print</span>(<span class="st">"C"</span>, end=<span class="st">""</span>)'
+          ],
+          q: "สังเกตโครงสร้าง if สองตัวข้างต้นอย่างละเอียด เมื่อ x = 10 ผลลัพธ์ที่แสดงคือข้อใด",
+          options: ["AB", "A", "B", "AC"],
+          ans: 0,
+          reason: "if ตัวแรก (10 > 5 จริง) พิมพ์ 'A' จากนั้น if ตัวที่สองเป็นคำสั่ง if ใหม่แยกกัน (ไม่ใช่ elif!) ตรวจ 10 > 8 (จริง) จึงพิมพ์ 'B' ต่อท้ายได้ 'AB'",
+          recap: "if หลายตัวต่อกันจะตรวจ 'ทุกตัว' ต่างจาก if-elif ที่ตรวจแค่ตัวแรกที่จริง",
+          trick: "กับดัก SMTE! บรรทัด 4 คือ 'if' ไม่ใช่ 'elif' → พิมพ์ทั้ง A และ B ได้ AB!",
+          tip: "ตรวจคำว่า if กับ elif ทุกครั้งก่อนตอบโจทย์เงื่อนไข"
+        },
+        {
+          id: 57, unit: 3, diff: "ยาก", solSvg: "sol_trace",
+          code: [
+            '<span class="cm"># ระบบคิดค่าชาร์จรถไฟฟ้า EV: 2 ชม. แรกฟรี, ชม. ต่อไปคิด ชม. ละ 20 บาท</span>',
+            'hrs = <span class="nm">5</span>',
+            '<span class="kw">if</span> hrs &lt;= <span class="nm">2</span>:',
+            '    fee = <span class="nm">0</span>',
+            '<span class="kw">else</span>:',
+            '    fee = hrs * <span class="nm">20</span>  <span class="cm"># บรรทัดที่ 6 (มีบั๊ก!)</span>'
+          ],
+          q: "โค้ดคิดค่าชาร์จรถไฟฟ้า EV ข้างต้นมีข้อผิดพลาดเชิงตรรกะ (Logic Error) ที่บรรทัดที่ 6 หากต้องการให้คิดเงินเฉพาะชั่วโมงที่เกิน 2 ชั่วโมงแรก ควรแก้บรรทัดที่ 6 เป็นข้อใด",
+          options: [
+            "fee = (hrs - 2) * 20",
+            "fee = hrs * 20 - 2",
+            "fee = (hrs + 2) * 20",
+            "fee = hrs // 2 * 20"
+          ],
+          ans: 0,
+          reason: "เมื่อ hrs = 5 ชั่วโมง 2 ชั่วโมงแรกฟรี จึงต้องคิดเงินเฉพาะ 5 − 2 = 3 ชั่วโมง (3 × 20 = 60 บาท) สูตรที่ถูกต้องคือ fee = (hrs - 2) * 20",
+          recap: "การหาบั๊ก (Debugging): ลองแทนตัวเลขจริง (hrs = 5) เพื่อตรวจว่าโค้ดให้ผลลัพธ์ตรงตามโจทย์หรือไม่",
+          trick: "5 ชม. ฟรี 2 ชม. เหลือ 3 ชม. × 20 = 60 บาท → ต้องใส่วงเล็บ (hrs - 2) * 20!",
+          tip: "ระวัง! ถ้าไม่ใส่วงเล็บ hrs - 2 * 20 จะทำคูณก่อนกลายเป็น 5 - 40 = -35"
+        },
+        {
+          id: 58, unit: 3, diff: "ยาก", solSvg: "sol_trace",
+          code: [
+            'count = <span class="nm">0</span>',
+            '<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">3</span>):',
+            '    <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(<span class="nm">4</span>):',
+            '        <span class="kw">if</span> (i + j) % <span class="nm">2</span> == <span class="nm">0</span>:',
+            '            count += <span class="nm">1</span>',
+            '<span class="fn">print</span>(count)'
+          ],
+          q: "จากลูปซ้อนลูป (Nested Loop) ข้างต้น ค่าของ count ที่แสดงออกทางหน้าจอคือข้อใด",
+          options: ["6", "12", "4", "8"],
+          ans: 0,
+          reason: "ลูปรวมทั้งหมด 3 × 4 = 12 รอบ โดย j วิ่ง 0, 1, 2, 3 (เลขคู่ 2 ตัว, เลขคี่ 2 ตัว) ไม่ว่า i จะเป็นคู่หรือคี่ ในแต่ละรอบของ i จะมี i+j เป็นเลขคู่พอดี 2 ครั้ง → 3 × 2 = 6 ครั้ง",
+          recap: "Nested Loop: จำนวนรอบรวม = รอบนอก × รอบใน (3 × 4 = 12 รอบ) แล้วกรองด้วยเงื่อนไขคู่–คี่",
+          trick: "ตาราง 3×4 = 12 ช่องเหมือนกระดานหมากรุก → ช่องผลบวกคู่มีครึ่งหนึ่งพอดี = 12 ÷ 2 = 6!",
+          tip: "การใช้ภาพตารางหมากรุกช่วยแก้โจทย์ Nested Loop คู่–คี่ได้ใน 5 วินาที"
+        },
+        {
+          id: 59, unit: 3, diff: "ยาก", solSvg: "sol_trace",
+          code: [
+            '<span class="kw">def</span> <span class="fn">calc</span>(a, b=<span class="nm">3</span>):',
+            '    <span class="kw">return</span> a + b',
+            '<span class="fn">print</span>(<span class="fn">calc</span>(<span class="nm">5</span>) + <span class="fn">calc</span>(<span class="nm">2</span>, <span class="nm">4</span>))'
+          ],
+          q: "จากฟังก์ชันที่มีค่าพารามิเตอร์เริ่มต้น (Default Parameter) ข้างต้น จะแสดงผลลัพธ์ใด",
+          options: ["14", "11", "10", "Error"],
+          ans: 0,
+          reason: "calc(5) ไม่ได้ส่งค่า b จึงใช้ค่าเริ่มต้น b = 3 → 5 + 3 = 8 ส่วน calc(2, 4) ส่ง b = 4 ทับค่าเริ่มต้น → 2 + 4 = 6 รวม 8 + 6 = 14",
+          recap: "Default Parameter (b=3): ใช้เมื่อผู้เรียกไม่ได้ส่งอาร์กิวเมนต์ตัวนั้นมาให้",
+          trick: "calc(5) = 5+3 = 8 | calc(2,4) = 2+4 = 6 → 8 + 6 = 14!",
+          tip: "ฟังก์ชันที่มีค่าเริ่มต้นช่วยลดการเขียนพารามิเตอร์ซ้ำและออกสอบระดับ SMTE"
+        },
+        {
+          id: 60, unit: 3, diff: "ยาก", solSvg: "sol_trace",
+          code: [
+            'data = [<span class="nm">3</span>, <span class="nm">7</span>, <span class="nm">2</span>, <span class="nm">9</span>, <span class="nm">5</span>]',
+            'm = data[<span class="nm">0</span>]',
+            '<span class="kw">for</span> x <span class="kw">in</span> data:',
+            '    <span class="kw">if</span> x &gt; m:',
+            '        m = x',
+            '<span class="fn">print</span>(m)'
+          ],
+          q: "โค้ดภาษา Python ข้างต้นทำหน้าที่ใด และแสดงผลลัพธ์เป็นเท่าใด",
+          options: [
+            "หาค่ามากที่สุดในลิสต์ และแสดงผลลัพธ์ 9",
+            "หาค่าน้อยที่สุดในลิสต์ และแสดงผลลัพธ์ 2",
+            "หาผลรวมของสมาชิกในลิสต์ และแสดงผลลัพธ์ 26",
+            "เรียงลำดับข้อมูลในลิสต์จากน้อยไปมาก"
+          ],
+          ans: 0,
+          reason: "เริ่มตั้ง m = 3 แล้ววนเทียบทุกตัว: 7>3 (m=7) → 2>7 (เท็จ) → 9>7 (m=9) → 5>9 (เท็จ) สุดท้าย m = 9 ซึ่งเป็นค่ามากที่สุดในลิสต์",
+          recap: "อัลกอริทึมหาค่าสูงสุด (Find Max): ตั้ง m = ตัวแรก → วนเทียบถ้า x > m ให้ m = x",
+          trick: "เห็น 'if x > m: m = x' → จำเลยว่านี่คือแพตเทิร์น 'หาค่ามากที่สุด' (ได้ 9)!",
+          tip: "ถ้าเปลี่ยน > เป็น < จะกลายเป็นอัลกอริทึมหาค่าน้อยที่สุด (ได้ 2)"
+        }
+      ];
+
+      /* ===================================================================
+         5. APP STATE & CONFIG
+         =================================================================== */
+      var TOTAL_SECONDS = 40 * 60; // 40 minutes (10:40 - 11:20)
+      var MODE_ORDER = ["set1", "set2", "random"];
+
+      var currentMode = "set1";
+      var activeQuestions = [];
+      var userAnswers = {};
+      var examState = "idle"; // "idle" | "running" | "submitted"
+      var currentFilter = "all";
+
+      var secondsLeft = TOTAL_SECONDS;
+      var timerInterval = null;
+
+      /* ===================================================================
+         6. DOM REFERENCES
+         =================================================================== */
+      var statusChip = document.getElementById("statusChip");
+      var topActionBtn = document.getElementById("topActionBtn");
+      var headerResetBtn = document.getElementById("headerResetBtn");
+      var startExamHeroBtn = document.getElementById("startExamHeroBtn");
+      var startGateCard = document.getElementById("startGateCard");
+      var setSelectorGrid = document.getElementById("setSelectorGrid");
+      var examWorkspace = document.getElementById("examWorkspace");
+      var timeoutBanner = document.getElementById("timeoutBanner");
+
+      var timerPill = document.getElementById("timerPill");
+      var timerText = document.getElementById("timerText");
+      var navToggleBtn = document.getElementById("navToggleBtn");
+      var navDrawer = document.getElementById("navDrawer");
+      var navGrid = document.getElementById("navGrid");
+      var progressText = document.getElementById("progressText");
+      var progressFill = document.getElementById("progressFill");
+      var questionsContainer = document.getElementById("questionsContainer");
+      var submitExamBottomBtn = document.getElementById("submitExamBottomBtn");
+      var scoreDashboard = document.getElementById("scoreDashboard");
+      var filterBar = document.getElementById("filterBar");
+      var emptyFilterMsg = document.getElementById("emptyFilterMsg");
+
+      var confirmModal = document.getElementById("confirmModal");
+      var modalTitle = document.getElementById("modalTitle");
+      var modalDesc = document.getElementById("modalDesc");
+      var unansweredList = document.getElementById("unansweredList");
+      var modalCancelBtn = document.getElementById("modalCancelBtn");
+      var modalConfirmBtn = document.getElementById("modalConfirmBtn");
+
+      var lightboxModal = document.getElementById("lightboxModal");
+      var lightboxTitle = document.getElementById("lightboxTitle");
+      var lightboxContent = document.getElementById("lightboxContent");
+      var lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+
+      var nextSetBtn = document.getElementById("nextSetBtn");
+      var retrySameBtn = document.getElementById("retrySameBtn");
+
+      /* ===================================================================
+         7. UTILITIES
+         =================================================================== */
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function formatTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function getDiffClass(diff) {
+        if (diff === "ง่าย") return "diff-easy";
+        if (diff === "ปานกลาง") return "diff-med";
+        return "diff-hard";
+      }
+
+      /* ===================================================================
+         8. BUILD 40-QUESTION SET (10 PER UNIT)
+         =================================================================== */
+      function buildExamSet(mode) {
+        var selected = [];
+        for (var u = 0; u < 4; u++) {
+          var pool = QUESTION_BANK.filter(function (q) { return q.unit === u; });
+          if (mode === "set1") {
+            selected = selected.concat(pool.slice(0, 10));
+          } else if (mode === "set2") {
+            selected = selected.concat(pool.slice(5, 15));
+          } else {
+            selected = selected.concat(shuffleArray(pool).slice(0, 10));
+          }
+        }
+
+        return selected.map(function (qItem, idx) {
+          var indexed = qItem.options.map(function (opt, origIdx) {
+            return { data: opt, isCorrect: origIdx === qItem.ans };
+          });
+          var shuffled = shuffleArray(indexed);
+          var correctIdx = 0;
+          for (var k = 0; k < shuffled.length; k++) {
+            if (shuffled[k].isCorrect) { correctIdx = k; break; }
+          }
+          return {
+            id: qItem.id,
+            unit: qItem.unit,
+            diff: qItem.diff,
+            visual: qItem.visual || null,
+            code: qItem.code || null,
+            layout: qItem.layout || "stacked",
+            choiceType: qItem.choiceType || "text",
+            solSvg: qItem.solSvg || "sol_trace",
+            q: qItem.q,
+            reason: qItem.reason,
+            recap: qItem.recap,
+            trick: qItem.trick,
+            tip: qItem.tip,
+            num: idx + 1,
+            shuffledOptions: shuffled.map(function (o) { return o.data; }),
+            correctIdx: correctIdx
+          };
+        });
+      }
+
+      /* ===================================================================
+         9. GATED TIMER (ORANGE <= 5:00, RED <= 1:00, AUTO-SUBMIT AT 00:00)
+         =================================================================== */
+      function stopTimer() {
+        if (timerInterval !== null) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        secondsLeft = TOTAL_SECONDS;
+        timerPill.classList.remove("warn-orange", "warn-red");
+        timerText.textContent = formatTime(secondsLeft);
+
+        timerInterval = setInterval(function () {
+          if (examState !== "running") { stopTimer(); return; }
+          if (secondsLeft > 0) {
+            secondsLeft--;
+            timerText.textContent = formatTime(secondsLeft);
+            if (secondsLeft <= 60) {
+              timerPill.classList.remove("warn-orange");
+              timerPill.classList.add("warn-red");
+            } else if (secondsLeft <= 300) {
+              timerPill.classList.add("warn-orange");
+            }
+          }
+          if (secondsLeft <= 0) {
+            stopTimer();
+            timeoutBanner.classList.add("show");
+            gradeAndLockExam();
+          }
+        }, 1000);
+      }
+
+      /* ===================================================================
+         10. STATE TRANSITIONS
+         =================================================================== */
+      function prepareExam(mode) {
+        currentMode = mode;
+        examState = "idle";
+        stopTimer();
+        secondsLeft = TOTAL_SECONDS;
+        timerText.textContent = formatTime(secondsLeft);
+        timerPill.classList.remove("warn-orange", "warn-red");
+
+        var cards = setSelectorGrid.querySelectorAll(".set-card-btn");
+        for (var i = 0; i < cards.length; i++) {
+          cards[i].classList.toggle("active", cards[i].getAttribute("data-mode") === mode);
+        }
+
+        statusChip.textContent = "รอเริ่มทำข้อสอบ";
+        statusChip.className = "status-chip";
+        topActionBtn.textContent = "▶ เริ่มทำข้อสอบ";
+        topActionBtn.className = "btn-top-action";
+        navToggleBtn.disabled = true;
+        navDrawer.classList.remove("open");
+
+        startGateCard.classList.remove("hidden");
+        examWorkspace.classList.add("locked");
+        timeoutBanner.classList.remove("show");
+        scoreDashboard.classList.remove("show");
+        filterBar.classList.remove("show");
+        emptyFilterMsg.classList.remove("show");
+        submitExamBottomBtn.classList.remove("hidden");
+
+        activeQuestions = buildExamSet(mode);
+        userAnswers = {};
+        currentFilter = "all";
+
+        renderQuestions();
+        renderNavGrid();
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function startExamNow() {
+        if (examState !== "idle") return;
+        examState = "running";
+
+        statusChip.textContent = "กำลังทำข้อสอบ";
+        statusChip.className = "status-chip running";
+        topActionBtn.textContent = "✓ ยืนยันส่งข้อสอบ";
+        topActionBtn.className = "btn-top-action mode-submit";
+        navToggleBtn.disabled = false;
+
+        startGateCard.classList.add("hidden");
+        examWorkspace.classList.remove("locked");
+
+        startTimer();
+
+        var firstCard = document.getElementById("q-card-0");
+        if (firstCard) firstCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      /* ===================================================================
+         11. RENDER QUESTIONS, CODE BLOCKS & NAVIGATOR
+         =================================================================== */
+      function renderCodeCard(lines) {
+        var rows = lines.map(function (line, i) {
+          return '<div class="code-line"><span class="ln">' + (i + 1) + '</span><span>' + line + '</span></div>';
+        }).join("");
+        return (
+          '<div class="py-code-card">' +
+            '<div class="py-code-bar">' +
+              '<span class="py-dots"><span class="py-dot" style="background:#ef4444"></span><span class="py-dot" style="background:#f59e0b"></span><span class="py-dot" style="background:#22c55e"></span></span>' +
+              '<span>main.py (Python 3)</span>' +
+            '</div>' +
+            '<div class="py-code-body">' + rows + '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderQuestions() {
+        var html = activeQuestions.map(function (q, qIdx) {
+          var uMeta = UNITS[q.unit];
+          var hasSide = q.visual && q.layout === "side" && !q.code;
+
+          var mediaHtml = "";
+          if (q.visual && SVG_BANK[q.visual]) {
+            mediaHtml +=
+              '<figure class="visual-figure" tabindex="0" role="button" aria-label="ขยายภาพประกอบข้อที่ ' + q.num + '" data-zoom-key="' + q.visual + '" data-zoom-title="ภาพประกอบข้อที่ ' + q.num + '">' +
+                SVG_BANK[q.visual] +
+                '<span class="zoom-hint">🔍 แตะ/คลิกที่ภาพเพื่อขยายเต็มจอ</span>' +
+              '</figure>';
+          }
+          if (q.code) {
+            mediaHtml += renderCodeCard(q.code);
+          }
+
+          var isVisualChoice = q.choiceType === "visual";
+          var optionsHtml = q.shuffledOptions.map(function (opt, optIdx) {
+            var penSvg =
+              '<span class="choice-letter-wrap">' +
+                '<span class="choice-letter">' + THAI_LETTERS[optIdx] + '</span>' +
+                '<svg class="pen-circle-svg" viewBox="0 0 44 44" aria-hidden="true">' +
+                  '<path class="pen-circle-path" d="M23,4 C11,3 4,12 4,22 C4,33 13,40 24,39 C35,38 41,30 40,19 C39,9 31,4 20,6" />' +
+                '</svg>' +
+              '</span>';
+
+            if (isVisualChoice) {
+              return (
+                '<button type="button" class="option-btn" data-q="' + qIdx + '" data-opt="' + optIdx + '">' +
+                  '<div class="visual-opt-head">' + penSvg + '<span class="status-pill" style="display:none;"></span></div>' +
+                  '<div class="visual-opt-svg">' + (SVG_BANK[opt.svg] || "") + '</div>' +
+                  '<div class="visual-opt-caption">' + opt.label + '</div>' +
+                '</button>'
+              );
+            }
+
+            return (
+              '<button type="button" class="option-btn" data-q="' + qIdx + '" data-opt="' + optIdx + '">' +
+                penSvg +
+                '<span class="option-content">' + opt + '</span>' +
+                '<span class="status-pill" style="display:none;"></span>' +
+              '</button>'
+            );
+          }).join("");
+
+          var solDiagram = SOL_SVG[q.solSvg] || SOL_SVG.sol_trace;
+
+          return (
+            '<article class="question-card" id="q-card-' + qIdx + '" data-q="' + qIdx + '">' +
+              '<div class="q-header">' +
+                '<div class="q-badges-left">' +
+                  '<span class="q-num-badge">ข้อที่ ' + q.num + ' (0.5 คะแนน)</span>' +
+                  '<span class="diff-badge ' + getDiffClass(q.diff) + '">ระดับ: ' + q.diff + '</span>' +
+                '</div>' +
+                '<span class="q-unit-tag">' + uMeta.short + '</span>' +
+              '</div>' +
+              '<div class="q-body-adaptive ' + (hasSide ? "has-side-visual" : "") + '">' +
+                '<div class="q-text">' + q.q + '</div>' +
+                mediaHtml +
+              '</div>' +
+              '<div class="options-list ' + (isVisualChoice ? "visual-grid-2x2" : "") + '">' + optionsHtml + '</div>' +
+              '<button type="button" class="tutor-toggle-btn" data-toggle="' + qIdx + '">เปิดดูเฉลยติวเข้ม 4 มิติ</button>' +
+              '<div class="tutor-box" id="tutor-box-' + qIdx + '">' +
+                '<div class="tutor-title">เฉลยติวเข้ม 4 มิติ SMTE (ข้อที่ ' + q.num + ')</div>' +
+                '<div class="tutor-item"><strong><svg aria-hidden="true"><use href="#ic-target"/></svg> 1. เหตุผลและวิธีคิด (Step-by-step / Trace)</strong><span style="white-space:pre-line;">' + q.reason + '</span></div>' +
+                '<div class="tutor-item t-recap"><strong><svg aria-hidden="true"><use href="#ic-bulb"/></svg> 2. สรุปติวเสริม (Concept Recap)</strong><span>' + q.recap + '</span></div>' +
+                '<div class="tutor-item t-trick"><strong><svg aria-hidden="true"><use href="#ic-spark"/></svg> 3. ทริคตัดช้อยส์ &amp; จุดระวังกับดัก (Tutor Trick &amp; Trap)</strong><span>' + q.trick + '</span></div>' +
+                '<div class="tutor-item t-tip"><strong><svg aria-hidden="true"><use href="#ic-shield"/></svg> 4. คำแนะนำ (Actionable Tip)</strong><span>' + q.tip + '</span><div class="tutor-visual-wrap">' + solDiagram + '</div></div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        questionsContainer.innerHTML = html;
+      }
+
+      function renderNavGrid() {
+        navGrid.innerHTML = activeQuestions.map(function (q, idx) {
+          return '<button type="button" class="nav-num" data-jump="' + idx + '" id="nav-num-' + idx + '">' + q.num + '</button>';
+        }).join("");
+      }
+
+      function updateProgress() {
+        var doneCount = Object.keys(userAnswers).length;
+        progressText.textContent = "ตอบแล้ว " + doneCount + " / 40 ข้อ";
+        progressFill.style.width = ((doneCount / 40) * 100) + "%";
+      }
+
+      /* ===================================================================
+         12. INTERACTIONS (CIRCLING, LIGHTBOX, KEYBOARD)
+         =================================================================== */
+      function openLightbox(key, title) {
+        if (key && SVG_BANK[key]) {
+          lightboxTitle.textContent = title;
+          lightboxContent.innerHTML = SVG_BANK[key];
+          lightboxModal.classList.add("open");
+        }
+      }
+
+      questionsContainer.addEventListener("click", function (e) {
+        var fig = e.target.closest(".visual-figure");
+        if (fig) {
+          openLightbox(fig.getAttribute("data-zoom-key"), fig.getAttribute("data-zoom-title"));
+          return;
+        }
+
+        var toggleBtn = e.target.closest(".tutor-toggle-btn");
+        if (toggleBtn) {
+          var idx = toggleBtn.getAttribute("data-toggle");
+          var box = document.getElementById("tutor-box-" + idx);
+          var isOpen = box.classList.toggle("open");
+          toggleBtn.textContent = isOpen ? "ซ่อนเฉลยติวเข้ม" : "เปิดดูเฉลยติวเข้ม 4 มิติ";
+          return;
+        }
+
+        var btn = e.target.closest(".option-btn");
+        if (!btn || examState !== "running") return;
+
+        var qIdx = Number(btn.getAttribute("data-q"));
+        var optIdx = Number(btn.getAttribute("data-opt"));
+        userAnswers[qIdx] = optIdx;
+
+        var card = document.getElementById("q-card-" + qIdx);
+        card.classList.remove("highlight-missing");
+
+        var allBtns = card.querySelectorAll(".option-btn");
+        for (var i = 0; i < allBtns.length; i++) {
+          if (i === optIdx) {
+            allBtns[i].classList.remove("selected");
+            void allBtns[i].offsetWidth;
+            allBtns[i].classList.add("selected");
+          } else {
+            allBtns[i].classList.remove("selected");
+          }
+        }
+
+        var navNum = document.getElementById("nav-num-" + qIdx);
+        if (navNum) navNum.classList.add("answered");
+
+        updateProgress();
+      });
+
+      questionsContainer.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          var fig = e.target.closest(".visual-figure");
+          if (fig) {
+            e.preventDefault();
+            openLightbox(fig.getAttribute("data-zoom-key"), fig.getAttribute("data-zoom-title"));
+          }
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          lightboxModal.classList.remove("open");
+          confirmModal.classList.remove("open");
+        }
+      });
+
+      lightboxCloseBtn.addEventListener("click", function () { lightboxModal.classList.remove("open"); });
+      lightboxModal.addEventListener("click", function (e) {
+        if (e.target === lightboxModal) lightboxModal.classList.remove("open");
+      });
+
+      /* ===================================================================
+         13. SUBMIT CONFIRMATION, LOCK & 2D GRADING
+         =================================================================== */
+      function requestSubmit() {
+        if (examState !== "running") return;
+        var unanswered = [];
+        for (var i = 0; i < activeQuestions.length; i++) {
+          if (userAnswers[i] === undefined) unanswered.push(i);
+        }
+
+        var answeredCount = 40 - unanswered.length;
+        if (unanswered.length > 0) {
+          modalTitle.textContent = "ตอบแล้ว " + answeredCount + "/40 ข้อ (เว้นว่าง " + unanswered.length + " ข้อ)";
+          modalDesc.textContent = "ข้อที่เว้นว่างจะได้ 0 คะแนน แตะเลขข้อด้านล่างเพื่อกระโดดไปทำต่อ หรือกดยืนยันส่งข้อสอบได้เลย (หลังส่งจะล็อกคำตอบทันที)";
+          unansweredList.innerHTML = unanswered.map(function (idx) {
+            return '<button type="button" class="jump-chip" data-jump-miss="' + idx + '">ข้อ ' + (idx + 1) + '</button>';
+          }).join("");
+          unansweredList.style.display = "flex";
+        } else {
+          modalTitle.textContent = "ยืนยันส่งข้อสอบทั้ง 40 ข้อหรือไม่?";
+          modalDesc.textContent = "คุณทำครบทั้ง 40 ข้อแล้ว! หลังกดยืนยันระบบจะล็อกคำตอบทั้งหมด หยุดเวลา และแสดงคะแนนเต็ม 20.0 พร้อมเฉลยติวเข้ม 4 มิติทันที";
+          unansweredList.innerHTML = "";
+          unansweredList.style.display = "none";
+        }
+
+        confirmModal.classList.add("open");
+      }
+
+      unansweredList.addEventListener("click", function (e) {
+        var chip = e.target.closest(".jump-chip");
+        if (!chip) return;
+        var idx = Number(chip.getAttribute("data-jump-miss"));
+        confirmModal.classList.remove("open");
+        var card = document.getElementById("q-card-" + idx);
+        if (card) {
+          card.classList.add("highlight-missing");
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+
+      modalCancelBtn.addEventListener("click", function () { confirmModal.classList.remove("open"); });
+      modalConfirmBtn.addEventListener("click", function () {
+        confirmModal.classList.remove("open");
+        gradeAndLockExam();
+      });
+
+      function gradeAndLockExam() {
+        examState = "submitted";
+        stopTimer();
+
+        statusChip.textContent = "ส่งข้อสอบแล้ว";
+        statusChip.className = "status-chip finished";
+        topActionBtn.textContent = "↻ เปลี่ยนชุดใหม่";
+        topActionBtn.className = "btn-top-action mode-reset";
+        submitExamBottomBtn.classList.add("hidden");
+
+        var correctCount = 0;
+        var skippedCount = 0;
+        var unitStats = UNITS.map(function (u) { return { name: u.full, correct: 0, total: 0 }; });
+        var diffStats = {
+          "ง่าย":     { name: "ง่าย (Easy)", correct: 0, total: 0 },
+          "ปานกลาง": { name: "ปานกลาง (Medium)", correct: 0, total: 0 },
+          "ยาก":     { name: "ยาก (Hard)", correct: 0, total: 0 }
+        };
+
+        activeQuestions.forEach(function (q, qIdx) {
+          var chosen = userAnswers[qIdx];
+          if (chosen === undefined) skippedCount++;
+          var isRight = chosen === q.correctIdx;
+
+          unitStats[q.unit].total++;
+          diffStats[q.diff].total++;
+          if (isRight) {
+            correctCount++;
+            unitStats[q.unit].correct++;
+            diffStats[q.diff].correct++;
+          }
+
+          var card = document.getElementById("q-card-" + qIdx);
+          card.classList.remove("highlight-missing");
+          card.setAttribute("data-result", isRight ? "correct" : "wrong");
+
+          var btns = card.querySelectorAll(".option-btn");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].disabled = true;
+            btns[i].classList.remove("selected");
+            var pill = btns[i].querySelector(".status-pill");
+
+            if (i === q.correctIdx) {
+              btns[i].classList.add("state-correct");
+              pill.textContent = "✓ เฉลย";
+              pill.className = "status-pill pill-correct";
+              pill.style.display = "inline-block";
+            } else if (i === chosen && !isRight) {
+              btns[i].classList.add("state-wrong");
+              pill.textContent = "✗ ที่เลือก";
+              pill.className = "status-pill pill-wrong";
+              pill.style.display = "inline-block";
+            }
+          }
+
+          var tutorBox = document.getElementById("tutor-box-" + qIdx);
+          var toggleBtn = card.querySelector(".tutor-toggle-btn");
+          if (!isRight) {
+            tutorBox.classList.add("open");
+          } else {
+            toggleBtn.classList.add("show");
+          }
+
+          var navNum = document.getElementById("nav-num-" + qIdx);
+          if (navNum) {
+            navNum.classList.remove("answered");
+            navNum.classList.add(isRight ? "correct" : "wrong");
+          }
+        });
+
+        renderScoreDashboard(correctCount, skippedCount, unitStats, [diffStats["ง่าย"], diffStats["ปานกลาง"], diffStats["ยาก"]]);
+        setupFilterTabs(correctCount);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderBarList(stats) {
+        return stats.map(function (st) {
+          var ratio = st.total > 0 ? st.correct / st.total : 1;
+          var pct = Math.round(ratio * 100);
+          var color = pct >= 80 ? "#15803d" : (pct >= 55 ? "#b45309" : "#b91c1c");
+          return (
+            '<div class="u-row">' +
+              '<div class="u-label-row">' +
+                '<span>' + st.name + '</span>' +
+                '<span style="color:' + color + '; white-space:nowrap;">' + st.correct + '/' + st.total + ' ข้อ (' + pct + '%)</span>' +
+              '</div>' +
+              '<div class="u-bar-bg"><div class="u-bar-fill" style="width:' + pct + '%; background:' + color + ';"></div></div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function renderScoreDashboard(correctCount, skippedCount, unitStats, diffList) {
+        var score = (correctCount * 0.5).toFixed(1);
+        var wrongOnly = 40 - correctCount - skippedCount;
+        var pct = Math.round((correctCount / 40) * 100);
+        var usedSec = TOTAL_SECONDS - secondsLeft;
+
+        document.getElementById("scoreNum").textContent = score;
+        var gradeBadge = document.getElementById("gradeBadge");
+        var scoreHeadline = document.getElementById("scoreHeadline");
+        var scoreSubtext = document.getElementById("scoreSubtext");
+
+        var gText = "", gClass = "", msg = "";
+        if (correctCount >= 36) {
+          gText = "ระดับผลการประเมิน: ดีเยี่ยม (A+)";
+          gClass = "grade-excellent";
+          msg = "สุดยอดมากครับ! แม่นยำทั้งแนวคิดเชิงคำนวณ ผังงาน และการไล่โค้ด Python 3 ระดับห้องเรียนพิเศษ SMTE พร้อมคว้าเต็มแล้ว!";
+        } else if (correctCount >= 30) {
+          gText = "ระดับผลการประเมิน: ดีมาก (A)";
+          gClass = "grade-verygood";
+          msg = "ทำได้ดีมากครับ! เก็บรายละเอียดทริคในข้อที่พลาดอีกเล็กน้อยก็พร้อมพิชิต 20.0 เต็มแน่นอน";
+        } else if (correctCount >= 24) {
+          gText = "ระดับผลการประเมิน: ดี (B)";
+          gClass = "grade-good";
+          msg = "พื้นฐานดีแล้วครับ แนะนำให้อ่านกล่องเฉลยติวเข้ม 4 มิติในข้อที่ผิดและลองเปลี่ยนเป็นชุดที่ 2 เพื่อเพิ่มความแม่นยำ";
+        } else {
+          gText = "ระดับผลการประเมิน: ควรเร่งทบทวน";
+          gClass = "grade-review";
+          msg = "ไม่เป็นไรเลยครับ! การซ้อมก่อนสอบช่วยให้เห็นจุดอ่อนชัดเจน อ่านเฉลยพร้อมแผนภาพด้านล่างแล้วสู้ใหม่อีกรอบครับ";
+        }
+
+        gradeBadge.textContent = gText;
+        gradeBadge.className = "grade-badge " + gClass;
+        scoreHeadline.textContent = "ได้ " + score + " / 20.0 คะแนน (" + pct + "%) • ถูก " + correctCount + " | ผิด " + wrongOnly + (skippedCount > 0 ? " | เว้นว่าง " + skippedCount : "") + " • ใช้เวลา " + formatTime(usedSec) + " นาที";
+        scoreSubtext.textContent = msg;
+
+        document.getElementById("unitBars").innerHTML = renderBarList(unitStats);
+        document.getElementById("diffBars").innerHTML = renderBarList(diffList);
+
+        var weakest = unitStats[0];
+        var lowestRatio = 2;
+        for (var i = 0; i < unitStats.length; i++) {
+          var r = unitStats[i].total > 0 ? unitStats[i].correct / unitStats[i].total : 1;
+          if (r < lowestRatio) { lowestRatio = r; weakest = unitStats[i]; }
+        }
+
+        var priorityTip = document.getElementById("priorityTip");
+        if (correctCount === 40) {
+          priorityTip.innerHTML = "<strong>คำแนะนำ:</strong> ทำถูกครบทั้ง 40 ข้อ! ลองกดเปลี่ยนเป็น <strong>ชุดที่ 2 (เข้มข้นเปลี่ยนชุดใหม่)</strong> เพื่อท้าทายโจทย์ใหม่อีก 20 ข้อในคลังได้เลยครับ";
+        } else {
+          priorityTip.innerHTML = "<strong>หน่วยที่ควรเร่งทบทวนก่อนสอบ:</strong> <u>" + weakest.name + "</u> (ถูก " + weakest.correct + "/" + weakest.total + " ข้อ) แนะนำให้ดูเฉลยติวเข้ม 4 มิติในข้อที่ผิดด้านล่างและจำทริคตัดช้อยส์ให้แม่นครับ";
+        }
+
+        scoreDashboard.classList.add("show");
+      }
+
+      function setupFilterTabs(correctCount) {
+        var wrongCount = 40 - correctCount;
+        document.getElementById("tabAll").textContent = "ดูทั้งหมด (40)";
+        document.getElementById("tabWrong").textContent = "ดูเฉพาะข้อที่ผิด (" + wrongCount + ")";
+        document.getElementById("tabCorrect").textContent = "ดูเฉพาะข้อที่ถูก (" + correctCount + ")";
+        filterBar.classList.add("show");
+        applyFilter(wrongCount > 0 ? "wrong" : "all");
+      }
+
+      function applyFilter(filterType) {
+        currentFilter = filterType;
+        var tabs = document.querySelectorAll(".filter-tab");
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].classList.toggle("active", tabs[i].getAttribute("data-filter") === filterType);
+        }
+
+        var visibleCount = 0;
+        var cards = document.querySelectorAll(".question-card");
+        for (var j = 0; j < cards.length; j++) {
+          var res = cards[j].getAttribute("data-result");
+          var show = (filterType === "all") || (filterType === res);
+          cards[j].classList.toggle("hidden-by-filter", !show);
+          if (show) visibleCount++;
+        }
+
+        emptyFilterMsg.classList.toggle("show", visibleCount === 0 && filterType === "wrong");
+      }
+
+      /* ===================================================================
+         14. EVENT LISTENERS
+         =================================================================== */
+      topActionBtn.addEventListener("click", function () {
+        if (examState === "idle") {
+          startExamNow();
+        } else if (examState === "running") {
+          requestSubmit();
+        } else {
+          var nextIdx = (MODE_ORDER.indexOf(currentMode) + 1) % MODE_ORDER.length;
+          prepareExam(MODE_ORDER[nextIdx]);
+        }
+      });
+
+      headerResetBtn.addEventListener("click", function () { prepareExam(currentMode); });
+      startExamHeroBtn.addEventListener("click", startExamNow);
+      submitExamBottomBtn.addEventListener("click", requestSubmit);
+
+      setSelectorGrid.addEventListener("click", function (e) {
+        var btn = e.target.closest(".set-card-btn");
+        if (!btn) return;
+        prepareExam(btn.getAttribute("data-mode"));
+      });
+
+      filterBar.addEventListener("click", function (e) {
+        var tab = e.target.closest(".filter-tab");
+        if (!tab) return;
+        applyFilter(tab.getAttribute("data-filter"));
+      });
+
+      navToggleBtn.addEventListener("click", function () {
+        if (examState === "idle") return;
+        navDrawer.classList.toggle("open");
+      });
+
+      navGrid.addEventListener("click", function (e) {
+        var btn = e.target.closest(".nav-num");
+        if (!btn) return;
+        var idx = Number(btn.getAttribute("data-jump"));
+        if (examState === "submitted" && currentFilter !== "all") applyFilter("all");
+        navDrawer.classList.remove("open");
+        var card = document.getElementById("q-card-" + idx);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      nextSetBtn.addEventListener("click", function () {
+        var nextIdx = (MODE_ORDER.indexOf(currentMode) + 1) % MODE_ORDER.length;
+        prepareExam(MODE_ORDER[nextIdx]);
+      });
+
+      retrySameBtn.addEventListener("click", function () {
+        prepareExam(currentMode);
+      });
+
+      window.addEventListener("DOMContentLoaded", function () {
+        prepareExam("set1");
+      });
+    })();
+  </script>
+</body>
+</html>
