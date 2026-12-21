@@ -1,0 +1,3029 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>สอบกลางภาค ภาษาอังกฤษ 4 (อ22102) ม.2 SMTE โรงเรียนศึกษานารี</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — Oxford Royal Indigo & Deep Navy (100% Offline-Safe)
+       ===================================================================== */
+    :root {
+      color-scheme: light;
+      --bg-page: #f5f7fb;
+      --bg-card: #ffffff;
+      --indigo: #1e3a8a;
+      --navy: #0f172a;
+      --indigo-soft: #eff6ff;
+      --indigo-border: #bfdbfe;
+      --emerald: #15803d;
+      --emerald-soft: #f0fdf4;
+      --emerald-border: #86efac;
+      --crimson: #b91c1c;
+      --crimson-soft: #fef2f2;
+      --crimson-border: #fca5a5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --ink-pen: #dc2626;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #dbe3ee;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.10);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans Thai Looped", "Sarabun", "TH Sarabun New", "Leelawadee UI", "Thonburi", "Sukhumvit Set", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 16px;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    figure:focus-visible {
+      outline: 3px solid var(--indigo);
+      outline-offset: 2px;
+    }
+
+    svg text {
+      font-family: "Noto Sans Thai Looped", "Sarabun", "TH Sarabun New", "Leelawadee UI", "Thonburi", "Sukhumvit Set", system-ui, -apple-system, sans-serif;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+    svg text.no-halo {
+      stroke: none;
+    }
+
+    /* Error Identification underlined segment */
+    .err-u {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      font-weight: 700;
+      color: var(--indigo);
+      padding: 0 2px;
+    }
+    .err-tag {
+      font-size: 0.78em;
+      font-weight: 700;
+      color: var(--amber);
+      vertical-align: super;
+      margin-left: 1px;
+    }
+
+    /* Dialogue box formatting */
+    .dialogue-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--indigo);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 14px;
+      margin: 8px 0 4px;
+      font-size: 15.5px;
+    }
+    .dialogue-line {
+      margin: 4px 0;
+    }
+    .speaker {
+      font-weight: 700;
+      color: var(--indigo);
+      margin-right: 4px;
+    }
+
+    /* =====================================================================
+       2. TOP STICKY CONTROL BAR
+       ===================================================================== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.97);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 16px 8px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      background: linear-gradient(135deg, var(--navy), var(--indigo));
+      color: #ffffff;
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .status-chip.running {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+    .status-chip.finished {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border-color: var(--indigo-border);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-top-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--emerald) 0%, #0f766e 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      min-height: 44px;
+      box-shadow: 0 3px 10px rgba(21, 128, 61, 0.25);
+      transition: transform 0.12s ease;
+    }
+    .btn-top-action.mode-submit {
+      background: linear-gradient(135deg, var(--indigo) 0%, #2563eb 100%);
+      box-shadow: 0 3px 10px rgba(30, 58, 138, 0.25);
+    }
+    .btn-top-action.mode-reset {
+      background: linear-gradient(135deg, var(--amber) 0%, #d97706 100%);
+      box-shadow: 0 3px 10px rgba(180, 83, 9, 0.25);
+    }
+    .btn-top-action:active { transform: scale(0.97); }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--indigo-soft);
+      border: 1.5px solid var(--indigo-border);
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      min-height: 44px;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-pill.warning {
+      background: var(--crimson-soft);
+      border-color: var(--crimson-border);
+      color: var(--crimson);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      min-height: 44px;
+      border: 1px solid var(--border);
+      transition: transform 0.1s ease;
+    }
+    .ctrl-btn:active { transform: scale(0.96); }
+    .ctrl-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .progress-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--indigo);
+      white-space: nowrap;
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--indigo), #0ea5e9);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* =====================================================================
+       3. QUESTION NAVIGATOR DRAWER (1-40)
+       ===================================================================== */
+    .nav-drawer {
+      display: none;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 16px 14px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+    .nav-drawer.open { display: block; }
+
+    .nav-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot {
+      width: 12px; height: 12px; border-radius: 4px;
+      border: 1.5px solid #cbd5e1; background: #fff;
+    }
+    .legend-dot.done { background: var(--indigo); border-color: var(--indigo); }
+    .legend-dot.correct { background: var(--emerald); border-color: var(--emerald); }
+    .legend-dot.wrong { background: var(--crimson); border-color: var(--crimson); }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+    @media (max-width: 600px) {
+      .nav-grid { grid-template-columns: repeat(8, 1fr); }
+    }
+    @media (max-width: 420px) {
+      .nav-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    .nav-num {
+      min-height: 40px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-num.answered { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+    .nav-num.correct { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .nav-num.wrong { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+
+    /* =====================================================================
+       4. MAIN CONTAINER, HERO BANNER & START GATE
+       ===================================================================== */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .exam-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--indigo) 62%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid #38bdf8;
+    }
+    .exam-banner::after {
+      content: "";
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 170px; height: 170px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.14);
+      pointer-events: none;
+    }
+
+    .banner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(191, 219, 254, 0.35);
+      color: #e0f2fe;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .exam-banner h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .exam-banner p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #dbeafe;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .meta-chip {
+      font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 4px 11px;
+      border-radius: 8px;
+      color: #f8fafc;
+      font-weight: 600;
+    }
+
+    /* Pre-Exam Start Gate Card */
+    .start-gate-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 2px solid var(--indigo-border);
+      box-shadow: var(--shadow-md);
+      padding: 26px 22px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .start-gate-card.hidden { display: none; }
+
+    .gate-icon {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: var(--indigo-soft);
+      border: 2px solid var(--indigo-border);
+      color: var(--indigo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .calib-badge {
+      display: inline-block;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .start-gate-card h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: var(--navy);
+    }
+    .start-gate-card p {
+      margin: 0 auto 16px;
+      max-width: 650px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* 3-Mode Set Selector inside Start Gate */
+    .set-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 760px;
+      margin: 0 auto 18px;
+    }
+    @media (max-width: 640px) {
+      .set-selector-grid { grid-template-columns: 1fr; }
+    }
+
+    .set-card-btn {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      transition: all 0.15s ease;
+      min-height: 76px;
+    }
+    .set-card-btn.active {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.14);
+    }
+    .set-card-title {
+      display: block;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+    .set-card-btn.active .set-card-title { color: var(--indigo); }
+    .set-card-sub {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .gate-rules {
+      text-align: left;
+      max-width: 760px;
+      margin: 0 auto 20px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+    }
+    .gate-rules ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+    .gate-rules li { margin-bottom: 5px; }
+
+    .btn-start-hero {
+      width: 100%;
+      max-width: 380px;
+      min-height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--emerald) 0%, #0f766e 100%);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(21, 128, 61, 0.30);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.12s ease;
+    }
+    .btn-start-hero:active { transform: scale(0.98); }
+
+    .exam-workspace.locked { display: none; }
+
+    .timeout-banner {
+      display: none;
+      background: var(--crimson-soft);
+      border: 2px solid var(--crimson-border);
+      color: var(--crimson);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .timeout-banner.show { display: block; }
+
+    /* =====================================================================
+       5. SCORE DASHBOARD (POST-SUBMIT 2D ANALYTICS)
+       ===================================================================== */
+    .score-dashboard {
+      display: none;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 2px solid var(--indigo-border);
+      box-shadow: var(--shadow-md);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+    }
+    .score-dashboard.show {
+      display: block;
+      animation: fadeSlideUp 0.35s ease;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .score-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .score-circle {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--indigo));
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid #93c5fd;
+      flex-shrink: 0;
+    }
+    .score-circle .big-num { font-size: 30px; font-weight: 700; line-height: 1.05; }
+    .score-circle .sub-num { font-size: 12px; color: #dbeafe; margin-top: 2px; }
+
+    .score-info { flex: 1; min-width: 220px; }
+
+    .grade-badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .grade-excellent { background: #dcfce7; color: #166534; }
+    .grade-verygood { background: #dbeafe; color: #1e40af; }
+    .grade-good { background: #fef9c3; color: #854d0e; }
+    .grade-review { background: #fee2e2; color: #991b1b; }
+
+    .score-info h2 { margin: 0 0 4px; font-size: 18px; color: var(--navy); }
+    .score-info p { margin: 0; font-size: 14.5px; color: var(--text-muted); }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    @media (min-width: 720px) {
+      .analysis-grid { grid-template-columns: 1.25fr 1fr; }
+    }
+
+    .analysis-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .analysis-panel h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--indigo);
+    }
+
+    .u-row { margin-bottom: 10px; }
+    .u-row:last-child { margin-bottom: 0; }
+    .u-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+    .u-bar-bg {
+      height: 9px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .u-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .priority-tip {
+      margin-top: 14px;
+      background: var(--indigo-soft);
+      border-left: 4px solid var(--indigo);
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: var(--navy);
+    }
+
+    .dashboard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-primary, .btn-secondary {
+      flex: 1;
+      min-width: 170px;
+      min-height: 50px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease;
+    }
+    .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy), var(--indigo));
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.22);
+    }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--navy);
+      border: 1.5px solid #cbd5e1;
+    }
+
+    /* =====================================================================
+       6. FILTER TABS
+       ===================================================================== */
+    .filter-bar {
+      display: none;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .filter-bar.show { display: flex; }
+
+    .filter-tab {
+      flex: 1;
+      min-width: 125px;
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .filter-tab.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+    }
+    .filter-tab.wrong-tab.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    /* =====================================================================
+       7. QUESTION CARD, ADAPTIVE LAYOUT & SVG FIGURE
+       ===================================================================== */
+    .question-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+      margin-bottom: 16px;
+      scroll-margin-top: 130px;
+      transition: border-color 0.2s ease;
+    }
+    .question-card.highlight-missing {
+      border: 2px solid #ea580c;
+      box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.14);
+    }
+    .question-card.hidden-by-filter { display: none; }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-badges-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .q-num-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .diff-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .diff-easy { background: #dcfce7; color: #166534; }
+    .diff-med  { background: #fef3c7; color: #92400e; }
+    .diff-hard { background: #fee2e2; color: #991b1b; }
+
+    .q-part-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--navy);
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .q-body-adaptive {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .q-body-adaptive.has-side-visual {
+        grid-template-columns: 1.1fr 1fr;
+      }
+    }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .visual-figure {
+      margin: 0;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      cursor: zoom-in;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    @media (hover: hover) {
+      .visual-figure:hover {
+        border-color: var(--indigo);
+        box-shadow: 0 4px 12px rgba(30, 58, 138, 0.12);
+      }
+    }
+    .visual-figure svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+    .zoom-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* =====================================================================
+       8. OPTIONS LIST, 2x2 VISUAL GRID & HAND-DRAWN PEN CIRCLE UX
+       ===================================================================== */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .options-list.visual-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 440px) {
+      .options-list.visual-grid-2x2 { gap: 8px; }
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #dbe4ee;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .visual-grid-2x2 .option-btn {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 10px;
+      gap: 8px;
+    }
+    .visual-opt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .visual-opt-svg {
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 6px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .visual-opt-svg svg { max-width: 100%; height: auto; display: block; }
+    .visual-opt-caption {
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-main);
+    }
+
+    @media (hover: hover) {
+      .option-btn:hover:not(:disabled) {
+        background: #f8fafc;
+        border-color: #94a3b8;
+      }
+      .ctrl-btn:hover:not(:disabled) { background: #e2e8f0; }
+      .set-card-btn:hover:not(.active) { border-color: var(--indigo-border); }
+    }
+
+    .option-btn.selected {
+      background: var(--indigo-soft);
+      border-color: #93c5fd;
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-btn.state-correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+    .option-btn.state-wrong {
+      background: var(--crimson-soft);
+      border-color: var(--crimson-border);
+    }
+
+    .choice-letter-wrap {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .choice-letter {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      z-index: 2;
+      position: relative;
+    }
+    .pen-circle-svg {
+      position: absolute;
+      inset: 0;
+      width: 38px;
+      height: 38px;
+      z-index: 1;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .pen-circle-path {
+      fill: none;
+      stroke: var(--ink-pen);
+      stroke-width: 2.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 140;
+      stroke-dashoffset: 140;
+      opacity: 0;
+    }
+    .option-btn.selected .pen-circle-path {
+      opacity: 1;
+      animation: drawCircle 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .option-btn.state-correct .pen-circle-path {
+      stroke: var(--emerald);
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+    .option-btn.state-wrong .pen-circle-path {
+      stroke: var(--crimson);
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+    @keyframes drawCircle {
+      0% { stroke-dashoffset: 140; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .option-content { flex: 1; }
+
+    .status-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill-correct { background: #dcfce7; color: var(--emerald); }
+    .pill-wrong { background: #fee2e2; color: var(--crimson); }
+
+    /* =====================================================================
+       9. 4-PART TUTOR COACHING BOX + INLINE VISUAL SOLUTION SVG
+       ===================================================================== */
+    .tutor-toggle-btn {
+      display: none;
+      margin-top: 12px;
+      width: 100%;
+      min-height: 48px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      color: var(--indigo);
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+    }
+    .tutor-toggle-btn.show { display: block; }
+
+    .tutor-box {
+      display: none;
+      margin-top: 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1.5px solid var(--indigo-border);
+      padding: 14px;
+      font-size: 14.5px;
+    }
+    .tutor-box.open {
+      display: block;
+      animation: fadeSlideUp 0.25s ease;
+    }
+
+    .tutor-title {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 15px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .tutor-item {
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 3px solid var(--indigo);
+    }
+    .tutor-item:last-child { margin-bottom: 0; }
+    .tutor-item.t-mini { border-left-color: #0f766e; }
+    .tutor-item.t-trick { border-left-color: var(--amber); }
+    .tutor-item.t-tip   { border-left-color: var(--emerald); }
+
+    .tutor-item strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--indigo);
+      margin-bottom: 2px;
+    }
+    .tutor-item.t-mini strong { color: #0f766e; }
+    .tutor-item.t-trick strong { color: var(--amber); }
+    .tutor-item.t-tip strong   { color: var(--emerald); }
+
+    .tutor-visual-wrap {
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+    .tutor-visual-wrap svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* =====================================================================
+       10. SUBMIT FOOTER & MODALS (CONFIRM + LIGHTBOX)
+       ===================================================================== */
+    .submit-section { margin-top: 24px; text-align: center; }
+
+    .btn-submit-exam {
+      width: 100%;
+      min-height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--indigo) 60%, #2563eb 100%);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-submit-exam:active { transform: scale(0.98); }
+    .btn-submit-exam.hidden { display: none; }
+
+    .empty-filter-msg {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+      background: #ffffff;
+      border-radius: var(--radius);
+      border: 1.5px dashed var(--emerald-border);
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .empty-filter-msg.show { display: block; }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 22px 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+    .modal-box h3 { margin: 4px 0 8px; font-size: 19px; color: var(--navy); }
+    .modal-box p { margin: 0 0 14px; font-size: 15px; color: var(--text-muted); }
+
+    .unanswered-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin: 0 0 16px;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+    .jump-chip {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 36px;
+    }
+
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-btn {
+      flex: 1;
+      min-height: 48px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .modal-cancel { background: #f1f5f9; color: var(--text-main); }
+    .modal-confirm { background: var(--indigo); color: #ffffff; }
+
+    .lightbox-box {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 16px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+    .lightbox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lightbox-title { font-weight: 700; color: var(--navy); font-size: 15.5px; }
+    .lightbox-close {
+      background: #f1f5f9;
+      color: var(--navy);
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      min-height: 40px;
+    }
+    .lightbox-content svg { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- SHARED SVG PATTERNS & SYMBOLS -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <pattern id="hatchIndigo" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="8" height="8" fill="#dbeafe"/>
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#1e3a8a" stroke-width="1.3" opacity="0.45"/>
+      </pattern>
+      <pattern id="hatchAmber" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+        <rect width="8" height="8" fill="#fef3c7"/>
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#b45309" stroke-width="1.3" opacity="0.45"/>
+      </pattern>
+      <pattern id="hatchEmerald" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="8" height="8" fill="#dcfce7"/>
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#15803d" stroke-width="1.3" opacity="0.45"/>
+      </pattern>
+      <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </symbol>
+      <symbol id="ic-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- TOP STICKY CONTROL BAR -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-mini">
+          <span class="brand-pill">ภาษาอังกฤษ 4 • อ22102 • ม.2 SMTE</span>
+          <span class="status-chip" id="statusChip">รอเริ่มทำข้อสอบ</span>
+        </div>
+        <div class="header-controls">
+          <div class="timer-pill" id="timerPill" aria-label="เวลาคงเหลือ">
+            <svg width="16" height="16" aria-hidden="true"><use href="#ic-clock"/></svg>
+            <span id="timerText">50:00</span>
+          </div>
+          <button type="button" class="ctrl-btn" id="navToggleBtn" disabled>ข้อ 1–40 ▾</button>
+          <button type="button" class="btn-top-action" id="topActionBtn">▶ เริ่มทำข้อสอบ</button>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <span class="progress-text" id="progressText">ตอบแล้ว 0 / 40 ข้อ</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Question Navigator (1-40) -->
+    <div class="nav-drawer" id="navDrawer">
+      <div class="nav-legend">
+        <span class="legend-item"><span class="legend-dot"></span> ยังไม่ตอบ</span>
+        <span class="legend-item"><span class="legend-dot done"></span> ตอบแล้ว</span>
+        <span class="legend-item"><span class="legend-dot correct"></span> ถูก</span>
+        <span class="legend-item"><span class="legend-dot wrong"></span> ผิด</span>
+      </div>
+      <div class="nav-grid" id="navGrid"></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container">
+    <!-- Hero Banner -->
+    <section class="exam-banner">
+      <div class="banner-badge">
+        <svg width="14" height="14" aria-hidden="true"><use href="#ic-globe"/></svg>
+        <span>โรงเรียนศึกษานารี • ม.2 ห้องเรียนพิเศษ SMTE • วันอังคารที่ 22 ธ.ค. 2569 (09:45–10:35 น.)</span>
+      </div>
+      <h1 id="bannerTitle">แบบทดสอบจำลองกลางภาค วิชาภาษาอังกฤษ 4 (อ22102)</h1>
+      <p id="bannerDesc">English 4 • ภาคเรียนที่ 2 ปีการศึกษา 2569 • คลังข้อสอบ 60 ข้อ + แผนภาพ SVG ระดับตำราเรียน + เฉลยติวเข้ม 4 ส่วน</p>
+      <div class="meta-row">
+        <span class="meta-chip">40 ข้อ (ข้อละ 0.5 คะแนน)</span>
+        <span class="meta-chip">คะแนนเต็ม 20.0 คะแนน</span>
+        <span class="meta-chip">เวลาสอบ 50 นาที</span>
+        <span class="meta-chip">100% Offline-Safe</span>
+      </div>
+    </section>
+
+    <!-- PRE-EXAM START GATE CARD -->
+    <section class="start-gate-card" id="startGateCard">
+      <div class="gate-icon">
+        <svg width="32" height="32" aria-hidden="true"><use href="#ic-globe"/></svg>
+      </div>
+      <span class="calib-badge">เกณฑ์ความยาก SMTE Midterm 35 : 40 : 25 (ง่าย 14 • ปานกลาง 16 • ยาก 10)</span>
+      <h2>เลือกชุดข้อสอบและกดปุ่มเริ่มทำข้อสอบ</h2>
+      <p>ระบบล็อกข้อสอบทั้ง 40 ข้อและหยุดเวลาไว้ที่ <strong>50:00 นาที</strong> เพื่อจำลองบรรยากาศห้องสอบจริง เลือกชุดที่ต้องการด้านล่างก่อนกดเริ่มได้เลย</p>
+
+      <div class="set-selector-grid" id="setSelectorGrid">
+        <button type="button" class="set-card-btn active" data-mode="set1">
+          <span class="set-card-title">ชุดที่ 1: มาตรฐาน SMTE</span>
+          <span class="set-card-sub">40 ข้อ (พาร์ตละ 10 ข้อ) ครบทุกแนวหลักสูตร ม.2 เทอม 2</span>
+        </button>
+        <button type="button" class="set-card-btn" data-mode="set2">
+          <span class="set-card-title">ชุดที่ 2: เข้มข้นเปลี่ยนชุดใหม่</span>
+          <span class="set-card-sub">40 ข้อ (รวมข้อใหม่ 20 ข้อ + ข้อหมุนเวียน 20 ข้อ ไม่ซ้ำในรอบ)</span>
+        </button>
+        <button type="button" class="set-card-btn" data-mode="random">
+          <span class="set-card-title">ชุดที่ 3: สุ่มผสมใหม่</span>
+          <span class="set-card-sub">สุ่มใหม่ 40 ข้อจากคลัง 60 ข้อ คงสัดส่วน 4 พาร์ต &amp; 35:40:25</span>
+        </button>
+      </div>
+
+      <div class="gate-rules">
+        <strong>โครงสร้างข้อสอบ 4 พาร์ต (พาร์ตละ 10 ข้อ = 40 ข้อ / 20.0 คะแนน):</strong>
+        <ul>
+          <li><strong>Part I: Conversation &amp; Situational Expressions (10 ข้อ)</strong> — บทสนทนาสถานการณ์จริง, สำนวน, แผนที่รถไฟฟ้า</li>
+          <li><strong>Part II: Vocabulary, Collocations &amp; Context Clues (10 ข้อ)</strong> — คำศัพท์, Phrasal Verbs, ข่าวสิ่งแวดล้อม/ไซเบอร์</li>
+          <li><strong>Part III: Grammar &amp; Structure (10 ข้อ)</strong> — Past Cont/Simple, Present Perfect, Passive, Modals, Error Identification</li>
+          <li><strong>Part IV: Reading, Visual Literacy &amp; Current Events (10 ข้อ)</strong> — ตารางรถไฟ, ป้ายจอดรถ EV, กราฟ PM2.5, ฉลากโภชนาการ, ข่าว AI &amp; E-Sports</li>
+        </ul>
+      </div>
+
+      <button type="button" class="btn-start-hero" id="startExamHeroBtn">
+        ▶ เริ่มทำข้อสอบ (จับเวลา 50:00)
+      </button>
+    </section>
+
+    <!-- EXAM WORKSPACE (LOCKED UNTIL START) -->
+    <div class="exam-workspace locked" id="examWorkspace">
+      <div class="timeout-banner" id="timeoutBanner">
+        หมดเวลาทำข้อสอบ (00:00) — ระบบได้ส่งข้อสอบ ล็อกคำตอบทั้งหมด และตรวจคะแนนให้อัตโนมัติแล้วครับ
+      </div>
+
+      <!-- POST-SUBMIT RESULTS DASHBOARD -->
+      <section class="score-dashboard" id="scoreDashboard">
+        <div class="score-hero">
+          <div class="score-circle">
+            <span class="big-num" id="scoreNum">0.0</span>
+            <span class="sub-num">เต็ม 20.0</span>
+          </div>
+          <div class="score-info">
+            <span class="grade-badge" id="gradeBadge">-</span>
+            <h2 id="scoreHeadline">สรุปผลคะแนนสอบ</h2>
+            <p id="scoreSubtext">-</p>
+          </div>
+        </div>
+
+        <div class="analysis-grid">
+          <div class="analysis-panel">
+            <h3>วิเคราะห์คะแนนแยกตาม 4 พาร์ต (พาร์ตละ 10 ข้อ)</h3>
+            <div id="partBars"></div>
+          </div>
+          <div class="analysis-panel">
+            <h3>วิเคราะห์คะแนนตามระดับความยาก (ง่าย / ปานกลาง / ยาก)</h3>
+            <div id="diffBars"></div>
+          </div>
+        </div>
+
+        <div class="priority-tip" id="priorityTip"></div>
+
+        <div class="dashboard-actions">
+          <button type="button" class="btn-primary" id="nextSetBtn">↻ รีเซ็ต / เปลี่ยนชุดใหม่</button>
+          <button type="button" class="btn-secondary" id="retrySameBtn">↺ ทำชุดเดิมซ้ำ (สลับช้อยส์ A–D)</button>
+        </div>
+      </section>
+
+      <!-- FILTER TABS -->
+      <div class="filter-bar" id="filterBar">
+        <button type="button" class="filter-tab" data-filter="all" id="tabAll">แสดงทั้งหมด (40)</button>
+        <button type="button" class="filter-tab wrong-tab" data-filter="wrong" id="tabWrong">เฉพาะข้อที่ผิด (0)</button>
+        <button type="button" class="filter-tab" data-filter="correct" id="tabCorrect">เฉพาะข้อที่ถูก (0)</button>
+      </div>
+
+      <div class="empty-filter-msg" id="emptyFilterMsg">
+        ยอดเยี่ยมมาก! คุณทำถูกครบทั้ง 40 ข้อ ได้คะแนนเต็ม 20.0 / 20.0 คะแนน!
+      </div>
+
+      <!-- QUESTIONS LIST -->
+      <div id="questionsContainer"></div>
+
+      <!-- BOTTOM SUBMIT BUTTON -->
+      <section class="submit-section">
+        <button type="button" class="btn-submit-exam" id="submitExamBottomBtn">
+          ✓ ยืนยันส่งข้อสอบ (40 ข้อ • เต็ม 20.0 คะแนน)
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <!-- SUBMIT CONFIRMATION MODAL -->
+  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">ยืนยันส่งข้อสอบหรือไม่?</h3>
+      <p id="modalDesc">-</p>
+      <div class="unanswered-list" id="unansweredList"></div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn modal-cancel" id="modalCancelBtn">กลับไปตรวจทาน</button>
+        <button type="button" class="modal-btn modal-confirm" id="modalConfirmBtn">ยืนยันส่งข้อสอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAP-TO-ZOOM LIGHTBOX MODAL -->
+  <div class="modal-overlay" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-box">
+      <div class="lightbox-header">
+        <span class="lightbox-title" id="lightboxTitle">ภาพประกอบข้อสอบ</span>
+        <button type="button" class="lightbox-close" id="lightboxCloseBtn">✕ ปิด (Esc)</button>
+      </div>
+      <div class="lightbox-content" id="lightboxContent"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===================================================================
+         1. PART METADATA
+         =================================================================== */
+      var PARTS = [
+        { id: 0, short: "Part I: Conversation", full: "Part I: Conversation & Expressions" },
+        { id: 1, short: "Part II: Vocabulary",  full: "Part II: Vocabulary & Context" },
+        { id: 2, short: "Part III: Grammar",    full: "Part III: Grammar & Structure" },
+        { id: 3, short: "Part IV: Reading",     full: "Part IV: Reading, Visuals & Current Events" }
+      ];
+
+      var CHOICE_LETTERS = ["A", "B", "C", "D"];
+
+      /* ===================================================================
+         2. INLINE SVG BANK (HIGH-DETAIL QUESTION VISUALS + 2x2 CHOICES)
+         =================================================================== */
+      var SVG_BANK = {
+        // 1) BTS/MRT Mini Transit Map (Part I)
+        map_bts: '<svg viewBox="0 0 420 185" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect width="420" height="185" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>' +
+          '<text x="210" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">BANGKOK TRANSIT MINI-MAP</text>' +
+          '<line x1="40" y1="78" x2="380" y2="78" stroke="#15803d" stroke-width="6" stroke-linecap="round"/>' +
+          '<line x1="210" y1="36" x2="210" y2="160" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round"/>' +
+          '<circle cx="75" cy="78" r="7" fill="#fff" stroke="#15803d" stroke-width="3"/>' +
+          '<circle cx="142" cy="78" r="7" fill="#fff" stroke="#15803d" stroke-width="3"/>' +
+          '<circle cx="210" cy="78" r="10" fill="#fef08a" stroke="#0f172a" stroke-width="3"/>' +
+          '<circle cx="290" cy="78" r="7" fill="#fff" stroke="#15803d" stroke-width="3"/>' +
+          '<circle cx="355" cy="78" r="7" fill="#fff" stroke="#15803d" stroke-width="3"/>' +
+          '<circle cx="210" cy="136" r="7" fill="#fff" stroke="#1d4ed8" stroke-width="3"/>' +
+          '<g font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">' +
+          '<text x="75" y="62">Mo Chit</text><text x="142" y="62">Victory Mon.</text>' +
+          '<text x="210" y="58" fill="#b45309">Siam (Interchange)</text>' +
+          '<text x="290" y="62">Asok</text><text x="355" y="62">On Nut</text>' +
+          '<text x="278" y="140" fill="#1d4ed8">Sanam Chai (Museum)</text>' +
+          '</g>' +
+          '<text x="75" y="102" font-size="10.5" font-weight="700" fill="#15803d">Green Line →</text>' +
+          '<text x="135" y="158" font-size="10.5" font-weight="700" fill="#1d4ed8">Blue Line ↓</text>' +
+          '</svg>',
+
+        // 2) High-Speed Rail Departure Board + Clock (Part IV)
+        board_rail: '<svg viewBox="0 0 430 200" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect width="430" height="200" rx="10" fill="#0f172a"/>' +
+          '<text x="20" y="28" font-size="13.5" font-weight="700" fill="#38bdf8" class="no-halo">BANGKOK CENTRAL — DEPARTURES</text>' +
+          // Wall Clock showing 09:20
+          '<circle cx="388" cy="24" r="16" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>' +
+          '<line x1="388" y1="24" x2="379" y2="22" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<line x1="388" y1="24" x2="397" y2="29" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<text x="342" y="29" font-size="12" font-weight="700" fill="#fde047" class="no-halo">09:20</text>' +
+          '<rect x="16" y="44" width="398" height="24" rx="4" fill="#1e3a8a"/>' +
+          '<g font-size="11" font-weight="700" fill="#e0f2fe" class="no-halo">' +
+          '<text x="26" y="60">TRAIN</text><text x="86" y="60">DESTINATION</text><text x="215" y="60">TIME</text><text x="270" y="60">PLAT.</text><text x="322" y="60">STATUS</text>' +
+          '</g>' +
+          '<g font-size="11.5" font-weight="600" fill="#f8fafc" class="no-halo">' +
+          '<text x="26" y="88">HS-102</text><text x="86" y="88">Ayutthaya</text><text x="215" y="88">09:25</text><text x="278" y="88">2</text><text x="322" y="88" fill="#4ade80">BOARDING</text>' +
+          '<line x1="18" y1="98" x2="412" y2="98" stroke="#334155" stroke-width="1"/>' +
+          '<text x="26" y="118">HS-205</text><text x="86" y="118">Korat</text><text x="215" y="118">09:40</text><text x="278" y="118">4</text><text x="322" y="118" fill="#fbbf24">DELAYED 25m</text>' +
+          '<line x1="18" y1="128" x2="412" y2="128" stroke="#334155" stroke-width="1"/>' +
+          '<text x="26" y="148">HS-308</text><text x="86" y="148">Pattaya</text><text x="215" y="148">09:50</text><text x="278" y="148">1</text><text x="322" y="148" fill="#38bdf8">ON TIME</text>' +
+          '<line x1="18" y1="158" x2="412" y2="158" stroke="#334155" stroke-width="1"/>' +
+          '<text x="26" y="178">HS-411</text><text x="86" y="178">Hua Hin</text><text x="215" y="178">10:15</text><text x="278" y="178">3</text><text x="322" y="178" fill="#f87171">CANCELLED</text>' +
+          '</g></svg>',
+
+        // 3) Public Parking & EV Charging Sign (Part IV)
+        sign_ev: '<svg viewBox="0 0 380 195" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="6" y="6" width="368" height="183" rx="12" fill="#ffffff" stroke="#1e3a8a" stroke-width="3"/>' +
+          '<rect x="6" y="6" width="368" height="40" rx="10" fill="#1e3a8a"/>' +
+          '<text x="190" y="32" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff" class="no-halo">P  GREEN ZONE PARKING &amp; EV CHARGING</text>' +
+          '<g font-size="12.5" font-weight="600" fill="#0f172a">' +
+          '<text x="26" y="72">• EV Charging Only: Mon–Fri, 07:00 – 18:00</text>' +
+          '<text x="26" y="96">• Free for first 2 hours (20 Baht/hr after that)</text>' +
+          '<text x="26" y="120">• Weekends &amp; Public Holidays: Open to ALL cars</text>' +
+          '<text x="26" y="144" fill="#b91c1c" font-weight="700">• Non-EV cars parked on weekdays will be fined 500 Baht</text>' +
+          '<text x="26" y="168" fill="#15803d" font-weight="700">• Max charging limit: 3 hours per vehicle</text>' +
+          '</g></svg>',
+
+        // 4) Bangkok & Thai Cities PM2.5 Bar Chart (Part IV)
+        chart_pm25: '<svg viewBox="0 0 430 210" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect width="430" height="210" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>' +
+          '<text x="215" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Average PM2.5 Levels in 5 Thai Cities (Dec 2026, µg/m³)</text>' +
+          '<g stroke="#e2e8f0" stroke-width="0.8">' +
+          '<line x1="50" y1="145" x2="405" y2="145"/><line x1="50" y1="115" x2="405" y2="115"/>' +
+          '<line x1="50" y1="85" x2="405" y2="85"/><line x1="50" y1="55" x2="405" y2="55"/>' +
+          '</g>' +
+          // Standard line at 37.5 -> y = 175 - 37.5*1.5 = 118.75
+          '<line x1="50" y1="118.8" x2="405" y2="118.8" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,4"/>' +
+          '<text x="400" y="113" text-anchor="end" font-size="10.5" font-weight="700" fill="#dc2626">Safe Limit: 37.5</text>' +
+          // Bars: BKK=52, Chiang Mai=68, Khon Kaen=44, Phuket=18, Hat Yai=22
+          '<rect x="68"  y="97"  width="46" height="78" fill="url(#hatchAmber)" stroke="#b45309" stroke-width="1.8"/>' +
+          '<rect x="136" y="73"  width="46" height="102" fill="url(#hatchAmber)" stroke="#b45309" stroke-width="1.8"/>' +
+          '<rect x="204" y="109" width="46" height="66" fill="url(#hatchIndigo)" stroke="#1e3a8a" stroke-width="1.8"/>' +
+          '<rect x="272" y="148" width="46" height="27" fill="url(#hatchEmerald)" stroke="#15803d" stroke-width="1.8"/>' +
+          '<rect x="340" y="142" width="46" height="33" fill="url(#hatchEmerald)" stroke="#15803d" stroke-width="1.8"/>' +
+          '<line x1="50" y1="38" x2="50" y2="175" stroke="#0f172a" stroke-width="2.2"/>' +
+          '<line x1="50" y1="175" x2="405" y2="175" stroke="#0f172a" stroke-width="2.2"/>' +
+          '<g font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">' +
+          '<text x="91" y="91">52</text><text x="159" y="67">68</text><text x="227" y="103">44</text>' +
+          '<text x="295" y="142">18</text><text x="363" y="136">22</text>' +
+          '<text x="91" y="193">Bangkok</text><text x="159" y="193">Chiang Mai</text><text x="227" y="193">Khon Kaen</text>' +
+          '<text x="295" y="193">Phuket</text><text x="363" y="193">Hat Yai</text>' +
+          '</g></svg>',
+
+        // 5) School Science & Robotics Fair Poster (Part IV)
+        poster_robotics: '<svg viewBox="0 0 400 205" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="392" height="197" rx="12" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.5"/>' +
+          '<rect x="4" y="4" width="392" height="44" rx="10" fill="#1e3a8a"/>' +
+          '<text x="200" y="32" text-anchor="middle" font-size="15" font-weight="700" fill="#fde047" class="no-halo">SUKSANARI SCIENCE &amp; ROBOTICS FAIR 2027</text>' +
+          '<g font-size="12.5" font-weight="600" fill="#0f172a">' +
+          '<text x="24" y="74">Date: Saturday, 16 January 2027 (08:30 – 15:30)</text>' +
+          '<text x="24" y="97">Venue: Main Auditorium &amp; STEM Innovation Hall</text>' +
+          '<text x="24" y="120">Entry Fee: FREE for students with School ID (50 Baht for guests)</text>' +
+          '<text x="24" y="143" fill="#15803d" font-weight="700">Robotics Contest: Register before 10 Jan for a free kit!</text>' +
+          '<text x="24" y="166" fill="#b45309" font-weight="700">Note: Food &amp; drinks are NOT allowed inside the STEM Hall.</text>' +
+          '<text x="24" y="188" font-size="11.5" fill="#475569">Contact: stemclub@suksanari.ac.th</text>' +
+          '</g></svg>',
+
+        // 6) Nutrition Facts Label (Part IV)
+        label_nutrition: '<svg viewBox="0 0 310 215" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="8" y="6" width="294" height="203" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>' +
+          '<text x="20" y="28" font-size="16" font-weight="700" fill="#0f172a">Nutrition Facts — Oat Milk</text>' +
+          '<line x1="18" y1="35" x2="292" y2="35" stroke="#0f172a" stroke-width="4"/>' +
+          '<text x="20" y="52" font-size="12" font-weight="600">2 servings per bottle • Serving size: 200 ml</text>' +
+          '<line x1="18" y1="60" x2="292" y2="60" stroke="#0f172a" stroke-width="2"/>' +
+          '<text x="20" y="80" font-size="13.5" font-weight="700">Energy per serving: 120 kcal</text>' +
+          '<line x1="18" y1="88" x2="292" y2="88" stroke="#0f172a" stroke-width="1.5"/>' +
+          '<g font-size="12" fill="#0f172a">' +
+          '<text x="20" y="108" font-weight="700">Total Fat: 3 g</text><text x="288" y="108" text-anchor="end">5% DV</text>' +
+          '<line x1="18" y1="115" x2="292" y2="115" stroke="#cbd5e1"/>' +
+          '<text x="20" y="133" font-weight="700">Total Sugar: 6 g</text><text x="288" y="133" text-anchor="end">12% DV</text>' +
+          '<line x1="18" y1="140" x2="292" y2="140" stroke="#cbd5e1"/>' +
+          '<text x="20" y="158" font-weight="700">Protein: 4 g</text><text x="288" y="158" text-anchor="end">8% DV</text>' +
+          '<line x1="18" y1="165" x2="292" y2="165" stroke="#cbd5e1"/>' +
+          '<text x="20" y="183" font-weight="700">Sodium: 100 mg</text><text x="288" y="183" text-anchor="end">5% DV</text>' +
+          '<text x="20" y="201" font-size="10.5" fill="#475569">*Percent Daily Values (DV) based on 2,000 kcal diet.</text>' +
+          '</g></svg>',
+
+        // 7) News Clipping #1: AI Tutors & Digital Integrity (Part IV)
+        news_ai: '<svg viewBox="0 0 430 195" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="422" height="187" rx="8" fill="#fffbeb" stroke="#92400e" stroke-width="2"/>' +
+          '<rect x="4" y="4" width="422" height="34" rx="6" fill="#0f172a"/>' +
+          '<text x="215" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#fde047" class="no-halo">BANGKOK STUDENT CHRONICLE • DEC 2026</text>' +
+          '<text x="20" y="58" font-size="14" font-weight="700" fill="#1e3a8a">AI Tutors in Classrooms: Helpful Coach or Shortcut?</text>' +
+          '<g font-size="11.8" fill="#1e293b">' +
+          '<text x="20" y="80">Many Thai secondary schools now allow students to use AI tools</text>' +
+          '<text x="20" y="98">to check grammar, brainstorm ideas, and practice pronunciation.</text>' +
+          '<text x="20" y="116">However, educators warn that copying entire essays directly from</text>' +
+          '<text x="20" y="134">AI weakens critical thinking. "AI should be a study partner, not</text>' +
+          '<text x="20" y="152">a replacement for your own brain," said Dr. Niran, an EdTech expert.</text>' +
+          '<text x="20" y="172" font-weight="700" fill="#b45309">Key rule: Always verify facts and write the final draft yourself.</text>' +
+          '</g></svg>',
+
+        // 8) News Clipping #2: Youth E-Sports & Fair Play (Part IV)
+        news_esports: '<svg viewBox="0 0 430 190" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="422" height="182" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>' +
+          '<rect x="4" y="4" width="422" height="34" rx="6" fill="#15803d"/>' +
+          '<text x="215" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" class="no-halo">YOUTH SPORTS &amp; TECH DIGEST • 2026</text>' +
+          '<text x="20" y="58" font-size="14" font-weight="700" fill="#0f172a">Fair Play First at National School E-Sports Cup</text>' +
+          '<g font-size="11.8" fill="#1e293b">' +
+          '<text x="20" y="80">Over 120 school teams joined the 2026 Youth E-Sports Cup in</text>' +
+          '<text x="20" y="98">Bangkok. To promote healthy habits, players under 16 are limited</text>' +
+          '<text x="20" y="116">to 2 hours of match time per day and must maintain a GPA above</text>' +
+          '<text x="20" y="134">3.00. Teams using rude chat messages or cheating software are</text>' +
+          '<text x="20" y="152">disqualified immediately. Organizers say teamwork matters more</text>' +
+          '<text x="20" y="170">than winning trophies.</text>' +
+          '</g></svg>',
+
+        // 9) Infographic #3: Solar Roofs & Green Schools 2026 (Part IV)
+        info_solar: '<svg viewBox="0 0 430 195" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="422" height="187" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>' +
+          '<text x="215" y="25" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">GREEN SCHOOLS SOLAR INITIATIVE (2026 REPORT)</text>' +
+          // Left: Simple bar comparison
+          '<rect x="24" y="45" width="165" height="130" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>' +
+          '<text x="106" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Monthly Electric Bill</text>' +
+          '<rect x="46" y="78" width="42" height="72" fill="url(#hatchAmber)" stroke="#b45309" stroke-width="1.6"/>' +
+          '<rect x="122" y="107" width="42" height="43" fill="url(#hatchEmerald)" stroke="#15803d" stroke-width="1.6"/>' +
+          '<text x="67" y="73" text-anchor="middle" font-size="11" font-weight="700">100%</text>' +
+          '<text x="143" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">60%</text>' +
+          '<text x="67" y="166" text-anchor="middle" font-size="10.5" font-weight="700">Before</text>' +
+          '<text x="143" y="166" text-anchor="middle" font-size="10.5" font-weight="700">After Solar</text>' +
+          // Right: Key facts
+          '<g font-size="11.8" fill="#1e293b">' +
+          '<text x="206" y="66" font-weight="700" fill="#1e3a8a">Key Results:</text>' +
+          '<text x="206" y="88">• Cut electricity bills by 40%</text>' +
+          '<text x="206" y="110">• Reduced 18 tons of CO₂/year</text>' +
+          '<text x="206" y="132">• Savings fund new science labs</text>' +
+          '<text x="206" y="154">• Students monitor live power</text>' +
+          '<text x="206" y="170">  data on a campus dashboard.</text>' +
+          '</g></svg>',
+
+        // 10) School Notice Email (Part IV)
+        email_trip: '<svg viewBox="0 0 430 190" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="4" y="4" width="422" height="182" rx="8" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>' +
+          '<rect x="4" y="4" width="422" height="32" rx="6" fill="#eff6ff"/>' +
+          '<text x="18" y="25" font-size="12.5" font-weight="700" fill="#1e3a8a">Subject: Field Trip Rescheduled — Science Museum</text>' +
+          '<g font-size="11.8" fill="#1e293b">' +
+          '<text x="18" y="54" font-weight="700">Dear M.2 SMTE Students,</text>' +
+          '<text x="18" y="74">Due to heavy monsoon rain expected this Friday, our trip to the</text>' +
+          '<text x="18" y="92">National Science Museum is postponed from Dec 25 to Jan 8.</text>' +
+          '<text x="18" y="112">Please arrive at Gate 2 by 07:30 AM. Wear your PE uniform and</text>' +
+          '<text x="18" y="130">bring a reusable water bottle. Lunch boxes will be provided.</text>' +
+          '<text x="18" y="152" font-weight="700" fill="#b45309">Note: Submit your signed parent form by Jan 5.</text>' +
+          '<text x="18" y="172" font-weight="700" fill="#1e3a8a">Best regards, Teacher Pim</text>' +
+          '</g></svg>',
+
+        // --- 2x2 PICTURE-BASED CHOICES (4 ITEMS) ---
+        // Visual Choice Set 1 (Part I: Weather idiom "raining cats and dogs")
+        vc_rain: '<svg viewBox="0 0 130 72"><path d="M35,34 C35,22 48,16 58,22 C65,12 85,14 88,26 C98,28 100,40 90,42 L40,42 C32,42 30,36 35,34 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/><g stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"><line x1="45" y1="48" x2="39" y2="62"/><line x1="60" y1="48" x2="54" y2="62"/><line x1="75" y1="48" x2="69" y2="62"/><line x1="88" y1="48" x2="82" y2="62"/></g></svg>',
+        vc_sun:  '<svg viewBox="0 0 130 72"><circle cx="65" cy="36" r="16" fill="#fde047" stroke="#ca8a04" stroke-width="2"/><g stroke="#ca8a04" stroke-width="2.2" stroke-linecap="round"><line x1="65" y1="10" x2="65" y2="16"/><line x1="65" y1="56" x2="65" y2="62"/><line x1="39" y1="36" x2="45" y2="36"/><line x1="85" y1="36" x2="91" y2="36"/><line x1="47" y1="18" x2="51" y2="22"/><line x1="79" y1="50" x2="83" y2="54"/><line x1="83" y1="18" x2="79" y2="22"/><line x1="51" y1="50" x2="47" y2="54"/></g></svg>',
+        vc_snow: '<svg viewBox="0 0 130 72"><g stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"><line x1="65" y1="12" x2="65" y2="60"/><line x1="41" y1="36" x2="89" y2="36"/><line x1="48" y1="19" x2="82" y2="53"/><line x1="82" y1="19" x2="48" y2="53"/></g><circle cx="65" cy="36" r="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/></svg>',
+        vc_wind: '<svg viewBox="0 0 130 72"><path d="M25,26 H82 C92,26 92,14 82,14 C75,14 74,20 74,20" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/><path d="M20,40 H95 C106,40 106,52 95,52 C88,52 87,46 87,46" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/><line x1="30" y1="54" x2="72" y2="54" stroke="#64748b" stroke-width="2.2" stroke-linecap="round"/></svg>',
+
+        // Visual Choice Set 2 (Part II: Renewable energy)
+        vc_solar: '<svg viewBox="0 0 130 72"><polygon points="28,54 44,24 102,24 86,54" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2"/><line x1="36" y1="39" x2="94" y2="39" stroke="#1e3a8a" stroke-width="1.3"/><line x1="58" y1="24" x2="46" y2="54" stroke="#1e3a8a" stroke-width="1.3"/><line x1="78" y1="24" x2="66" y2="54" stroke="#1e3a8a" stroke-width="1.3"/><circle cx="24" cy="18" r="8" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/></svg>',
+        vc_coal:  '<svg viewBox="0 0 130 72"><rect x="30" y="40" width="70" height="24" fill="#cbd5e1" stroke="#334155" stroke-width="2"/><rect x="42" y="18" width="12" height="22" fill="#94a3b8" stroke="#334155" stroke-width="1.8"/><circle cx="52" cy="12" r="5" fill="#64748b"/><circle cx="62" cy="10" r="6" fill="#94a3b8"/></svg>',
+        vc_trash: '<svg viewBox="0 0 130 72"><rect x="46" y="24" width="38" height="38" rx="3" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/><line x1="40" y1="24" x2="90" y2="24" stroke="#b91c1c" stroke-width="2.5"/><line x1="58" y1="32" x2="58" y2="54" stroke="#b91c1c" stroke-width="1.8"/><line x1="72" y1="32" x2="72" y2="54" stroke="#b91c1c" stroke-width="1.8"/></svg>',
+        vc_car:   '<svg viewBox="0 0 130 72"><rect x="26" y="34" width="78" height="20" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><path d="M40,34 L50,20 H80 L90,34" fill="#fffbeb" stroke="#b45309" stroke-width="2"/><circle cx="44" cy="54" r="7" fill="#334155"/><circle cx="86" cy="54" r="7" fill="#334155"/></svg>',
+
+        // Visual Choice Set 3 (Part II: Lab safety goggles)
+        vc_goggles: '<svg viewBox="0 0 130 72"><rect x="24" y="24" width="36" height="24" rx="8" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.2"/><rect x="70" y="24" width="36" height="24" rx="8" fill="#dbeafe" stroke="#1e3a8a" stroke-width="2.2"/><path d="M60,34 Q65,28 70,34" fill="none" stroke="#1e3a8a" stroke-width="2.2"/></svg>',
+        vc_headph:  '<svg viewBox="0 0 130 72"><path d="M38,44 A27,27 0 0,1 92,44" fill="none" stroke="#334155" stroke-width="3"/><rect x="30" y="38" width="12" height="20" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="1.8"/><rect x="88" y="38" width="12" height="20" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="1.8"/></svg>',
+        vc_hat:     '<svg viewBox="0 0 130 72"><path d="M35,44 A30,24 0 0,1 95,44 Z" fill="#fef08a" stroke="#b45309" stroke-width="2"/><line x1="22" y1="44" x2="108" y2="44" stroke="#b45309" stroke-width="3" stroke-linecap="round"/></svg>',
+        vc_mask:    '<svg viewBox="0 0 130 72"><rect x="38" y="24" width="54" height="28" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><path d="M38,30 C24,30 24,46 38,46 M92,30 C106,30 106,46 92,46" fill="none" stroke="#15803d" stroke-width="1.8"/></svg>',
+
+        // Visual Choice Set 4 (Part IV: No food or drink sign)
+        vc_nofood:  '<svg viewBox="0 0 130 72"><circle cx="65" cy="36" r="26" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/><rect x="52" y="26" width="10" height="20" fill="#64748b"/><circle cx="76" cy="36" r="7" fill="#b45309"/><line x1="46" y1="17" x2="84" y2="55" stroke="#dc2626" stroke-width="3.5"/></svg>',
+        vc_wifi:    '<svg viewBox="0 0 130 72"><circle cx="65" cy="52" r="4" fill="#1e3a8a"/><path d="M51,42 A20,20 0 0,1 79,42" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/><path d="M40,32 A35,35 0 0,1 90,32" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/></svg>',
+        vc_recycle: '<svg viewBox="0 0 130 72"><circle cx="65" cy="36" r="24" fill="#f0fdf4" stroke="#15803d" stroke-width="2.2"/><polygon points="65,18 82,48 48,48" fill="none" stroke="#15803d" stroke-width="2.5" stroke-dasharray="14,5"/></svg>',
+        vc_quiet:   '<svg viewBox="0 0 130 72"><circle cx="65" cy="36" r="25" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.2"/><polygon points="48,30 58,30 70,20 70,52 58,42 48,42" fill="#1e3a8a"/><line x1="76" y1="28" x2="86" y2="44" stroke="#dc2626" stroke-width="2.5"/><line x1="86" y1="28" x2="76" y2="44" stroke="#dc2626" stroke-width="2.5"/></svg>'
+      };
+
+      /* ===================================================================
+         3. COMPACT INLINE SVG VISUAL SOLUTIONS FOR TUTOR COACHING BOX
+         =================================================================== */
+      var SOL_SVG = {
+        timeline_past: '<svg viewBox="0 0 360 72" preserveAspectRatio="xMidYMid meet"><line x1="20" y1="42" x2="340" y2="42" stroke="#94a3b8" stroke-width="2"/><path d="M45,42 Q115,18 185,42" fill="none" stroke="#1e3a8a" stroke-width="3"/><circle cx="145" cy="42" r="6" fill="#dc2626"/><text x="115" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">Past Cont. (was/were + V-ing)</text><text x="185" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Past Simple (V2 แทรก)</text><text x="315" y="34" font-size="10.5" font-weight="700" fill="#475569">NOW</text></svg>',
+        timeline_perf: '<svg viewBox="0 0 360 72" preserveAspectRatio="xMidYMid meet"><line x1="20" y1="42" x2="340" y2="42" stroke="#94a3b8" stroke-width="2"/><line x1="65" y1="42" x2="295" y2="42" stroke="#15803d" stroke-width="5"/><circle cx="65" cy="42" r="5" fill="#15803d"/><circle cx="295" cy="42" r="6" fill="#1e3a8a"/><text x="65" y="62" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">since + จุดเริ่ม</text><text x="180" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">for + ระยะเวลา (have/has + V3)</text><text x="295" y="62" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">NOW</text></svg>',
+        passive_arrow: '<svg viewBox="0 0 360 70" preserveAspectRatio="xMidYMid meet"><rect x="14" y="18" width="110" height="32" rx="7" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8"/><text x="69" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">ประธานถูกกระทำ</text><line x1="124" y1="34" x2="162" y2="34" stroke="#dc2626" stroke-width="2.5"/><polygon points="160,29 170,34 160,39" fill="#dc2626"/><rect x="172" y="18" width="174" height="32" rx="7" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/><text x="259" y="38" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">be (is/are/was/were) + V3</text></svg>',
+        modals_cmp: '<svg viewBox="0 0 360 68" preserveAspectRatio="xMidYMid meet"><rect x="12" y="12" width="160" height="44" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.8"/><text x="92" y="31" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">mustn\'t = ห้ามเด็ดขาด!</text><text x="92" y="48" text-anchor="middle" font-size="10.5" fill="#7f1d1d">(Prohibition)</text><rect x="188" y="12" width="160" height="44" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.8"/><text x="268" y="31" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">don\'t have to = ไม่จำเป็น</text><text x="268" y="48" text-anchor="middle" font-size="10.5" fill="#166534">(Optional / ทำก็ได้ไม่ทำก็ได้)</text></svg>',
+        ed_ing: '<svg viewBox="0 0 360 68" preserveAspectRatio="xMidYMid meet"><rect x="12" y="12" width="160" height="44" rx="8" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8"/><text x="92" y="31" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">V-ed = ความรู้สึก (คน)</text><text x="92" y="48" text-anchor="middle" font-size="10.5" fill="#334155">excited / disappointed</text><rect x="188" y="12" width="160" height="44" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/><text x="268" y="31" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b45309">V-ing = น่า... (สิ่ง/เหตุ)</text><text x="268" y="48" text-anchor="middle" font-size="10.5" fill="#78350f">exciting / disappointing</text></svg>',
+        trap_radar: '<svg viewBox="0 0 360 64" preserveAspectRatio="xMidYMid meet"><rect x="10" y="10" width="340" height="44" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/><circle cx="38" cy="32" r="13" fill="#fef08a" stroke="#b45309" stroke-width="2"/><text x="38" y="37" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">!</text><text x="64" y="29" font-size="11.5" font-weight="700" fill="#92400e">SMTE Trap Radar: สังเกตคีย์เวิร์ดบริบท + คำปฏิเสธ</text><text x="64" y="46" font-size="10.5" fill="#78350f">ตัดช้อยส์ที่ขัดกับสถานการณ์หรือโครงสร้างไวยากรณ์ออกก่อนเสมอ</text></svg>'
+      };
+
+      /* ===================================================================
+         4. 60-QUESTION COMPLETE VERIFIED ITEM BANK
+            (15 per Part | 21 Easy, 24 Medium, 15 Hard)
+         =================================================================== */
+      var QUESTION_BANK = [
+        // ==================== PART I: CONVERSATION (15 items: 6E, 6M, 3H) ====================
+        {
+          id: 1, part: 0, diff: "ง่าย", solSvg: "trap_radar",
+          q: '<div class="dialogue-box"><div class="dialogue-line"><span class="speaker">Mint:</span> We are going to volunteer at the animal shelter this Saturday. Would you like to join us?</div><div class="dialogue-line"><span class="speaker">Ploy:</span> ______! I love taking care of puppies.</div></div>',
+          options: ["Count me in", "Never mind", "No wonder", "Take it easy"],
+          ans: 0,
+          reason: "Ploy ตอบต่อว่า 'I love taking care of puppies.' แสดงว่าตอบตกลงเข้าร่วมอย่างกระตือรือร้น สำนวน 'Count me in' แปลว่า นับฉันรวมไปด้วย (ไปด้วยแน่นอน)",
+          mini: "การตอบรับคำชวนอย่างเป็นธรรมชาติ: Count me in! / I'd love to! / Sounds great!",
+          trick: "เห็นประโยคหลังเป็นเชิงบวก (I love...) → ตัดสำนวนปลอบใจ (Never mind / Take it easy) ทิ้งทันที",
+          tip: "จำสำนวนคู่ตรงข้าม: Count me in (ไปด้วย) vs Count me out (ขอไม่ไปด้วย)"
+        },
+        {
+          id: 2, part: 0, diff: "ง่าย", solSvg: "trap_radar",
+          q: '<div class="dialogue-box"><div class="dialogue-line"><span class="speaker">Doctor:</span> What seems to be the problem, Ton?</div><div class="dialogue-line"><span class="speaker">Ton:</span> ______</div><div class="dialogue-line"><span class="speaker">Doctor:</span> Open your mouth and say "Ah," please.</div></div>',
+          options: ["I have a sore throat and a mild fever.", "I am going to buy a new jacket.", "My favorite subject is biology.", "I arrived at the clinic by BTS."],
+          ans: 0,
+          reason: "คุณหมอให้ Ton อ้าปากตรวจคอ ('Open your mouth and say Ah') แสดงว่า Ton มีอาการเจ็บคอและมีไข้เล็กน้อย (a sore throat and a mild fever)",
+          mini: "คำศัพท์อาการป่วยที่ออกบ่อย: sore throat (เจ็บคอ), runny nose (น้ำมูกไหล), stomachache (ปวดท้อง), dizziness (เวียนหัว)",
+          trick: "อ่านบรรทัดถัดไปของหมอเสมอ! 'Open your mouth' ใบ้ตรงตัวถึงอาการเจ็บคอ",
+          tip: "ข้อสอบ Conversation ของศึกษานารีมักให้คำใบ้สำคัญไว้ที่ประโยคถัดจากช่องว่าง"
+        },
+        {
+          id: 3, part: 0, diff: "ง่าย", solSvg: "trap_radar",
+          q: '<div class="dialogue-box"><div class="dialogue-line"><span class="speaker">Barista:</span> Good afternoon! What can I get for you today?</div><div class="dialogue-line"><span class="speaker">Customer:</span> ______, please. Less sweet.</div><div class="dialogue-line"><span class="speaker">Barista:</span> Sure. That will be 65 baht.</div></div>',
+          options: ["I'd like an iced matcha latte", "I'm looking for a science textbook", "Could you tell me the way to the park", "I'll call you back tonight"],
+          ans: 0,
+          reason: "สถานการณ์ในร้านกาแฟ (Barista) และมีคำว่า 'Less sweet' (หวานน้อย) จึงต้องสั่งเครื่องดื่มด้วยประโยคสุภาพ 'I'd like an iced matcha latte, please.'",
+          mini: "การสั่งอาหาร/เครื่องดื่มอย่างสุภาพ: I'd like... / Can I have... / Could I get...",
+          trick: "เห็นคำว่า 'Barista' + 'Less sweet' = สั่งเครื่องดื่มแน่นอน",
+          tip: "ห้ามใช้ I want... ในสถานการณ์สุภาพ ให้เลือก I'd like... หรือ Could I have..."
+        },
+        {
+          id: 4, part: 0, diff: "ง่าย", solSvg: "trap_radar",
+          q: '<div class="dialogue-box"><div class="dialogue-line"><span class="speaker">Namo:</span> Oh no! I accidentally dropped your pencil case. I\'m really sorry!</div><div class="dialogue-line"><span class="speaker">Fai:</span> ______ Nothing is broken.</div></div>',
+          options: ["No harm done.", "You're welcome.", "Congratulations!", "Help yourself."],
+          ans: 0,
+          reason: "Namo ขอโทษที่ทำกล่องดินสอตก และ Fai ตอบว่าไม่มีอะไรพัง สำนวน 'No harm done.' แปลว่า ไม่เป็นไร ไม่มีอะไรเสียหาย ใช้ตอบรับคำขอโทษได้อย่างเป็นธรรมชาติ",
+          mini: "การตอบรับคำขอโทษ: That's alright / No worries / No harm done / Don't worry about it",
+          trick: "ระวังกับดัก! 'You're welcome' ใช้ตอบรับคำขอบคุณ (Thank you) ไม่ใช่คำขอโทษ (Sorry)",
+          tip: "แยกคู่สำนวนให้ชัด: Thank you → You're welcome / Don't mention it | Sorry → Never mind / No harm done"
+        },
+        {
+          id: 5, part: 0, diff: "ง่าย", solSvg: "trap_radar",
+          q: '<div class="dialogue-box"><div class="dialogue-line"><span class="speaker">Beam:</span> Could you pass me the ruler, please?</div><div class="dialogue-line"><span class="speaker">Khao:</span> ______</div><div class="dialogue-line"><span class="speaker">Beam:</span> Thanks a lot!</div></div>',
+          options: ["Here you are.", "See you later.", "Nice to meet you.", "I don't think so."],
+          ans: 0,
+          reason: "เมื่อยื่นสิ่งของให้เพื่อนตามคำขอ จะพูดว่า 'Here you are.' (นี่จ้ะ/เชิญครับ) แล้วเพื่อนจึงตอบขอบคุณว่า 'Thanks a lot!'",
+          mini: "เวลายื่นของให้ผู้อื่น: Here you are. / Here you go.",
+          trick: "จำคู่คำขอสิ่งของ: Could you pass me...? → Here you are. → Thanks!",
+          tip: "อย่าสับสน 'Here you are' (นี่ครับ เวลายื่นของ) กับ 'There you go' หรือ 'Here we go'"
+        },
+        {
+          id: 6, part: 0, diff: "ง่าย", visual: "map_bts", layout: "stacked", solSvg: "trap_radar",
+          q: 'Look at the Bangkok Transit Mini-Map.<div class="dialogue-box"><div class="dialogue-line"><span class="speaker">Tourist:</span> Excuse me, I\'m at Asok Station. How can I get to Sanam Chai Museum?</div><div class="dialogue-line"><span class="speaker">Student:</span> Take the Green Line and ______ to the Blue Line.</div></div>',
+          options: ["change trains at Siam", "get off at On Nut", "walk straight to Mo Chit", "stay on the Green Line"],
+          ans: 0,
+          reason: "จากแผนที่ สถานี Asok อยู่สายสีเขียว ส่วน Sanam Chai อยู่สายสีน้ำเงิน จึงต้องนั่งสายสีเขียวมาเปลี่ยนขบวนที่จุดเชื่อมต่อ Siam (Interchange) เพื่อลงสายสีน้ำเงิน",
+          mini: "ศัพท์บอกทางรถไฟฟ้า: change trains / transfer at (เปลี่ยนขบวนที่), get off at (ลงที่), interchange (จุดเชื่อมต่อ)",
+          trick: "ดูจุดวงกลมสีเหลือง 'Siam (Interchange)' บนแผนที่เป็นจุดเชื่อมระหว่างสีเขียวกับสีน้ำเงิน",
+          tip: "ข้อสอบศึกษานารีชอบออกโจทย์ถามทางรถไฟฟ้า BTS/MRT ฝึกอ่านชื่อสถานีและสีสายให้คล่อง"
+        },
+        {
+          id: 7, part: 0, diff: "ปานกลาง", solSvg: "trap_radar",
+          q: '<div class="dialogue-box"><div class="dialogue-line"><span class="speaker">Teacher:</span> Would you mind turning down the projector volume a bit?</div><div class="dialogue-line"><span class="speaker">Student:</span> ______ I\'ll do it right away.</div></div>',
+          options: ["Not at all.", "Yes, I would.", "Yes, please.", "Of course I mind."],
+          ans: 0,
+          reason: "คำถาม 'Would you mind + V-ing?' แปลว่า 'คุณจะรังเกียจไหมถ้าจะ...' หากยินดีทำให้ต้องตอบปฏิเสธว่า 'Not at all.' หรือ 'Of course not.' (ไม่รังเกียจเลย)",
+          mini: "Would you mind...? → ยินดีทำให้ = Not at all / No, not at all / Of course not | ไม่สะดวก = I'm afraid I do.",
+          trick: "กับดัก SMTE ระดับตำนาน! ถ้าตอบ 'Yes' แปลว่า 'รังเกียจ/ไม่ทำให้' ซึ่งขัดกับ 'I'll do it right away'",
+          tip: "เจอ Would you mind...? เมื่อไหร่ ให้รีบมองหา Not at all / Of course not ก่อนเลย!"
+        },
+        {
+          id: 8, part: 0, diff: "ปานกลาง", solSvg: "trap_radar",
+          q: '<div class="dialogue-box"><div class="dialogue-line"><span class="speaker">Pim:</span> ______ the new science exhibition?</div><div class="dialogue-line"><span class="speaker">Earn:</span> It\'s super inspiring! The robotics demo blew my mind.</div></div>',
+          options: ["How do you find", "Where did you find", "When will you find", "Who found"],
+          ans: 0,
+          reason: "Earn แสดงความคิดเห็นชื่นชม ('It's super inspiring!') คำถามที่ใช้ถามความคิดเห็นคือ 'How do you find...?' (คุณคิดอย่างไรกับ...?) มีความหมายเหมือน What do you think of...?",
+          mini: "ประโยคถามความคิดเห็น: How do you find...? / What do you think of...? / How do you feel about...?",
+          trick: "ระวัง! 'How do you find' ไม่ได้แปลว่า 'หาเจอได้อย่างไร' แต่แปลว่า 'คุณรู้สึก/คิดอย่างไรกับ...'",
+          tip: "เป็นสำนวนถามความเห็นที่ออกสอบ ม.2 และสอบเข้า ม.4 บ่อยมาก"
+        },
+        {
+          id: 9, part: 0, diff: "ปานกลาง", solSvg: "trap_radar",
+          q: '<div class="dialogue-box"><div class="dialogue-line"><span class="speaker">Korn:</span> I keep forgetting English idioms before the exam. Any tips?</div><div class="dialogue-line"><span class="speaker">June:</span> ______ making flashcards with funny pictures?</div></div>',
+          options: ["How about", "Why don't you", "You'd better", "Let's"],
+          ans: 0,
+          reason: "หลังช่องว่างเป็นกริยาเติม -ing ('making') จึงต้องใช้ 'How about + V-ing?' ส่วน Why don't you / You'd better / Let's ต้องตามด้วย V1 (make)",
+          mini: "การให้คำแนะนำ: How about / What about + V-ing | Why don't you / You'd better / Should + V1",
+          trick: "ดูคำหลังช่องว่างทันที! เห็น 'making' (V-ing) → ตอบ How about ทันทีโดยไม่ต้องลังเล!",
+          tip: "ข้อสอบแนวนี้วัดทั้ง Conversation และ Grammar พร้อมกัน"
+        },
+        {
+          id: 10, part: 0, diff: "ปานกลาง", solSvg: "trap_radar",
+          q: '<div class="dialogue-box"><div class="dialogue-line"><span class="speaker">Aom:</span> Do you want to come to my birthday dinner tonight?</div><div class="dialogue-line"><span class="speaker">Mew:</span> ______ I have to finish my SMTE lab report by midnight.</div></div>',
+          options: ["I'd love to, but I'm tied up.", "That's a piece of cake.", "Make yourself at home.", "It's up to you."],
+          ans: 0,
+          reason: "Mew ต้องปฏิเสธคำชวนอย่างสุภาพเพราะติดทำรายงานแล็บ ('I'm tied up' = ยุ่งมาก/ติดธุระ) โครงสร้างปฏิเสธที่สุภาพคือ 'I'd love to, but...'",
+          mini: "ปฏิเสธคำชวนอย่างสุภาพ: I'd love to, but... / I wish I could, but... | tied up = ยุ่งมาก",
+          trick: "เห็นเหตุผลติดงานด้านหลัง → ต้องเลือกคำปฏิเสธที่ขึ้นต้นด้วย I'd love to, but...",
+          tip: "จำสำนวน 'tied up' = ยุ่งมาก (ไม่ได้แปลว่าถูกมัดตัวจริง ๆ)"
+        },
+        {
+          id: 11, part: 0, diff: "ปานกลาง", choiceType: "visual", solSvg: "trap_radar",
+          q: 'Read the dialogue and choose the picture that matches the weather.<div class="dialogue-box"><div class="dialogue-line"><span class="speaker">Dad:</span> Don\'t forget your raincoat! It\'s <b>raining cats and dogs</b> outside.</div><div class="dialogue-line"><span class="speaker">Lily:</span> Thanks, Dad! I\'ll grab my umbrella too.</div></div>',
+          options: [
+            { svg: "vc_rain", label: "Heavy Rain" },
+            { svg: "vc_sun",  label: "Bright Sunshine" },
+            { svg: "vc_snow", label: "Snowfall" },
+            { svg: "vc_wind", label: "Strong Wind" }
+          ],
+          ans: 0,
+          reason: "สำนวน 'raining cats and dogs' แปลว่า ฝนตกหนักมาก (raining heavily) สอดคล้องกับคำว่า raincoat และ umbrella จึงตรงกับภาพฝนตกหนัก",
+          mini: "สำนวนสภาพอากาศ: raining cats and dogs (ฝนตกหนักมาก), under the weather (ไม่ค่อยสบาย)",
+          trick: "ดูคำใบ้บริบท 'raincoat' + 'umbrella' ช่วยยืนยันความหมายได้ 100%",
+          tip: "สำนวนอังกฤษห้ามแปลตรงตัว ให้ตีความจากบริบทเสมอ"
+        },
+        {
+          id: 12, part: 0, diff: "ปานกลาง", solSvg: "trap_radar",
+          q: '<div class="dialogue-box"><div class="dialogue-line"><span class="speaker">Coach:</span> You\'re about to go on stage for the English Speech Contest. ______!</div><div class="dialogue-line"><span class="speaker">Mina:</span> Thank you, Coach! I\'ll do my best.</div></div>',
+          options: ["Break a leg", "Hold your horses", "Call it a day", "Hit the books"],
+          ans: 0,
+          reason: "ก่อนขึ้นเวทีแข่งขันหรือแสดง ฝรั่งนิยมอวยพรให้โชคดีด้วยสำนวน 'Break a leg!' (= Good luck!)",
+          mini: "สำนวนออกสอบบ่อย: Break a leg (โชคดีนะ), Hold your horses (ใจเย็น ๆ รอก่อน), Call it a day (เลิกงาน/พอแค่นี้ก่อน), Hit the books (ตั้งใจอ่านหนังสือ)",
+          trick: "ขึ้นเวทีประกวด (on stage) + ขอบคุณโค้ช = อวยพรให้โชคดี → Break a leg!",
+          tip: "อย่าแปลตรงตัวว่า 'ขอให้ขาหัก' เพราะเป็นสำนวนอวยพรในวงการแสดง"
+        },
+        {
+          id: 13, part: 0, diff: "ยาก", solSvg: "trap_radar",
+          q: '<div class="dialogue-box"><div class="dialogue-line"><span class="speaker">Ice:</span> Why didn\'t Fern come to robotics practice today?</div><div class="dialogue-line"><span class="speaker">Bua:</span> She told me she was feeling ______, so she stayed home to rest.</div></div>',
+          options: ["under the weather", "over the moon", "on cloud nine", "out of the blue"],
+          ans: 0,
+          reason: "Fern หยุดอยู่บ้านพักผ่อนเพราะรู้สึกไม่ค่อยสบาย สำนวน 'under the weather' แปลว่า รู้สึกไม่สบาย/ครั่นเนื้อครั่นตัว",
+          mini: "over the moon / on cloud nine = ดีใจสุด ๆ | out of the blue = อย่างไม่คาดฝัน | under the weather = ไม่สบาย",
+          trick: "stayed home to rest (พักผ่อนอยู่บ้าน) → อาการไม่สบาย = under the weather",
+          tip: "จำกลุ่มสำนวนอารมณ์-สุขภาพทั้ง 4 ตัวนี้ไว้ ใช้ได้ถึงสอบเข้า ม.4"
+        },
+        {
+          id: 14, part: 0, diff: "ยาก", solSvg: "trap_radar",
+          q: '<div class="dialogue-box"><div class="dialogue-line"><span class="speaker">Pao:</span> The PM2.5 level in Bangkok is over 60 today! Should we still run outdoors?</div><div class="dialogue-line"><span class="speaker">Win:</span> ______ Let\'s move our workout to the indoor gym instead.</div></div>',
+          options: ["Better safe than sorry.", "The more, the merrier.", "Actions speak louder than words.", "Practice makes perfect."],
+          ans: 0,
+          reason: "Win เสนอให้ย้ายไปออกกำลังกายในยิมในร่มแทนเพราะฝุ่น PM2.5 สูง ตรงกับสุภาษิต 'Better safe than sorry.' (กันไว้ดีกว่าแก้)",
+          mini: "สุภาษิตยอดฮิต: Better safe than sorry (กันไว้ดีกว่าแก้), The more the merrier (ยิ่งมากคนยิ่งสนุก)",
+          trick: "ฝุ่นเยอะ → ย้ายเข้าในร่มเพื่อความปลอดภัย = Better safe than sorry",
+          tip: "เชื่อมโยงบริบทข่าวปัจจุบัน (PM2.5) เข้ากับสุภาษิตภาษาอังกฤษ"
+        },
+        {
+          id: 15, part: 0, diff: "ยาก", solSvg: "trap_radar",
+          q: '<div class="dialogue-box"><div class="dialogue-line"><span class="speaker">Nadia:</span> Thank you so much for helping me debug my Python code!</div><div class="dialogue-line"><span class="speaker">Tae:</span> ______ Anytime!</div></div>',
+          options: ["Don't mention it.", "That's a shame.", "I beg your pardon?", "Suit yourself."],
+          ans: 0,
+          reason: "Nadia ขอบคุณ Tae สำนวน 'Don't mention it.' (= You're welcome / ไม่เป็นไรเลยเรื่องเล็กน้อย) ใช้ตอบรับคำขอบคุณอย่างสุภาพและเป็นกันเอง",
+          mini: "ตอบรับ Thank you: Don't mention it / My pleasure / No problem / Glad to help",
+          trick: "ระวัง! 'Don't mention it' ไม่ได้แปลว่า 'ห้ามพูดถึงมัน' แต่แปลว่า 'ไม่เป็นไรเลย'",
+          tip: "อย่าสับสนกับ That's a shame (น่าเสียดายจัง) หรือ Suit yourself (ตามใจเธอเลย)"
+        },
+
+        // ==================== PART II: VOCABULARY (15 items: 5E, 6M, 4H) ====================
+        {
+          id: 16, part: 1, diff: "ง่าย", solSvg: "trap_radar",
+          q: "Lina is very ______; she always shares her lecture notes and helps classmates who fall behind.",
+          options: ["generous", "selfish", "anxious", "rude"],
+          ans: 0,
+          reason: "บริบทระบุว่า Lina ชอบแบ่งปันสมุดจดและช่วยเหลือเพื่อนเสมอ แสดงว่ามีนิสัยใจกว้าง/มีน้ำใจ (generous)",
+          mini: "คำศัพท์บุคลิกภาพ: generous (ใจกว้าง), reliable (ไว้ใจได้), selfish (เห็นแก่ตัว), anxious (วิตกกังวล)",
+          trick: "เห็นคีย์เวิร์ด 'shares' + 'helps' = นิสัยเชิงบวก → ตัด selfish, anxious, rude ทิ้งหมด",
+          tip: "ในข้อสอบศึกษานารี มักออกคำศัพท์บุคลิกภาพคู่กับบริบทการกระทำ"
+        },
+        {
+          id: 17, part: 1, diff: "ง่าย", solSvg: "trap_radar",
+          q: "A/An ______ is a professional who designs safe, functional, and creative buildings.",
+          options: ["architect", "pharmacist", "journalist", "curator"],
+          ans: 0,
+          reason: "ผู้ที่ออกแบบอาคารให้ปลอดภัยและสวยงามคือ สถาปนิก (architect) ส่วน pharmacist = เภสัชกร, journalist = นักข่าว, curator = ภัณฑารักษ์พิพิธภัณฑ์",
+          mini: "อาชีพออกสอบบ่อย: architect (สถาปนิก), surgeon (ศัลยแพทย์), pharmacist (เภสัชกร), curator (ภัณฑารักษ์)",
+          trick: "design buildings = architect ทันที!",
+          tip: "จำความหมายของตัวลวงทั้ง 3 คำไว้ด้วยเพราะอาจสลับมาเป็นคำตอบในชุดอื่น"
+        },
+        {
+          id: 18, part: 1, diff: "ง่าย", choiceType: "visual", solSvg: "trap_radar",
+          q: "Which picture represents <b>renewable energy</b> that helps reduce carbon emissions?",
+          options: [
+            { svg: "vc_solar", label: "Solar Panel" },
+            { svg: "vc_coal",  label: "Coal Factory" },
+            { svg: "vc_trash", label: "Landfill Waste" },
+            { svg: "vc_car",   label: "Gasoline Car" }
+          ],
+          ans: 0,
+          reason: "renewable energy คือพลังงานหมุนเวียนที่สะอาดและใช้ไม่หมด เช่น พลังงานแสงอาทิตย์ (Solar Panel) ซึ่งช่วยลดการปล่อยก๊าซคาร์บอน",
+          mini: "ศัพท์สิ่งแวดล้อม: renewable energy (พลังงานหมุนเวียน), carbon emissions (การปล่อยคาร์บอน), sustainable (ยั่งยืน)",
+          trick: "re- (อีกครั้ง) + new (ใหม่) = ใช้ซ้ำได้ใหม่ → แผงโซลาร์เซลล์!",
+          tip: "ศัพท์กลุ่ม Green Energy ออกบ่อยมากในข้อสอบยุคปัจจุบัน"
+        },
+        {
+          id: 19, part: 1, diff: "ง่าย", choiceType: "visual", solSvg: "trap_radar",
+          q: "Before heating chemicals in the science lab, students must wear protective ______ to keep their eyes safe.",
+          options: [
+            { svg: "vc_goggles", label: "Safety Goggles" },
+            { svg: "vc_headph",  label: "Headphones" },
+            { svg: "vc_hat",     label: "Sun Hat" },
+            { svg: "vc_mask",    label: "Face Mask" }
+          ],
+          ans: 0,
+          reason: "อุปกรณ์ป้องกันดวงตาในห้องปฏิบัติการวิทยาศาสตร์คือ แว่นตานิรภัย (safety goggles)",
+          mini: "ศัพท์ห้องแล็บ STEM: goggles (แว่นตานิรภัย), lab coat (เสื้อกาวน์), beaker (บีกเกอร์)",
+          trick: "คีย์เวิร์ด 'keep their eyes safe' → แว่นตานิรภัย (goggles)",
+          tip: "สังเกตว่า goggles เติม -s เสมอเหมือน glasses"
+        },
+        {
+          id: 20, part: 1, diff: "ง่าย", solSvg: "trap_radar",
+          q: "After hearing that her lost dog was found safe, Pim felt deeply ______.",
+          options: ["relieved", "furious", "jealous", "exhausted"],
+          ans: 0,
+          reason: "เมื่อรู้ข่าวว่าสุนัขที่หายไปปลอดภัยดี Pim ย่อมรู้สึกโล่งใจ (relieved)",
+          mini: "ความรู้สึก: relieved (โล่งใจ), furious (โกรธจัด), jealous (อิจฉา), exhausted (เหนื่อยล้ามาก)",
+          trick: "lost dog → found safe = เปลี่ยนจากกังวลเป็น 'โล่งใจ' (relieved)",
+          tip: "จำรากศัพท์ relief (ความโล่งใจ) → relieved (รู้สึกโล่งใจ)"
+        },
+        {
+          id: 21, part: 1, diff: "ปานกลาง", solSvg: "trap_radar",
+          q: "Due to the heavy storm, the school had to <b>put off</b> the outdoor sports day until next week. What does <b>put off</b> mean?",
+          options: ["postpone", "cancel forever", "celebrate", "speed up"],
+          ans: 0,
+          reason: "Phrasal verb 'put off' แปลว่า เลื่อนออกไป มีความหมายเหมือน 'postpone' (ในประโยคบอกเลื่อนไปสัปดาห์หน้า ไม่ได้ยกเลิกถาวร)",
+          mini: "Phrasal verbs ยอดฮิต: put off (เลื่อนออกไป), call off (ยกเลิก), turn down (ปฏิเสธ), figure out (คิดออก/เข้าใจ)",
+          trick: "until next week = เลื่อนเวลา → postpone (อย่าสับสนกับ call off = ยกเลิก)",
+          tip: "ท่องคู่ความหมาย: put off = postpone | call off = cancel"
+        },
+        {
+          id: 22, part: 1, diff: "ปานกลาง", solSvg: "trap_radar",
+          q: "We have ______ printer ink, so we need to buy a new cartridge before printing our project.",
+          options: ["run out of", "looked after", "given up", "turned on"],
+          ans: 0,
+          reason: "'run out of' แปลว่า ใช้หมด/หมดสต็อก สอดคล้องกับที่ต้องไปซื้อตลับหมึกใหม่ (buy a new cartridge)",
+          mini: "run out of (หมด), look after (ดูแล), give up (ยอมแพ้/เลิก), turn on (เปิดเครื่อง)",
+          trick: "need to buy a new one = ของเดิม 'หมด' → run out of!",
+          tip: "สังเกตว่าต้องมี 'of' เสมอเมื่อตามด้วยคำนาม: run out of + noun"
+        },
+        {
+          id: 23, part: 1, diff: "ปานกลาง", solSvg: "trap_radar",
+          q: "Never click on suspicious links asking for your bank password; it could be a ______ scam.",
+          options: ["phishing", "recycling", "gardening", "broadcasting"],
+          ans: 0,
+          reason: "'phishing' คือกลโกงไซเบอร์ที่ส่งลิงก์ปลอมมาหลอกเอาข้อมูลส่วนตัวหรือรหัสผ่านธนาคาร",
+          mini: "ศัพท์พลเมืองดิจิทัล: phishing (ฟิชชิง/หลอกเอารหัส), cybersecurity (ความปลอดภัยไซเบอร์), privacy (ความเป็นส่วนตัว)",
+          trick: "suspicious links + bank password = phishing scam!",
+          tip: "คำศัพท์นี้เชื่อมโยงโดยตรงกับวิชาเทคโนโลยี ม.2 ด้วย"
+        },
+        {
+          id: 24, part: 1, diff: "ปานกลาง", solSvg: "trap_radar",
+          q: "Before sharing breaking news on social media, students should verify the source to avoid spreading ______.",
+          options: ["misinformation", "navigation", "celebration", "decoration"],
+          ans: 0,
+          reason: "การตรวจสอบแหล่งข่าวก่อนแชร์มีจุดประสงค์เพื่อป้องกันการเผยแพร่ข้อมูลเท็จ/ข่าวปลอม (misinformation)",
+          mini: "prefix 'mis-' แปลว่า ผิดพลาด เช่น misinformation (ข้อมูลผิดพลาด), misunderstand (เข้าใจผิด)",
+          trick: "verify the source (เช็กแหล่งข่าว) = กันข่าวปลอม → misinformation",
+          tip: "จำ prefix 'mis-' = ผิด จะช่วยเดาศัพท์ยากในห้องสอบได้หลายคำ"
+        },
+        {
+          id: 25, part: 1, diff: "ปานกลาง", solSvg: "trap_radar",
+          q: "Water is ______ for all living organisms; without it, life on Earth cannot survive.",
+          options: ["essential", "optional", "harmful", "temporary"],
+          ans: 0,
+          reason: "สิ่งมีชีวิตขาดน้ำไม่ได้ แสดงว่าน้ำมีความจำเป็นอย่างยิ่ง (essential = necessary/vital)",
+          mini: "essential = necessary / vital (จำเป็นมาก) | ตรงข้ามกับ optional (เลือกได้/ไม่จำเป็น)",
+          trick: "without it, cannot survive = ขาดไม่ได้ → essential!",
+          tip: "essential มักตามด้วยบุพบท 'for' หรือ 'to'"
+        },
+        {
+          id: 26, part: 1, diff: "ปานกลาง", solSvg: "trap_radar",
+          q: "The robotics team worked all night to ______ why the sensor was giving wrong readings.",
+          options: ["figure out", "turn down", "put away", "break down"],
+          ans: 0,
+          reason: "'figure out' แปลว่า คิดหาคำตอบ/ทำความเข้าใจหาสาเหตุ สอดคล้องกับการหาสาเหตุที่เซ็นเซอร์อ่านค่าผิด",
+          mini: "figure out (หาคำตอบ/แก้ปม), turn down (ปฏิเสธ/หรี่เสียง), put away (เก็บเข้าที่), break down (เสีย/พัง)",
+          trick: "เห็นคำว่า 'why...' (หาสาเหตุว่าทำไม) → figure out!",
+          tip: "Phrasal verbs ออกสอบเฉลี่ย 2–3 ข้อในทุกสนามสอบ SMTE"
+        },
+        {
+          id: 27, part: 1, diff: "ยาก", solSvg: "trap_radar",
+          q: "Months without rainfall caused a severe ______, leaving many farms dry and cracked.",
+          options: ["drought", "flood", "tsunami", "blizzard"],
+          ans: 0,
+          reason: "ฝนไม่ตกหลายเดือนจนไร่นาแห้งแตกระแหงคือ ภัยแล้ง (drought) ส่วน flood = น้ำท่วม, blizzard = พายุหิมะ",
+          mini: "ภัยธรรมชาติ: drought (ภัยแล้ง), flood (น้ำท่วม), landslide (ดินถล่ม), wildfire (ไฟป่า)",
+          trick: "without rainfall + dry and cracked = drought (อ่านว่า เดราท์)",
+          tip: "ระวังสะกดสับสนระหว่าง drought (ภัยแล้ง) กับ draught/draft (ลมโกรก/ร่างเอกสาร)"
+        },
+        {
+          id: 28, part: 1, diff: "ยาก", solSvg: "trap_radar",
+          q: "Social media platforms use a smart ______ to recommend videos based on what you watch most.",
+          options: ["algorithm", "antonym", "aquarium", "acronym"],
+          ans: 0,
+          reason: "แพลตฟอร์มโซเชียลมีเดียใช้ 'algorithm' (อัลกอริทึม/ชุดคำสั่งคำนวณ) ในการคัดเลือกและแนะนำวิดีโอให้ตรงกับความสนใจของผู้ใช้",
+          mini: "algorithm (อัลกอริทึม), antonym (คำตรงข้าม), acronym (คำย่อ)",
+          trick: "recommend videos on social media = algorithm!",
+          tip: "ศัพท์เทคโนโลยีร่วมสมัยออกบ่อยมากในข้อสอบห้องเรียนพิเศษ SMTE"
+        },
+        {
+          id: 29, part: 1, diff: "ยาก", solSvg: "trap_radar",
+          q: "Her presentation on clean energy was truly <b>outstanding</b>. Which word is closest in meaning to <b>outstanding</b>?",
+          options: ["remarkable", "ordinary", "boring", "incomplete"],
+          ans: 0,
+          reason: "'outstanding' แปลว่า โดดเด่น/ยอดเยี่ยม มีความหมายใกล้เคียงที่สุดกับ 'remarkable' (น่าทึ่ง/โดดเด่น) ส่วน ordinary แปลว่า ธรรมดา",
+          mini: "คำพ้องความหมาย (Synonyms): outstanding = remarkable = exceptional = excellent",
+          trick: "ตัดช้อยส์ความหมายลบ/ธรรมดา (ordinary, boring, incomplete) ออกได้ทั้ง 3 ข้อ!",
+          tip: "เทคนิค Positive/Negative Tone ช่วยทำโจทย์ Synonym ได้เร็วและแม่นมาก"
+        },
+        {
+          id: 30, part: 1, diff: "ยาก", solSvg: "trap_radar",
+          q: "Because the café uses bamboo straws and local ingredients, it is praised as a ______ business.",
+          options: ["sustainable", "disposable", "polluted", "careless"],
+          ans: 0,
+          reason: "การใช้หลอดไม้ไผ่และวัตถุดิบท้องถิ่นช่วยรักษาสิ่งแวดล้อมระยะยาว จึงได้รับคำชมว่าเป็นธุรกิจที่ยั่งยืน (sustainable)",
+          mini: "sustainable (ยั่งยืน/เป็นมิตรต่อสิ่งแวดล้อมระยะยาว) vs disposable (แบบใช้แล้วทิ้ง)",
+          trick: "bamboo straws + local ingredients = รักษ์โลกยั่งยืน → sustainable!",
+          tip: "ระวังตัวลวง 'disposable' ซึ่งแปลว่าใช้แล้วทิ้ง (ตรงข้ามกับแนวคิดรักษ์โลก)"
+        },
+
+        // ==================== PART III: GRAMMAR & STRUCTURE (15 items: 5E, 6M, 4H) ====================
+        {
+          id: 31, part: 2, diff: "ง่าย", solSvg: "timeline_past",
+          q: "While we ______ the science experiment, the fire alarm suddenly went off.",
+          options: ["were conducting", "conducted", "conduct", "have conducted"],
+          ans: 0,
+          reason: "เหตุการณ์กำลังดำเนินอยู่ในอดีต (While + Past Continuous: were conducting) แล้วมีเหตุการณ์สั้น ๆ เข้ามาแทรก (Past Simple: went off)",
+          mini: "โครงสร้าง Tense คู่: While + S + was/were + V-ing, S + V2",
+          trick: "เห็น 'While' + ประโยคหลังเป็น V2 (went off) → ช่องว่างต้องเป็น was/were + V-ing!",
+          tip: "เช็กประธาน 'we' เป็นพหูพจน์ จึงใช้ were conducting"
+        },
+        {
+          id: 32, part: 2, diff: "ง่าย", solSvg: "timeline_perf",
+          q: "My sister has studied Japanese at this school ______ 2023.",
+          options: ["since", "for", "ago", "during"],
+          ans: 0,
+          reason: "2023 เป็น 'จุดเริ่มต้นของเวลา' จึงใช้ 'since' (ตั้งแต่) คู่กับ Present Perfect (has studied)",
+          mini: "since + จุดเริ่มต้นเวลา (2023, Monday, last month) | for + ระยะเวลา (3 years, two weeks)",
+          trick: "2023 = ปี ค.ศ. (จุดเริ่ม) → since! (ถ้าเป็น 3 years ถึงจะใช้ for)",
+          tip: "ระวัง! 'ago' ใช้กับ Past Simple (V2) เท่านั้น ไม่ใช้กับ Present Perfect"
+        },
+        {
+          id: 33, part: 2, diff: "ง่าย", solSvg: "passive_arrow",
+          q: "The school's solar panels ______ every month to keep them working efficiently.",
+          options: ["are cleaned", "clean", "cleaned", "are cleaning"],
+          ans: 0,
+          reason: "ประธาน 'The school's solar panels' (แผงโซลาร์เซลล์) ทำความสะอาดตัวเองไม่ได้ ต้อง 'ถูกทำความสะอาด' และมีคำว่า every month (เป็นประจำ) จึงใช้ Present Simple Passive: are + V3 (are cleaned)",
+          mini: "Present Simple Passive: S + is/am/are + V3 (ใช้เมื่อประธานเป็นผู้ถูกกระทำ)",
+          trick: "เช็ก 2 ขั้น: 1) ประธานเป็นสิ่งของ (ถูกกระทำ → Passive) 2) panels เติม s + every month → are cleaned!",
+          tip: "Passive Voice ต้องมี Verb to be + V3 เสมอ ห้ามขาดตัวใดตัวหนึ่ง"
+        },
+        {
+          id: 34, part: 2, diff: "ง่าย", solSvg: "modals_cmp",
+          q: "You ______ bring your own lunch to the field trip; the school provides free lunch boxes for everyone.",
+          options: ["don't have to", "mustn't", "can't", "shouldn't"],
+          ans: 0,
+          reason: "โรงเรียนแจกข้าวกล่องฟรีอยู่แล้ว ดังนั้นคุณ 'ไม่จำเป็นต้อง' นำอาหารมาเอง (don't have to = ไม่จำเป็น) ไม่ใช่การห้ามเด็ดขาด (mustn't)",
+          mini: "mustn't = ห้ามทำเด็ดขาด (Prohibition) | don't have to = ไม่จำเป็นต้องทำ (Optional)",
+          trick: "ความต่างออกสอบทุกปี: ห้ามทำ = mustn't | ไม่จำเป็นเพราะมีให้แล้ว = don't have to!",
+          tip: "แปลประโยคหลังให้จบเสมอเพื่อดูว่าเป็น 'ข้อห้าม' หรือ 'ความไม่จำเป็น'"
+        },
+        {
+          id: 35, part: 2, diff: "ง่าย", solSvg: "ed_ing",
+          q: "The students were very ______ when they heard the robotics exhibition was canceled.",
+          options: ["disappointed", "disappointing", "disappoint", "disappointment"],
+          ans: 0,
+          reason: "ประโยคอธิบายความรู้สึกของนักเรียน (คน) จึงต้องใช้ Adjective ที่ลงท้ายด้วย -ed (disappointed = รู้สึกผิดหวัง)",
+          mini: "Adjective -ed (รู้สึก...) ใช้กับคน | Adjective -ing (น่า...) ใช้กับสิ่งของ/เหตุการณ์",
+          trick: "The students (คน) + were → รู้สึกผิดหวัง = disappointed (-ed)!",
+          tip: "ถ้าประธานเป็น 'The news' (ข่าว) ถึงจะใช้ disappointing (-ing)"
+        },
+        {
+          id: 36, part: 2, diff: "ปานกลาง", solSvg: "passive_arrow",
+          q: "The historic temple in Ayutthaya ______ by skilled craftsmen in the 17th century.",
+          options: ["was built", "is built", "built", "was building"],
+          ans: 0,
+          reason: "วัด (The historic temple) ถูกสร้างขึ้นในอดีต ('in the 17th century') และเป็นเอกพจน์ จึงใช้ Past Simple Passive: was + V3 (was built)",
+          mini: "Past Simple Passive: S + was/were + V3 (ใช้เมื่อมีคำบอกเวลาในอดีต เช่น in 1949, yesterday, in the 17th century)",
+          trick: "เห็น 'in the 17th century' (อดีต) + วัดถูกสร้าง → was built!",
+          tip: "เชื่อมโยงเวลาในอดีตให้แม่น: ปัจจุบันใช้ is/are + V3, อดีตใช้ was/were + V3"
+        },
+        {
+          id: 37, part: 2, diff: "ปานกลาง", solSvg: "timeline_perf",
+          q: "Nont ______ three gold medals in science competitions so far, and he ______ his first one last year.",
+          options: ["has won / won", "won / has won", "wins / won", "has won / has won"],
+          ans: 0,
+          reason: "ท่อนแรกมี 'so far' (จนถึงตอนนี้) ต้องใช้ Present Perfect (has won) ส่วนท่อนหลังมี 'last year' (ระบุเวลาอดีตชัดเจน) ต้องใช้ Past Simple (won)",
+          mini: "Present Perfect (so far, already, yet, ever) vs Past Simple (yesterday, last year, in 2024, ago)",
+          trick: "จับคู่คีย์เวิร์ด: so far → has won | last year → won (ห้ามใช้ Present Perfect กับ last year!)",
+          tip: "ข้อสอบ SMTE ชอบออก Present Perfect คู่กับ Past Simple ในประโยคเดียวกัน"
+        },
+        {
+          id: 38, part: 2, diff: "ปานกลาง", solSvg: "trap_radar",
+          q: "Of all the runners in the final race, Pim ran ______ and broke the school record.",
+          options: ["the fastest", "faster", "more fast", "as fast as"],
+          ans: 0,
+          reason: "มีคำว่า 'Of all the runners' (ในบรรดานักวิ่งทั้งหมด) เป็นการเปรียบเทียบขั้นสูงสุด (Superlative) ของคำว่า fast คือ 'the fastest' (fast ไม่ใช้ more/most)",
+          mini: "Comparison: ขั้นกว่า (-er / more...) มี than | ขั้นสูงสุด (the -est / the most...) มี of all / in the...",
+          trick: "เห็น 'Of all...' = ขั้นสูงสุด → ต้องมี 'the' นำหน้า (the fastest)!",
+          tip: "fast เป็นทั้ง Adj และ Adv ในรูปเดียวกัน ห้ามเติม -ly (ไม่มีคำว่า fastly)"
+        },
+        {
+          id: 39, part: 2, diff: "ปานกลาง", solSvg: "trap_radar",
+          q: "The doctor advised my grandfather to stop ______ salty snacks to lower his blood pressure.",
+          options: ["eating", "to eat", "eat", "eaten"],
+          ans: 0,
+          reason: "'stop + V-ing' แปลว่า เลิกทำสิ่งนั้น (เลิกกินขนมเค็ม) ต่างจาก 'stop + to V1' ที่แปลว่า หยุด(เดิน/ทำอย่างอื่น)เพื่อมากิน",
+          mini: "stop + V-ing = เลิกทำ | stop + to V1 = หยุดเพื่อไปทำอีกอย่าง | กริยาตามด้วย V-ing: enjoy, avoid, deny, finish, mind",
+          trick: "หมอแนะนำให้ 'เลิกกิน' ของเค็ม → stop eating!",
+          tip: "ความต่างระหว่าง stop + V-ing กับ stop + to V1 เป็นจุดวัดระดับ SMTE"
+        },
+        {
+          id: 40, part: 2, diff: "ปานกลาง", solSvg: "trap_radar",
+          q: "That is the scientist ______ invention won the international green energy award.",
+          options: ["whose", "who", "which", "where"],
+          ans: 0,
+          reason: "หลังช่องว่างเป็นคำนาม 'invention' (สิ่งประดิษฐ์ของนักวิทยาศาสตร์คนนั้น) จึงต้องใช้ Relative Pronoun แสดงความเป็นเจ้าของคือ 'whose'",
+          mini: "Relative Pronouns: who (คน+กริยา), which (สิ่งของ), where (สถานที่), whose + คำนาม (แสดงความเป็นเจ้าของ)",
+          trick: "คน + ช่องว่าง + คำนาม (scientist ______ invention) = แสดงความเป็นเจ้าของ → whose ทันที!",
+          tip: "ข้อสอบเก่าศึกษานารีออกเรื่อง whose + noun ซ้ำแทบทุกปี!"
+        },
+        {
+          id: 41, part: 2, diff: "ปานกลาง", solSvg: "trap_radar",
+          q: "If it ______ tomorrow morning, we will hold the ceremony in the auditorium.",
+          options: ["rains", "will rain", "rained", "is going to rain"],
+          ans: 0,
+          reason: "ประโยคเงื่อนไขแบบที่ 1 (First Conditional) ใช้กับเหตุการณ์ที่เป็นไปได้ในอนาคต: If + Present Simple (rains), S + will + V1 (will hold)",
+          mini: "First Conditional: If + V1 (เติม s/es เมื่อประธานเอกพจน์), S + will + V1",
+          trick: "กฎเหล็ก If-clause: ห้ามใส่ 'will' ในท่อนที่มี If เด็ดขาด! ประธาน it → rains",
+          tip: "ตัดตัวเลือก will rain ทิ้งได้ทันทีที่เห็นคำว่า If"
+        },
+        {
+          id: 42, part: 2, diff: "ยาก", solSvg: "trap_radar",
+          q: "______ the heavy traffic, our team arrived at the competition venue ten minutes early.",
+          options: ["Despite", "Although", "Because", "However"],
+          ans: 0,
+          reason: "ความหมายขัดแย้งกัน (รถติดหนัก แต่ไปถึงเร็ว) และหลังช่องว่างเป็น 'กลุ่มคำนาม' (the heavy traffic — ไม่มีกริยา) จึงต้องใช้ 'Despite' (หรือ In spite of) ไม่ใช่ Although ซึ่งต้องตามด้วยประโยค (S+V)",
+          mini: "Despite / In spite of + Noun / V-ing | Although / Even though + ประโยค (S + V)",
+          trick: "เช็กหลังช่องว่าง: the heavy traffic ไม่มีกริยา → ตัด Although ออก ตอบ Despite!",
+          tip: "ความต่างระหว่าง Despite (+นาม) กับ Although (+ประโยค) ออกสอบบ่อยมากในระดับ ม.2–ม.3"
+        },
+        {
+          id: 43, part: 2, diff: "ยาก", solSvg: "timeline_past",
+          q: '<b>Error Identification:</b> Find the grammatically incorrect part.<br>Everyone in the classroom <span class="err-u">were listening</span><span class="err-tag">(A)</span> <span class="err-u">carefully</span><span class="err-tag">(B)</span> while the guest speaker <span class="err-u">was explaining</span><span class="err-tag">(C)</span> <span class="err-u">the project</span><span class="err-tag">(D)</span>.',
+          options: ["A (were listening)", "B (carefully)", "C (was explaining)", "D (the project)"],
+          ans: 0,
+          reason: "คำสรรพนามไม่ชี้เฉพาะ 'Everyone' (Everybody, Someone, Nobody) ถือเป็นประธาน 'เอกพจน์' เสมอ จึงต้องแก้ 'were listening' เป็น 'was listening'",
+          mini: "Indefinite Pronouns (Everyone, Everybody, Someone, Anyone, Nobody) + กริยาเอกพจน์ (is / was / has / V1-s)",
+          trick: "เห็น Everyone / Everybody ขึ้นต้นประโยค → รีบเช็กกริยาทันทีว่าเป็นเอกพจน์ไหม!",
+          tip: "ในข้อสอบ Error Identification ให้เช็ก Subject-Verb Agreement เป็นอันดับแรกเสมอ"
+        },
+        {
+          id: 44, part: 2, diff: "ยาก", solSvg: "trap_radar",
+          q: '<b>Error Identification:</b> Find the grammatically incorrect part.<br>She <span class="err-u">speaks</span><span class="err-tag">(A)</span> English <span class="err-u">more fluent</span><span class="err-tag">(B)</span> <span class="err-u">than</span><span class="err-tag">(C)</span> her brother <span class="err-u">does</span><span class="err-tag">(D)</span>.',
+          options: ["B (more fluent)", "A (speaks)", "C (than)", "D (does)"],
+          ans: 0,
+          reason: "คำที่มาขยายกริยาแท้ 'speaks' ต้องเป็นคำวิเศษณ์ (Adverb) ไม่ใช่คำคุณศัพท์ (Adjective) จึงต้องแก้ 'more fluent' เป็น 'more fluently'",
+          mini: "ขยายคำนามใช้ Adjective (fluent English) | ขยายกริยาแท้ใช้ Adverb (speak fluently → more fluently)",
+          trick: "เห็นกริยาแท้ (speaks, runs, drives) → ตัวขยายต้องลงท้าย -ly (fluently)!",
+          tip: "ข้อสอบ SMTE ชอบสลับ Adjective กับ Adverb ในประโยคเปรียบเทียบ"
+        },
+        {
+          id: 45, part: 2, diff: "ยาก", solSvg: "timeline_perf",
+          q: '<b>Error Identification:</b> Find the grammatically incorrect part.<br>Have you <span class="err-u">already</span><span class="err-tag">(A)</span> <span class="err-u">finish</span><span class="err-tag">(B)</span> <span class="err-u">your</span><span class="err-tag">(C)</span> English essay <span class="err-u">for tomorrow</span><span class="err-tag">(D)</span>?',
+          options: ["B (finish)", "A (already)", "C (your)", "D (for tomorrow)"],
+          ans: 0,
+          reason: "โครงสร้าง Present Perfect คือ Have/Has + ประธาน + V3 ดังนั้นคำว่า 'finish' (V1) ต้องแก้เป็น 'finished' (V3)",
+          mini: "Present Perfect คำถาม: Have/Has + S + V3 ...?",
+          trick: "เห็น Have/Has นำหน้าประโยค → ไล่หา V3 ทันที! เจอ finish (ไม่เติม -ed) รู้เลยว่าผิด!",
+          tip: "แม้ already จะใช้ในประโยคคำถามเพื่อแสดงความประหลาดใจได้ แต่กริยาหลัง Have ต้องเป็น V3 เสมอ"
+        },
+
+        // ==================== PART IV: READING, VISUALS & CURRENT EVENTS (15 items: 5E, 6M, 4H) ====================
+        {
+          id: 46, part: 3, diff: "ง่าย", visual: "board_rail", layout: "stacked", solSvg: "trap_radar",
+          q: "Look at the Departure Board. Which train should a passenger take to go to Pattaya, and from which platform?",
+          options: ["HS-308 from Platform 1", "HS-102 from Platform 2", "HS-205 from Platform 4", "HS-411 from Platform 3"],
+          ans: 0,
+          reason: "จากตารางแถวที่ 3 ปลายทาง Pattaya คือขบวน HS-308 เวลา 09:50 น. ชานชาลาที่ 1 (Platform 1)",
+          mini: "เทคนิค Scanning: กวาดสายตาหาคำว่า 'Pattaya' ในคอลัมน์ DESTINATION แล้วไล่อ่านทั้งแถว",
+          trick: "หาชื่อเมืองก่อนแล้วค่อยดูเลขขบวนกับชานชาลา ไม่ต้องอ่านทุกบรรทัด",
+          tip: "โจทย์ตารางเวลา (Schedule/Board) เป็นแนวข้อสอบประจำของศึกษานารี SMTE"
+        },
+        {
+          id: 47, part: 3, diff: "ปานกลาง", visual: "board_rail", layout: "stacked", solSvg: "trap_radar",
+          q: "Based on the Departure Board and the current time (09:20), what time is the train to Korat expected to depart?",
+          options: ["10:05", "09:40", "09:55", "10:15"],
+          ans: 0,
+          reason: "ขบวน HS-205 ไป Korat กำหนดออกเดิมคือ 09:40 น. แต่สถานะขึ้นว่า 'DELAYED 25m' (ล่าช้า 25 นาที) ดังนั้น 09:40 + 25 นาที = 10:05 น.",
+          mini: "คำศัพท์ตารางเดินทาง: BOARDING (กำลังเรียกขึ้นขบวน), ON TIME (ตรงเวลา), DELAYED (ล่าช้า), CANCELLED (ยกเลิก)",
+          trick: "อย่าตอบ 09:40 ทันที! เช็กคอลัมน์ STATUS ทุกครั้ง: 09:40 + 25 นาที = 10:05!",
+          tip: "ข้อสอบ SMTE มักผสมการคำนวณเวลาง่าย ๆ ลงในโจทย์ Reading"
+        },
+        {
+          id: 48, part: 3, diff: "ปานกลาง", visual: "sign_ev", layout: "side", solSvg: "trap_radar",
+          q: "Read the Green Zone Parking Sign carefully. Which of the following statements is <b>NOT TRUE</b>?",
+          options: [
+            "Non-EV cars can park here for free on Wednesday mornings.",
+            "EV drivers do not have to pay for the first two hours.",
+            "All types of cars are allowed to park here on Sundays.",
+            "An EV driver cannot charge a car for more than three hours."
+          ],
+          ans: 0,
+          reason: "ป้ายระบุว่า 'EV Charging Only: Mon–Fri, 07:00–18:00' และรถที่ไม่ใช่ EV หากจอดวันธรรมดาจะถูกปรับ 500 บาท ดังนั้นข้อที่บอกว่ารถทั่วไปจอดฟรีเช้าวันพุธจึงไม่เป็นความจริง (NOT TRUE)",
+          mini: "โจทย์ NOT TRUE / FALSE: ให้ตรวจทีละช้อยส์ว่าตรงกับป้ายไหม ข้อที่ 'ขัดแย้ง' คือคำตอบ",
+          trick: "ขีดเส้นใต้คำว่า NOT TRUE ในใจเสมอ! Wednesday = วันธรรมดา (Mon–Fri) → รถที่ไม่ใช่ EV จอดไม่ได้!",
+          tip: "จุดเสียคะแนนอันดับ 1 ของนักเรียนคืออ่านข้ามคำว่า NOT"
+        },
+        {
+          id: 49, part: 3, diff: "ง่าย", visual: "chart_pm25", layout: "stacked", solSvg: "trap_radar",
+          q: "Look at the PM2.5 Bar Chart. How many cities had PM2.5 levels <b>below</b> the safe limit (37.5 µg/m³)?",
+          options: ["2 cities", "3 cities", "4 cities", "1 city"],
+          ans: 0,
+          reason: "เมืองที่ค่าฝุ่นต่ำกว่าเส้นประสีแดง 37.5 มี 2 เมือง ได้แก่ Phuket (18) และ Hat Yai (22)",
+          mini: "คำบอกตำแหน่งบนกราฟ: above (สูงกว่า/เกิน), below (ต่ำกว่า), highest (สูงสุด), lowest (ต่ำสุด)",
+          trick: "ดูแท่งสีเขียวที่อยู่ใต้เส้นประ Safe Limit: Phuket + Hat Yai = 2 เมือง",
+          tip: "ระวังคำว่า above (เกิน) กับ below (ต่ำกว่า) อ่านให้แม่น"
+        },
+        {
+          id: 50, part: 3, diff: "ปานกลาง", visual: "chart_pm25", layout: "stacked", solSvg: "trap_radar",
+          q: "According to the PM2.5 Bar Chart, what is the difference between the highest and the lowest PM2.5 levels?",
+          options: ["50 µg/m³", "46 µg/m³", "34 µg/m³", "30 µg/m³"],
+          ans: 0,
+          reason: "ค่าสูงสุดคือ Chiang Mai (68) และค่าต่ำสุดคือ Phuket (18) ผลต่าง (difference) = 68 − 18 = 50 µg/m³",
+          mini: "difference = ผลต่าง (นำค่ามากลบค่าน้อย)",
+          trick: "Max (68) − Min (18) = 50 ตรงตัว!",
+          tip: "ตรวจสอบตัวเลขบนหัวแท่งกราฟทุกครั้งก่อนลบ"
+        },
+        {
+          id: 51, part: 3, diff: "ง่าย", visual: "poster_robotics", layout: "stacked", solSvg: "trap_radar",
+          q: "Look at the Science & Robotics Fair Poster. What should a student do to get a free robotics kit?",
+          options: [
+            "Register for the contest before January 10",
+            "Pay a 50-baht entry fee at the gate",
+            "Bring food and drinks to the STEM Hall",
+            "Arrive after 3:30 PM on January 16"
+          ],
+          ans: 0,
+          reason: "โปสเตอร์ระบุไว้ชัดเจนว่า 'Robotics Contest: Register before 10 Jan for a free kit!' (ลงทะเบียนก่อน 10 ม.ค. เพื่อรับชุดอุปกรณ์ฟรี)",
+          mini: "คำศัพท์โปสเตอร์: Venue (สถานที่จัดงาน), Entry Fee (ค่าเข้าชม), Register (ลงทะเบียน)",
+          trick: "สแกนหาคำว่า 'free kit' บนโปสเตอร์จะเจอคำตอบทันทีในบรรทัดสีเขียว",
+          tip: "นักเรียนที่มีบัตรนักเรียนเข้างานฟรี (50 บาทเฉพาะบุคคลภายนอก/guests)"
+        },
+        {
+          id: 52, part: 3, diff: "ง่าย", visual: "poster_robotics", layout: "stacked", choiceType: "visual", solSvg: "trap_radar",
+          q: "According to the note on the Science & Robotics Fair Poster, which sign must be placed at the entrance of the STEM Innovation Hall?",
+          options: [
+            { svg: "vc_nofood",  label: "No Food or Drinks" },
+            { svg: "vc_wifi",    label: "Free Wi-Fi Zone" },
+            { svg: "vc_recycle", label: "Recycling Bin" },
+            { svg: "vc_quiet",   label: "Keep Quiet" }
+          ],
+          ans: 0,
+          reason: "หมายเหตุบนโปสเตอร์ระบุว่า 'Food & drinks are NOT allowed inside the STEM Hall.' จึงต้องติดป้ายห้ามนำอาหารและเครื่องดื่มเข้า (No Food or Drinks)",
+          mini: "not allowed = prohibited = ห้าม/ไม่อนุญาต",
+          trick: "Food & drinks are NOT allowed → ป้ายวงกลมแดงขีดฆ่าอาหารและเครื่องดื่ม!",
+          tip: "โจทย์จับคู่กฎระเบียบกับป้ายสัญลักษณ์ออกบ่อยมากใน O-NET และ SMTE"
+        },
+        {
+          id: 53, part: 3, diff: "ยาก", visual: "label_nutrition", layout: "side", solSvg: "trap_radar",
+          q: "Read the Oat Milk Nutrition Facts Label. If Nam drinks the <b>entire bottle</b>, how many kilocalories (kcal) and grams of sugar will she consume?",
+          options: ["240 kcal and 12 g of sugar", "120 kcal and 6 g of sugar", "240 kcal and 6 g of sugar", "120 kcal and 12 g of sugar"],
+          ans: 0,
+          reason: "ฉลากระบุว่า '2 servings per bottle' (1 ขวดแบ่งกินได้ 2 ครั้ง) และข้อมูล 120 kcal / 6 g sugar เป็นค่า 'per serving' (ต่อ 1 หน่วยบริโภค) ดังนั้นหากดื่มหมดขวดต้องคูณ 2 = 240 kcal และน้ำตาล 12 g",
+          mini: "servings per container/bottle = จำนวนหน่วยบริโภคต่อขวด/ซอง | entire bottle = หมดทั้งขวด",
+          trick: "กับดักฉลากโภชนาการระดับ SMTE! เห็น '2 servings per bottle' + 'entire bottle' → คูณ 2 ทั้งคู่!",
+          tip: "นี่คือโจทย์ Reading-to-Analyze แนว PISA ที่เด็กมักพลาดเพราะลืมคูณจำนวน serving"
+        },
+        {
+          id: 54, part: 3, diff: "ปานกลาง", visual: "news_ai", layout: "stacked", solSvg: "trap_radar",
+          q: "Read the Bangkok Student Chronicle article. What is the <b>main idea</b> of this news report?",
+          options: [
+            "Students should use AI as a learning assistant rather than copying its work directly.",
+            "All Thai schools have completely banned students from using AI tools.",
+            "AI tools can replace teachers and students' critical thinking in the future.",
+            "Students should never check grammar or brainstorm ideas with technology."
+          ],
+          ans: 0,
+          reason: "บทความระบุว่าโรงเรียนอนุญาตให้ใช้ AI ช่วยฝึกภาษาและระดมสมองได้ แต่เตือนไม่ให้ลอกงานทั้งดุ้น โดยย้ำว่า AI ควรเป็นผู้ช่วยการเรียน (study partner) ไม่ใช่ตัวแทนสมองเรา",
+          mini: "การหา Main Idea: ดูหัวข้อข่าว (Headline) + ประโยคสรุปท้ายย่อหน้า (Key rule)",
+          trick: "ตัดช้อยส์สุดโต่ง เช่น 'completely banned' (ห้ามหมด) และ 'never' ออกก่อนเลย!",
+          tip: "โจทย์ข่าวร่วมสมัยมักเน้นแนวคิดที่สมดุลและมีเหตุผล"
+        },
+        {
+          id: 55, part: 3, diff: "ปานกลาง", visual: "news_ai", layout: "stacked", solSvg: "trap_radar",
+          q: "In the AI Tutors article, what does the word <b>\"verify\"</b> in the last line mean?",
+          options: ["check if something is true", "delete immediately", "copy without reading", "share with everyone"],
+          ans: 0,
+          reason: "ประโยคระบุว่า 'Always verify facts and write the final draft yourself.' คำว่า 'verify' แปลว่า ตรวจสอบความถูกต้องว่าเป็นความจริงหรือไม่",
+          mini: "verify = check / confirm the truth (ตรวจสอบยืนยันความถูกต้อง)",
+          trick: "verify + facts (ข้อเท็จจริง) = เช็กความจริง!",
+          tip: "คำว่า verify ออกบ่อยมากทั้งในบริบทข่าวสารและวิทยาศาสตร์"
+        },
+        {
+          id: 56, part: 3, diff: "ปานกลาง", visual: "news_esports", layout: "stacked", solSvg: "trap_radar",
+          q: "According to the Youth E-Sports article, which of the following is <b>NOT TRUE</b> about the tournament rules?",
+          options: [
+            "Players under 16 can compete for up to 5 hours a day.",
+            "Participants must have a grade point average higher than 3.00.",
+            "Teams that use cheating software will be disqualified right away.",
+            "The organizers value teamwork more than winning trophies."
+          ],
+          ans: 0,
+          reason: "ข่าวระบุชัดเจนว่า 'players under 16 are limited to 2 hours of match time per day' (จำกัดวันละ 2 ชั่วโมง ไม่ใช่ 5 ชั่วโมง)",
+          mini: "disqualified = ถูกตัดสิทธิ์ | maintain a GPA above 3.00 = รักษาเกรดเฉลี่ยให้สูงกว่า 3.00",
+          trick: "เช็กตัวเลขในโจทย์เทียบกับข่าว: ข่าวบอก 2 hours แต่ช้อยส์บอก 5 hours → ผิดชัดเจน!",
+          tip: "ในโจทย์ NOT TRUE ตัวเลขและเงื่อนไขเวลาเป็นจุดที่ครูนิยมนำมาดัดแปลงเป็นตัวหลอก"
+        },
+        {
+          id: 57, part: 3, diff: "ยาก", visual: "news_esports", layout: "stacked", solSvg: "trap_radar",
+          q: "What can be <b>inferred</b> from the Youth E-Sports tournament rules?",
+          options: [
+            "The organizers want students to balance gaming with academics and good sportsmanship.",
+            "Only professional adult gamers are allowed to join the cup.",
+            "Students do not need to study if they are good at video games.",
+            "Rude chat messages are accepted as long as the team wins."
+          ],
+          ans: 0,
+          reason: "จากกฎที่จำกัดเวลาเล่น 2 ชม./วัน, บังคับเกรดเฉลี่ย > 3.00 และตัดสิทธิ์คนพูดหยาบ/โกง สามารถอนุมาน (infer) ได้ว่าผู้จัดต้องการให้นักเรียนแบ่งเวลาเรียนให้สมดุลและมีน้ำใจนักกีฬา",
+          mini: "Inference (การอนุมาน): สรุปความหมายแฝงจากหลักฐานที่มีในบทความ ไม่ใช่การเดาเองลอย ๆ",
+          trick: "จำกัดเวลา + บังคับเกรด 3.00 + ห้ามพูดหยาบ = สมดุลการเรียน + น้ำใจนักกีฬา (sportsmanship)!",
+          tip: "โจทย์ Inference ระดับยากจะไม่ลอกคำตรงตัวจากบทความ แต่ใช้คำสรุปความหมายแทน"
+        },
+        {
+          id: 58, part: 3, diff: "ง่าย", visual: "info_solar", layout: "stacked", solSvg: "trap_radar",
+          q: "Look at the Green Schools Solar Initiative Infographic. How do the schools use the money saved from lower electricity bills?",
+          options: [
+            "To fund new science laboratories",
+            "To buy more gasoline school buses",
+            "To pay for electricity from coal plants",
+            "To build a new parking lot"
+          ],
+          ans: 0,
+          reason: "อินโฟกราฟิกฝั่งขวาระบุไว้ตรงตัวว่า 'Savings fund new science labs' (เงินที่ประหยัดได้นำไปเป็นทุนสร้างห้องแล็บวิทยาศาสตร์ใหม่)",
+          mini: "fund (v.) = ให้ทุนสนับสนุน | savings (n.) = เงินที่ประหยัดได้",
+          trick: "หาคำว่า 'Savings' ในส่วน Key Results → new science labs!",
+          tip: "อินโฟกราฟิกจะวางข้อมูลสำคัญไว้เป็นข้อย่อย (bullet points) อ่านไล่ทีละข้อได้เร็วมาก"
+        },
+        {
+          id: 59, part: 3, diff: "ยาก", visual: "info_solar", layout: "stacked", solSvg: "trap_radar",
+          q: "According to the Solar Initiative Infographic, if a school's monthly electric bill was <b>50,000 baht</b> before installing solar roofs, how much would it pay <b>after</b> installing them?",
+          options: ["30,000 baht", "20,000 baht", "40,000 baht", "10,000 baht"],
+          ans: 0,
+          reason: "กราฟแสดงว่าค่าไฟลดลง 40% (Cut electricity bills by 40%) เหลือจ่ายเพียง 60% ของเดิม ดังนั้น 60% ของ 50,000 = 0.60 × 50,000 = 30,000 บาท",
+          mini: "ประหยัดไป 40% (20,000 บาท) → ยอดที่ต้องจ่ายจริงคือ 60% (30,000 บาท)",
+          trick: "ระวังกับดัก! 20,000 บาทคือ 'เงินที่ประหยัดได้' แต่โจทย์ถาม 'how much would it pay' (ต้องจ่ายเท่าไร = 30,000)!",
+          tip: "นี่คือโจทย์บูรณาการคณิตศาสตร์–ภาษาอังกฤษสไตล์ห้องเรียนพิเศษ SMTE"
+        },
+        {
+          id: 60, part: 3, diff: "ยาก", visual: "email_trip", layout: "stacked", solSvg: "trap_radar",
+          q: "Read Teacher Pim's email carefully. Why did she write this email, and what is the deadline for the parent form?",
+          options: [
+            "To inform students of the new field trip date; the form is due on January 5.",
+            "To cancel the museum trip permanently; the form is due on December 25.",
+            "To ask students to buy lunch boxes; the form is due on January 8.",
+            "To change the meeting point to Gate 5; the form is due on January 16."
+          ],
+          ans: 0,
+          reason: "ครูพิมเขียนอีเมลเพื่อแจ้งเลื่อนวันทัศนศึกษา (postponed from Dec 25 to Jan 8) เนื่องจากฝนตกหนัก และกำหนดส่งใบอนุญาตผู้ปกครองภายในวันที่ 5 มกราคม (by Jan 5)",
+          mini: "postponed = เลื่อนออกไป (ไม่ได้ยกเลิกถาวร) | deadline / due = กำหนดส่ง",
+          trick: "เช็ก 2 จุด: 1) Rescheduled/postponed = แจ้งวันใหม่ 2) by Jan 5 = กำหนดส่ง 5 ม.ค.",
+          tip: "โจทย์อีเมล/ประกาศโรงเรียนมักถาม 2 คำถามซ้อนกัน (Purpose + Detail) ให้เช็กให้ถูกทั้งสองส่วน"
+        }
+      ];
+
+      /* ===================================================================
+         5. APP STATE & CONFIG
+         =================================================================== */
+      var TOTAL_SECONDS = 50 * 60; // 50 minutes (09:45 - 10:35)
+      var MODE_ORDER = ["set1", "set2", "random"];
+
+      var currentMode = "set1";
+      var activeQuestions = [];
+      var userAnswers = {};
+      var examState = "idle"; // "idle" | "running" | "submitted"
+      var currentFilter = "all";
+
+      var secondsLeft = TOTAL_SECONDS;
+      var timerInterval = null;
+
+      /* ===================================================================
+         6. DOM REFERENCES
+         =================================================================== */
+      var statusChip = document.getElementById("statusChip");
+      var topActionBtn = document.getElementById("topActionBtn");
+      var startExamHeroBtn = document.getElementById("startExamHeroBtn");
+      var startGateCard = document.getElementById("startGateCard");
+      var setSelectorGrid = document.getElementById("setSelectorGrid");
+      var examWorkspace = document.getElementById("examWorkspace");
+      var timeoutBanner = document.getElementById("timeoutBanner");
+
+      var timerPill = document.getElementById("timerPill");
+      var timerText = document.getElementById("timerText");
+      var navToggleBtn = document.getElementById("navToggleBtn");
+      var navDrawer = document.getElementById("navDrawer");
+      var navGrid = document.getElementById("navGrid");
+      var progressText = document.getElementById("progressText");
+      var progressFill = document.getElementById("progressFill");
+      var questionsContainer = document.getElementById("questionsContainer");
+      var submitExamBottomBtn = document.getElementById("submitExamBottomBtn");
+      var scoreDashboard = document.getElementById("scoreDashboard");
+      var filterBar = document.getElementById("filterBar");
+      var emptyFilterMsg = document.getElementById("emptyFilterMsg");
+
+      var confirmModal = document.getElementById("confirmModal");
+      var modalTitle = document.getElementById("modalTitle");
+      var modalDesc = document.getElementById("modalDesc");
+      var unansweredList = document.getElementById("unansweredList");
+      var modalCancelBtn = document.getElementById("modalCancelBtn");
+      var modalConfirmBtn = document.getElementById("modalConfirmBtn");
+
+      var lightboxModal = document.getElementById("lightboxModal");
+      var lightboxTitle = document.getElementById("lightboxTitle");
+      var lightboxContent = document.getElementById("lightboxContent");
+      var lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+
+      var nextSetBtn = document.getElementById("nextSetBtn");
+      var retrySameBtn = document.getElementById("retrySameBtn");
+
+      /* ===================================================================
+         7. UTILITIES
+         =================================================================== */
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function formatTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function getDiffClass(diff) {
+        if (diff === "ง่าย") return "diff-easy";
+        if (diff === "ปานกลาง") return "diff-med";
+        return "diff-hard";
+      }
+
+      /* ===================================================================
+         8. BUILD 40-QUESTION BALANCED SET (10 PER PART, ~14E / 16M / 10H)
+         =================================================================== */
+      function buildExamSet(mode) {
+        var selected = [];
+        // Target per part: Part 0 (4E,4M,2H), Part 1 (4E,4M,2H), Part 2 (3E,4M,3H), Part 3 (3E,4M,3H) -> Total 14E, 16M, 10H
+        var quotas = [
+          { e: 4, m: 4, h: 2 },
+          { e: 4, m: 4, h: 2 },
+          { e: 3, m: 4, h: 3 },
+          { e: 3, m: 4, h: 3 }
+        ];
+
+        for (var p = 0; p < 4; p++) {
+          var pool = QUESTION_BANK.filter(function (q) { return q.part === p; });
+          var easy = pool.filter(function (q) { return q.diff === "ง่าย"; });
+          var med  = pool.filter(function (q) { return q.diff === "ปานกลาง"; });
+          var hard = pool.filter(function (q) { return q.diff === "ยาก"; });
+          var qt = quotas[p];
+
+          if (mode === "set1") {
+            selected = selected.concat(easy.slice(0, qt.e), med.slice(0, qt.m), hard.slice(0, qt.h));
+          } else if (mode === "set2") {
+            selected = selected.concat(
+              easy.slice(Math.max(0, easy.length - qt.e)),
+              med.slice(Math.max(0, med.length - qt.m)),
+              hard.slice(Math.max(0, hard.length - qt.h))
+            );
+          } else {
+            selected = selected.concat(
+              shuffleArray(easy).slice(0, qt.e),
+              shuffleArray(med).slice(0, qt.m),
+              shuffleArray(hard).slice(0, qt.h)
+            );
+          }
+        }
+
+        return selected.map(function (qItem, idx) {
+          var indexed = qItem.options.map(function (opt, origIdx) {
+            return { data: opt, isCorrect: origIdx === qItem.ans };
+          });
+          var shuffled = shuffleArray(indexed);
+          var correctIdx = 0;
+          for (var k = 0; k < shuffled.length; k++) {
+            if (shuffled[k].isCorrect) { correctIdx = k; break; }
+          }
+          return {
+            id: qItem.id,
+            part: qItem.part,
+            diff: qItem.diff,
+            visual: qItem.visual || null,
+            layout: qItem.layout || "stacked",
+            choiceType: qItem.choiceType || "text",
+            solSvg: qItem.solSvg || "trap_radar",
+            q: qItem.q,
+            reason: qItem.reason,
+            mini: qItem.mini,
+            trick: qItem.trick,
+            tip: qItem.tip,
+            num: idx + 1,
+            shuffledOptions: shuffled.map(function (o) { return o.data; }),
+            correctIdx: correctIdx
+          };
+        });
+      }
+
+      /* ===================================================================
+         9. GATED TIMER
+         =================================================================== */
+      function stopTimer() {
+        if (timerInterval !== null) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        secondsLeft = TOTAL_SECONDS;
+        timerPill.classList.remove("warning");
+        timerText.textContent = formatTime(secondsLeft);
+
+        timerInterval = setInterval(function () {
+          if (examState !== "running") { stopTimer(); return; }
+          if (secondsLeft > 0) {
+            secondsLeft--;
+            timerText.textContent = formatTime(secondsLeft);
+            if (secondsLeft <= 300) timerPill.classList.add("warning");
+          }
+          if (secondsLeft <= 0) {
+            stopTimer();
+            timeoutBanner.classList.add("show");
+            gradeAndLockExam();
+          }
+        }, 1000);
+      }
+
+      /* ===================================================================
+         10. STATE TRANSITIONS (IDLE -> RUNNING -> SUBMITTED)
+         =================================================================== */
+      function prepareExam(mode) {
+        currentMode = mode;
+        examState = "idle";
+        stopTimer();
+        secondsLeft = TOTAL_SECONDS;
+        timerText.textContent = formatTime(secondsLeft);
+        timerPill.classList.remove("warning");
+
+        var cards = setSelectorGrid.querySelectorAll(".set-card-btn");
+        for (var i = 0; i < cards.length; i++) {
+          cards[i].classList.toggle("active", cards[i].getAttribute("data-mode") === mode);
+        }
+
+        statusChip.textContent = "รอเริ่มทำข้อสอบ";
+        statusChip.className = "status-chip";
+        topActionBtn.textContent = "▶ เริ่มทำข้อสอบ";
+        topActionBtn.className = "btn-top-action";
+        navToggleBtn.disabled = true;
+        navDrawer.classList.remove("open");
+
+        startGateCard.classList.remove("hidden");
+        examWorkspace.classList.add("locked");
+        timeoutBanner.classList.remove("show");
+        scoreDashboard.classList.remove("show");
+        filterBar.classList.remove("show");
+        emptyFilterMsg.classList.remove("show");
+        submitExamBottomBtn.classList.remove("hidden");
+
+        activeQuestions = buildExamSet(mode);
+        userAnswers = {};
+        currentFilter = "all";
+
+        renderQuestions();
+        renderNavGrid();
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function startExamNow() {
+        if (examState !== "idle") return;
+        examState = "running";
+
+        statusChip.textContent = "กำลังสอบ";
+        statusChip.className = "status-chip running";
+        topActionBtn.textContent = "✓ ยืนยันส่งข้อสอบ";
+        topActionBtn.className = "btn-top-action mode-submit";
+        navToggleBtn.disabled = false;
+
+        startGateCard.classList.add("hidden");
+        examWorkspace.classList.remove("locked");
+
+        startTimer();
+
+        var firstCard = document.getElementById("q-card-0");
+        if (firstCard) firstCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      /* ===================================================================
+         11. RENDER QUESTIONS & NAVIGATOR
+         =================================================================== */
+      function renderQuestions() {
+        var html = activeQuestions.map(function (q, qIdx) {
+          var pMeta = PARTS[q.part];
+          var hasSide = q.visual && q.layout === "side";
+
+          var visualBlock = "";
+          if (q.visual && SVG_BANK[q.visual]) {
+            visualBlock =
+              '<figure class="visual-figure" tabindex="0" role="button" aria-label="ขยายภาพประกอบข้อที่ ' + q.num + '" data-zoom-key="' + q.visual + '" data-zoom-title="ภาพประกอบข้อที่ ' + q.num + '">' +
+                SVG_BANK[q.visual] +
+                '<span class="zoom-hint">🔍 แตะที่ภาพเพื่อขยายเต็มจอ</span>' +
+              '</figure>';
+          }
+
+          var isVisualChoice = q.choiceType === "visual";
+          var optionsHtml = q.shuffledOptions.map(function (opt, optIdx) {
+            var penSvg =
+              '<span class="choice-letter-wrap">' +
+                '<span class="choice-letter">' + CHOICE_LETTERS[optIdx] + '</span>' +
+                '<svg class="pen-circle-svg" viewBox="0 0 44 44" aria-hidden="true">' +
+                  '<path class="pen-circle-path" d="M23,4 C11,3 4,12 4,22 C4,33 13,40 24,39 C35,38 41,30 40,19 C39,9 31,4 20,6" />' +
+                '</svg>' +
+              '</span>';
+
+            if (isVisualChoice) {
+              return (
+                '<button type="button" class="option-btn" data-q="' + qIdx + '" data-opt="' + optIdx + '">' +
+                  '<div class="visual-opt-head">' + penSvg + '<span class="status-pill" style="display:none;"></span></div>' +
+                  '<div class="visual-opt-svg">' + (SVG_BANK[opt.svg] || "") + '</div>' +
+                  '<div class="visual-opt-caption">' + opt.label + '</div>' +
+                '</button>'
+              );
+            }
+
+            return (
+              '<button type="button" class="option-btn" data-q="' + qIdx + '" data-opt="' + optIdx + '">' +
+                penSvg +
+                '<span class="option-content">' + opt + '</span>' +
+                '<span class="status-pill" style="display:none;"></span>' +
+              '</button>'
+            );
+          }).join("");
+
+          var solDiagram = SOL_SVG[q.solSvg] || SOL_SVG.trap_radar;
+
+          return (
+            '<article class="question-card" id="q-card-' + qIdx + '" data-q="' + qIdx + '">' +
+              '<div class="q-header">' +
+                '<div class="q-badges-left">' +
+                  '<span class="q-num-badge">ข้อที่ ' + q.num + ' (0.5 คะแนน)</span>' +
+                  '<span class="diff-badge ' + getDiffClass(q.diff) + '">ระดับ: ' + q.diff + '</span>' +
+                '</div>' +
+                '<span class="q-part-tag">' + pMeta.short + '</span>' +
+              '</div>' +
+              '<div class="q-body-adaptive ' + (hasSide ? "has-side-visual" : "") + '">' +
+                '<div class="q-text">' + q.q + '</div>' +
+                visualBlock +
+              '</div>' +
+              '<div class="options-list ' + (isVisualChoice ? "visual-grid-2x2" : "") + '">' + optionsHtml + '</div>' +
+              '<button type="button" class="tutor-toggle-btn" data-toggle="' + qIdx + '">เปิดดูเฉลยติวเข้ม 4 ส่วน</button>' +
+              '<div class="tutor-box" id="tutor-box-' + qIdx + '">' +
+                '<div class="tutor-title">เฉลยติวเข้ม 4 ส่วน SMTE (ข้อที่ ' + q.num + ')</div>' +
+                '<div class="tutor-item"><strong>1. เหตุผลและวิธีคิด (Core Logic)</strong><span>' + q.reason + '</span></div>' +
+                '<div class="tutor-item t-mini"><strong>2. สรุปติวเสริม (Mini-Lesson)</strong><span>' + q.mini + '</span></div>' +
+                '<div class="tutor-item t-trick"><strong>3. ทริคตัดช้อยส์ &amp; จุดระวัง (Exam Trick &amp; Trap Alert)</strong><span>' + q.trick + '</span></div>' +
+                '<div class="tutor-item t-tip"><strong>4. คำแนะนำ &amp; แผนภาพสรุปวิธีคิด (Actionable Tip)</strong><span>' + q.tip + '</span><div class="tutor-visual-wrap">' + solDiagram + '</div></div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        questionsContainer.innerHTML = html;
+      }
+
+      function renderNavGrid() {
+        navGrid.innerHTML = activeQuestions.map(function (q, idx) {
+          return '<button type="button" class="nav-num" data-jump="' + idx + '" id="nav-num-' + idx + '">' + q.num + '</button>';
+        }).join("");
+      }
+
+      function updateProgress() {
+        var doneCount = Object.keys(userAnswers).length;
+        progressText.textContent = "ตอบแล้ว " + doneCount + " / 40 ข้อ";
+        progressFill.style.width = ((doneCount / 40) * 100) + "%";
+      }
+
+      /* ===================================================================
+         12. INTERACTIONS (CIRCLING, LIGHTBOX, KEYBOARD)
+         =================================================================== */
+      function openLightbox(key, title) {
+        if (key && SVG_BANK[key]) {
+          lightboxTitle.textContent = title;
+          lightboxContent.innerHTML = SVG_BANK[key];
+          lightboxModal.classList.add("open");
+        }
+      }
+
+      questionsContainer.addEventListener("click", function (e) {
+        var fig = e.target.closest(".visual-figure");
+        if (fig) {
+          openLightbox(fig.getAttribute("data-zoom-key"), fig.getAttribute("data-zoom-title"));
+          return;
+        }
+
+        var toggleBtn = e.target.closest(".tutor-toggle-btn");
+        if (toggleBtn) {
+          var idx = toggleBtn.getAttribute("data-toggle");
+          var box = document.getElementById("tutor-box-" + idx);
+          var isOpen = box.classList.toggle("open");
+          toggleBtn.textContent = isOpen ? "ซ่อนเฉลยติวเข้ม" : "เปิดดูเฉลยติวเข้ม 4 ส่วน";
+          return;
+        }
+
+        var btn = e.target.closest(".option-btn");
+        if (!btn || examState !== "running") return;
+
+        var qIdx = Number(btn.getAttribute("data-q"));
+        var optIdx = Number(btn.getAttribute("data-opt"));
+        userAnswers[qIdx] = optIdx;
+
+        var card = document.getElementById("q-card-" + qIdx);
+        card.classList.remove("highlight-missing");
+
+        var allBtns = card.querySelectorAll(".option-btn");
+        for (var i = 0; i < allBtns.length; i++) {
+          if (i === optIdx) {
+            allBtns[i].classList.remove("selected");
+            void allBtns[i].offsetWidth;
+            allBtns[i].classList.add("selected");
+          } else {
+            allBtns[i].classList.remove("selected");
+          }
+        }
+
+        var navNum = document.getElementById("nav-num-" + qIdx);
+        if (navNum) navNum.classList.add("answered");
+
+        updateProgress();
+      });
+
+      questionsContainer.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          var fig = e.target.closest(".visual-figure");
+          if (fig) {
+            e.preventDefault();
+            openLightbox(fig.getAttribute("data-zoom-key"), fig.getAttribute("data-zoom-title"));
+          }
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          lightboxModal.classList.remove("open");
+          confirmModal.classList.remove("open");
+        }
+      });
+
+      lightboxCloseBtn.addEventListener("click", function () { lightboxModal.classList.remove("open"); });
+      lightboxModal.addEventListener("click", function (e) {
+        if (e.target === lightboxModal) lightboxModal.classList.remove("open");
+      });
+
+      /* ===================================================================
+         13. SUBMIT CONFIRMATION MODAL, LOCK & GRADING
+         =================================================================== */
+      function requestSubmit() {
+        if (examState !== "running") return;
+        var unanswered = [];
+        for (var i = 0; i < activeQuestions.length; i++) {
+          if (userAnswers[i] === undefined) unanswered.push(i);
+        }
+
+        var answeredCount = 40 - unanswered.length;
+        if (unanswered.length > 0) {
+          modalTitle.textContent = "ตอบแล้ว " + answeredCount + "/40 ข้อ (เว้นว่าง " + unanswered.length + " ข้อ)";
+          modalDesc.textContent = "ข้อที่เว้นว่างจะได้ 0 คะแนน คุณสามารถแตะเลขข้อด้านล่างเพื่อกระโดดไปทำต่อ หรือกดยืนยันส่งข้อสอบได้เลย (หลังส่งจะล็อกคำตอบทันที)";
+          unansweredList.innerHTML = unanswered.map(function (idx) {
+            return '<button type="button" class="jump-chip" data-jump-miss="' + idx + '">ข้อ ' + (idx + 1) + '</button>';
+          }).join("");
+          unansweredList.style.display = "flex";
+        } else {
+          modalTitle.textContent = "ยืนยันส่งข้อสอบทั้ง 40 ข้อหรือไม่?";
+          modalDesc.textContent = "คุณทำครบทั้ง 40 ข้อแล้ว! หลังกดยืนยันระบบจะล็อกคำตอบทั้งหมด หยุดเวลา และแสดงคะแนนเต็ม 20.0 พร้อมเฉลยติวเข้ม 4 ส่วนทันที";
+          unansweredList.innerHTML = "";
+          unansweredList.style.display = "none";
+        }
+
+        confirmModal.classList.add("open");
+      }
+
+      unansweredList.addEventListener("click", function (e) {
+        var chip = e.target.closest(".jump-chip");
+        if (!chip) return;
+        var idx = Number(chip.getAttribute("data-jump-miss"));
+        confirmModal.classList.remove("open");
+        var card = document.getElementById("q-card-" + idx);
+        if (card) {
+          card.classList.add("highlight-missing");
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+
+      modalCancelBtn.addEventListener("click", function () { confirmModal.classList.remove("open"); });
+      modalConfirmBtn.addEventListener("click", function () {
+        confirmModal.classList.remove("open");
+        gradeAndLockExam();
+      });
+
+      function gradeAndLockExam() {
+        examState = "submitted";
+        stopTimer();
+
+        statusChip.textContent = "ส่งข้อสอบแล้ว";
+        statusChip.className = "status-chip finished";
+        topActionBtn.textContent = "↻ รีเซ็ต / เปลี่ยนชุดใหม่";
+        topActionBtn.className = "btn-top-action mode-reset";
+        submitExamBottomBtn.classList.add("hidden");
+
+        var correctCount = 0;
+        var partStats = PARTS.map(function (p) { return { name: p.full, correct: 0, total: 0 }; });
+        var diffStats = {
+          "ง่าย":     { name: "ง่าย (Easy)", correct: 0, total: 0 },
+          "ปานกลาง": { name: "ปานกลาง (Medium)", correct: 0, total: 0 },
+          "ยาก":     { name: "ยาก (Hard)", correct: 0, total: 0 }
+        };
+
+        activeQuestions.forEach(function (q, qIdx) {
+          var chosen = userAnswers[qIdx];
+          var isRight = chosen === q.correctIdx;
+
+          partStats[q.part].total++;
+          diffStats[q.diff].total++;
+          if (isRight) {
+            correctCount++;
+            partStats[q.part].correct++;
+            diffStats[q.diff].correct++;
+          }
+
+          var card = document.getElementById("q-card-" + qIdx);
+          card.classList.remove("highlight-missing");
+          card.setAttribute("data-result", isRight ? "correct" : "wrong");
+
+          var btns = card.querySelectorAll(".option-btn");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].disabled = true;
+            btns[i].classList.remove("selected");
+            var pill = btns[i].querySelector(".status-pill");
+
+            if (i === q.correctIdx) {
+              btns[i].classList.add("state-correct");
+              pill.textContent = "✓ เฉลย";
+              pill.className = "status-pill pill-correct";
+              pill.style.display = "inline-block";
+            } else if (i === chosen && !isRight) {
+              btns[i].classList.add("state-wrong");
+              pill.textContent = "✗ ที่เลือก";
+              pill.className = "status-pill pill-wrong";
+              pill.style.display = "inline-block";
+            }
+          }
+
+          var tutorBox = document.getElementById("tutor-box-" + qIdx);
+          var toggleBtn = card.querySelector(".tutor-toggle-btn");
+          if (!isRight) {
+            tutorBox.classList.add("open");
+          } else {
+            toggleBtn.classList.add("show");
+          }
+
+          var navNum = document.getElementById("nav-num-" + qIdx);
+          if (navNum) {
+            navNum.classList.remove("answered");
+            navNum.classList.add(isRight ? "correct" : "wrong");
+          }
+        });
+
+        renderScoreDashboard(correctCount, partStats, [diffStats["ง่าย"], diffStats["ปานกลาง"], diffStats["ยาก"]]);
+        setupFilterTabs(correctCount);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderBarList(stats) {
+        return stats.map(function (st) {
+          var ratio = st.total > 0 ? st.correct / st.total : 1;
+          var pct = Math.round(ratio * 100);
+          var color = pct >= 80 ? "#15803d" : (pct >= 55 ? "#b45309" : "#b91c1c");
+          return (
+            '<div class="u-row">' +
+              '<div class="u-label-row">' +
+                '<span>' + st.name + '</span>' +
+                '<span style="color:' + color + '; white-space:nowrap;">' + st.correct + '/' + st.total + ' ข้อ (' + pct + '%)</span>' +
+              '</div>' +
+              '<div class="u-bar-bg"><div class="u-bar-fill" style="width:' + pct + '%; background:' + color + ';"></div></div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function renderScoreDashboard(correctCount, partStats, diffList) {
+        var score = (correctCount * 0.5).toFixed(1);
+        var pct = Math.round((correctCount / 40) * 100);
+        var usedSec = TOTAL_SECONDS - secondsLeft;
+
+        document.getElementById("scoreNum").textContent = score;
+        var gradeBadge = document.getElementById("gradeBadge");
+        var scoreHeadline = document.getElementById("scoreHeadline");
+        var scoreSubtext = document.getElementById("scoreSubtext");
+
+        var gText = "", gClass = "", msg = "";
+        if (correctCount >= 36) {
+          gText = "ระดับผลการประเมิน: ดีเยี่ยม";
+          gClass = "grade-excellent";
+          msg = "สุดยอดมากครับ! แม่นยำทั้ง Conversation, Vocabulary, Grammar และ Reading เชิงวิเคราะห์ระดับห้อง SMTE พร้อมลุยห้องสอบจริงแล้ว!";
+        } else if (correctCount >= 30) {
+          gText = "ระดับผลการประเมิน: ดีมาก";
+          gClass = "grade-verygood";
+          msg = "ทำได้ดีมากครับ! เก็บรายละเอียดทริคในข้อที่พลาดอีกเล็กน้อยก็พร้อมพิชิต 20.0 เต็มแล้ว";
+        } else if (correctCount >= 24) {
+          gText = "ระดับผลการประเมิน: ดี";
+          gClass = "grade-good";
+          msg = "พื้นฐานดีแล้วครับ แนะนำให้อ่านกล่องเฉลยติวเข้ม 4 ส่วนในข้อที่ผิดและลองเปลี่ยนเป็นชุดที่ 2 เพื่อเพิ่มความแม่นยำ";
+        } else {
+          gText = "ระดับผลการประเมิน: ควรเร่งทบทวน";
+          gClass = "grade-review";
+          msg = "ไม่เป็นไรเลยครับ! การซ้อมก่อนสอบช่วยให้เห็นจุดอ่อนชัดเจน อ่านเฉลยพร้อมแผนภาพสรุปวิธีคิดด้านล่างแล้วสู้ใหม่อีกรอบครับ";
+        }
+
+        gradeBadge.textContent = gText;
+        gradeBadge.className = "grade-badge " + gClass;
+        scoreHeadline.textContent = "ได้ " + score + " / 20.0 คะแนน (" + pct + "%) • ถูก " + correctCount + "/40 ข้อ • ใช้เวลา " + formatTime(usedSec) + " นาที";
+        scoreSubtext.textContent = msg;
+
+        document.getElementById("partBars").innerHTML = renderBarList(partStats);
+        document.getElementById("diffBars").innerHTML = renderBarList(diffList);
+
+        var weakest = partStats[0];
+        var lowestRatio = 2;
+        for (var i = 0; i < partStats.length; i++) {
+          var r = partStats[i].total > 0 ? partStats[i].correct / partStats[i].total : 1;
+          if (r < lowestRatio) { lowestRatio = r; weakest = partStats[i]; }
+        }
+
+        var priorityTip = document.getElementById("priorityTip");
+        if (correctCount === 40) {
+          priorityTip.innerHTML = "<strong>คำแนะนำ:</strong> ทำถูกครบทั้ง 40 ข้อ! ลองกดเปลี่ยนเป็น <strong>ชุดที่ 2 (เข้มข้นเปลี่ยนชุดใหม่)</strong> เพื่อฝึกโจทย์ใหม่อีก 20 ข้อในคลังได้เลยครับ";
+        } else {
+          priorityTip.innerHTML = "<strong>พาร์ตที่ควรเร่งทบทวนก่อนสอบ:</strong> <u>" + weakest.name + "</u> (ถูก " + weakest.correct + "/" + weakest.total + " ข้อ) แนะนำให้ดูเฉลยติวเข้ม 4 ส่วนในข้อที่ผิดด้านล่างและจำทริคตัดช้อยส์ให้แม่นครับ";
+        }
+
+        scoreDashboard.classList.add("show");
+      }
+
+      function setupFilterTabs(correctCount) {
+        var wrongCount = 40 - correctCount;
+        document.getElementById("tabAll").textContent = "แสดงทั้งหมด (40)";
+        document.getElementById("tabWrong").textContent = "เฉพาะข้อที่ผิด (" + wrongCount + ")";
+        document.getElementById("tabCorrect").textContent = "เฉพาะข้อที่ถูก (" + correctCount + ")";
+        filterBar.classList.add("show");
+        applyFilter(wrongCount > 0 ? "wrong" : "all");
+      }
+
+      function applyFilter(filterType) {
+        currentFilter = filterType;
+        var tabs = document.querySelectorAll(".filter-tab");
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].classList.toggle("active", tabs[i].getAttribute("data-filter") === filterType);
+        }
+
+        var visibleCount = 0;
+        var cards = document.querySelectorAll(".question-card");
+        for (var j = 0; j < cards.length; j++) {
+          var res = cards[j].getAttribute("data-result");
+          var show = (filterType === "all") || (filterType === res);
+          cards[j].classList.toggle("hidden-by-filter", !show);
+          if (show) visibleCount++;
+        }
+
+        emptyFilterMsg.classList.toggle("show", visibleCount === 0 && filterType === "wrong");
+      }
+
+      /* ===================================================================
+         14. EVENT LISTENERS
+         =================================================================== */
+      topActionBtn.addEventListener("click", function () {
+        if (examState === "idle") {
+          startExamNow();
+        } else if (examState === "running") {
+          requestSubmit();
+        } else {
+          var nextIdx = (MODE_ORDER.indexOf(currentMode) + 1) % MODE_ORDER.length;
+          prepareExam(MODE_ORDER[nextIdx]);
+        }
+      });
+
+      startExamHeroBtn.addEventListener("click", startExamNow);
+      submitExamBottomBtn.addEventListener("click", requestSubmit);
+
+      setSelectorGrid.addEventListener("click", function (e) {
+        var btn = e.target.closest(".set-card-btn");
+        if (!btn) return;
+        prepareExam(btn.getAttribute("data-mode"));
+      });
+
+      filterBar.addEventListener("click", function (e) {
+        var tab = e.target.closest(".filter-tab");
+        if (!tab) return;
+        applyFilter(tab.getAttribute("data-filter"));
+      });
+
+      navToggleBtn.addEventListener("click", function () {
+        if (examState === "idle") return;
+        navDrawer.classList.toggle("open");
+      });
+
+      navGrid.addEventListener("click", function (e) {
+        var btn = e.target.closest(".nav-num");
+        if (!btn) return;
+        var idx = Number(btn.getAttribute("data-jump"));
+        if (examState === "submitted" && currentFilter !== "all") applyFilter("all");
+        navDrawer.classList.remove("open");
+        var card = document.getElementById("q-card-" + idx);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      nextSetBtn.addEventListener("click", function () {
+        var nextIdx = (MODE_ORDER.indexOf(currentMode) + 1) % MODE_ORDER.length;
+        prepareExam(MODE_ORDER[nextIdx]);
+      });
+
+      retrySameBtn.addEventListener("click", function () {
+        prepareExam(currentMode);
+      });
+
+      window.addEventListener("DOMContentLoaded", function () {
+        prepareExam("set1");
+      });
+    })();
+  </script>
+</body>
+</html>
