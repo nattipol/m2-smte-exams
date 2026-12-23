@@ -1,0 +1,3116 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>สอบกลางภาค ดนตรี–นาฏศิลป์ 2 (ศ22102) ม.2 SMTE โรงเรียนศึกษานารี</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — แดงชาดราชสำนัก • ทองคำไทย • งาช้างอุ่น (Offline)
+       ===================================================================== */
+    :root {
+      color-scheme: light;
+      --bg-page: #FAF8F5;
+      --bg-card: #FFFFFF;
+      --crimson: #881337;
+      --crimson-mid: #9F1239;
+      --crimson-dark: #4C0519;
+      --crimson-soft: #FFF1F2;
+      --crimson-border: #FECDD3;
+      --gold: #B45309;
+      --gold-bright: #D97706;
+      --gold-soft: #FFFBEB;
+      --gold-border: #FDE68A;
+      --ink-blue: #1D4ED8;
+      --ink-blue-soft: #EFF6FF;
+      --green: #15803D;
+      --green-soft: #F0FDF4;
+      --green-border: #86EFAC;
+      --red: #B91C1C;
+      --red-soft: #FEF2F2;
+      --red-border: #FCA5A5;
+      --purple: #6D28D9;
+      --text-main: #1C1917;
+      --text-muted: #57534E;
+      --border: #E7E0D8;
+      --shadow-sm: 0 2px 8px rgba(136, 19, 55, 0.06);
+      --shadow-md: 0 10px 26px rgba(136, 19, 55, 0.11);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Sarabun', 'TH Sarabun New', 'Noto Sans Thai Looped', 'Leelawadee UI', 'Tahoma', 'Thonburi', 'Sukhumvit Set', system-ui, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 16px;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    figure:focus-visible {
+      outline: 3px solid var(--gold-bright);
+      outline-offset: 2px;
+    }
+
+    svg text {
+      font-family: 'Sarabun', 'TH Sarabun New', 'Noto Sans Thai Looped', 'Leelawadee UI', 'Tahoma', 'Thonburi', 'Sukhumvit Set', system-ui, sans-serif;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+    svg text.no-halo { stroke: none; }
+
+    /* =====================================================================
+       2. STICKY TOP CONTROL BAR & 30:00 GATED TIMER
+       ===================================================================== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.97);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 16px 8px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--crimson-dark);
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      background: linear-gradient(135deg, var(--crimson), var(--gold));
+      color: #ffffff;
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #F5F0EB;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .status-chip.running {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+    .status-chip.finished {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold-border);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-top-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--green) 0%, #0F766E 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      min-height: 48px;
+      box-shadow: 0 3px 10px rgba(21, 128, 61, 0.28);
+      transition: transform 0.12s ease;
+    }
+    .btn-top-action.mode-submit {
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--gold) 100%);
+      box-shadow: 0 3px 10px rgba(136, 19, 55, 0.28);
+    }
+    .btn-top-action.mode-reset {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+    }
+    .btn-top-action:active { transform: scale(0.97); }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold-border);
+      color: #92400E;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      min-height: 48px;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-pill.warning {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: #F5F0EB;
+      color: var(--crimson-dark);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      min-height: 48px;
+      border: 1px solid var(--border);
+    }
+    .ctrl-btn:active { transform: scale(0.96); }
+    .ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .ctrl-btn.reset-mini {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold-border);
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .progress-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--crimson);
+      white-space: nowrap;
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #E7E0D8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson), var(--crimson-mid), var(--gold-bright));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* =====================================================================
+       3. QUICK NAVIGATOR DRAWER (1-40)
+       ===================================================================== */
+    .nav-drawer {
+      display: none;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px 14px;
+      background: #FAF8F5;
+      border-top: 1px solid var(--border);
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+    .nav-drawer.open { display: block; }
+
+    .nav-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot {
+      width: 12px; height: 12px; border-radius: 4px;
+      border: 1.5px solid #D6CCC2; background: #fff;
+    }
+    .legend-dot.done { background: var(--crimson); border-color: var(--crimson); }
+    .legend-dot.correct { background: var(--green); border-color: var(--green); }
+    .legend-dot.wrong { background: var(--red); border-color: var(--red); }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+    @media (max-width: 600px) { .nav-grid { grid-template-columns: repeat(8, 1fr); } }
+    @media (max-width: 420px) { .nav-grid { grid-template-columns: repeat(5, 1fr); } }
+
+    .nav-num {
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid #D6CCC2;
+      background: #ffffff;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-num.answered { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+    .nav-num.correct { background: var(--green); border-color: var(--green); color: #fff; }
+    .nav-num.wrong { background: var(--red); border-color: var(--red); color: #fff; }
+
+    /* =====================================================================
+       4. MAIN CONTAINER, HERO BANNER & START GATE
+       ===================================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .exam-banner {
+      background: linear-gradient(135deg, var(--crimson-dark) 0%, var(--crimson) 56%, var(--gold) 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid #F59E0B;
+    }
+    .exam-banner::after {
+      content: "";
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 170px; height: 170px;
+      border-radius: 50%;
+      background: rgba(254, 243, 199, 0.12);
+      pointer-events: none;
+    }
+
+    .banner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(254, 243, 199, 0.35);
+      color: #FEF3C7;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .exam-banner h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .exam-banner p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #FDE68A;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .meta-chip {
+      font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 11px;
+      border-radius: 8px;
+      color: #FFFBEB;
+      font-weight: 600;
+    }
+
+    /* Start Gate Card */
+    .start-gate-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 2px solid var(--gold-border);
+      box-shadow: var(--shadow-md);
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .start-gate-card.hidden { display: none; }
+
+    .calib-badge {
+      display: inline-block;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid var(--crimson-border);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .start-gate-card h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: var(--crimson-dark);
+    }
+    .start-gate-card p {
+      margin: 0 auto 16px;
+      max-width: 680px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .set-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 780px;
+      margin: 0 auto 18px;
+    }
+    @media (max-width: 640px) { .set-selector-grid { grid-template-columns: 1fr; } }
+
+    .set-card-btn {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #FAF8F5;
+      transition: all 0.15s ease;
+      min-height: 76px;
+    }
+    .set-card-btn.active {
+      background: var(--crimson-soft);
+      border-color: var(--crimson);
+      box-shadow: 0 4px 12px rgba(136, 19, 55, 0.14);
+    }
+    .set-card-title {
+      display: block;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--crimson-dark);
+      margin-bottom: 3px;
+    }
+    .set-card-sub {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .gate-rules {
+      text-align: left;
+      max-width: 780px;
+      margin: 0 auto 20px;
+      background: #FAF8F5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+    }
+    .gate-rules ul { margin: 6px 0 0; padding-left: 20px; }
+    .gate-rules li { margin-bottom: 5px; }
+
+    .btn-start-hero {
+      width: 100%;
+      max-width: 380px;
+      min-height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--green) 0%, #0F766E 100%);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(21, 128, 61, 0.30);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-start-hero:active { transform: scale(0.98); }
+
+    .exam-workspace.locked { display: none; }
+
+    .timeout-banner {
+      display: none;
+      background: var(--red-soft);
+      border: 2px solid var(--red-border);
+      color: var(--red);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .timeout-banner.show { display: block; }
+
+    /* =====================================================================
+       5. 2D SCORE DASHBOARD (6 UNITS GROUPED + 3 DIFFICULTIES)
+       ===================================================================== */
+    .score-dashboard {
+      display: none;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 2px solid var(--gold-border);
+      box-shadow: var(--shadow-md);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+    }
+    .score-dashboard.show {
+      display: block;
+      animation: fadeSlideUp 0.35s ease;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .score-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .score-circle {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--crimson-dark), var(--crimson), var(--gold));
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid #F59E0B;
+      flex-shrink: 0;
+    }
+    .score-circle .big-num { font-size: 30px; font-weight: 700; line-height: 1.05; }
+    .score-circle .sub-num { font-size: 12px; color: #FEF3C7; margin-top: 2px; }
+
+    .score-info { flex: 1; min-width: 220px; }
+
+    .grade-badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .grade-excellent { background: #DCFCE7; color: #166534; }
+    .grade-verygood { background: #DBEAFE; color: #1E40AF; }
+    .grade-good { background: #FEF9C3; color: #854D0E; }
+    .grade-review { background: #FEE2E2; color: #991B1B; }
+
+    .score-info h2 { margin: 0 0 4px; font-size: 18px; color: var(--crimson-dark); }
+    .score-info p { margin: 0; font-size: 14.5px; color: var(--text-muted); }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    @media (min-width: 720px) { .analysis-grid { grid-template-columns: 1.4fr 1fr; } }
+
+    .analysis-panel {
+      background: #FAF8F5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .analysis-panel h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--crimson-dark);
+    }
+
+    .part-group-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-left: 3px solid var(--gold);
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin: 10px 0 8px;
+    }
+    .part-group-title.music {
+      color: var(--crimson);
+      background: var(--crimson-soft);
+      border-left-color: var(--crimson);
+      margin-top: 0;
+    }
+
+    .u-row { margin-bottom: 9px; }
+    .u-row:last-child { margin-bottom: 0; }
+    .u-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 3px;
+      gap: 8px;
+    }
+    .u-bar-bg {
+      height: 8px;
+      background: #E7E0D8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .u-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .priority-tip {
+      margin-top: 14px;
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #78350F;
+    }
+
+    .dashboard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-primary, .btn-secondary {
+      flex: 1;
+      min-width: 170px;
+      min-height: 50px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--crimson), var(--gold));
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: #F5F0EB;
+      color: var(--crimson-dark);
+      border: 1.5px solid #D6CCC2;
+    }
+
+    /* =====================================================================
+       6. FILTER TABS
+       ===================================================================== */
+    .filter-bar {
+      display: none;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .filter-bar.show { display: flex; }
+
+    .filter-tab {
+      flex: 1;
+      min-width: 125px;
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .filter-tab.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #ffffff;
+    }
+    .filter-tab.wrong-tab.active {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    /* =====================================================================
+       7. QUESTION CARD, ADAPTIVE LAYOUT & SVG FIGURE
+       ===================================================================== */
+    .question-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+      margin-bottom: 16px;
+      scroll-margin-top: 135px;
+      transition: border-color 0.2s ease;
+    }
+    .question-card.highlight-missing {
+      border: 2px solid #EA580C;
+      box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.14);
+    }
+    .question-card.hidden-by-filter { display: none; }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-badges-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .q-num-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--crimson-dark);
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .diff-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .diff-easy { background: #DCFCE7; color: #166534; }
+    .diff-med  { background: #FEF3C7; color: #92400E; }
+    .diff-hard { background: #FEE2E2; color: #991B1B; }
+
+    .q-unit-tag {
+      font-size: 12px;
+      color: var(--crimson);
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .q-unit-tag.dance {
+      color: #92400E;
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+
+    .q-body-adaptive {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .q-body-adaptive.has-side-visual { grid-template-columns: 1.12fr 1fr; }
+    }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .lyric-quote {
+      display: block;
+      margin: 8px 0 4px;
+      padding: 10px 14px;
+      background: #FFFBEB;
+      border-left: 4px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      color: var(--crimson-dark);
+      font-weight: 600;
+    }
+
+    .visual-figure {
+      margin: 0;
+      background: #FAF8F5;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      cursor: zoom-in;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    @media (hover: hover) {
+      .visual-figure:hover {
+        border-color: var(--gold);
+        box-shadow: 0 4px 12px rgba(180, 83, 9, 0.12);
+      }
+    }
+    .visual-figure svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+    .zoom-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* =====================================================================
+       8. OPTIONS LIST, 2x2 VISUAL GRID & SVG PEN CIRCLE UX
+       ===================================================================== */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .options-list.visual-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 440px) { .options-list.visual-grid-2x2 { gap: 8px; } }
+
+    .option-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #E2D9D0;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .visual-grid-2x2 .option-btn {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 10px;
+      gap: 8px;
+    }
+    .visual-opt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .visual-opt-svg {
+      background: #FAF8F5;
+      border-radius: 8px;
+      padding: 6px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .visual-opt-svg svg { max-width: 100%; height: auto; display: block; }
+    .visual-opt-caption {
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-main);
+    }
+
+    @media (hover: hover) {
+      .option-btn:hover:not(:disabled) { background: #FAF8F5; border-color: #C7BEB0; }
+      .ctrl-btn:hover:not(:disabled) { background: #E7E0D8; }
+      .set-card-btn:hover:not(.active) { border-color: var(--crimson-border); }
+    }
+
+    .option-btn.selected { background: var(--ink-blue-soft); border-color: #93C5FD; }
+    .option-btn:disabled { cursor: default; }
+    .option-btn.state-correct { background: var(--green-soft); border-color: var(--green-border); }
+    .option-btn.state-wrong { background: var(--red-soft); border-color: var(--red-border); }
+
+    .choice-letter-wrap {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .choice-letter {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--crimson-dark);
+      z-index: 2;
+      position: relative;
+    }
+    .pen-circle-svg {
+      position: absolute;
+      inset: 0;
+      width: 38px;
+      height: 38px;
+      z-index: 1;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .pen-circle-path {
+      fill: none;
+      stroke: var(--ink-blue);
+      stroke-width: 2.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 140;
+      stroke-dashoffset: 140;
+      opacity: 0;
+    }
+    .option-btn.selected .pen-circle-path {
+      opacity: 1;
+      animation: drawCircle 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .option-btn.state-correct .pen-circle-path { stroke: var(--green); opacity: 1; stroke-dashoffset: 0; }
+    .option-btn.state-wrong .pen-circle-path { stroke: var(--red); opacity: 1; stroke-dashoffset: 0; }
+    @keyframes drawCircle {
+      0% { stroke-dashoffset: 140; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .option-content { flex: 1; }
+
+    .status-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill-correct { background: #DCFCE7; color: var(--green); }
+    .pill-wrong { background: #FEE2E2; color: var(--red); }
+
+    /* =====================================================================
+       9. 4-DIMENSION TUTOR BOX + MINI-SVG VISUAL SOLUTION
+       ===================================================================== */
+    .tutor-toggle-btn {
+      display: none;
+      margin-top: 12px;
+      width: 100%;
+      min-height: 48px;
+      border-radius: 10px;
+      background: #F5F0EB;
+      color: var(--crimson-dark);
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 8px 12px;
+      border: 1px solid #D6CCC2;
+    }
+    .tutor-toggle-btn.show { display: block; }
+
+    .tutor-box {
+      display: none;
+      margin-top: 14px;
+      border-radius: 12px;
+      background: #FAF8F5;
+      border: 1.5px solid var(--gold-border);
+      padding: 14px;
+      font-size: 14.5px;
+    }
+    .tutor-box.open {
+      display: block;
+      animation: fadeSlideUp 0.25s ease;
+    }
+
+    .tutor-title {
+      font-weight: 700;
+      color: var(--crimson-dark);
+      font-size: 15px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--gold-border);
+    }
+
+    .tutor-item {
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 3px solid var(--crimson);
+    }
+    .tutor-item:last-child { margin-bottom: 0; }
+    .tutor-item.t-recap { border-left-color: var(--ink-blue); }
+    .tutor-item.t-trick { border-left-color: var(--gold); }
+    .tutor-item.t-tip   { border-left-color: var(--purple); }
+
+    .tutor-item strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--crimson-dark);
+      margin-bottom: 2px;
+    }
+    .tutor-item.t-recap strong { color: var(--ink-blue); }
+    .tutor-item.t-trick strong { color: var(--gold); }
+    .tutor-item.t-tip strong   { color: var(--purple); }
+
+    .tutor-visual-wrap {
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+    .tutor-visual-wrap svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* =====================================================================
+       10. SUBMIT FOOTER & MODALS
+       ===================================================================== */
+    .submit-section { margin-top: 24px; text-align: center; }
+
+    .btn-submit-exam {
+      width: 100%;
+      min-height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--crimson-dark) 0%, var(--crimson) 58%, var(--gold) 100%);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(136, 19, 55, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-submit-exam:active { transform: scale(0.98); }
+    .btn-submit-exam.hidden { display: none; }
+
+    .empty-filter-msg {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+      background: #ffffff;
+      border-radius: var(--radius);
+      border: 1.5px dashed var(--green-border);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .empty-filter-msg.show { display: block; }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.72);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 22px 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+    .modal-box h3 { margin: 4px 0 8px; font-size: 19px; color: var(--crimson-dark); }
+    .modal-box p { margin: 0 0 14px; font-size: 15px; color: var(--text-muted); }
+
+    .unanswered-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin: 0 0 16px;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+    .jump-chip {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 38px;
+    }
+
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-btn {
+      flex: 1;
+      min-height: 48px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .modal-cancel { background: #F5F0EB; color: var(--text-main); }
+    .modal-confirm { background: var(--crimson); color: #ffffff; }
+
+    .lightbox-box {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 16px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+    .lightbox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lightbox-title { font-weight: 700; color: var(--crimson-dark); font-size: 15.5px; }
+    .lightbox-close {
+      background: #F5F0EB;
+      color: var(--crimson-dark);
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      min-height: 44px;
+    }
+    .lightbox-content svg { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- SHARED SVG DEFINITIONS -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <pattern id="hatchCrimson" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="8" height="8" fill="#FFE4E6"/>
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#881337" stroke-width="1.3" opacity="0.45"/>
+      </pattern>
+      <pattern id="hatchGold" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+        <rect width="8" height="8" fill="#FEF3C7"/>
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#B45309" stroke-width="1.3" opacity="0.45"/>
+      </pattern>
+      <pattern id="hatchBlue" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="8" height="8" fill="#DBEAFE"/>
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#1D4ED8" stroke-width="1.3" opacity="0.45"/>
+      </pattern>
+      <marker id="arrCrim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="#881337"/>
+      </marker>
+      <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="#B45309"/>
+      </marker>
+      <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="#15803D"/>
+      </marker>
+      <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </symbol>
+      <symbol id="ic-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- TOP STICKY CONTROL BAR -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-mini">
+          <span class="brand-pill">ดนตรี–นาฏศิลป์ 2 • ศ22102 • ม.2 SMTE</span>
+          <span class="status-chip" id="statusChip">รอเริ่มทำข้อสอบ</span>
+        </div>
+        <div class="header-controls">
+          <div class="timer-pill" id="timerPill" aria-label="เวลาคงเหลือ">
+            <svg width="16" height="16" aria-hidden="true"><use href="#ic-clock"/></svg>
+            <span id="timerText">30:00</span>
+          </div>
+          <button type="button" class="ctrl-btn" id="navToggleBtn" disabled>ข้อ 1–40 ▾</button>
+          <button type="button" class="ctrl-btn reset-mini" id="headerResetBtn">↻ รีเซ็ต / เริ่มใหม่</button>
+          <button type="button" class="btn-top-action" id="topActionBtn">▶ เริ่มทำข้อสอบ</button>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <span class="progress-text" id="progressText">ตอบแล้ว 0 / 40 ข้อ</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Navigator Drawer (1-40) -->
+    <div class="nav-drawer" id="navDrawer">
+      <div class="nav-legend">
+        <span class="legend-item"><span class="legend-dot"></span> ยังไม่ตอบ</span>
+        <span class="legend-item"><span class="legend-dot done"></span> ตอบแล้ว</span>
+        <span class="legend-item"><span class="legend-dot correct"></span> ถูก</span>
+        <span class="legend-item"><span class="legend-dot wrong"></span> ผิด</span>
+      </div>
+      <div class="nav-grid" id="navGrid"></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <section class="exam-banner">
+      <div class="banner-badge">
+        <svg width="14" height="14" aria-hidden="true"><use href="#ic-music"/></svg>
+        <span>โรงเรียนศึกษานารี • ม.2 ห้องเรียนพิเศษ SMTE • วันพฤหัสบดีที่ 24 ธ.ค. 2569 (09:15–09:45 น.)</span>
+      </div>
+      <h1>แบบทดสอบจำลองกลางภาค วิชาดนตรี–นาฏศิลป์ 2 (ศ22102)</h1>
+      <p>ภาคเรียนที่ 2 ปีการศึกษา 2569 • สาระดนตรี (3 หน่วย) + สาระนาฏศิลป์ เพลงพระราชนิพนธ์ "เราสู้" (3 หน่วย) • คลัง 60 ข้อ + SVG 12 ภาพ</p>
+      <div class="meta-row">
+        <span class="meta-chip">40 ข้อ (ข้อละ 0.5 คะแนน)</span>
+        <span class="meta-chip">คะแนนเต็ม 20.0 คะแนน</span>
+        <span class="meta-chip">เวลาสอบ 30 นาที</span>
+        <span class="meta-chip">100% Offline-Safe</span>
+      </div>
+    </section>
+
+    <!-- START GATE CARD -->
+    <section class="start-gate-card" id="startGateCard">
+      <span class="calib-badge">เกณฑ์ความยาก SMTE Midterm 35 : 40 : 25 (ง่าย 14 • ปานกลาง 16 • ยาก 10 ต่อรอบ)</span>
+      <h2>เลือกชุดข้อสอบและกดปุ่มเริ่มทำข้อสอบ</h2>
+      <p>ระบบล็อกข้อสอบทั้ง 40 ข้อและหยุดเวลาไว้ที่ <strong>30:00 นาที</strong> คุณสามารถเลือกเปลี่ยนชุดข้อสอบด้านล่างก่อนกดเริ่มได้</p>
+
+      <div class="set-selector-grid" id="setSelectorGrid">
+        <button type="button" class="set-card-btn active" data-mode="set1">
+          <span class="set-card-title">ชุดที่ 1: มาตรฐาน SMTE (40 ข้อ)</span>
+          <span class="set-card-sub">สาระดนตรี 24 ข้อ + นาฏศิลป์ "เราสู้" 16 ข้อ ครบ 6 หน่วย</span>
+        </button>
+        <button type="button" class="set-card-btn" data-mode="set2">
+          <span class="set-card-title">ชุดที่ 2: เข้มข้นเปลี่ยนชุดใหม่ (40 ข้อ)</span>
+          <span class="set-card-sub">เพิ่มโจทย์ใหม่ 20 ข้อที่ไม่ซ้ำชุดที่ 1 ครบ 6 หน่วยเท่าเดิม</span>
+        </button>
+        <button type="button" class="set-card-btn" data-mode="random">
+          <span class="set-card-title">ชุดสุ่มผสมใหม่ (40 ข้อ)</span>
+          <span class="set-card-sub">สุ่มใหม่ 40 ข้อจากคลัง 60 ข้อ คงสัดส่วน 35:40:25 &amp; สลับช้อยส์</span>
+        </button>
+      </div>
+
+      <div class="gate-rules">
+        <strong>ขอบเขตเนื้อหา 2 ส่วน 6 หน่วยการเรียนรู้ (40 ข้อ / 20.0 คะแนน • เวลา 30 นาที):</strong>
+        <ul>
+          <li><strong>ส่วนที่ 1 สาระดนตรี (24 ข้อ):</strong> หน่วย 1 การสร้างสรรค์บทเพลง (8) • หน่วย 2 เทคนิคการขับร้อง (8) • หน่วย 3 การประเมินงานดนตรี (8)</li>
+          <li><strong>ส่วนที่ 2 สาระนาฏศิลป์ เพลงพระราชนิพนธ์ "เราสู้" (16 ข้อ):</strong> หน่วย 4 ประวัติความเป็นมา (5) • หน่วย 5 แนวทางการแสดง ท่ารำ &amp; องค์ประกอบ (6) • หน่วย 6 วิเคราะห์เนื้อเพลง 4 บท &amp; คุณค่า (5)</li>
+        </ul>
+      </div>
+
+      <button type="button" class="btn-start-hero" id="startExamHeroBtn">
+        ▶ เริ่มทำข้อสอบ (จับเวลา 30:00)
+      </button>
+    </section>
+
+    <!-- EXAM WORKSPACE (LOCKED UNTIL START) -->
+    <div class="exam-workspace locked" id="examWorkspace">
+      <div class="timeout-banner" id="timeoutBanner">
+        หมดเวลาทำข้อสอบ (00:00) — ระบบได้ส่งข้อสอบ ล็อกคำตอบทั้งหมด และตรวจคะแนนให้อัตโนมัติแล้วครับ
+      </div>
+
+      <!-- 2D SCORE DASHBOARD -->
+      <section class="score-dashboard" id="scoreDashboard">
+        <div class="score-hero">
+          <div class="score-circle">
+            <span class="big-num" id="scoreNum">0.0</span>
+            <span class="sub-num">เต็ม 20.0</span>
+          </div>
+          <div class="score-info">
+            <span class="grade-badge" id="gradeBadge">-</span>
+            <h2 id="scoreHeadline">สรุปผลคะแนนสอบ</h2>
+            <p id="scoreSubtext">-</p>
+          </div>
+        </div>
+
+        <div class="analysis-grid">
+          <div class="analysis-panel">
+            <h3>มิติที่ 1: วิเคราะห์คะแนนรายหน่วย (6 หน่วย)</h3>
+            <div id="unitBars"></div>
+          </div>
+          <div class="analysis-panel">
+            <h3>มิติที่ 2: วิเคราะห์ตามระดับความยาก</h3>
+            <div id="diffBars"></div>
+          </div>
+        </div>
+
+        <div class="priority-tip" id="priorityTip"></div>
+
+        <div class="dashboard-actions">
+          <button type="button" class="btn-primary" id="nextSetBtn">↻ เปลี่ยนชุดข้อสอบใหม่</button>
+          <button type="button" class="btn-secondary" id="retrySameBtn">↺ ทำชุดเดิมซ้ำ (สลับช้อยส์ ก–ง)</button>
+        </div>
+      </section>
+
+      <!-- FILTER TABS -->
+      <div class="filter-bar" id="filterBar">
+        <button type="button" class="filter-tab wrong-tab" data-filter="wrong" id="tabWrong">เฉพาะข้อที่ผิด (0)</button>
+        <button type="button" class="filter-tab" data-filter="all" id="tabAll">ดูทั้งหมด (40 ข้อ)</button>
+        <button type="button" class="filter-tab" data-filter="correct" id="tabCorrect">เฉพาะข้อที่ถูก (0)</button>
+      </div>
+
+      <div class="empty-filter-msg" id="emptyFilterMsg">
+        ยอดเยี่ยมมาก! คุณทำถูกครบทั้ง 40 ข้อ ได้คะแนนเต็ม 20.0 / 20.0 คะแนน!
+      </div>
+
+      <!-- QUESTIONS CONTAINER -->
+      <div id="questionsContainer"></div>
+
+      <!-- BOTTOM SUBMIT BUTTON -->
+      <section class="submit-section">
+        <button type="button" class="btn-submit-exam" id="submitExamBottomBtn">
+          ✓ ยืนยันส่งข้อสอบ (40 ข้อ • เต็ม 20.0 คะแนน)
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <!-- SUBMIT CONFIRMATION MODAL -->
+  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">ยืนยันส่งข้อสอบหรือไม่?</h3>
+      <p id="modalDesc">-</p>
+      <div class="unanswered-list" id="unansweredList"></div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn modal-cancel" id="modalCancelBtn">กลับไปตรวจทาน</button>
+        <button type="button" class="modal-btn modal-confirm" id="modalConfirmBtn">ยืนยันส่งข้อสอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAP-TO-ZOOM LIGHTBOX MODAL -->
+  <div class="modal-overlay" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-box">
+      <div class="lightbox-header">
+        <span class="lightbox-title" id="lightboxTitle">ภาพประกอบข้อสอบ</span>
+        <button type="button" class="lightbox-close" id="lightboxCloseBtn">✕ ปิด (Esc)</button>
+      </div>
+      <div class="lightbox-content" id="lightboxContent"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===================================================================
+         1. UNIT METADATA (6 UNITS: 3 MUSIC + 3 DANCE "RAO SU")
+         =================================================================== */
+      var UNITS = [
+        { id: 0, part: 1, short: "หน่วย 1: การสร้างสรรค์บทเพลง",         full: "หน่วย 1: การสร้างสรรค์บทเพลง" },
+        { id: 1, part: 1, short: "หน่วย 2: เทคนิคการขับร้อง",             full: "หน่วย 2: เทคนิคการขับร้อง" },
+        { id: 2, part: 1, short: "หน่วย 3: การประเมินงานดนตรี",           full: "หน่วย 3: การประเมินงานดนตรี" },
+        { id: 3, part: 2, short: "หน่วย 4: ประวัติเพลง \"เราสู้\"",        full: "หน่วย 4: ประวัติความเป็นมาเพลงพระราชนิพนธ์ \"เราสู้\"" },
+        { id: 4, part: 2, short: "หน่วย 5: ท่ารำและการแสดง \"เราสู้\"",    full: "หน่วย 5: แนวทางการแสดง ท่ารำ & องค์ประกอบ \"เราสู้\"" },
+        { id: 5, part: 2, short: "หน่วย 6: วิเคราะห์เนื้อเพลง \"เราสู้\"", full: "หน่วย 6: การวิเคราะห์เนื้อเพลง \"เราสู้\" และคุณค่า" }
+      ];
+
+      var THAI_LETTERS = ["ก", "ข", "ค", "ง"];
+
+      /* ===================================================================
+         2. INLINE SVG BANK (12 TEXTBOOK DIAGRAMS + 3 SETS OF 2x2 CHOICES)
+         =================================================================== */
+      var SVG_BANK = {
+        // 1) 4 ขั้นตอนการสร้างสรรค์บทเพลง
+        mus_4steps: '<svg viewBox="0 0 430 145" preserveAspectRatio="xMidYMid meet"><rect width="430" height="145" rx="10" fill="#ffffff"/><text x="215" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#881337">4 ขั้นตอนการสร้างสรรค์บทเพลงอย่างเป็นระบบ</text><g text-anchor="middle">' +
+          '<rect x="10" y="38" width="90" height="86" rx="8" fill="#FFF1F2" stroke="#881337" stroke-width="1.8"/><text x="55" y="58" font-size="11.5" font-weight="700" fill="#881337">1. จุดประสงค์</text><text x="55" y="78" font-size="10" fill="#44403C">กำหนดอารมณ์</text><text x="55" y="94" font-size="10" fill="#44403C">ปลุกใจ/เล่าเรื่อง</text><text x="55" y="110" font-size="10" fill="#44403C">บรรยากาศ</text>' +
+          '<line x1="100" y1="81" x2="114" y2="81" stroke="#881337" stroke-width="2" marker-end="url(#arrCrim)"/>' +
+          '<rect x="116" y="38" width="90" height="86" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/><text x="161" y="58" font-size="11.5" font-weight="700" fill="#92400E">2. โครงสร้าง</text><text x="161" y="78" font-size="10" fill="#44403C">องค์ประกอบ 7 ด้าน</text><text x="161" y="94" font-size="10" fill="#44403C">คีตลักษณ์ (Form)</text><text x="161" y="110" font-size="10" fill="#44403C">พื้นผิว (Texture)</text>' +
+          '<line x1="206" y1="81" x2="220" y2="81" stroke="#B45309" stroke-width="2" marker-end="url(#arrGold)"/>' +
+          '<rect x="222" y="38" width="90" height="86" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/><text x="267" y="58" font-size="11.5" font-weight="700" fill="#1E40AF">3. ทำนอง-คำร้อง</text><text x="267" y="78" font-size="10" fill="#44403C">ตรงจังหวะตกเน้น</text><text x="267" y="94" font-size="10" fill="#44403C">ตรงวรรคหายใจ</text><text x="267" y="110" font-size="10" fill="#44403C">วรรณยุกต์ไม่เพี้ยน</text>' +
+          '<line x1="312" y1="81" x2="326" y2="81" stroke="#15803D" stroke-width="2" marker-end="url(#arrGreen)"/>' +
+          '<rect x="328" y="38" width="92" height="86" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/><text x="374" y="58" font-size="11.5" font-weight="700" fill="#166534">4. เรียบเรียง</text><text x="374" y="78" font-size="10" fill="#44403C">เลือกเครื่องดนตรี</text><text x="374" y="94" font-size="10" fill="#44403C">กำหนดไดนามิก</text><text x="374" y="110" font-size="10" fill="#44403C">ทดลองปรับแก้</text>' +
+          '</g></svg>',
+
+        // 2) พื้นผิวเสียง 3 แบบ (Texture)
+        mus_texture: '<svg viewBox="0 0 430 165" preserveAspectRatio="xMidYMid meet"><rect width="430" height="165" rx="10" fill="#ffffff"/><text x="215" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#881337">พื้นผิวของเสียงดนตรี 3 รูปแบบ (Musical Texture)</text>' +
+          '<rect x="12" y="36" width="128" height="114" rx="8" fill="#FFF1F2" stroke="#881337" stroke-width="1.8"/><text x="76" y="55" text-anchor="middle" font-size="11.5" font-weight="700" fill="#881337">1. Monophonic</text><path d="M26,95 Q50,70 76,95 T126,95" fill="none" stroke="#881337" stroke-width="3.2"/><text x="76" y="128" text-anchor="middle" font-size="10" fill="#44403C">ทำนองเดี่ยวแนวเดียว</text><text x="76" y="142" text-anchor="middle" font-size="10" fill="#44403C">(ไม่มีเสียงประสาน)</text>' +
+          '<rect x="151" y="36" width="128" height="114" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/><text x="215" y="55" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">2. Homophonic</text><path d="M165,80 Q190,62 215,80 T265,80" fill="none" stroke="#B45309" stroke-width="3.2"/><rect x="170" y="94" width="22" height="18" rx="3" fill="url(#hatchGold)" stroke="#B45309"/><rect x="204" y="94" width="22" height="18" rx="3" fill="url(#hatchGold)" stroke="#B45309"/><rect x="238" y="94" width="22" height="18" rx="3" fill="url(#hatchGold)" stroke="#B45309"/><text x="215" y="128" text-anchor="middle" font-size="10" fill="#44403C">ทำนองหลัก + คอร์ดคลอ</text><text x="215" y="142" text-anchor="middle" font-size="10" fill="#44403C">(เช่น ร้อง+กีตาร์/เปียโน)</text>' +
+          '<rect x="290" y="36" width="128" height="114" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/><text x="354" y="55" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E40AF">3. Polyphonic</text><path d="M304,80 Q328,64 354,80 T404,80" fill="none" stroke="#1D4ED8" stroke-width="2.5"/><path d="M304,102 Q328,116 354,94 T404,104" fill="none" stroke="#0F766E" stroke-width="2.5"/><text x="354" y="128" text-anchor="middle" font-size="10" fill="#44403C">หลายทำนองอิสระ</text><text x="354" y="142" text-anchor="middle" font-size="10" fill="#44403C">สอดประสานพร้อมกัน</text></svg>',
+
+        // 3) คีตลักษณ์ (Musical Form)
+        mus_form: '<svg viewBox="0 0 420 165" preserveAspectRatio="xMidYMid meet"><rect width="420" height="165" rx="10" fill="#FAF8F5"/><text x="210" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#881337">คีตลักษณ์หรือรูปแบบบทเพลง (Musical Form)</text>' +
+          '<text x="16" y="54" font-size="11.5" font-weight="700" fill="#881337">1. Binary (2 ตอน):</text><rect x="135" y="38" width="90" height="24" rx="6" fill="#FFE4E6" stroke="#881337" stroke-width="1.8"/><text x="180" y="54" text-anchor="middle" font-size="12" font-weight="700">A</text><rect x="235" y="38" width="90" height="24" rx="6" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/><text x="280" y="54" text-anchor="middle" font-size="12" font-weight="700">B</text>' +
+          '<text x="16" y="96" font-size="11.5" font-weight="700" fill="#1E40AF">2. Ternary (3 ตอน):</text><rect x="135" y="80" width="76" height="24" rx="6" fill="#FFE4E6" stroke="#881337" stroke-width="1.8"/><text x="173" y="96" text-anchor="middle" font-size="12" font-weight="700">A</text><rect x="220" y="80" width="76" height="24" rx="6" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/><text x="258" y="96" text-anchor="middle" font-size="12" font-weight="700">B</text><rect x="305" y="80" width="76" height="24" rx="6" fill="#FFE4E6" stroke="#881337" stroke-width="1.8"/><text x="343" y="96" text-anchor="middle" font-size="12" font-weight="700">A</text>' +
+          '<text x="16" y="138" font-size="11.5" font-weight="700" fill="#15803D">3. Rondo (รอนโด):</text><rect x="135" y="122" width="46" height="24" rx="6" fill="#FFE4E6" stroke="#881337"/><text x="158" y="138" text-anchor="middle" font-size="11" font-weight="700">A</text><rect x="188" y="122" width="46" height="24" rx="6" fill="#FEF3C7" stroke="#B45309"/><text x="211" y="138" text-anchor="middle" font-size="11" font-weight="700">B</text><rect x="241" y="122" width="46" height="24" rx="6" fill="#FFE4E6" stroke="#881337"/><text x="264" y="138" text-anchor="middle" font-size="11" font-weight="700">A</text><rect x="294" y="122" width="46" height="24" rx="6" fill="#DBEAFE" stroke="#1D4ED8"/><text x="317" y="138" text-anchor="middle" font-size="11" font-weight="700">C</text><rect x="347" y="122" width="46" height="24" rx="6" fill="#FFE4E6" stroke="#881337"/><text x="370" y="138" text-anchor="middle" font-size="11" font-weight="700">A</text></svg>',
+
+        // 4) บรรทัด 5 เส้นและสัญลักษณ์ไดนามิกความดัง-เบา
+        mus_dynamics: '<svg viewBox="0 0 420 155" preserveAspectRatio="xMidYMid meet"><rect width="420" height="155" rx="10" fill="#ffffff"/><text x="210" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#881337">เครื่องหมายความดัง–เบาของเสียงดนตรี (Dynamics)</text>' +
+          '<g stroke="#94A3B8" stroke-width="1.2"><line x1="24" y1="38" x2="396" y2="38"/><line x1="24" y1="46" x2="396" y2="46"/><line x1="24" y1="54" x2="396" y2="54"/><line x1="24" y1="62" x2="396" y2="62"/><line x1="24" y1="70" x2="396" y2="70"/></g>' +
+          '<g font-size="14" font-weight="700" font-style="italic" text-anchor="middle">' +
+          '<text x="52" y="96" fill="#1D4ED8">pp</text><text x="52" y="112" font-size="9.5" font-style="normal" fill="#44403C">เบามาก</text>' +
+          '<text x="112" y="96" fill="#1D4ED8">p</text><text x="112" y="112" font-size="9.5" font-style="normal" fill="#44403C">เบา</text>' +
+          '<text x="172" y="96" fill="#0F766E">mp</text><text x="172" y="112" font-size="9.5" font-style="normal" fill="#44403C">เบาปานกลาง</text>' +
+          '<text x="236" y="96" fill="#B45309">mf</text><text x="236" y="112" font-size="9.5" font-style="normal" fill="#44403C">ดังปานกลาง</text>' +
+          '<text x="302" y="96" fill="#881337">f</text><text x="302" y="112" font-size="9.5" font-style="normal" fill="#44403C">ดัง</text>' +
+          '<text x="364" y="96" fill="#881337">ff</text><text x="364" y="112" font-size="9.5" font-style="normal" fill="#44403C">ดังมาก</text>' +
+          '</g>' +
+          '<polyline points="42,135 162,126 162,144 42,135" fill="none" stroke="#15803D" stroke-width="2.2"/><text x="102" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">crescendo (ค่อย ๆ ดังขึ้น)</text>' +
+          '<polyline points="378,135 258,126 258,144 378,135" fill="none" stroke="#B91C1C" stroke-width="2.2"/><text x="318" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B91C1C">decrescendo (ค่อย ๆ เบาลง)</text></svg>',
+
+        // 5) กายวิภาคการหายใจของนักร้อง (กะบังลม)
+        mus_breath: '<svg viewBox="0 0 420 175" preserveAspectRatio="xMidYMid meet"><rect width="420" height="175" rx="10" fill="#ffffff"/><text x="210" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#881337">เทคนิคการหายใจด้วยกะบังลมสำหรับนักร้อง</text>' +
+          '<rect x="14" y="32" width="190" height="130" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/><text x="109" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#15803D">หายใจเข้า (Inhale)</text>' +
+          '<path d="M74,66 C64,84 62,102 74,114 C90,122 128,122 144,114 C156,102 154,84 144,66 Z" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/>' +
+          '<path d="M74,112 Q109,122 144,112" fill="none" stroke="#B45309" stroke-width="3"/><line x1="109" y1="98" x2="109" y2="116" stroke="#15803D" stroke-width="2.2" marker-end="url(#arrGreen)"/>' +
+          '<text x="109" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">ท้องป่อง • กะบังลมลดต่ำ</text><text x="109" y="153" text-anchor="middle" font-size="10" fill="#44403C">(ไหล่ไม่ยก ไม่เกร็งคอ)</text>' +
+          '<rect x="216" y="32" width="190" height="130" rx="10" fill="#FFF1F2" stroke="#881337" stroke-width="1.8"/><text x="311" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#881337">หายใจออกขณะร้อง (Exhale)</text>' +
+          '<path d="M282,66 C276,84 276,98 286,108 C298,114 324,114 336,108 C346,98 346,84 340,66 Z" fill="#FFE4E6" stroke="#881337" stroke-width="2"/>' +
+          '<path d="M284,106 Q311,92 338,106" fill="none" stroke="#B45309" stroke-width="3"/><line x1="311" y1="112" x2="311" y2="94" stroke="#881337" stroke-width="2.2" marker-end="url(#arrCrim)"/>' +
+          '<text x="311" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#881337">ท้องยุบ • กะบังลมยกขึ้น</text><text x="311" y="153" text-anchor="middle" font-size="10" fill="#44403C">(ผ่อนลมสม่ำเสมอตามวรรค)</text></svg>',
+
+        // 6) จังหวะตกเน้นและวรรคหายใจ
+        mus_rhythm: '<svg viewBox="0 0 420 135" preserveAspectRatio="xMidYMid meet"><rect width="420" height="135" rx="10" fill="#FAF8F5"/><text x="210" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#881337">การวางคำร้องให้ตรงจังหวะตกเน้น (Strong Beat) และวรรคหายใจ</text>' +
+          '<g text-anchor="middle">' +
+          '<circle cx="52" cy="64" r="18" fill="#881337"/><text x="52" y="69" font-size="13" font-weight="700" fill="#fff" class="no-halo">1</text><text x="52" y="96" font-size="10.5" font-weight="700" fill="#881337">หนัก (ตก)</text>' +
+          '<circle cx="112" cy="64" r="13" fill="#E7E0D8" stroke="#881337"/><text x="112" y="68" font-size="11" font-weight="700">2</text><text x="112" y="96" font-size="10" fill="#57534E">เบา</text>' +
+          '<circle cx="172" cy="64" r="15" fill="#B45309"/><text x="172" y="68" font-size="12" font-weight="700" fill="#fff" class="no-halo">3</text><text x="172" y="96" font-size="10" font-weight="700" fill="#92400E">รองหนัก</text>' +
+          '<circle cx="232" cy="64" r="13" fill="#E7E0D8" stroke="#881337"/><text x="232" y="68" font-size="11" font-weight="700">4</text><text x="232" y="96" font-size="10" fill="#57534E">เบา</text>' +
+          '<line x1="274" y1="40" x2="274" y2="90" stroke="#15803D" stroke-width="2.5" stroke-dasharray="4,3"/><text x="274" y="114" font-size="11" font-weight="700" fill="#15803D">จุดเว้นวรรคหายใจ (Phrase)</text>' +
+          '<circle cx="322" cy="64" r="18" fill="#881337"/><text x="322" y="69" font-size="13" font-weight="700" fill="#fff" class="no-halo">1</text>' +
+          '<circle cx="376" cy="64" r="13" fill="#E7E0D8" stroke="#881337"/><text x="376" y="68" font-size="11" font-weight="700">2</text>' +
+          '</g></svg>',
+
+        // 7) 3 เสาหลักการประเมินงานดนตรี
+        mus_eval3: '<svg viewBox="0 0 430 155" preserveAspectRatio="xMidYMid meet"><rect width="430" height="155" rx="10" fill="#ffffff"/><text x="215" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#881337">เกณฑ์การประเมินงานดนตรี 3 ด้านหลัก</text><g text-anchor="middle">' +
+          '<rect x="12" y="36" width="128" height="106" rx="10" fill="#FFF1F2" stroke="#881337" stroke-width="2"/><text x="76" y="58" font-size="12" font-weight="700" fill="#881337">1. เทคนิคการปฏิบัติ</text><text x="76" y="80" font-size="10.5" fill="#44403C">• จังหวะแม่นยำ</text><text x="76" y="98" font-size="10.5" fill="#44403C">• ระดับเสียงตรงคีย์</text><text x="76" y="116" font-size="10.5" fill="#44403C">• อักขระ &amp; พร้อมเพรียง</text>' +
+          '<rect x="151" y="36" width="128" height="106" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/><text x="215" y="58" font-size="12" font-weight="700" fill="#92400E">2. องค์ประกอบดนตรี</text><text x="215" y="80" font-size="10.5" fill="#44403C">• เรียบเรียงทำนองดี</text><text x="215" y="98" font-size="10.5" fill="#44403C">• ประสานเสียงกลมกลืน</text><text x="215" y="116" font-size="10.5" fill="#44403C">• คีตลักษณ์เหมาะสม</text>' +
+          '<rect x="290" y="36" width="128" height="106" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/><text x="354" y="58" font-size="12" font-weight="700" fill="#166534">3. สร้างสรรค์ &amp; สื่อสาร</text><text x="354" y="80" font-size="10.5" fill="#44403C">• ความแปลกใหม่</text><text x="354" y="98" font-size="10.5" fill="#44403C">• สอดคล้องหัวข้อ</text><text x="354" y="116" font-size="10.5" fill="#44403C">• ดึงอารมณ์ผู้ฟังได้</text>' +
+          '</g></svg>',
+
+        // 8) อินโฟกราฟิกประวัติเพลงพระราชนิพนธ์ "เราสู้"
+        dan_history: '<svg viewBox="0 0 430 165" preserveAspectRatio="xMidYMid meet"><rect width="430" height="165" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/><rect x="0" y="0" width="430" height="34" rx="8" fill="#881337"/><text x="215" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FEF3C7" class="no-halo">ประวัติเพลงพระราชนิพนธ์ "เราสู้" (ลำดับที่ 44 • รัชกาลที่ 9)</text>' +
+          '<g font-size="11.5" font-weight="600" fill="#1C1917">' +
+          '<text x="20" y="58">• <tspan font-weight="700" fill="#881337">ผู้ทรงพระราชนิพนธ์ทำนอง:</tspan> พระบาทสมเด็จพระบรมชนกาธิเบศรฯ (รัชกาลที่ 9)</text>' +
+          '<text x="20" y="82">• <tspan font-weight="700" fill="#881337">ผู้ประพันธ์คำร้อง:</tspan> นายสมภพ จันทรประภา (เรียบเรียงเป็น "กลอนสุภาพ")</text>' +
+          '<text x="20" y="106">• <tspan font-weight="700" fill="#881337">ที่มาเนื้อหา:</tspan> จากพระราชดำรัส ณ พระตำหนักจิตรลดารโหฐาน (พ.ศ. 2516)</text>' +
+          '<text x="20" y="130">• <tspan font-weight="700" fill="#15803D">จุดมุ่งหมาย:</tspan> ปลุกใจ สร้างความรักชาติ ความสามัคคี และความเสียสละ</text>' +
+          '<text x="20" y="152" font-size="10.5" fill="#92400E">• จังหวะแนวปลุกใจ (มาร์ช) องอาจ เข้มแข็ง ฮึกเหิม</text>' +
+          '</g></svg>',
+
+        // 9) แผนผังฉันทลักษณ์กลอนสุภาพพร้อมเส้นโยงสัมผัสจากบทที่ 1 "เราสู้"
+        dan_klon: '<svg viewBox="0 0 430 155" preserveAspectRatio="xMidYMid meet"><rect width="430" height="155" rx="10" fill="#ffffff"/><text x="215" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#881337">ฉันทลักษณ์กลอนสุภาพและสัมผัสในเพลงพระราชนิพนธ์ "เราสู้"</text>' +
+          '<rect x="16" y="34" width="188" height="30" rx="6" fill="#FFF1F2" stroke="#881337"/><text x="110" y="53" text-anchor="middle" font-size="11.5" font-weight="700">บรรพบุรุษของไทยแต่โบราณ</text>' +
+          '<rect x="226" y="34" width="188" height="30" rx="6" fill="#FFFBEB" stroke="#B45309"/><text x="320" y="53" text-anchor="middle" font-size="11.5" font-weight="700">ปก<tspan fill="#881337">บ้าน</tspan>ป้องเมืองคุ้ม<tspan fill="#1D4ED8">เหย้า</tspan></text>' +
+          '<rect x="16" y="104" width="188" height="30" rx="6" fill="#EFF6FF" stroke="#1D4ED8"/><text x="110" y="123" text-anchor="middle" font-size="11.5" font-weight="700">เสียเลือดเสียเนื้อมิใช่<tspan fill="#1D4ED8">เบา</tspan></text>' +
+          '<rect x="226" y="104" width="188" height="30" rx="6" fill="#F0FDF4" stroke="#15803D"/><text x="320" y="123" text-anchor="middle" font-size="11.5" font-weight="700">หน้าที่<tspan fill="#1D4ED8">เรา</tspan>รักษาสืบไป</text>' +
+          '<path d="M192,49 Q218,22 256,42" fill="none" stroke="#881337" stroke-width="2"/><text x="218" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1D4ED8">สัมผัส: โบราณ–บ้าน | เหย้า–เบา–เรา</text>' +
+          '<path d="M384,64 C384,90 194,80 194,104" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="4,2"/></svg>',
+
+        // 10) ลายเส้นท่ารำเปรียบเทียบ (ท่อนเล่าอดีต vs ท่อนยืนหยัด)
+        dan_pose: '<svg viewBox="0 0 420 175" preserveAspectRatio="xMidYMid meet"><rect width="420" height="175" rx="10" fill="#FAF8F5"/><text x="210" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#881337">การตีความท่ารำประกอบเพลง "เราสู้" ตามเนื้อหา</text>' +
+          '<rect x="14" y="32" width="190" height="132" rx="10" fill="#ffffff" stroke="#B45309" stroke-width="1.8"/><text x="109" y="51" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">ท่อนเล่าอดีต / หน้าที่</text>' +
+          '<circle cx="109" cy="70" r="10" fill="#FDE68A" stroke="#78350F" stroke-width="2"/><line x1="109" y1="80" x2="109" y2="112" stroke="#78350F" stroke-width="3"/><path d="M109,88 L78,76 M109,88 L140,76" stroke="#B45309" stroke-width="2.6" stroke-linecap="round"/><line x1="109" y1="112" x2="98" y2="132" stroke="#78350F" stroke-width="2.6"/><line x1="109" y1="112" x2="120" y2="132" stroke="#78350F" stroke-width="2.6"/>' +
+          '<text x="109" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">ท่าสง่า ผายมือปกป้องและสืบสาน</text>' +
+          '<rect x="216" y="32" width="190" height="132" rx="10" fill="#FFF1F2" stroke="#881337" stroke-width="1.8"/><text x="311" y="51" text-anchor="middle" font-size="11.5" font-weight="700" fill="#881337">ท่อนยืนหยัด / สู้ไม่ถอย</text>' +
+          '<circle cx="311" cy="70" r="10" fill="#FECDD3" stroke="#881337" stroke-width="2"/><line x1="311" y1="80" x2="311" y2="110" stroke="#881337" stroke-width="3"/><path d="M311,88 L286,84 L294,70 M311,88 L336,84 L328,70" fill="none" stroke="#881337" stroke-width="2.6" stroke-linecap="round"/><line x1="311" y1="110" x2="290" y2="132" stroke="#881337" stroke-width="2.8"/><line x1="311" y1="110" x2="334" y2="132" stroke="#881337" stroke-width="2.8"/>' +
+          '<text x="311" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#881337">ท่าตั้งการ์ด ก้าวเท้ามั่นคง เด็ดเดี่ยว</text></svg>',
+
+        // 11) แผนผังการแปรแถวบนเวที (หน้ากระดาน -> ตัว V -> หัวลูกศร/ลิ่ม)
+        dan_formation: '<svg viewBox="0 0 430 155" preserveAspectRatio="xMidYMid meet"><rect width="430" height="155" rx="10" fill="#ffffff"/><text x="215" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#881337">แผนผังการแปรแถวประกอบจังหวะปลุกใจบนเวที</text>' +
+          '<rect x="12" y="34" width="120" height="106" rx="8" fill="#FAF8F5" stroke="#B45309" stroke-width="1.6"/><text x="72" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">1. แถวหน้ากระดาน</text><g fill="#B45309"><circle cx="32" cy="90" r="6"/><circle cx="52" cy="90" r="6"/><circle cx="72" cy="90" r="6"/><circle cx="92" cy="90" r="6"/><circle cx="112" cy="90" r="6"/></g><text x="72" y="128" text-anchor="middle" font-size="9.5" fill="#57534E">พร้อมเพรียงเปิดฉาก</text>' +
+          '<line x1="132" y1="88" x2="148" y2="88" stroke="#881337" stroke-width="2" marker-end="url(#arrCrim)"/>' +
+          '<rect x="152" y="34" width="120" height="106" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.6"/><text x="212" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">2. รูปตัว V (เปิดรับ)</text><g fill="#1D4ED8"><circle cx="172" cy="70" r="6"/><circle cx="192" cy="86" r="6"/><circle cx="212" cy="102" r="6"/><circle cx="232" cy="86" r="6"/><circle cx="252" cy="70" r="6"/></g><text x="212" y="128" text-anchor="middle" font-size="9.5" fill="#57534E">เน้นจุดเด่นกลางเวที</text>' +
+          '<line x1="272" y1="88" x2="288" y2="88" stroke="#881337" stroke-width="2" marker-end="url(#arrCrim)"/>' +
+          '<rect x="292" y="34" width="126" height="106" rx="8" fill="#FFF1F2" stroke="#881337" stroke-width="1.8"/><text x="355" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#881337">3. รูปหัวลูกศร / ลิ่ม</text><g fill="#881337"><circle cx="355" cy="68" r="6"/><circle cx="335" cy="86" r="6"/><circle cx="375" cy="86" r="6"/><circle cx="315" cy="104" r="6"/><circle cx="395" cy="104" r="6"/></g><text x="355" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#881337">พุ่งทะยาน รวมพลังสู้!</text></svg>',
+
+        // 12) เปรียบเทียบเครื่องแต่งกายและพร็อพประกอบการแสดง
+        dan_costume: '<svg viewBox="0 0 420 145" preserveAspectRatio="xMidYMid meet"><rect width="420" height="145" rx="10" fill="#ffffff"/><text x="210" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#881337">หลักการเลือกเครื่องแต่งกายและอุปกรณ์ประกอบ (Props)</text>' +
+          '<rect x="14" y="36" width="188" height="96" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/><text x="108" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#15803D">✓ เหมาะสม (ส่งเสริมท่ารำ)</text><text x="108" y="80" text-anchor="middle" font-size="10.5" fill="#166534">• คล่องตัว ทะมัดทะแมง (เช่น โจงกระเบน)</text><text x="108" y="98" text-anchor="middle" font-size="10.5" fill="#166534">• โทนสีพร้อมเพรียง สื่อความเป็นไทย</text><text x="108" y="116" text-anchor="middle" font-size="10.5" fill="#166534">• พร็อพขนาดพอดี ไม่บดบังใบหน้า</text>' +
+          '<rect x="218" y="36" width="188" height="96" rx="10" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/><text x="312" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#B91C1C">✗ ไม่เหมาะสม (เป็นอุปสรรค)</text><text x="312" y="80" text-anchor="middle" font-size="10.5" fill="#991B1B">• ชุดรุ่มร่ามยาวลากพื้น ก้าวเท้าลำบาก</text><text x="312" y="98" text-anchor="middle" font-size="10.5" fill="#991B1B">• พร็อพใหญ่หนักเกินไปจนบังท่ารำ</text><text x="312" y="116" text-anchor="middle" font-size="10.5" fill="#991B1B">• ขัดต่ออารมณ์เพลงปลุกใจ</text></svg>',
+
+        // --- 2x2 VISUAL GRID OPTIONS (3 ITEMS) ---
+        // Set 1: Dynamics crescendo
+        opt_dyn_cresc:   '<svg viewBox="0 0 130 62"><polyline points="18,31 112,16 112,46 18,31" fill="none" stroke="#15803D" stroke-width="3"/></svg>',
+        opt_dyn_decresc: '<svg viewBox="0 0 130 62"><polyline points="112,31 18,16 18,46 112,31" fill="none" stroke="#B91C1C" stroke-width="3"/></svg>',
+        opt_dyn_ff:      '<svg viewBox="0 0 130 62"><text x="65" y="42" text-anchor="middle" font-size="30" font-weight="700" font-style="italic" fill="#881337">ff</text></svg>',
+        opt_dyn_pp:      '<svg viewBox="0 0 130 62"><text x="65" y="42" text-anchor="middle" font-size="30" font-weight="700" font-style="italic" fill="#1D4ED8">pp</text></svg>',
+
+        // Set 2: Form Ternary ABA
+        opt_form_aba:   '<svg viewBox="0 0 130 62"><rect x="10" y="18" width="32" height="26" rx="5" fill="#FFE4E6" stroke="#881337" stroke-width="1.8"/><text x="26" y="35" text-anchor="middle" font-size="12" font-weight="700">A</text><rect x="49" y="18" width="32" height="26" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/><text x="65" y="35" text-anchor="middle" font-size="12" font-weight="700">B</text><rect x="88" y="18" width="32" height="26" rx="5" fill="#FFE4E6" stroke="#881337" stroke-width="1.8"/><text x="104" y="35" text-anchor="middle" font-size="12" font-weight="700">A</text></svg>',
+        opt_form_ab:    '<svg viewBox="0 0 130 62"><rect x="18" y="18" width="42" height="26" rx="5" fill="#FFE4E6" stroke="#881337" stroke-width="1.8"/><text x="39" y="35" text-anchor="middle" font-size="12" font-weight="700">A</text><rect x="70" y="18" width="42" height="26" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/><text x="91" y="35" text-anchor="middle" font-size="12" font-weight="700">B</text></svg>',
+        opt_form_abaca: '<svg viewBox="0 0 130 62"><rect x="6" y="20" width="20" height="22" rx="3" fill="#FFE4E6" stroke="#881337"/><text x="16" y="35" text-anchor="middle" font-size="9.5" font-weight="700">A</text><rect x="30" y="20" width="20" height="22" rx="3" fill="#FEF3C7" stroke="#B45309"/><text x="40" y="35" text-anchor="middle" font-size="9.5" font-weight="700">B</text><rect x="54" y="20" width="20" height="22" rx="3" fill="#FFE4E6" stroke="#881337"/><text x="64" y="35" text-anchor="middle" font-size="9.5" font-weight="700">A</text><rect x="78" y="20" width="20" height="22" rx="3" fill="#DBEAFE" stroke="#1D4ED8"/><text x="88" y="35" text-anchor="middle" font-size="9.5" font-weight="700">C</text><rect x="102" y="20" width="20" height="22" rx="3" fill="#FFE4E6" stroke="#881337"/><text x="112" y="35" text-anchor="middle" font-size="9.5" font-weight="700">A</text></svg>',
+        opt_form_aaaa:  '<svg viewBox="0 0 130 62"><rect x="12" y="18" width="24" height="26" rx="4" fill="#E7E0D8" stroke="#57534E"/><text x="24" y="35" text-anchor="middle" font-size="11" font-weight="700">A</text><rect x="40" y="18" width="24" height="26" rx="4" fill="#E7E0D8" stroke="#57534E"/><text x="52" y="35" text-anchor="middle" font-size="11" font-weight="700">A</text><rect x="68" y="18" width="24" height="26" rx="4" fill="#E7E0D8" stroke="#57534E"/><text x="80" y="35" text-anchor="middle" font-size="11" font-weight="700">A</text><rect x="96" y="18" width="24" height="26" rx="4" fill="#E7E0D8" stroke="#57534E"/><text x="108" y="35" text-anchor="middle" font-size="11" font-weight="700">A</text></svg>',
+
+        // Set 3: Stage Formation Wedge (หัวลูกศร/ลิ่ม)
+        opt_fm_wedge:   '<svg viewBox="0 0 130 62"><g fill="#881337"><circle cx="65" cy="14" r="5"/><circle cx="48" cy="30" r="5"/><circle cx="82" cy="30" r="5"/><circle cx="31" cy="46" r="5"/><circle cx="99" cy="46" r="5"/></g></svg>',
+        opt_fm_scatter: '<svg viewBox="0 0 130 62"><g fill="#64748B"><circle cx="24" cy="18" r="5"/><circle cx="98" cy="14" r="5"/><circle cx="54" cy="48" r="5"/><circle cx="106" cy="44" r="5"/><circle cx="36" cy="38" r="5"/></g></svg>',
+        opt_fm_circle:  '<svg viewBox="0 0 130 62"><circle cx="65" cy="31" r="20" fill="none" stroke="#CBD5E1" stroke-dasharray="3,2"/><g fill="#1D4ED8"><circle cx="65" cy="11" r="4.5"/><circle cx="84" cy="24" r="4.5"/><circle cx="77" cy="47" r="4.5"/><circle cx="53" cy="47" r="4.5"/><circle cx="46" cy="24" r="4.5"/></g></svg>',
+        opt_fm_single:  '<svg viewBox="0 0 130 62"><g fill="#B45309"><circle cx="65" cy="10" r="4"/><circle cx="65" cy="20" r="4"/><circle cx="65" cy="30" r="4"/><circle cx="65" cy="40" r="4"/><circle cx="65" cy="50" r="4"/></g></svg>'
+      };
+
+      /* ===================================================================
+         3. MINI-SVG VISUAL SOLUTIONS FOR EVERY TUTOR BOX (6 UNITS)
+         =================================================================== */
+      var SOL_SVG = {
+        sol_compose: '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><circle cx="32" cy="38" r="7" fill="#881337"/><line x1="39" y1="38" x2="39" y2="14" stroke="#881337" stroke-width="2.4"/><line x1="39" y1="14" x2="66" y2="10" stroke="#881337" stroke-width="3.5"/><circle cx="59" cy="34" r="7" fill="#881337"/><line x1="66" y1="34" x2="66" y2="10" stroke="#881337" stroke-width="2.4"/><text x="218" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#881337">แต่งเพลง: อารมณ์ → โครงสร้าง → ทำนอง/คำ → เรียบเรียง</text><text x="218" y="45" text-anchor="middle" font-size="10.5" fill="#57534E">7 องค์ประกอบ: เสียง จังหวะ ทำนอง ประสาน สีสัน พื้นผิว คีตลักษณ์</text></svg>',
+        sol_sing: '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><path d="M26,42 Q52,20 78,42" fill="#DCFCE7" stroke="#15803D" stroke-width="2.4"/><line x1="52" y1="22" x2="52" y2="42" stroke="#15803D" stroke-width="2" marker-end="url(#arrGreen)"/><text x="220" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803D">หายใจเข้าท้องป่อง (กะบังลมลง) • ออกท้องยุบ</text><text x="220" y="45" text-anchor="middle" font-size="10.5" fill="#44403C">อักขระชัด ร/ล/ควบกล้ำ + ตรงคีย์ + ไดนามิกสื่ออารมณ์</text></svg>',
+        sol_eval: '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><polygon points="44,12 50,24 63,26 53,35 56,48 44,41 32,48 35,35 25,26 38,24" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/><text x="215" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">ประเมินดนตรี 3 ด้าน: เทคนิค • องค์ประกอบ • สร้างสรรค์</text><text x="215" y="45" text-anchor="middle" font-size="10.5" fill="#57534E">วิจารณ์อย่างสร้างสรรค์ อิงเกณฑ์วิชาการ ไม่ใช้อคติ</text></svg>',
+        sol_hist: '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><path d="M22,44 L28,22 L40,34 L50,16 L60,34 L72,22 L78,44 Z" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/><text x="222" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#881337">เพลงพระราชนิพนธ์ลำดับที่ 44 "เราสู้" (รัชกาลที่ 9)</text><text x="222" y="45" text-anchor="middle" font-size="10.5" fill="#78350F">คำร้อง: สมภพ จันทรประภา (กลอนสุภาพ • จิตรลดารโหฐาน)</text></svg>',
+        sol_dance: '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><g fill="#881337"><circle cx="48" cy="18" r="4.5"/><circle cx="34" cy="32" r="4.5"/><circle cx="62" cy="32" r="4.5"/><circle cx="20" cy="46" r="4.5"/><circle cx="76" cy="46" r="4.5"/></g><text x="222" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#881337">ท่ารำ "เราสู้": องอาจ เข้มแข็ง ฮึกเหิม พร้อมเพรียง</text><text x="222" y="45" text-anchor="middle" font-size="10.5" fill="#57534E">เล่าอดีต=ผายมือปกป้อง | ยืนหยัด=ตั้งการ์ดก้าวเท้ามั่นคง</text></svg>',
+        sol_lyric: '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><path d="M20,38 Q48,14 76,38" fill="none" stroke="#1D4ED8" stroke-width="2.4"/><circle cx="20" cy="38" r="4" fill="#881337"/><circle cx="76" cy="38" r="4" fill="#1D4ED8"/><text x="222" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#881337">กลอนสุภาพ 4 บท: ปกบ้านป้องเมือง • รักษาพสุธา</text><text x="222" y="45" text-anchor="middle" font-size="10.5" fill="#57534E">คุ้มเหย้า=บ้านเรือน | พสุธา=แผ่นดิน | เกียรติศักดิ์=ศักดิ์ศรี</text></svg>'
+      };
+
+      /* ===================================================================
+         4. QUESTION BANK: 60 UNIQUE VERIFIED ITEMS (6 UNITS)
+            Difficulty: 21 Easy (35%), 24 Medium (40%), 15 Hard (25%)
+         =================================================================== */
+      var QUESTION_BANK = [
+        // ==================== หน่วยที่ 1: การสร้างสรรค์บทเพลง (12 ข้อ: 4E, 5M, 3H) ====================
+        {
+          id: 1, unit: 0, diff: "ง่าย", visual: "mus_4steps", layout: "stacked", solSvg: "sol_compose",
+          q: "จากแผนผัง 4 ขั้นตอนการสร้างสรรค์บทเพลง ขั้นตอนแรกสุดที่ผู้แต่งเพลงควรดำเนินการก่อนวางโครงสร้างหรือแต่งทำนองคือข้อใด",
+          options: [
+            "กำหนดจุดประสงค์และอารมณ์ของบทเพลง เช่น แนวปลุกใจ เล่าเรื่อง หรือสะท้อนบรรยากาศ",
+            "เลือกซื้อเครื่องดนตรีราคาแพงที่สุดมาบันทึกเสียงทันที",
+            "กำหนดเครื่องหมายความดัง–เบา (Dynamics) ในห้องเพลงสุดท้าย",
+            "ออกแบบปกอัลบั้มและชื่อวงดนตรี"
+          ],
+          ans: 0,
+          reason: "การกำหนดจุดประสงค์และอารมณ์เพลง (Concept & Mood) เป็นเข็มทิศแรกสุด เพื่อให้การเลือกจังหวะ ทำนอง คีตลักษณ์ และเครื่องดนตรีในขั้นถัดไปไปในทิศทางเดียวกัน",
+          recap: "4 ขั้นตอนแต่งเพลง: 1) จุดประสงค์/อารมณ์ → 2) โครงสร้าง/องค์ประกอบ → 3) ทำนองและคำร้อง → 4) ทดลองเรียบเรียงและปรับแก้",
+          trick: "เริ่มจาก 'เป้าหมายและอารมณ์' ก่อนเสมอ แล้วค่อยลงมือวางโครงสร้าง!",
+          tip: "ถ้าไม่กำหนดอารมณ์ก่อน เพลงที่แต่งอาจขัดแย้งกันเอง เช่น เนื้อหาเศร้าแต่จังหวะเร็วคึกคักเกินไป"
+        },
+        {
+          id: 2, unit: 0, diff: "ง่าย", visual: "mus_texture", layout: "stacked", solSvg: "sol_compose",
+          q: "จากแผนภาพพื้นผิวเสียง 3 แบบ การที่นักร้องขับร้องทำนองหลักเพียง 1 แนว โดยมีเสียงกีตาร์โปร่งดีดคอร์ดคลอประกอบไปด้วย จัดเป็นพื้นผิวเสียง (Texture) แบบใด",
+          options: ["โฮโมโฟนี (Homophonic Texture)", "โมโนโฟนี (Monophonic Texture)", "โพลีโฟนี (Polyphonic Texture)", "เฮเทอโรโฟนี (Heterophonic Texture)"],
+          ans: 0,
+          reason: "Homophonic คือพื้นผิวที่มีทำนองหลักเด่นชัด 1 แนว โดยมีแนวเสียงประสานหรือคอร์ด (กีตาร์/เปียโน) คอยสนับสนุนอยู่ด้านหลัง ซึ่งเป็นรูปแบบที่พบมากที่สุดในเพลงสมัยใหม่",
+          recap: "3 พื้นผิวหลัก: Monophonic (ทำนองเดียวล้วน) | Homophonic (ทำนองหลัก + คอร์ดคลอ) | Polyphonic (หลายทำนองอิสระสอดประสาน)",
+          trick: "ร้อง 1 แนว + กีตาร์/เปียโนตีคอร์ดคลอ = Homophonic!",
+          tip: "จำรากศัพท์: Mono = หนึ่งเดียว, Poly = หลากหลาย (หลายทำนอง)"
+        },
+        {
+          id: 3, unit: 0, diff: "ง่าย", visual: "mus_form", layout: "stacked", solSvg: "sol_compose",
+          q: "จากแผนภาพคีตลักษณ์ (Musical Form) บทเพลงที่มีโครงสร้างเป็น 3 ตอน โดยตอนที่ 1 และตอนที่ 3 มีทำนองเหมือนกัน ส่วนตอนที่ 2 มีทำนองแตกต่างออกไป (A – B – A) เรียกว่าคีตลักษณ์แบบใด",
+          options: ["แบบ 3 ตอน (Ternary Form)", "แบบ 2 ตอน (Binary Form)", "แบบรอนโด (Rondo Form)", "แบบแปรผัน (Theme and Variations)"],
+          ans: 0,
+          reason: "Ternary Form คือคีตลักษณ์ 3 ตอน (A–B–A) ที่นำทำนองหลัก A กลับมาบรรเลงซ้ำในตอนท้ายเพื่อสร้างความรู้สึกจบสมบูรณ์",
+          recap: "Binary = AB (2 ตอน) | Ternary = ABA (3 ตอน) | Rondo = ABACA (ตอน A วนสลับ)",
+          trick: "จำรากเลข: Bi = 2 (AB) | Ter = 3 (ABA) | Rondo = วนรอบ (ABACA)!",
+          tip: "เพลงไทยสากลและเพลงเด็กหลายเพลงนิยมใช้โครงสร้าง ABA เช่น เพลง Twinkle Twinkle Little Star"
+        },
+        {
+          id: 4, unit: 0, diff: "ง่าย", solSvg: "sol_compose",
+          q: "องค์ประกอบดนตรีด้าน 'สีสันของเสียง (Timbre / Tone Color)' มีความหมายตรงกับข้อใดมากที่สุด",
+          options: [
+            "ลักษณะเฉพาะตัวของเสียงที่ทำให้ผู้ฟังแยกแยะได้ว่าเสียงนั้นมาจากเครื่องดนตรีชนิดใดหรือนักร้องคนใด แม้จะเล่นโน้ตระดับเสียงเดียวกัน",
+            "ความเร็ว–ช้าของจังหวะในบทเพลง",
+            "ความดัง–เบาของเสียงดนตรีในแต่ละท่อน",
+            "จำนวนท่อนของบทเพลงทั้งหมด"
+          ],
+          ans: 0,
+          reason: "สีสันของเสียง (Timbre) คือเอกลักษณ์ของแหล่งกำเนิดเสียง เช่น ขลุ่ยเพียงอ้อกับไวโอลินเล่นโน้ตตัวโดเดียวกันแต่เราฟังแยกออกทันทีว่าเป็นคนละเครื่องดนตรี",
+          recap: "7 องค์ประกอบดนตรี: เสียง, จังหวะ, ทำนอง, การประสานเสียง, สีสันของเสียง (Timbre), พื้นผิว (Texture), คีตลักษณ์ (Form)",
+          trick: "แยกเสียงขลุ่ยออกจากเปียโนได้แม้โน้ตเดียวกัน = สีสันของเสียง (Timbre)!",
+          tip: "อย่าสับสน สีสันของเสียง (Timbre) กับ ความดัง–เบา (Dynamics)"
+        },
+        {
+          id: 5, unit: 0, diff: "ปานกลาง", choiceType: "visual", solSvg: "sol_compose",
+          q: "ในการเรียบเรียงบทเพลงแนวปลุกใจ หากผู้แต่งต้องการให้ท่อนก่อนจบ 'ค่อย ๆ ดังขึ้นเรื่อย ๆ' (Crescendo) เพื่อเร้าอารมณ์ให้ฮึกเหิม ต้องใส่สัญลักษณ์ไดนามิกในภาพใด",
+          options: [
+            { svg: "opt_dyn_cresc",   label: "crescendo (ค่อย ๆ ดังขึ้น)" },
+            { svg: "opt_dyn_decresc", label: "decrescendo (ค่อย ๆ เบาลง)" },
+            { svg: "opt_dyn_ff",      label: "ff (ดังมากทันที)" },
+            { svg: "opt_dyn_pp",      label: "pp (เบามากทันที)" }
+          ],
+          ans: 0,
+          reason: "สัญลักษณ์ปากอ้าจากซ้ายไปขวา (<) คือ Crescendo หมายถึง ค่อย ๆ เพิ่มความดังขึ้นอย่างต่อเนื่อง ส่วน (>) คือ Decrescendo (ค่อย ๆ เบาลง)",
+          recap: "ลำดับความดัง: pp < p < mp < mf < f < ff | ค่อย ๆ ดัง (<) = Crescendo | ค่อย ๆ เบา (>) = Decrescendo",
+          trick: "ดูปากสัญลักษณ์จากซ้ายไปขวา: แหลม→อ้ากว้าง = เสียงเล็ก→เสียงใหญ่ (ค่อย ๆ ดังขึ้น)!",
+          tip: "สัญลักษณ์ปากอ้าในดนตรีตรงข้ามกับเครื่องหมายน้อยกว่าในคณิตศาสตร์ อย่าสับสน!"
+        },
+        {
+          id: 6, unit: 0, diff: "ปานกลาง", choiceType: "visual", solSvg: "sol_compose",
+          q: "แผนภาพโครงสร้างบทเพลงในข้อใดแสดงคีตลักษณ์แบบ 'Ternary Form' (3 ตอน) ได้ถูกต้อง",
+          options: [
+            { svg: "opt_form_aba",   label: "โครงสร้าง A – B – A" },
+            { svg: "opt_form_ab",    label: "โครงสร้าง A – B" },
+            { svg: "opt_form_abaca", label: "โครงสร้าง A – B – A – C – A" },
+            { svg: "opt_form_aaaa",  label: "โครงสร้าง A – A – A – A" }
+          ],
+          ans: 0,
+          reason: "Ternary Form คือรูปแบบ 3 ตอน (A – B – A) ส่วน A–B คือ Binary Form และ A–B–A–C–A คือ Rondo Form",
+          recap: "Ternary = 3 ตอน (ABA) สร้างความสมดุลระหว่างความแปลกใหม่ (B) กับความคุ้นเคย (กลับมา A)",
+          trick: "นับจำนวนกล่อง: 3 กล่องแบบ A–B–A = Ternary!",
+          tip: "รูปแบบ A–A–A–A เรียกว่า Strophic Form (เพลงที่มีทำนองเดิมซ้ำทุกท่อนแต่เปลี่ยนเนื้อร้อง)"
+        },
+        {
+          id: 7, unit: 0, diff: "ปานกลาง", visual: "mus_rhythm", layout: "stacked", solSvg: "sol_compose",
+          q: "จากแผนผังการวางจังหวะตกเน้นและวรรคหายใจ เหตุใดการแต่งคำร้องเพลงภาษาไทยจึงต้องจัดวางคำสำคัญให้ตรงกับ 'จังหวะตกเน้น (Strong Beat)' และเว้นวรรคหายใจให้เหมาะสม",
+          options: [
+            "เพื่อให้คำร้องสอดคล้องกับจังหวะดนตรี ร้องได้เป็นธรรมชาติ สื่อความหมายชัดเจน และนักร้องไม่เหนื่อยหอบจนตัดคำกลางความหมาย",
+            "เพื่อให้นักร้องไม่ต้องหายใจตลอดทั้งเพลง",
+            "เพื่อให้ทำนองเพลงมีความเร็วเพิ่มขึ้นเป็นสองเท่า",
+            "เพื่อให้สามารถใช้เครื่องดนตรีได้เพียงชนิดเดียว"
+          ],
+          ans: 0,
+          reason: "การวางคำสำคัญลงบนจังหวะหนัก (จังหวะที่ 1) และจัดวรรคหายใจให้ตรงจังหวะจบวลีเพลง ช่วยให้บทเพลงไพเราะ ฟังเข้าใจง่าย และขับร้องได้ราบรื่นไม่สะดุดกลางคำ",
+          recap: "หลักการแต่งคำร้องให้เข้ากับทำนอง: 1) คำสำคัญตรงจังหวะตกเน้น 2) วรรคหายใจตรงจบความ 3) เสียงวรรณยุกต์ไม่เพี้ยนความหมาย",
+          trick: "วางคำตรงจังหวะตก + เว้นวรรคถูกจุด = ร้องลื่น ไม่ขาดคำ ไม่เพี้ยนความหมาย!",
+          tip: "ภาษาไทยมีวรรณยุกต์ 5 เสียง ผู้แต่งต้องระวังไม่ให้ทำนองสูง–ต่ำดึงเสียงคำจนความหมายเปลี่ยน (เช่น ขาว→ข้าว)"
+        },
+        {
+          id: 8, unit: 0, diff: "ปานกลาง", visual: "mus_dynamics", layout: "stacked", solSvg: "sol_compose",
+          q: "จากแผนภาพสัญลักษณ์ไดนามิก หากผู้แต่งต้องการสร้างสรรค์บทเพลง 'กล่อมเด็ก' ที่ให้ความรู้สึกอบอุ่น อ่อนโยน และสงบ ควรเลือกใช้ระดับความดัง–เบาและจังหวะอย่างไร",
+          options: [
+            "ระดับเสียงเบาถึงเบาปานกลาง (p – mp) และจังหวะช้าสม่ำเสมอ",
+            "ระดับเสียงดังมาก (ff) และจังหวะมาร์ชที่รวดเร็วเร่งเร้า",
+            "สลับระหว่างเงียบสนิทกับดังมาก (ff) กะทันหันทุกห้องเพลง",
+            "ใช้กลองชุดและกีตาร์ไฟฟ้าเสียงแตกในระดับดังสุด"
+          ],
+          ans: 0,
+          reason: "เพลงกล่อมเด็กต้องการบรรยากาศสงบผ่อนคลาย จึงเหมาะกับไดนามิกระดับ p (piano-เบา) ถึง mp (mezzo piano-เบาปานกลาง) ร่วมกับจังหวะช้าเนิบนาบ",
+          recap: "การเลือกไดนามิกและเครื่องดนตรีต้องสอดคล้องกับอารมณ์เพลงที่ตั้งไว้ในขั้นแรก",
+          trick: "เพลงกล่อมเด็ก/สงบ = เบา (p–mp) + ช้า | เพลงปลุกใจ = ดัง (f–ff) + จังหวะมาร์ช!",
+          tip: "ในขั้นที่ 4 (ทดลองเรียบเรียง) เราสามารถปรับเปลี่ยนเครื่องดนตรีและไดนามิกจนได้อารมณ์ที่ลงตัวที่สุด"
+        },
+        {
+          id: 9, unit: 0, diff: "ปานกลาง", solSvg: "sol_compose",
+          q: "การบรรเลงวงปี่พาทย์หรือวงประสานเสียงที่มีแนวทำนองหลายแนวดำเนินไปอย่างอิสระและสอดประสานกันอย่างไพเราะ จัดเป็นพื้นผิวเสียง (Texture) แบบใด",
+          options: ["โพลีโฟนี (Polyphonic Texture)", "โมโนโฟนี (Monophonic Texture)", "โฮโมโฟนี (Homophonic Texture)", "อะคูสติก (Acoustic)"],
+          ans: 0,
+          reason: "Polyphonic Texture คือการมีแนวทำนองตั้งแต่ 2 แนวขึ้นไปที่มีความสำคัญเท่าเทียมกันดำเนินไปพร้อม ๆ กันและสอดประสานกันอย่างกลมกลืน",
+          recap: "Poly = หลาย → Polyphonic = หลายทำนองอิสระประสานกัน (เช่น เพลงร้องแบบ Canon / Row Your Boat)",
+          trick: "เห็น 'หลายทำนองอิสระสอดประสานกัน' = Polyphonic!",
+          tip: "ต่างจาก Homophonic ที่มีทำนองหลักแค่ 1 แนวและที่เหลือเป็นคอร์ดคลอ"
+        },
+        {
+          id: 10, unit: 0, diff: "ยาก", solSvg: "sol_compose",
+          q: "กลุ่มนักเรียน ม.2 แต่งเพลงรณรงค์ 'ลดฝุ่น PM2.5 ในโรงเรียน' โดยมีท่อนเปิด (A) เล่าถึงปัญหาฝุ่น ท่อนแยก (B) ชวนทุกคนปลูกต้นไม้และลดเผา และจบด้วยท่อน (A) ซ้ำอีกครั้งพร้อมเพิ่มเสียงประสานและกลองให้คึกคักขึ้น การเรียบเรียงนี้ใช้คีตลักษณ์และเทคนิคใด",
+          options: [
+            "คีตลักษณ์แบบ Ternary (ABA) ร่วมกับการเพิ่มพื้นผิวเสียง (Texture) และความดัง (Dynamics) ในตอนท้ายเพื่อสร้างจุดไคลแมกซ์",
+            "คีตลักษณ์แบบ Binary (AB) และลดเสียงเครื่องดนตรีลงจนเป็น Monophonic",
+            "คีตลักษณ์แบบ Rondo (ABACA) โดยไม่เปลี่ยนอารมณ์เพลงเลย",
+            "ไม่มีคีตลักษณ์เพราะไม่ได้แบ่งท่อนเพลง"
+          ],
+          ans: 0,
+          reason: "โครงสร้าง A → B → A คือ Ternary Form และการเพิ่มแนวเสียงประสานกับกลองในท่อน A สุดท้ายเป็นการเพิ่มความหนาแน่นของพื้นผิวเสียง (Texture) และระดับความดัง (Dynamics) เพื่อสร้างพลังและอารมณ์ประทับใจ",
+          recap: "การเรียบเรียงที่ดีใช้คีตลักษณ์ + การเปลี่ยนพื้นผิว + ไดนามิก ทำงานประสานกัน",
+          trick: "จับโครงสร้าง A–B–A = Ternary + เพิ่มเครื่องดนตรี/ประสาน = เพิ่ม Texture & Dynamics!",
+          tip: "โจทย์ประยุกต์ระดับ SMTE มักผสม 2–3 องค์ประกอบดนตรีในสถานการณ์เดียวกัน"
+        },
+        {
+          id: 11, unit: 0, diff: "ยาก", solSvg: "sol_compose",
+          q: "หากนักเรียนแต่งทำนองเพลงภาษาไทยโดยใส่คำว่า 'แม่น้ำ' ลงบนกลุ่มโน้ตที่กระโดดจาก 'เสียงสูงลงมาเสียงต่ำมาก' จนผู้ฟังได้ยินเพี้ยนเป็นคำว่า 'แม้หนำ' ปัญหานี้เกิดจากความผิดพลาดในขั้นตอนใดของการสร้างสรรค์บทเพลง",
+          options: [
+            "ขั้นตอนการแต่งทำนองและเนื้อร้องที่ไม่สอดคล้องกับระดับเสียงวรรณยุกต์ของภาษาไทย",
+            "ขั้นตอนการกำหนดจุดประสงค์และอารมณ์ของบทเพลง",
+            "ขั้นตอนการเลือกเครื่องหมายความดัง–เบา (Dynamics)",
+            "ขั้นตอนการออกแบบคีตลักษณ์แบบ Rondo"
+          ],
+          ans: 0,
+          reason: "ในการแต่งเพลงภาษาไทย แนวเคลื่อนที่ของทำนอง (Melodic Contour) ต้องเอื้อต่อเสียงวรรณยุกต์ของคำร้อง มิฉะนั้นจะเกิดอาการ 'คำเพี้ยน' ทำให้ผู้ฟังเข้าใจความหมายผิดพลาด",
+          recap: "เอกลักษณ์การแต่งเพลงไทย: ทำนองสูง–ต่ำต้องสอดรับกับวรรณยุกต์ (สามัญ เอก โท ตรี จัตวา)",
+          trick: "คำร้องฟังเพี้ยนเพราะโน้ตสูง–ต่ำผิดทาง = ขั้นแต่งทำนองและเนื้อร้อง!",
+          tip: "วิธีแก้คือปรับระดับโน้ตให้รับกับเสียงวรรณยุกต์ หรือเปลี่ยนคำร้องที่มีความหมายเดียวกันแต่เสียงวรรณยุกต์เข้ากับทำนอง"
+        },
+        {
+          id: 12, unit: 0, diff: "ยาก", solSvg: "sol_compose",
+          q: "ในการแต่งเพลงประกอบหนังสั้นฉาก 'นักกีฬาวิ่งเข้าเส้นชัยอย่างสุดกำลัง' ผู้แต่งควรเลือกจัดสมดุลองค์ประกอบดนตรีชุดใดจึงจะสื่ออารมณ์ได้ทรงพลังที่สุด",
+          options: [
+            "จังหวะกระชับเร้าใจ, ใช้เครื่องเป่าทองเหลืองและเครื่องกระทบสร้างสีสันเสียงที่กึกก้อง, พร้อมใส่ crescendo ไต่ระดับไปสู่ระดับ f–ff",
+            "จังหวะช้ามาก, ใช้ขลุ่ยเดี่ยวแบบ Monophonic ในระดับเสียง pp ตลอดฉาก",
+            "ไม่มีจังหวะที่แน่นอน และลดระดับเสียงแบบ decrescendo จนเงียบลงขณะเข้าเส้นชัย",
+            "ใช้เสียงประสานที่หม่นหมองและช้าลงเรื่อย ๆ เพื่อสร้างความง่วงนอน"
+          ],
+          ans: 0,
+          reason: "ฉากชัยชนะที่เร้าใจต้องการจังหวะกระชับ สีสันเสียงที่ทรงพลัง (เครื่องเป่าทองเหลือง/กลอง) และไดนามิกแบบ crescendo ไต่ระดับความดังขึ้นสู่จุดสูงสุด (f–ff) ณ วินาทีเข้าเส้นชัย",
+          recap: "สีสันเครื่องดนตรี (Timbre) + จังหวะ (Tempo) + ไดนามิก (Dynamics) คือเครื่องมือสร้างอารมณ์หลัก",
+          trick: "ฉากชัยชนะ = จังหวะกระชับ + เครื่องเป่า/กลอง + crescendo ไป f–ff!",
+          tip: "เทคนิคนี้ใช้จริงในการประพันธ์ดนตรีประกอบภาพยนตร์ (Film Scoring)"
+        },
+
+        // ==================== หน่วยที่ 2: เทคนิคการขับร้อง (12 ข้อ: 4E, 5M, 3H) ====================
+        {
+          id: 13, unit: 1, diff: "ง่าย", visual: "mus_breath", layout: "stacked", solSvg: "sol_sing",
+          q: "จากแผนภาพกายวิภาคการหายใจของนักร้อง การหายใจที่ถูกต้องด้วยกระบังลม (Diaphragmatic Breathing) ขณะ 'หายใจเข้า' เพื่อเตรียมร้องเพลงควรมีลักษณะอย่างไร",
+          options: [
+            "หายใจเข้าลึก ๆ ให้หน้าท้องป่องออก กระบังลมเคลื่อนลงต่ำ โดยไหล่และหน้าอกไม่ยกเกร็ง",
+            "สูดลมแรง ๆ ให้ไหล่ทั้งสองข้างยกสูงขึ้นและแขม่วท้องให้แฟบที่สุด",
+            "กลั้นหายใจไว้ที่ลำคอแล้วเบ่งเสียงออกมาทันที",
+            "หายใจเข้าสั้น ๆ ถี่ ๆ เฉพาะช่วงอกด้านบนเท่านั้น"
+          ],
+          ans: 0,
+          reason: "การหายใจด้วยกระบังลมช่วยกักเก็บลมได้มากและควบคุมแรงดันลมได้นิ่ง: หายใจเข้า = กระบังลมลดต่ำ หน้าท้องป่อง ไหล่ไม่ยก | หายใจออก = หน้าท้องค่อย ๆ ยุบ ผ่อนลมสม่ำเสมอ",
+          recap: "จำสูตรหายใจนักร้อง: 'เข้า–ท้องป่อง (ไหล่ไม่ยก) | ออก–ท้องยุบ (ผ่อนลมนิ่ง)'",
+          trick: "ถ้าหายใจเข้าแล้ว 'ไหล่ยก' แปลว่าหายใจตื้น (ผิด!) ต้องให้ 'ท้องป่อง' แทน!",
+          tip: "การหายใจเข้าแบบไหล่ยกทำให้คอเกร็ง เสียงสั่น และลมหมดไวกลางวรรคเพลง"
+        },
+        {
+          id: 14, unit: 1, diff: "ง่าย", solSvg: "sol_sing",
+          q: "การออกเสียงคำร้องในภาษาไทยให้ถูกต้องตามอักขระวิธีในการขับร้อง มีจุดสำคัญที่นักร้องต้องฝึกฝนเป็นพิเศษคือข้อใด",
+          options: [
+            "ออกเสียงพยัญชนะ ร และ ล ให้ชัดเจน รวมถึงออกเสียงสระและคำควบกล้ำให้ถูกต้องตามภาษาไทย",
+            "ตัดตัวควบกล้ำออกทั้งหมดเพื่อให้ร้องได้เร็วขึ้น",
+            "ออกเสียงพยัญชนะ ร เป็น ล ทุกคำเพื่อให้เสียงนุ่มนวล",
+            "ปิดปากให้แคบที่สุดขณะออกเสียงสระทุกตัว"
+          ],
+          ans: 0,
+          reason: "อักขระวิธีที่ชัดเจน (ร/ล, คำควบกล้ำ, รูปปากตามสระ อา อี อู) ช่วยให้ผู้ฟังเข้าใจความหมายของบทเพลงได้ครบถ้วนและทำให้เสียงร้องกังวานน่าฟัง",
+          recap: "เทคนิคการขับร้อง 4 ด้าน: 1) อักขระวิธีชัด 2) คุมระดับเสียง–จังหวะตรงคีย์ 3) หายใจด้วยกระบังลม 4) ถ่ายทอดอารมณ์",
+          trick: "อักขระดี = ร/ล ชัด + ควบกล้ำไม่หาย + เปิดรูปปากตามสระ!",
+          tip: "การฝึกร้องสระ อา–เอ–อี–โอ–อู ก่อนร้องจริงช่วยเปิดช่องเสียงให้กังวาน"
+        },
+        {
+          id: 15, unit: 1, diff: "ง่าย", solSvg: "sol_sing",
+          q: "หากนักร้องขับร้องเพลงโดยใช้ 'สีหน้า ท่าทาง และระดับความดัง–เบาของเสียง (Dynamics)' ให้สอดคล้องกับเนื้อหาของเพลง เป็นการใช้เทคนิคการขับร้องด้านใด",
+          options: ["การถ่ายทอดอารมณ์เพลง", "การตั้งสายเครื่องดนตรี", "การจดบันทึกโน้ตสากล", "การออกแบบผังเวที"],
+          ans: 0,
+          reason: "การถ่ายทอดอารมณ์ (Expression) ต้องอาศัยทั้งเสียง (ไดนามิก หนัก–เบา) และภาษากาย (สีหน้า แววตา ท่าทาง) เพื่อให้ผู้ฟังรู้สึกคล้อยตามไปกับความหมายของเพลง",
+          recap: "สีหน้า + ท่าทาง + ไดนามิก = หัวใจของการถ่ายทอดอารมณ์เพลง",
+          trick: "เห็นคำว่า 'สีหน้า ท่าทาง ไดนามิก สื่อความหมาย' = การถ่ายทอดอารมณ์!",
+          tip: "แม้นักร้องจะร้องตรงคีย์ 100% แต่ถ้ายืนหน้าบึ้งไร้ความรู้สึก เพลงก็จะขาดชีวิตชีวา"
+        },
+        {
+          id: 16, unit: 1, diff: "ง่าย", solSvg: "sol_sing",
+          q: "คำว่า 'ร้องตรงคีย์ (In Tune)' และ 'ร้องตรงจังหวะ (In Time)' ในการขับร้องร่วมกับวงดนตรีหมายถึงข้อใด",
+          options: [
+            "ควบคุมระดับเสียงสูง–ต่ำให้ตรงกับบันไดเสียงของเพลงและดำเนินทำนองสอดคล้องกับความเร็วของเครื่องดนตรี",
+            "ร้องให้เสียงดังกว่าเครื่องดนตรีทุกชิ้นในวงตลอดเวลา",
+            "ร้องให้จบเพลงก่อนที่เครื่องดนตรีจะบรรเลงจบ",
+            "เลือกใช้ไมโครโฟนที่มีราคาแพงที่สุด"
+          ],
+          ans: 0,
+          reason: "การควบคุมระดับเสียง (Pitch) ให้ตรงคีย์ไม่เพี้ยนสูง–ต่ำ และการรักษาจังหวะ (Rhythm/Tempo) ให้ตรงกับเครื่องดนตรีเป็นพื้นฐานสำคัญที่สุดของนักร้อง",
+          recap: "Pitch (ระดับเสียงตรงคีย์) + Rhythm (จังหวะตรงห้องเพลง) = รากฐานการขับร้องที่ถูกต้อง",
+          trick: "ตรงคีย์ = เสียงไม่เพี้ยน | ตรงจังหวะ = ไม่คร่อม ไม่เร็ว/ช้ากว่าวง!",
+          tip: "การฝึกฟังโน้ตอ้างอิงจากเปียโนหรือเครื่องตั้งสายช่วยพัฒนาหู (Ear Training) ให้ร้องตรงคีย์ได้ดีขึ้น"
+        },
+        {
+          id: 17, unit: 1, diff: "ปานกลาง", solSvg: "sol_sing",
+          q: "ขณะขับร้องเพลงที่มีประโยคเพลงยาว นักร้องคนหนึ่งมักมีอาการ 'เสียงขาดหายหรือแผ่วลงในช่วงท้ายประโยค' วิธีแก้ไขที่ตรงจุดที่สุดคือข้อใด",
+          options: [
+            "ฝึกหายใจด้วยกระบังลมให้ลึกพอ และค่อย ๆ ผ่อนลมหายใจออกอย่างสม่ำเสมอไม่ปล่อยลมทิ้งมากเกินไปในคำแรก ๆ",
+            "รีบร้องให้เร็วกว่าจังหวะดนตรีเพื่อให้จบประโยคก่อนลมหมด",
+            "ตะโกนร้องให้ดังที่สุดตั้งแต่คำแรกของประโยค",
+            "หยุดหายใจกลางคำศัพท์ทุก ๆ 2 พยางค์"
+          ],
+          ans: 0,
+          reason: "อาการลมหมดท้ายวรรคเกิดจากการเก็บลมไม่พอหรือปล่อยลมทิ้งเร็วเกินไปช่วงต้นวรรค ต้องแก้ด้วยการหายใจเข้าท้องป่องและบริหารการผ่อนลม (Breath Control) ให้พอดีตลอดวรรค",
+          recap: "Breath Control = เก็บลมด้วยกระบังลม + ผ่อนลมสม่ำเสมอตลอดวรรคเพลง",
+          trick: "ลมหมดท้ายวรรค → แก้ด้วย 'หายใจกระบังลม + ผ่อนลมสม่ำเสมอ' (ห้ามเร่งจังหวะหรือหยุดกลางคำ!)",
+          tip: "การฝึกเป่าลมออกเป็นเสียง 'ซซซซ...' ยาว ๆ สม่ำเสมอช่วยฝึกการคุมลมได้ดีมาก"
+        },
+        {
+          id: 18, unit: 1, diff: "ปานกลาง", solSvg: "sol_sing",
+          q: "ท่านั่งหรือท่ายืนที่ถูกต้อง (Posture) สำหรับการขับร้องเพลงให้เสียงกังวานและหายใจได้เต็มประสิทธิภาพตรงกับข้อใด",
+          options: [
+            "ยืนหลังตรง ศีรษะตั้งตรงไม่เงยหรือก้มเกินไป ไหล่ผ่อนคลาย อกผาย และเท้าทั้งสองยืนมั่นคงห่างกันพอประมาณ",
+            "ยืนห่อไหล่ ก้มหน้ามองพื้นตลอดเวลาเพื่อลดความประหม่า",
+            "เงยหน้าเชิดคางขึ้นสูงมาก ๆ เพื่อช่วยให้ร้องเสียงสูงได้ง่ายขึ้น",
+            "ยืนไขว้ขาและกอดอกแน่นขณะขับร้อง"
+          ],
+          ans: 0,
+          reason: "ลำตัวตั้งตรงและไหล่ผ่อนคลายช่วยให้ปอดขยายตัวได้เต็มที่และช่องลำคอเปิดโล่ง ส่วนการเงยหน้าเชิดคางหรือก้มหน้าจะไปกดทับกล่องเสียงทำให้เสียงบีบและเพี้ยนง่าย",
+          recap: "บุคลิกภาพการร้อง: หลังตรง • ไหล่ผ่อนคลาย • คอไม่เกร็ง • ศีรษะตั้งตรงระดับสายตา",
+          trick: "ระวังกับดัก! การเงยหน้าขึ้นสูงเวลาร้องโน้ตสูงไม่ได้ช่วยให้เสียงสูงขึ้น แต่กลับบีบหลอดลมให้ร้องยากกว่าเดิม!",
+          tip: "ท่ายืนที่ดีช่วยทั้งเรื่องความสวยงามบนเวทีและระบบหายใจไปพร้อมกัน"
+        },
+        {
+          id: 19, unit: 1, diff: "ปานกลาง", solSvg: "sol_sing",
+          q: "ก่อนขึ้นเวทีขับร้องเพลง การ 'วอร์มเสียง (Vocal Warm-up)' มีประโยชน์สำคัญต่อนักร้องอย่างไร",
+          options: [
+            "ช่วยอบอุ่นกล้ามเนื้อเส้นเสียงให้ยืดหยุ่น ลดอาการบาดเจ็บของเส้นเสียง และเตรียมความพร้อมในการคุมระดับเสียง",
+            "เพื่อทำให้เสียงร้องดังขึ้นโดยไม่ต้องใช้ไมโครโฟน",
+            "เพื่อให้จำเนื้อเพลงได้ทั้งหมดใน 1 นาที",
+            "เพื่อเปลี่ยนสีสันของเสียงจากเสียงทุ้มเป็นเสียงแหลมถาวร"
+          ],
+          ans: 0,
+          reason: "เส้นเสียงเป็นกล้ามเนื้อละเอียดอ่อน การวอร์มเสียงเบา ๆ (เช่น ไล่สเกล ฮัมเสียง หรือทำ Lip Trill) ก่อนร้องจริงเปรียบเสมือนการยืดเหยียดกล้ามเนื้อของนักกีฬา ช่วยป้องกันเส้นเสียงอักเสบ",
+          recap: "Vocal Warm-up = ยืดเหยียดเส้นเสียง → เสียงยืดหยุ่น ร้องสบาย ไม่เจ็บคอ",
+          trick: "วอร์มเสียงนักร้อง = วอร์มอัปร่างกายนักกีฬา (กันบาดเจ็บ + คุมเสียงได้นิ่ง)!",
+          tip: "การดื่มน้ำอุ่นหรือน้ำอุณหภูมิห้องก่อนร้องช่วยรักษาความชุ่มชื้นให้เส้นเสียงได้ดี"
+        },
+        {
+          id: 20, unit: 1, diff: "ปานกลาง", solSvg: "sol_sing",
+          q: "การร้องคำว่า 'ประเทศไทย' และ 'เกียรติศักดิ์' ในเพลงพระราชนิพนธ์ 'เราสู้' นักร้องควรให้ความสำคัญกับการออกเสียงข้อใดมากที่สุด",
+          options: [
+            "ออกเสียงคำควบกล้ำ 'ปร' ในคำว่า 'ประ' ให้ชัดเจน และออกเสียงตัวสะกดแม่กดใน 'เกียรติศักดิ์' ให้กระชับตรงอักขระ",
+            "ออกเสียง 'ประเทศไทย' เป็น 'ปะเทดไทย' เพื่อประหยัดลมหายใจ",
+            "ลากเสียงตัวสะกด 'ก' ในคำว่า 'ศักดิ์' ให้ยาว 4 จังหวะ",
+            "ร้องเบา ๆ ในลำคอโดยไม่อ้าปาก"
+          ],
+          ans: 0,
+          reason: "เพลงปลุกใจที่ทรงคุณค่าต้องขับร้องด้วยอักขระวิธีที่สง่างาม ชัดถ้อยชัดคำ โดยเฉพาะคำควบกล้ำ (ปร-, คร-) และเสียง ร/ล เพื่อสื่อความหมายอันทรงพลัง",
+          recap: "คำควบกล้ำแท้ (กร ขร คร ตร ปร พร) ต้องออกเสียงพยัญชนะต้น 2 ตัวพร้อมกันชัดเจน",
+          trick: "ประเทศไทย = ควบกล้ำ 'ปร' ต้องชัด! (ห้ามร้องว่า ปะเทดไทย)",
+          tip: "เวลาลากเสียงยาวในเพลง ให้ลากที่ 'เสียงสระ' แล้วค่อยปิดท้ายด้วย 'เสียงตัวสะกด'"
+        },
+        {
+          id: 21, unit: 1, diff: "ปานกลาง", solSvg: "sol_sing",
+          q: "หากนักร้องต้องร้องเพลงแนวปลุกใจ (เช่น เพลง 'เราสู้') กับเพลงแนวซาบซึ้งอ่อนโยน การปรับใช้ 'ไดนามิก (Dynamics)' ของนักร้องควรแตกต่างกันอย่างไร",
+          options: [
+            "เพลงปลุกใจใช้เสียงที่เข้มแข็ง ชัดเจน เน้นจังหวะหนัก (mf – f) ส่วนเพลงซาบซึ้งใช้น้ำเสียงนุ่มนวล ไล่ระดับเบา–ดังอย่างละเมียดละไม (p – mp – mf)",
+            "ทั้งสองเพลงควรร้องด้วยระดับความดังเท่ากันหมดทุกคำตั้งแต่ต้นจนจบ",
+            "เพลงปลุกใจควรร้องด้วยเสียงกระซิบ (pp) ส่วนเพลงซาบซึ้งควรตะโกน (ff)",
+            "ไม่จำเป็นต้องใช้ไดนามิกในการขับร้อง ใช้เฉพาะในเครื่องดนตรีเท่านั้น"
+          ],
+          ans: 0,
+          reason: "ไดนามิกในการขับร้องช่วยขับเน้นอารมณ์เพลงให้แตกต่างกันชัดเจน เพลงปลุกใจต้องการพลังและจังหวะจะโคน ส่วนเพลงซาบซึ้งต้องการความนุ่มนวลและมิติความเบา–ดัง",
+          recap: "ไดนามิก = เครื่องมือสื่ออารมณ์ของนักร้อง (ร้องดังเท่ากันทั้งเพลงจะฟังดูแบนราบไร้อารมณ์)",
+          trick: "ปลุกใจ = หนักแน่น (mf–f) | ซาบซึ้ง = นุ่มนวลไล่มิติ (p–mf)!",
+          tip: "แม้ในเพลงปลุกใจก็อาจมีท่อนที่ผ่อนเบาลงเล็กน้อยเพื่อให้ท่อน 'เราสู้!' ดูมีพลังเพิ่มขึ้น"
+        },
+        {
+          id: 22, unit: 1, diff: "ยาก", solSvg: "sol_sing",
+          q: "นักเรียนฝึกขับร้องเพลงที่มีโน้ตสูงมาก แล้วพบว่าตนเองมีอาการ 'เจ็บคอ เสียงแหบ และคอเกร็งแข็ง' สาเหตุที่แท้จริงและแนวทางแก้ไขที่ถูกต้องคือข้อใด",
+          options: [
+            "เกิดจากการดันเสียงจากลำคอโดยไม่ใช้แรงพยุงลมจากกระบังลม — ควรแก้ด้วยการฝึกหายใจด้วยกระบังลม ผ่อนคลายลำคอ และปรับคีย์เพลงให้เหมาะกับช่วงเสียงของตน",
+            "เกิดจากการหายใจเข้าลึกเกินไป — ควรแก้ด้วยการกลั้นหายใจขณะร้อง",
+            "เกิดจากการอ้าปากกว้างเกินไป — ควรแก้ด้วยการกัดฟันร้อง",
+            "เป็นอาการปกติของนักร้องมืออาชีพทุกคน ไม่จำเป็นต้องแก้ไข"
+          ],
+          ans: 0,
+          reason: "การเค้นเสียงจากลำคอ (Throat Tension) เพื่อฝืนร้องโน้ตสูงเกินช่วงเสียงทำให้เส้นเสียงบาดเจ็บ ต้องใช้แรงพยุงจากกระบังลม (Breath Support) คลายกล้ามเนื้อคอ และเลือกคีย์เพลงที่เหมาะสม",
+          recap: "การร้องเสียงสูงที่ปลอดภัย = แรงพยุงลมจากกระบังลม + คอผ่อนคลาย + คีย์เหมาะกับช่วงเสียง",
+          trick: "เจ็บคอ/คอเกร็ง = ใช้คอเบ่งแทนกระบังลม → แก้ที่ลมหายใจ + คลายคอ + ปรับคีย์!",
+          tip: "การฝืนร้องผิดวิธีต่อเนื่องอาจทำให้เกิดตุ่มที่เส้นเสียง (Vocal Nodules) ได้"
+        },
+        {
+          id: 23, unit: 1, diff: "ยาก", solSvg: "sol_sing",
+          q: "ในการขับร้องประสานเสียงหมู่คณะ (Choir) สำหรับงานโรงเรียน ปัจจัยใดที่ทำให้น้ำเสียงของทั้งวงฟังดู 'กลมกลืนเป็นหนึ่งเดียว (Blend & Balance)' มากที่สุด",
+          options: [
+            "ทุกคนฟังเสียงเพื่อนและผู้อำนวยเพลง ควบคุมความดังให้สมดุล ออกเสียงสระด้วยรูปปากเดียวกัน และหายใจตามวรรคที่กำหนดร่วมกัน",
+            "ทุกคนพยายามร้องให้เสียงดังที่สุดเพื่อแข่งกันให้เด่นกว่าเพื่อน",
+            "ต่างคนต่างร้องตามความเร็วที่ตนเองถนัดโดยไม่ต้องมองผู้อำนวยเพลง",
+            "ให้คนเสียงดังยืนแถวหน้าสุดและคนเสียงเบายืนหลบด้านหลัง"
+          ],
+          ans: 0,
+          reason: "หัวใจของ Choir คือการฟังกันและกัน (Active Listening) การเปิดรูปปากออกเสียงสระให้เหมือนกัน (Vowel Uniformity) และสมดุลความดังทุกแนวเสียง",
+          recap: "ร้องหมู่คณะที่ดี = ฟังกัน + สมดุลเสียง + รูปปากสระตรงกัน + มองวาทยกร",
+          trick: "ร้องหมู่ห้ามแข่งกันดัง! ต้อง 'ฟังเพื่อน + รูปปากสระเดียวกัน + หายใจพร้อมกัน'",
+          tip: "การมองผู้อำนวยเพลง (Conductor) ช่วยให้จังหวะเริ่มต้นและจบพร้อมกันเป๊ะทุกคำ"
+        },
+        {
+          id: 24, unit: 1, diff: "ยาก", solSvg: "sol_sing",
+          q: "นักร้องคนหนึ่งร้องเพลงตรงคีย์ ตรงจังหวะ และอักขระชัดเจนทุกคำ แต่กรรมการให้ความเห็นว่า 'ยังขาดชีวิตชีวาในการสื่อสารกับผู้ชม' นักร้องควรพัฒนาทักษะใดเพิ่มเติมเป็นอันดับแรก",
+          options: [
+            "ศึกษาความหมายของเนื้อเพลงอย่างลึกซึ้ง แล้วถ่ายทอดผ่านไดนามิกหนัก–เบา แววตา สีหน้า และภาษากายที่สบตากับผู้ชม",
+            "เปลี่ยนไปฝึกวิ่งมาราธอนอย่างเดียวโดยไม่ต้องซ้อมร้อง",
+            "ร้องให้เร็วขึ้นกว่าเดิม 2 เท่าเพื่อให้เพลงดูตื่นเต้น",
+            "หลับตาตลอดทั้งเพลงเพื่อไม่ให้มองเห็นผู้ชม"
+          ],
+          ans: 0,
+          reason: "เมื่อเทคนิคพื้นฐาน (คีย์ จังหวะ อักขระ) ดีแล้ว ขั้นสูงขึ้นคือการตีความเนื้อเพลง (Interpretation) และสื่อสารอารมณ์ผ่านไดนามิกและแววตา–สีหน้าสู่ผู้ฟัง",
+          recap: "ระดับการขับร้อง: เทคนิคถูกต้อง (ขั้นพื้นฐาน) → ถ่ายทอดอารมณ์สื่อสารถึงใจผู้ฟัง (ขั้นศิลปิน)",
+          trick: "เทคนิคเป๊ะแล้วแต่ขาดชีวิตชีวา → เติม 'ตีความเนื้อเพลง + ไดนามิก + สีหน้าสบตาผู้ชม'!",
+          tip: "การสบตาผู้ชม (Eye Contact) เป็นเทคนิคดึงดูดอารมณ์ผู้ฟังที่ได้ผลดีมากบนเวที"
+        },
+
+        // ==================== หน่วยที่ 3: การประเมินงานดนตรี (12 ข้อ: 4E, 5M, 3H) ====================
+        {
+          id: 25, unit: 2, diff: "ง่าย", visual: "mus_eval3", layout: "stacked", solSvg: "sol_eval",
+          q: "จากแผนภาพเกณฑ์การประเมินงานดนตรี 3 ด้านหลัก การพิจารณาเรื่อง 'ความถูกต้องของจังหวะ ระดับเสียง การออกเสียง และความพร้อมเพรียง' จัดอยู่ในการประเมินด้านใด",
+          options: [
+            "ด้านเทคนิคการปฏิบัติ",
+            "ด้านองค์ประกอบดนตรี",
+            "ด้านความคิดสร้างสรรค์และการสื่อสาร",
+            "ด้านราคาของเครื่องดนตรี"
+          ],
+          ans: 0,
+          reason: "ความแม่นยำในการเล่น/ร้อง (จังหวะ ระดับเสียง อักขระ ความพร้อมเพรียง) เป็นทักษะของผู้ปฏิบัติโดยตรง จึงจัดอยู่ใน 'ด้านเทคนิคการปฏิบัติ'",
+          recap: "3 ด้านประเมินดนตรี: 1) เทคนิคการปฏิบัติ (ร้อง/เล่นแม่น) 2) องค์ประกอบดนตรี (เรียบเรียง/ประสาน/คีตลักษณ์) 3) สร้างสรรค์ & สื่อสาร (แปลกใหม่/ดึงอารมณ์)",
+          trick: "จังหวะ–คีย์–อักขระ–พร้อมเพรียง = ด้านเทคนิคการปฏิบัติ!",
+          tip: "ราคาเครื่องดนตรีหรือความดังของชื่อเสียงนักร้องไม่ใช่เกณฑ์ประเมินคุณภาพงานดนตรี"
+        },
+        {
+          id: 26, unit: 2, diff: "ง่าย", solSvg: "sol_eval",
+          q: "หากกรรมการพิจารณาว่า 'การเรียบเรียงทำนอง การประสานเสียง และความเหมาะสมของรูปแบบบทเพลง (คีตลักษณ์) ลงตัวดีมาก' เป็นการประเมินงานดนตรีด้านใด",
+          options: [
+            "ด้านองค์ประกอบดนตรี",
+            "ด้านเทคนิคการปฏิบัติ",
+            "ด้านความคิดสร้างสรรค์และการสื่อสาร",
+            "ด้านเครื่องแต่งกาย"
+          ],
+          ans: 0,
+          reason: "การเรียบเรียงทำนอง การประสานเสียง และความเหมาะสมของคีตลักษณ์/รูปแบบ เป็นโครงสร้างทางดนตรี จึงจัดอยู่ใน 'ด้านองค์ประกอบดนตรี'",
+          recap: "เห็นคำว่า ทำนอง, ประสานเสียง, พื้นผิว, คีตลักษณ์ → ด้านองค์ประกอบดนตรี",
+          trick: "จับคู่คำตรงตัว: เรียบเรียงทำนอง + ประสานเสียง + รูปแบบ = ด้านองค์ประกอบดนตรี!",
+          tip: "แยกให้ออกระหว่าง 'แต่ง/เรียบเรียงดี' (องค์ประกอบ) กับ 'เล่น/ร้องแม่น' (เทคนิคปฏิบัติ)"
+        },
+        {
+          id: 27, unit: 2, diff: "ง่าย", solSvg: "sol_eval",
+          q: "การประเมินว่าบทเพลงที่นักเรียนแต่งขึ้นมี 'ความแปลกใหม่ สอดคล้องกับหัวข้อที่กำหนด และสามารถดึงดูดอารมณ์ผู้ฟังได้' จัดอยู่ในการประเมินด้านใด",
+          options: [
+            "ด้านความคิดสร้างสรรค์และการสื่อสาร",
+            "ด้านเทคนิคการปฏิบัติ",
+            "ด้านองค์ประกอบดนตรี",
+            "ด้านงบประมาณการผลิต"
+          ],
+          ans: 0,
+          reason: "ความแปลกใหม่ (Originality) ความตรงประเด็นกับหัวข้อ และการสื่อสารดึงอารมณ์ผู้ฟัง จัดอยู่ใน 'ด้านความคิดสร้างสรรค์และการสื่อสาร'",
+          recap: "ด้านความคิดสร้างสรรค์และการสื่อสาร = แปลกใหม่ + ตรงหัวข้อ + สื่ออารมณ์ถึงผู้ฟัง",
+          trick: "เห็น 'แปลกใหม่ + ดึงอารมณ์ผู้ฟัง' = ความคิดสร้างสรรค์และการสื่อสาร!",
+          tip: "งานดนตรีที่ยอดเยี่ยมต้องมีคะแนนสมดุลทั้ง 3 ด้าน"
+        },
+        {
+          id: 28, unit: 2, diff: "ง่าย", solSvg: "sol_eval",
+          q: "จุดมุ่งหมายสำคัญที่สุดของการ 'ประเมินงานดนตรี' ในชั้นเรียนคือข้อใด",
+          options: [
+            "เพื่อค้นหาจุดเด่นและจุดที่ควรพัฒนา แล้วนำไปปรับปรุงผลงานดนตรีให้มีคุณภาพดียิ่งขึ้น",
+            "เพื่อจับผิดและตำหนิเพื่อนให้เกิดความอับอายหน้าห้องเรียน",
+            "เพื่อให้คะแนนสูงเฉพาะกลุ่มเพื่อนสนิทของตนเอง",
+            "เพื่อเปรียบเทียบว่าใครซื้อเครื่องดนตรีราคาแพงกว่ากัน"
+          ],
+          ans: 0,
+          reason: "การประเมินงานศิลปะและดนตรีอย่างสร้างสรรค์มีเป้าหมายเพื่อพัฒนาทักษะและยกระดับคุณภาพผลงาน โดยยึดเกณฑ์ที่ยุติธรรมและปราศจากอคติ",
+          recap: "หัวใจการประเมิน: ยุติธรรมตามเกณฑ์ + ชื่นชมจุดเด่น + แนะนำจุดพัฒนาอย่างสร้างสรรค์",
+          trick: "ประเมินเพื่อ 'พัฒนาผลงานให้ดีขึ้น' ไม่ใช่เพื่อจับผิดหรือลำเอียง!",
+          tip: "หลักการให้ข้อเสนอแนะที่ดีคือแบบ 'แซนด์วิช' (ชมจุดเด่น → แนะจุดปรับปรุง → ให้กำลังใจ)"
+        },
+        {
+          id: 29, unit: 2, diff: "ปานกลาง", solSvg: "sol_eval",
+          q: "วงดนตรี ม.2/3 แสดงเพลงไทยร่วมสมัยโดยนำขลุ่ยเพียงอ้อมาบรรเลงร่วมกับกีตาร์โปร่งและคาฮองได้อย่างแปลกใหม่และผู้ชมปรบมือประทับใจ แต่นักร้องยังร้องเพี้ยนคีย์ในท่อนฮุก หากประเมินตามเกณฑ์ 3 ด้าน วงนี้มีจุดแข็งและจุดที่ควรพัฒนาด้านใดตามลำดับ",
+          options: [
+            "จุดแข็ง: ด้านความคิดสร้างสรรค์และการสื่อสาร | จุดที่ควรพัฒนา: ด้านเทคนิคการปฏิบัติ",
+            "จุดแข็ง: ด้านเทคนิคการปฏิบัติ | จุดที่ควรพัฒนา: ด้านความคิดสร้างสรรค์และการสื่อสาร",
+            "จุดแข็ง: ด้านเทคนิคการปฏิบัติ | จุดที่ควรพัฒนา: ด้านองค์ประกอบดนตรี",
+            "ควรปรับปรุงทั้ง 3 ด้านเพราะไม่มีจุดเด่นเลย"
+          ],
+          ans: 0,
+          reason: "การผสานขลุ่ยไทยกับเครื่องดนตรีสากลจนผู้ชมประทับใจเป็นจุดแข็งด้าน 'ความคิดสร้างสรรค์และการสื่อสาร' ส่วนนักร้องเพี้ยนคีย์เป็นจุดที่ต้องฝึกเพิ่มในด้าน 'เทคนิคการปฏิบัติ'",
+          recap: "การประเมินแบบแยกมิติช่วยให้รู้ชัดว่าควรรักษาจุดเด่นใดและแก้จุดอ่อนใด",
+          trick: "ผสานเครื่องดนตรีแปลกใหม่ = สร้างสรรค์เด่น | ร้องเพี้ยนคีย์ = เทคนิคต้องแก้!",
+          tip: "ข้อสอบ SMTE นิยมยกกรณีศึกษาวงดนตรีมาให้วิเคราะห์จุดแข็ง–จุดอ่อนแยกตาม 3 ด้าน"
+        },
+        {
+          id: 30, unit: 2, diff: "ปานกลาง", solSvg: "sol_eval",
+          q: "ข้อใดเป็นการให้ 'ข้อเสนอแนะเชิงสร้างสรรค์ (Constructive Feedback)' หลังฟังเพื่อนแสดงดนตรีที่เหมาะสมที่สุด",
+          options: [
+            "\"ทำนองและอารมณ์เพลงไพเราะมากครับ หากช่วงท่อนแยกฝึกคุมจังหวะกลองให้ช้าลงอีกนิดจะทำให้วงพร้อมเพรียงยิ่งขึ้น\"",
+            "\"เล่นแย่มากเลยครับ จังหวะมั่วไปหมด ไม่น่าขึ้นเวทีเลย\"",
+            "\"ดีมากครับ ดีทุกอย่างเลย ไม่มีอะไรต้องแก้\" (ทั้งที่จริง ๆ เพื่อนร้องผิดคีย์ทั้งเพลง)",
+            "\"ชอบเสื้อผ้าของวงนี้มากครับ เลยให้คะแนนเต็มทุกช่อง\""
+          ],
+          ans: 0,
+          reason: "ข้อเสนอแนะเชิงสร้างสรรค์ต้องระบุจุดเด่นที่ชัดเจน พร้อมชี้จุดที่ควรปรับปรุงอย่างเจาะจงด้วยถ้อยคำสุภาพเพื่อให้ผู้แสดงนำไปแก้ไขได้จริง",
+          recap: "Feedback ที่ดี = ชื่นชมจุดแข็งจริง + ชี้จุดแก้ที่ทำได้จริง + ใช้ถ้อยคำสุภาพให้กำลังใจ",
+          trick: "ตัดช้อยส์ด่าทอ, ชมแบบไม่จริงใจ, และให้คะแนนจากเสื้อผ้าออก!",
+          tip: "การติชมที่ดีช่วยสร้างบรรยากาศการเรียนรู้ที่ปลอดภัยในห้องเรียน"
+        },
+        {
+          id: 31, unit: 2, diff: "ปานกลาง", solSvg: "sol_eval",
+          q: "ในการประกวดวงดนตรีเยาวชนระดับโรงเรียน เหตุใดคณะกรรมการจึงต้องใช้ 'เกณฑ์การให้คะแนนแบบรูบริก (Scoring Rubric)' ที่ระบุรายละเอียดระดับคะแนนแต่ละด้านอย่างชัดเจน",
+          options: [
+            "เพื่อให้การตัดสินมีความโปร่งใส ยุติธรรม เป็นมาตรฐานเดียวกัน ลดอคติส่วนตัว และผู้เข้าแข่งขันทราบเหตุผลของคะแนน",
+            "เพื่อให้กรรมการสามารถให้คะแนนตามความชอบส่วนตัวได้ง่ายขึ้น",
+            "เพื่อลดจำนวนวงดนตรีที่เข้าแข่งขันให้เหลือน้อยที่สุด",
+            "เพื่อให้การตัดสินใช้เวลานานขึ้นโดยไม่จำเป็น"
+          ],
+          ans: 0,
+          reason: "Rubric ช่วยกำหนดมาตรฐานกลางว่าคะแนนแต่ละระดับ (เช่น ดีเยี่ยม–ดี–พอใช้–ควรปรับปรุง) ต้องมีคุณสมบัติอย่างไร ทำให้ลดอคติและตรวจสอบได้",
+          recap: "Scoring Rubric = เครื่องมือประเมินที่เป็นระบบ โปร่งใส และยุติธรรม",
+          trick: "Rubric = มาตรฐานกลาง → โปร่งใส ยุติธรรม ลดอคติ!",
+          tip: "นักเรียนสามารถใช้ Rubric ประเมินตนเอง (Self-Assessment) ก่อนขึ้นแสดงจริงได้ด้วย"
+        },
+        {
+          id: 32, unit: 2, diff: "ปานกลาง", solSvg: "sol_eval",
+          q: "วงดนตรีกลุ่มหนึ่งบรรเลงได้ตรงจังหวะและตรงคีย์ทุกตัวโน้ต แต่เสียงกลองและกีตาร์ไฟฟ้าดังกลบเสียงนักร้องจนฟังเนื้อเพลงไม่รู้เรื่อง ข้อบกพร่องนี้ควรระบุในการประเมินด้านใด",
+          options: [
+            "ด้านองค์ประกอบดนตรี (ความสมดุลของเสียงและการเรียบเรียง) และส่งผลต่อด้านการสื่อสาร",
+            "ด้านความถูกต้องของประวัติเพลง",
+            "ด้านการเลือกใช้ภาษาต่างประเทศ",
+            "ไม่ถือเป็นข้อบกพร่องเพราะเสียงกลองต้องดังที่สุดเสมอ"
+          ],
+          ans: 0,
+          reason: "ความสมดุลของระดับเสียงระหว่างเครื่องดนตรีกับนักร้อง (Balance & Dynamics) เป็นส่วนสำคัญขององค์ประกอบดนตรีและการเรียบเรียง หากเครื่องดนตรีกลบเสียงร้องจะทำให้สื่อความหมายไม่ได้",
+          recap: "สมดุลเสียง (Balance) ที่ดี: แนวทำนองหลัก/นักร้องต้องโดดเด่นชัดเจน ไม่ถูกเสียงคลอกลบ",
+          trick: "ดนตรีดังกลบเสียงร้อง = ขาดสมดุลเสียง (Balance) → องค์ประกอบดนตรี & การสื่อสาร!",
+          tip: "วิธีแก้คือปรับลดระดับความดัง (Dynamics) ของกลอง/กีตาร์ หรือจัดตำแหน่งไมโครโฟนใหม่"
+        },
+        {
+          id: 33, unit: 2, diff: "ปานกลาง", solSvg: "sol_eval",
+          q: "หากวงดนตรีแต่งเพลงส่งประกวดในหัวข้อ 'อนุรักษ์สิ่งแวดล้อม' แต่เนื้อเพลงทั้งหมดกลับเล่าเรื่องความรักวัยรุ่นโดยไม่กล่าวถึงสิ่งแวดล้อมเลย วงนี้จะถูกหักคะแนนมากที่สุดในด้านใด",
+          options: [
+            "ด้านความคิดสร้างสรรค์และการสื่อสาร (ไม่สอดคล้องกับหัวข้อที่กำหนด)",
+            "ด้านเทคนิคการจับคอร์ดกีตาร์",
+            "ด้านการตั้งสายเครื่องดนตรี",
+            "ด้านการหายใจด้วยกระบังลม"
+          ],
+          ans: 0,
+          reason: "ความสอดคล้องกับหัวข้อ/โจทย์ที่กำหนดเป็นตัวชี้วัดหลักในด้าน 'ความคิดสร้างสรรค์และการสื่อสาร' แม้จะเล่นเก่งแค่ไหนแต่ถ้าหลุดประเด็นก็จะเสียคะแนนส่วนนี้ทันที",
+          recap: "ความสอดคล้องกับหัวข้อ (Relevance to Theme) อยู่ในเกณฑ์ด้านความคิดสร้างสรรค์และการสื่อสาร",
+          trick: "เนื้อหาหลุดหัวข้อประกวด = โดนหักด้านความคิดสร้างสรรค์และการสื่อสาร!",
+          tip: "ในการประกวดจริง การตีโจทย์ให้แตกสำคัญเท่ากับการฝึกซ้อมดนตรี"
+        },
+        {
+          id: 34, unit: 2, diff: "ยาก", solSvg: "sol_eval",
+          q: "วงดนตรีเยาวชนกลุ่มหนึ่งนำเพลงที่สร้างจากระบบ AI (Generative AI) มาส่งประกวดการแต่งเพลงสร้างสรรค์โดยอ้างว่าเป็นผลงานแต่งเองทั้งหมด พิจารณาตามเกณฑ์การประเมินงานดนตรีและจริยธรรมทางวิชาการแล้ว ข้อใดถูกต้องที่สุด",
+          options: [
+            "ขัดต่อเกณฑ์ด้านความคิดสร้างสรรค์และขาดความซื่อสัตย์ทางศิลปะ เพราะไม่ได้เกิดจากกระบวนการคิดสร้างสรรค์ของผู้เรียนเอง",
+            "ควรได้รับคะแนนเต็มด้านความคิดสร้างสรรค์เพราะใช้เทคโนโลยีทันสมัย",
+            "สามารถทำได้ตามปกติโดยไม่ต้องแจ้งกรรมการ",
+            "ถือว่าผ่านเกณฑ์ด้านเทคนิคการปฏิบัติทันที"
+          ],
+          ans: 0,
+          reason: "ในยุค AI ผู้เรียนสามารถใช้เทคโนโลยีเป็นเครื่องมือช่วยฝึกฟังหรือศึกษาทฤษฎีได้ แต่การนำเพลงที่ AI สร้างมาแอบอ้างเป็นผลงานแต่งเองเป็นการละเมิดจริยธรรมทางวิชาการและไม่สะท้อนความคิดสร้างสรรค์แท้จริง",
+          recap: "จริยธรรมงานดนตรียุคดิจิทัล: เคารพลิขสิทธิ์ ไม่ลอกเลียนแบบ และไม่แอบอ้างผลงาน AI เป็นของตน",
+          trick: "แอบอ้างเพลง AI เป็นของตัวเอง = ผิดจริยธรรม & ไม่ผ่านด้านความคิดสร้างสรรค์!",
+          tip: "โจทย์เชื่อมโยงเทคโนโลยีร่วมสมัย (AI & Copyright) เป็นแนวข้อสอบ SMTE ยุคปัจจุบัน"
+        },
+        {
+          id: 35, unit: 2, diff: "ยาก", solSvg: "sol_eval",
+          q: "เมื่อเปรียบเทียบการแสดงดนตรี 2 วง: วง A เล่นโน้ตถูก 100% แต่เล่นแข็งทื่อไร้ความรู้สึกและใช้ไดนามิกเท่ากันทั้งเพลง ส่วนวง B มีพลาดโน้ตเล็กน้อย 1 จุด แต่เรียบเรียงน่าสนใจและถ่ายทอดอารมณ์จนผู้ชมอินตามทั้งหอประชุม ข้อสรุปการประเมินข้อใดสมเหตุสมผลที่สุด",
+          options: [
+            "วง A เด่นด้านเทคนิคการปฏิบัติแต่ควรพัฒนาการสื่อสารอารมณ์ ส่วนวง B เด่นด้านองค์ประกอบและการสื่อสารแต่ควรฝึกซ้อมเทคนิคให้แม่นยำขึ้น",
+            "วง A ชนะขาดทุกด้านเพราะห้ามเล่นผิดแม้แต่โน้ตเดียว",
+            "วง B ไม่ควรได้รับคะแนนด้านเทคนิคเลย",
+            "ทั้งสองวงไม่สามารถนำมาประเมินด้วยเกณฑ์เดียวกันได้"
+          ],
+          ans: 0,
+          reason: "การประเมินงานดนตรีที่มีคุณภาพต้องมองอย่างรอบด้านทั้ง 3 มิติ ไม่ตัดสินจากจุดใดจุดหนึ่งเพียงอย่างเดียว เพื่อสะท้อนจุดแข็งและจุดพัฒนาของแต่ละวงอย่างเที่ยงธรรม",
+          recap: "การประเมินแบบรอบด้าน (Holistic + Analytic): ชี้จุดแข็งและจุดพัฒนาให้ครบทุกมิติ",
+          trick: "วง A = เทคนิคเป๊ะแต่ขาดอารมณ์ | วง B = อารมณ์/เรียบเรียงดีแต่ต้องเก็บเทคนิค!",
+          tip: "นี่คือทักษะการคิดวิเคราะห์เชิงวิพากษ์ (Critical Thinking) ในงานศิลปะ"
+        },
+        {
+          id: 36, unit: 2, diff: "ยาก", solSvg: "sol_eval",
+          q: "การบันทึกวิดีโอการซ้อมของวงตนเองแล้วนำมาเปิดดูร่วมกันเพื่อวิเคราะห์จุดบกพร่องตามเกณฑ์ 3 ด้านก่อนวันแสดงจริง สะท้อนกระบวนการใดในการพัฒนางานดนตรี",
+          options: [
+            "การประเมินตนเอง (Self-Evaluation) เพื่อนำผลมาปรับแก้การเรียบเรียงและเทคนิคการปฏิบัติให้สมบูรณ์ขึ้น",
+            "การละเมิดลิขสิทธิ์ของตนเอง",
+            "การลดความคิดสร้างสรรค์ของสมาชิกในวง",
+            "การหลีกเลี่ยงการรับฟังคำแนะนำจากครูผู้สอน"
+          ],
+          ans: 0,
+          reason: "การอัดวิดีโอซ้อมช่วยให้ผู้เล่นมองเห็นและได้ยินภาพรวมของวงจากมุมมองผู้ชม (ทั้งความพร้อมเพรียง สมดุลเสียง และสีหน้าท่าทาง) ซึ่งเป็นการประเมินตนเองที่มีประสิทธิภาพสูงมาก",
+          recap: "Self-Evaluation = ใช้เกณฑ์ 3 ด้านตรวจสอบวงตนเองก่อนขึ้นเวทีจริง",
+          trick: "อัดคลิปซ้อมมาดูเองเพื่อปรับแก้ = การประเมินตนเอง (Self-Evaluation)!",
+          tip: "เทคนิคนี้ใช้ได้ผลดีเยี่ยมทั้งกับวงดนตรีและการซ้อมรำนาฏศิลป์"
+        },
+
+        // ==================== หน่วยที่ 4: ประวัติความเป็นมาเพลงพระราชนิพนธ์ "เราสู้" (8 ข้อ: 3E, 3M, 2H) ====================
+        {
+          id: 37, unit: 3, diff: "ง่าย", visual: "dan_history", layout: "stacked", solSvg: "sol_hist",
+          q: "จากอินโฟกราฟิกประวัติเพลงพระราชนิพนธ์ 'เราสู้' เพลงนี้เป็นเพลงพระราชนิพนธ์ลำดับที่เท่าใด ในพระบาทสมเด็จพระบรมชนกาธิเบศร มหาภูมิพลอดุลยเดชมหาราช บรมนาถบพิตร (รัชกาลที่ 9)",
+          options: ["ลำดับที่ 44", "ลำดับที่ 1", "ลำดับที่ 24", "ลำดับที่ 48"],
+          ans: 0,
+          reason: "เพลงพระราชนิพนธ์ 'เราสู้' เป็นเพลงพระราชนิพนธ์ลำดับที่ 44 จากทั้งหมด 48 เพลงในรัชกาลที่ 9 ทรงพระราชนิพนธ์ทำนองเมื่อ พ.ศ. 2516",
+          recap: "เราสู้ = ลำดับที่ 44 (พ.ศ. 2516) | รัชกาลที่ 9 ทรงพระราชนิพนธ์ทำนองทั้งหมด 48 เพลง",
+          trick: "จำเลขคู่สวย: 'เราสู้ = 44' (สู้ ๆ = 4–4)!",
+          tip: "เพลงลำดับที่ 1 คือ แสงเทียน, ลำดับที่ 44 คือ เราสู้, ลำดับที่ 48 คือ เมนูไข่"
+        },
+        {
+          id: 38, unit: 3, diff: "ง่าย", solSvg: "sol_hist",
+          q: "ผู้ประพันธ์คำร้องเพลงพระราชนิพนธ์ 'เราสู้' คือบุคคลใด",
+          options: ["นายสมภพ จันทรประภา", "พระเจ้าวรวงศ์เธอ พระองค์เจ้าจักรพันธ์เพ็ญศิริ", "ท่านผู้หญิงสมโรจน์ สวัสดิกุล ณ อยุธยา", "สุนทรภู่"],
+          ans: 0,
+          reason: "นายสมภพ จันทรประภา เป็นผู้ประพันธ์คำร้องเพลงพระราชนิพนธ์ 'เราสู้' โดยอัญเชิญพระราชดำรัสของรัชกาลที่ 9 มาเรียบเรียงเป็นกลอนสุภาพ",
+          recap: "ทำนอง: รัชกาลที่ 9 | คำร้อง: นายสมภพ จันทรประภา | ฉันทลักษณ์: กลอนสุภาพ",
+          trick: "เราสู้ → คำร้อง = สมภพ จันทรประภา!",
+          tip: "จำชื่อผู้ประพันธ์คำร้องให้แม่น มักออกสอบตรงตัวทุกปี"
+        },
+        {
+          id: 39, unit: 3, diff: "ง่าย", solSvg: "sol_hist",
+          q: "จุดมุ่งหมายสำคัญในการทรงพระราชนิพนธ์ทำนองเพลง 'เราสู้' ของในหลวงรัชกาลที่ 9 คือข้อใด",
+          options: [
+            "เพื่อปลุกใจ สร้างขวัญกำลังใจ และเสริมสร้างความรักความสามัคคีให้แก่คนไทยในการร่วมกันรักษาบ้านเมือง",
+            "เพื่อใช้บรรเลงประกอบการแสดงละครตลกขบขัน",
+            "เพื่อใช้เป็นเพลงกล่อมเด็กก่อนนอน",
+            "เพื่อใช้ประกอบพิธีเปิดการแข่งขันกีฬาโอลิมปิก"
+          ],
+          ans: 0,
+          reason: "เพลง 'เราสู้' มีทำนองแนวปลุกใจ (มาร์ช) ที่เข้มแข็งฮึกเหิม เพื่อสร้างขวัญกำลังใจ ความสามัคคี และความรักชาติให้แก่ประชาชนและข้าราชการไทย",
+          recap: "แนวเพลง 'เราสู้' = เพลงปลุกใจ สร้างความสามัคคีและหวงแหนแผ่นดิน",
+          trick: "ชื่อเพลง 'เราสู้' → ปลุกใจ + สามัคคี + รักษาบ้านเมือง!",
+          tip: "อารมณ์เพลงปลุกใจนี้เป็นรากฐานในการออกแบบท่ารำที่องอาจเข้มแข็งในหน่วยที่ 5"
+        },
+        {
+          id: 40, unit: 3, diff: "ปานกลาง", solSvg: "sol_hist",
+          q: "ที่มาของเนื้อหาในคำร้องเพลงพระราชนิพนธ์ 'เราสู้' เกิดขึ้นจากเหตุการณ์ใด",
+          options: [
+            "นายสมภพ จันทรประภา นำพระราชดำรัสที่รัชกาลที่ 9 พระราชทานแก่คณะบุคคลต่าง ๆ ณ พระตำหนักจิตรลดารโหฐาน มาเรียบเรียงเป็นกลอนสุภาพ",
+            "การแปลเนื้อร้องมาจากเพลงพื้นบ้านของประเทศยุโรป",
+            "การนำบทเสภาเรื่องขุนช้างขุนแผนมาตัดทอนเป็นเพลง",
+            "การประกวดแต่งกลอนของนักเรียนมัธยมศึกษาทั่วประเทศ"
+          ],
+          ans: 0,
+          reason: "นายสมภพ จันทรประภา ได้รับฟังพระราชดำรัสที่ทรงพระราชทานแก่คณะบุคคลต่าง ๆ ที่เข้าเฝ้าฯ ณ พระตำหนักจิตรลดารโหฐาน จึงเกิดความประทับใจและนำมาเรียบเรียงเป็นกลอนสุภาพ 4 บท ถวายทอดพระเนตร",
+          recap: "พระราชดำรัส ณ พระตำหนักจิตรลดารโหฐาน → สมภพ จันทรประภา แต่งเป็นกลอนสุภาพ → รัชกาลที่ 9 ทรงพระราชนิพนธ์ทำนอง",
+          trick: "จำสถานที่สำคัญ: 'พระตำหนักจิตรลดารโหฐาน'!",
+          tip: "เพลงนี้จึงพิเศษตรงที่ 'แต่งคำร้องก่อน' แล้วรัชกาลที่ 9 ทรงพระราชนิพนธ์ทำนองใส่ลงบนคำร้อง"
+        },
+        {
+          id: 41, unit: 3, diff: "ปานกลาง", solSvg: "sol_hist",
+          q: "คำร้องเพลงพระราชนิพนธ์ 'เราสู้' ประพันธ์ด้วยคำประพันธ์ร้อยกรองประเภทใด",
+          options: ["กลอนสุภาพ (กลอนแปด)", "โคลงสี่สุภาพ", "กาพย์ยานี 11", "ฉันท์"],
+          ans: 0,
+          reason: "เนื้อเพลง 'เราสู้' ทั้ง 4 บทแต่งด้วยฉันทลักษณ์ 'กลอนสุภาพ' (บทละ 4 วรรค มีสัมผัสนอกระหว่างวรรคชัดเจน) เช่น โบราณ–บ้าน, เหย้า–เบา–เรา",
+          recap: "กลอนสุภาพ = 1 บทมี 4 วรรค (สดับ รับ รอง ส่ง) วรรคละประมาณ 7–9 คำ",
+          trick: "เห็น 4 วรรค สัมผัส โบราณ–บ้าน / เหย้า–เบา–เรา = กลอนสุภาพ!",
+          tip: "กลอนสุภาพมีจังหวะจะโคนชัดเจน เหมาะแก่การนำไปใส่ทำนองเพลงปลุกใจมาก"
+        },
+        {
+          id: 42, unit: 3, diff: "ปานกลาง", solSvg: "sol_hist",
+          q: "ลำดับเหตุการณ์การกำเนิดเพลงพระราชนิพนธ์ 'เราสู้' ในข้อใดถูกต้องที่สุด",
+          options: [
+            "พระราชทานพระราชดำรัส ณ พระตำหนักจิตรลดารโหฐาน → สมภพ จันทรประภา เรียบเรียงเป็นกลอนสุภาพ → รัชกาลที่ 9 ทรงพระราชนิพนธ์ทำนองปลุกใจ",
+            "รัชกาลที่ 9 ทรงพระราชนิพนธ์ทำนองก่อน → จึงค่อยพระราชทานพระราชดำรัสในภายหลัง",
+            "ออกแบบท่ารำนาฏศิลป์ก่อน → แล้วจึงแต่งเนื้อเพลงตามท่ารำ",
+            "บันทึกเสียงที่ต่างประเทศก่อน → แล้วจึงนำมาแปลเป็นภาษาไทย"
+          ],
+          ans: 0,
+          reason: "จุดเริ่มต้นคือพระราชดำรัส ณ พระตำหนักจิตรลดารโหฐาน → เรียบเรียงเป็นกลอนสุภาพถวาย → ทรงพระราชนิพนธ์ทำนองบนซองจดหมายจนกลายเป็นเพลงพระราชนิพนธ์ลำดับที่ 44",
+          recap: "ลำดับ 3 ขั้น: พระราชดำรัส → กลอนสุภาพ (สมภพ) → ทำนอง (ร.9)",
+          trick: "จำลำดับ: 'ดำรัส → กลอน → ทำนอง'!",
+          tip: "เกร็ดประวัติศาสตร์: ในหลวง ร.9 ทรงพระราชนิพนธ์ทำนองเพลงนี้ลงบนซองจดหมายด้วยพระปรีชาสามารถอันสูงยิ่ง"
+        },
+        {
+          id: 43, unit: 3, diff: "ยาก", solSvg: "sol_hist",
+          q: "เมื่อเชื่อมโยงประวัติเพลงพระราชนิพนธ์ 'เราสู้' เข้ากับหลักการสร้างสรรค์บทเพลงในสาระดนตรี ข้อใดอธิบายความสัมพันธ์ระหว่าง 'บริบททางประวัติศาสตร์' กับ 'รูปแบบเพลง' ได้ถูกต้องที่สุด",
+          options: [
+            "บริบทบ้านเมืองที่ต้องการความสามัคคีและกำลังใจ (พ.ศ. 2516) ส่งผลให้ทรงเลือกใช้ทำนองจังหวะมาร์ชที่กระชับ หนักแน่น และฮึกเหิม สอดรับกับเนื้อร้องกลอนสุภาพ",
+            "บริบทบ้านเมืองไม่ส่งผลต่อการเลือกจังหวะและทำนองเพลงเลย",
+            "ทรงเลือกใช้จังหวะช้าเศร้าสร้อยเพื่อให้ผู้ฟังเกิดความหดหู่",
+            "เพลงนี้ถูกสร้างขึ้นเพื่อใช้ในการค้าขายทางเศรษฐกิจโดยเฉพาะ"
+          ],
+          ans: 0,
+          reason: "บริบททางสังคมสมัย พ.ศ. 2516 ต้องการปลุกขวัญกำลังใจให้คนไทยรักชาติสามัคคี จึงสอดคล้องกับขั้นตอนแรกของการสร้างสรรค์เพลง (กำหนดจุดประสงค์และอารมณ์ปลุกใจ) ทำให้ได้ทำนองจังหวะมาร์ชที่ทรงพลัง",
+          recap: "บริบททางประวัติศาสตร์กำหนด 'อารมณ์เพลง' → อารมณ์เพลงกำหนด 'จังหวะ ทำนอง และท่ารำ'",
+          trick: "เชื่อมโยงข้ามสาระ (ดนตรี + ประวัติเพลง): บริบทต้องการกำลังใจ → จังหวะมาร์ชปลุกใจ!",
+          tip: "โจทย์บูรณาการข้ามหน่วยเป็นแนวข้อสอบคัดแยกของห้อง SMTE"
+        },
+        {
+          id: 44, unit: 3, diff: "ยาก", solSvg: "sol_hist",
+          q: "เหตุใดเพลงพระราชนิพนธ์ 'เราสู้' จึงยังคงได้รับความนิยมนำมาใช้ในการแสดงนาฏศิลป์และขับร้องประสานเสียงในโรงเรียนจนถึงปัจจุบัน",
+          options: [
+            "เพราะมีคุณค่าเหนือกาลเวลา ทั้งความไพเราะของทำนองปลุกใจ ภาษาที่สละสลวยทรงพลัง และเนื้อหาที่ปลูกฝังความรับผิดชอบต่อส่วนรวมและประเทศชาติ",
+            "เพราะเป็นเพลงที่มีความยาวเพียง 10 วินาทีจึงซ้อมง่าย",
+            "เพราะเป็นเพลงเดียวที่สามารถใช้ท่ารำประกอบได้",
+            "เพราะไม่มีเพลงอื่นในประเทศไทยที่ใช้กลอนสุภาพ"
+          ],
+          ans: 0,
+          reason: "คุณค่าทั้งด้านคีตศิลป์ (ทำนองไพเราะปลุกใจ) วรรณศิลป์ (กลอนสุภาพกินใจ) และคติธรรม (ความสามัคคีและหน้าที่ต่อบ้านเมือง) ทำให้เพลง 'เราสู้' ทรงคุณค่าในทุกยุคสมัย",
+          recap: "3 คุณค่าเพลง 'เราสู้': คีตศิลป์ (ทำนอง) + วรรณศิลป์ (คำร้อง) + คุณธรรม (รักชาติสามัคคี)",
+          trick: "ตัดช้อยส์สุดโต่ง (10 วินาที / เพลงเดียวในไทย) ทิ้งได้ทันที!",
+          tip: "สอดคล้องกับการประเมินงานดนตรีด้านการสื่อสารอารมณ์ที่ยั่งยืน"
+        },
+
+        // ==================== หน่วยที่ 5: แนวทางการแสดง ท่ารำ & องค์ประกอบ "เราสู้" (8 ข้อ: 3E, 3M, 2H) ====================
+        {
+          id: 45, unit: 4, diff: "ง่าย", solSvg: "sol_dance",
+          q: "ลักษณะการแสดงและอารมณ์ท่ารำโดยรวมของนาฏศิลป์ประกอบเพลงพระราชนิพนธ์ 'เราสู้' ควรมีบุคลิกอย่างไร",
+          options: [
+            "องอาจ เข้มแข็ง ฮึกเหิม กระฉับกระเฉง และแสดงออกถึงความพร้อมเพรียงของหมู่คณะ",
+            "อ่อนช้อย เนือยช้า และโศกเศร้าตลอดทั้งเพลง",
+            "ขบขัน สนุกสนาน และหยอกล้อกันไปมาบนเวที",
+            "เน้นการยืนนิ่งไม่เคลื่อนไหวแขนและขาเลย"
+          ],
+          ans: 0,
+          reason: "เพลง 'เราสู้' เป็นเพลงแนวปลุกใจ การแสดงจึงต้องใช้นาฏยศัพท์ ภาษาท่า และจังหวะก้าวที่องอาจ เข้มแข็ง ฮึกเหิม เพื่อสื่อถึงพลังความสามัคคี",
+          recap: "บุคลิกการแสดง 'เราสู้': องอาจ • เข้มแข็ง • ฮึกเหิม • พร้อมเพรียง",
+          trick: "เพลงปลุกใจ = ท่ารำองอาจ เข้มแข็ง ฮึกเหิม (ตัดอ่อนช้อย/เศร้า/ตลกทิ้งทันที!)",
+          tip: "แม้จะใช้ท่ารำแข็งแรงแต่ยังคงความสง่างามตามแบบแผนนาฏศิลป์ไทย"
+        },
+        {
+          id: 46, unit: 4, diff: "ง่าย", visual: "dan_pose", layout: "stacked", solSvg: "sol_dance",
+          q: "จากภาพเปรียบเทียบท่ารำ ท่อนที่กล่าวถึง 'การเล่าอดีตของบรรพบุรุษและหน้าที่ในการรักษาสืบไป' ควรตีความและใช้ท่ารำลักษณะใดจึงจะสื่อความหมายได้ตรงที่สุด",
+          options: [
+            "ท่าสง่า ยืดอก ผายมือออกอย่างมั่นคงเพื่อแสดงถึงการปกป้องและการสืบสานหน้าที่",
+            "ท่าก้มหน้าร้องไห้เอามือปิดหน้า",
+            "ท่านั่งขัดสมาธิหลับตาตลอดท่อน",
+            "ท่ากระโดดโลดเต้นแบบไร้ทิศทาง"
+          ],
+          ans: 0,
+          reason: "ท่อนเล่าอดีตและหน้าที่ (เช่น ปกบ้านป้องเมืองคุ้มเหย้า / หน้าที่เรารักษาสืบไป) นิยมใช้ท่าที่สง่างาม ผายมือโอบปกป้องและสื่อถึงการสืบสานอย่างภาคภูมิใจ",
+          recap: "การตีความท่ารำ 2 ช่วงหลัก: 1) เล่าอดีต/หน้าที่ = ท่าสง่า ผายมือปกป้องสืบสาน | 2) ยืนหยัด/สู้ไม่ถอย = ท่าตั้งการ์ด ก้าวเท้ามั่นคง",
+          trick: "เล่าอดีต/หน้าที่ → สง่า ผายมือปกป้อง | สู้ไม่ถอย → ตั้งการ์ด ก้าวเท้ามั่นคง!",
+          tip: "ภาษาท่าทางนาฏศิลป์ต้องสื่อความหมายตรงกับคำร้องในท่อนนั้น ๆ"
+        },
+        {
+          id: 47, unit: 4, diff: "ง่าย", solSvg: "sol_dance",
+          q: "ในท่อน 'สู้ตรงนี้ สู้ที่นี่ สู้จนตาย... เราสู้ไม่ถอยจนก้าวเดียว' การตีความท่ารำในข้อใดสอดคล้องกับอารมณ์เพลงมากที่สุด",
+          options: [
+            "ท่าตั้งการ์ดหรือก้าวเท้าไปข้างหน้าอย่างมั่นคง พร้อมสีหน้ามุ่งมั่นเด็ดเดี่ยวและรวมพลังหมู่คณะ",
+            "ท่าเดินถอยหลังช้า ๆ และหันหลังให้ผู้ชม",
+            "ท่าจีบส่งหลังอ่อนช้อยเอียงคอหวานซึ้ง",
+            "ท่าโบกมืออำลาอย่างแผ่วเบา"
+          ],
+          ans: 0,
+          reason: "เนื้อเพลงเน้นการยืนหยัดสู้ไม่ถอย จึงต้องใช้ท่าตั้งการ์ด ก้าวเท้ามั่นคง แขนแข็งแรง และสีหน้าเด็ดเดี่ยวเพื่อถ่ายทอดพลังฮึกเหิม",
+          recap: "ท่อนยืนหยัดสู้ = ตั้งการ์ด + ก้าวเท้ามั่นคง + สีหน้าเด็ดเดี่ยว",
+          trick: "เนื้อร้อง 'ไม่ถอยจนก้าวเดียว' → ห้ามเลือกท่าเดินถอยหลังหรือท่าอ่อนหวาน!",
+          tip: "การก้าวเท้ามั่นคงลงตรงจังหวะตกเน้นของกลองจะช่วยเพิ่มพลังให้การแสดงมาก"
+        },
+        {
+          id: 48, unit: 4, diff: "ปานกลาง", visual: "dan_formation", layout: "stacked", solSvg: "sol_dance",
+          q: "จากแผนผังการแปรแถวบนเวที การเปลี่ยนรูปแถวจาก 'แถวหน้ากระดาน → รูปตัว V → รูปหัวลูกศร (ลิ่ม)' ประกอบจังหวะปลุกใจ ช่วยส่งเสริมการแสดงเพลง 'เราสู้' อย่างไร",
+          options: [
+            "สร้างความตื่นตาตื่นใจ มีมิติทางภาพ สะท้อนความพร้อมเพรียง และสื่อถึงพลังการรวมตัวพุ่งทะยานไปข้างหน้าของหมู่คณะ",
+            "เพื่อให้นักแสดงสามารถเดินชนกันบนเวทีได้อย่างอิสระ",
+            "เพื่อปกปิดไม่ให้ผู้ชมมองเห็นท่ารำของนักแสดงแถวหน้า",
+            "เพื่อลดความสำคัญของจังหวะเพลงให้ช้าลง"
+          ],
+          ans: 0,
+          reason: "การแปรแถว (Formation) เป็นองค์ประกอบสำคัญของการแสดงหมู่ ช่วยสร้างจุดนำสายตา ความเป็นระเบียบ และสื่อความหมายเชิงสัญลักษณ์ เช่น รูปหัวลูกศรสื่อถึงการรวมพลังมุ่งไปข้างหน้า",
+          recap: "การแปรแถวที่ดีต้องเปลี่ยนตำแหน่งลงจังหวะเพลงอย่างลื่นไหล ไม่บังกัน และสื่ออารมณ์เพลง",
+          trick: "แปรแถวหน้ากระดาน → ตัว V → หัวลูกศร = สร้างมิติ + พลังรวมหมู่คณะ!",
+          tip: "การจัดระดับความสูง (เช่น แถวหน้าย่อ แถวหลังยืน) ก็ช่วยให้ภาพรวมดูมีพลังขึ้นด้วย"
+        },
+        {
+          id: 49, unit: 4, diff: "ปานกลาง", choiceType: "visual", solSvg: "sol_dance",
+          q: "รูปแบบการแปรแถวบนเวทีในภาพใดที่สื่อถึง 'การรวมพลังพุ่งทะยานไปข้างหน้าอย่างเด็ดเดี่ยว' เหมาะกับท่อนจบของเพลงพระราชนิพนธ์ 'เราสู้' มากที่สุด",
+          options: [
+            { svg: "opt_fm_wedge",   label: "รูปหัวลูกศร / ลิ่ม (Wedge)" },
+            { svg: "opt_fm_scatter", label: "ยืนกระจายไร้ระเบียบ" },
+            { svg: "opt_fm_circle",  label: "วงกลมหันหลังชนกัน" },
+            { svg: "opt_fm_single",  label: "แถวตอนเรียงหนึ่งซ้อนบังกัน" }
+          ],
+          ans: 0,
+          reason: "รูปหัวลูกศร/ลิ่ม (Wedge) มีผู้นำอยู่ปลายแหลมด้านหน้าและสมาชิกแผ่ออกสองข้างอย่างเป็นระเบียบ ไม่มีใครบังใคร และสื่อพลังการมุ่งไปข้างหน้าอย่างชัดเจน",
+          recap: "รูปหัวลูกศร (Wedge) = เด่นสง่า ไม่บังกัน สื่อพลังการสู้ไม่ถอย",
+          trick: "มองหาภาพ 'สามเหลี่ยมปลายแหลมพุ่งขึ้นบน' = รูปหัวลูกศร/ลิ่ม!",
+          tip: "แถวตอนเรียงหนึ่งซ้อนกันตรง ๆ จะทำให้คนหน้าบังคนหลังมิด ไม่เหมาะกับท่อนจบ"
+        },
+        {
+          id: 50, unit: 4, diff: "ปานกลาง", visual: "dan_costume", layout: "stacked", solSvg: "sol_dance",
+          q: "จากภาพเปรียบเทียบเครื่องแต่งกายและพร็อพประกอบการแสดง หลักการสำคัญในการเลือกชุดและอุปกรณ์ (เช่น ผ้าคาดเอว หรือธงขนาดพอเหมาะ) สำหรับแสดงเพลง 'เราสู้' คือข้อใด",
+          options: [
+            "สื่อถึงความเป็นไทยหรือความพร้อมเพรียง คล่องตัวในการก้าวเท้า และไม่บดบังท่ารำหรือสีหน้าของนักแสดง",
+            "เลือกชุดที่รุ่มร่ามยาวลากพื้นและถือพร็อพขนาดใหญ่ที่สุดเท่าที่จะหาได้",
+            "ให้สมาชิกแต่ละคนใส่ชุดสีสันต่างกันคนละแนวโดยไม่ต้องคุมโทน",
+            "เน้นเครื่องประดับราคาแพงจำนวนมากแม้จะทำให้ยกแขนตั้งการ์ดลำบาก"
+          ],
+          ans: 0,
+          reason: "เครื่องแต่งกายและพร็อพมีหน้าที่ 'เสริม' การแสดงให้สง่างามและสื่อความเป็นไทย (เช่น เสื้อคอกลม/ราชปะแตนประยุกต์ โจงกระเบน หรือชุดพละ/นักเรียนที่พร้อมเพรียง) โดยต้องคล่องตัวและไม่บังท่ารำ",
+          recap: "กฎเหล็กเครื่องแต่งกาย & พร็อพ: สื่อความเป็นไทย/พร้อมเพรียง + คล่องตัว + ไม่บดบังท่ารำ",
+          trick: "พร็อพดี = เสริมท่า ไม่ใช่ 'บังท่า' หรือ 'เกะกะ'!",
+          tip: "ผ้าโจงกระเบนหรือกางเกงทะมัดทะแมงเหมาะกับท่ารำก้าวเท้ามั่นคงมากกว่ากระโปรงแคบ"
+        },
+        {
+          id: 51, unit: 4, diff: "ยาก", solSvg: "sol_dance",
+          q: "นักเรียนกลุ่มหนึ่งออกแบบการแสดงเพลง 'เราสู้' โดยใช้ 'นาฏยศัพท์ผสมภาษาท่า' หากในท่อน 'เกียรติศักดิ์ของเราเราเชิดชู' นักแสดงใช้มือแตะอกแล้วค่อย ๆ ยกแขนชูขึ้นเหนือศีรษะอย่างสง่าพร้อมเงยหน้ามองตามมือ การออกแบบนี้สะท้อนหลักการใด",
+          options: [
+            "การใช้ภาษาท่าสื่อความหมายตรงตามคำร้อง (แตะอก=ตัวเรา/ศักดิ์ศรี, ชูขึ้น=เชิดชู) ควบคู่กับความสง่างามและจังหวะที่ลงตัว",
+            "การใช้ท่ารำที่ขัดแย้งกับความหมายของเนื้อเพลง",
+            "การแสดงที่ละเลยการใช้สายตาและสีหน้าประกอบท่ารำ",
+            "การเลียนแบบท่าเต้นโดยไม่เข้าใจความหมายคำร้อง"
+          ],
+          ans: 0,
+          reason: "ภาษาท่าในนาฏศิลป์ไทยใช้สื่อความหมายแทนคำพูด เช่น มือแตะอกหมายถึง 'เรา/หัวใจ' การยกชูขึ้นอย่างสง่าและทอดสายตาตามมือหมายถึง 'การเชิดชูเกียรติศักดิ์' ทำให้ผู้ชมเข้าใจและซาบซึ้งทันที",
+          recap: "ภาษาท่า (สื่อความหมาย) + นาฏยศัพท์ (ความงดงามตามแบบแผน) + สายตา (สื่ออารมณ์) = นาฏศิลป์สมบูรณ์",
+          trick: "แตะอก(เรา) + ชูขึ้นสง่า(เชิดชู) = ภาษาท่าตรงคำร้องเป๊ะ!",
+          tip: "ในนาฏศิลป์ไทย 'สายตาต้องมองตามมือ' หรือทอดไปในทิศทางที่สื่อความหมายเสมอ"
+        },
+        {
+          id: 52, unit: 4, diff: "ยาก", solSvg: "sol_dance",
+          q: "หากห้อง ม.2/3 ต้องจัดแสดงเพลง 'เราสู้' บนเวทีหอประชุมโรงเรียนที่มีความกว้างจำกัด โดยมีนักแสดง 20 คน วิธีแก้ปัญหาการจัดองค์ประกอบเวทีที่เหมาะสมที่สุดคือข้อใด",
+          options: [
+            "จัดแบ่งเป็น 2–3 แถวสลับฟันปลา (Staggered) ลดขนาดพร็อพให้กะทัดรัด และออกแบบระยะก้าวเท้าให้พอดีกับพื้นที่โดยยังคงความพร้อมเพรียง",
+            "ให้นักแสดงทั้ง 20 คนยืนเรียงแถวหน้ากระดานเบียดกันจนชนขอบเวที",
+            "ตัดเพื่อนออก 15 คนให้เหลือแสดงแค่ 5 คน",
+            "ไม่ต้องซ้อมแปรแถว ให้ทุกคนยืนตรงไหนก็ได้ตามใจชอบ"
+          ],
+          ans: 0,
+          reason: "การยืนสลับฟันปลา (Staggered Rows) ช่วยประหยัดพื้นที่หน้ากว้าง ทำให้ผู้ชมมองเห็นนักแสดงทุกคนไม่บังกัน และการปรับพร็อพ–ระยะก้าวให้เหมาะกับเวทีเป็นทักษะการแก้ปัญหาหน้างานของนักแสดงมืออาชีพ",
+          recap: "เวทีแคบ + คนเยอะ → ใช้แถวสลับฟันปลา + พร็อพกะทัดรัด + คุมระยะก้าวให้พร้อมเพรียง",
+          trick: "แถวสลับฟันปลา = เห็นครบทุกคน ไม่เบียด ไม่บังกัน!",
+          tip: "การมาร์กจุดยืน (Blocking) บนเวทีก่อนแสดงจริงช่วยป้องกันการชนกันขณะแปรแถว"
+        },
+
+        // ==================== หน่วยที่ 6: วิเคราะห์เนื้อเพลง "เราสู้" และคุณค่า (8 ข้อ: 3E, 3M, 2H) ====================
+        {
+          id: 53, unit: 5, diff: "ง่าย", solSvg: "sol_lyric",
+          q: 'จากเนื้อเพลง "เราสู้" บทที่ 1 และบทที่ 2: <span class="lyric-quote">"ปกบ้านป้องเมืองคุ้มเหย้า... ลูกหลานเหลนโหลนภายหน้า จะได้มีพสุธาอาศัย"</span> คำว่า <b>"คุ้มเหย้า"</b> และ <b>"พสุธา"</b> มีความหมายตรงกับข้อใดตามลำดับ',
+          options: [
+            "คุ้มครองบ้านเรือน และ แผ่นดิน",
+            "สร้างกำแพงเมือง และ ท้องฟ้า",
+            "ทำนาทำไร่ และ แม่น้ำลำคลอง",
+            "เก็บรักษาทรัพย์สิน และ ภูเขา"
+          ],
+          ans: 0,
+          reason: "'เหย้า' แปลว่า เรือน/บ้าน (คุ้มเหย้า = คุ้มครองบ้านเรือนให้ปลอดภัย) และ 'พสุธา' (คำไวพจน์ภาษาบาลี–สันสกฤต) แปลว่า แผ่นดิน/พื้นดิน",
+          recap: "คำศัพท์สำคัญเพลง 'เราสู้': คุ้มเหย้า = คุ้มครองบ้านเรือน | พสุธา = แผ่นดิน | เกียรติศักดิ์ = ศักดิ์ศรีอันน่ายกย่อง",
+          trick: "เหย้า = บ้าน (เหย้าเรือน) | พสุธา = แผ่นดิน!",
+          tip: "คำว่า 'พสุธา' เป็นคำไวพจน์ของแผ่นดินที่ออกสอบทั้งวิชาภาษาไทยและดนตรี–นาฏศิลป์"
+        },
+        {
+          id: 54, unit: 5, diff: "ง่าย", solSvg: "sol_lyric",
+          q: 'เนื้อเพลงท่อนใดของเพลงพระราชนิพนธ์ "เราสู้" ที่สะท้อนถึง <b>ความเสียสละของบรรพบุรุษในอดีตและหน้าที่ของคนรุ่นปัจจุบันในการสืบสาน</b> ได้ชัดเจนที่สุด',
+          options: [
+            "\"เสียเลือดเสียเนื้อมิใช่เบา หน้าที่เรารักษาสืบไป\"",
+            "\"สู้ตรงนี้สู้ที่นี่สู้จนตาย ถึงเป็นคนสุดท้ายก็ลองดู\"",
+            "\"เกียรติศักดิ์ของเราเราเชิดชู เราสู้ไม่ถอยจนก้าวเดียว\"",
+            "\"ลูกหลานเหลนโหลนภายหน้า จะได้มีพสุธาอาศัย\""
+          ],
+          ans: 0,
+          reason: "วรรค 'เสียเลือดเสียเนื้อมิใช่เบา' กล่าวถึงความเสียสละอันยิ่งใหญ่ของบรรพบุรุษ ส่วน 'หน้าที่เรารักษาสืบไป' ย้ำเตือนหน้าที่ของคนรุ่นปัจจุบันที่ต้องดูแลสืบต่อ",
+          recap: "เนื้อหา 4 บท 'เราสู้': บท 1 (อดีตบรรพบุรุษ–หน้าที่เรา) | บท 2 (อนาคตลูกหลาน) | บท 3 (ยืนหยัดสู้ไม่หวั่น) | บท 4 (รักษาเกียรติศักดิ์ไม่ถอย)",
+          trick: "จำลำดับเวลา 4 บท: บท 1 อดีต → บท 2 อนาคต → บท 3–4 ปัจจุบันสู้ไม่ถอย!",
+          tip: "การแบ่งเนื้อหาแต่ละบทช่วยให้เลือกท่ารำประกอบได้ตรงอารมณ์ทุกวรรค"
+        },
+        {
+          id: 55, unit: 5, diff: "ง่าย", solSvg: "sol_lyric",
+          q: 'จากบทที่ 4 ของเพลง "เราสู้": <span class="lyric-quote">"บ้านเมืองเราเราต้องรักษา อยากทำลายเข้ามาเราสู้ เกียรติศักดิ์ของเราเราเชิดชู เราสู้ไม่ถอยจนก้าวเดียว"</span> ข้อใดคือแนวคิดหลักของบทนี้',
+          options: [
+            "ความหวงแหนแผ่นดิน การเชิดชูศักดิ์ศรีของชาติ และความเด็ดเดี่ยวที่จะยืนหยัดปกป้องบ้านเมืองโดยไม่ยอมถอย",
+            "การยอมจำนนต่ออุปสรรคเมื่อเผชิญปัญหา",
+            "การย้ายถิ่นฐานไปอาศัยอยู่ประเทศอื่น",
+            "การแข่งขันกันทำลายทรัพย์สินของส่วนรวม"
+          ],
+          ans: 0,
+          reason: "บทที่ 4 เป็นบทสรุปที่ทรงพลังที่สุด ย้ำถึงหน้าที่รักษาบ้านเมือง การเชิดชูเกียรติศักดิ์ (ศักดิ์ศรี) และปณิธานอันแน่วแน่ว่า 'เราสู้ไม่ถอยจนก้าวเดียว'",
+          recap: "เกียรติศักดิ์ = เกียรติยศและศักดิ์ศรี | เชิดชู = ยกย่องรักษาไว้ให้สูงส่ง",
+          trick: "บทที่ 4 = ปิดจบอย่างฮึกเหิม (รักษาบ้านเมือง + เชิดชูเกียรติศักดิ์ + ไม่ถอยสักก้าว)!",
+          tip: "ในทางการแสดง บทที่ 4 มักใช้จังหวะและท่ารำที่ทรงพลังที่สุดพร้อมแปรแถวรวมพลัง"
+        },
+        {
+          id: 56, unit: 5, diff: "ปานกลาง", visual: "dan_klon", layout: "stacked", solSvg: "sol_lyric",
+          q: 'จากแผนผังฉันทลักษณ์กลอนสุภาพของเพลง "เราสู้" บทที่ 1 ข้อใดระบุ "คำสัมผัสนอกบังคับ" ของกลอนสุภาพบทนี้ได้ถูกต้อง',
+          options: [
+            "โบราณ – บ้าน และ เหย้า – เบา – เรา",
+            "ไทย – ใบ และ ปก – ป้อง",
+            "บรรพบุรุษ – หน้าที่ และ เมือง – เลือด",
+            "โบราณ – สืบไป และ เหย้า – เนื้อ"
+          ],
+          ans: 0,
+          reason: "สัมผัสนอกกลอนสุภาพ: คำสุดท้ายวรรค 1 (โบราณ) สัมผัสคำที่ 2–3 วรรค 2 (บ้าน) และคำสุดท้ายวรรค 2 (เหย้า) สัมผัสคำสุดท้ายวรรค 3 (เบา) และคำที่ 2–3 วรรค 4 (เรา)",
+          recap: "ผังสัมผัสนอกกลอนสุภาพ: ท้ายวรรค 1 → วรรค 2 | ท้ายวรรค 2 → ท้ายวรรค 3 → วรรค 4",
+          trick: "เช็กสระ–ตัวสะกดเดียวกัน: โบราณ–บ้าน (สระอา แม่กน) | เหย้า–เบา–เรา (สระเอา)!",
+          tip: "วรรคที่ 1 (โบราณ) กับวรรคที่ 2 (บ้าน) ใช้เสียงสระอาและมาตราแม่กนเหมือนกัน (ณ และ น)"
+        },
+        {
+          id: 57, unit: 5, diff: "ปานกลาง", solSvg: "sol_lyric",
+          q: 'ในบทที่ 3 ของเพลง "เราสู้": <span class="lyric-quote">"ถึงผู้มาล้างโคตรก็ไม่หวั่น จะสู้กันไม่หลบหนีหาย สู้ตรงนี้สู้ที่นี่สู้จนตาย ถึงเป็นคนสุดท้ายก็ลองดู"</span> การใช้คำซ้ำว่า <b>"สู้ตรงนี้ สู้ที่นี่ สู้จนตาย"</b> ก่อให้เกิดผลทางวรรณศิลป์และอารมณ์เพลงอย่างไร',
+          options: [
+            "เป็นการเน้นย้ำจังหวะและอารมณ์ให้เกิดความฮึกเหิม เด็ดเดี่ยว และแสดงความกล้าหาญอย่างถึงที่สุด",
+            "เป็นการแสดงความลังเลสงสัยว่าจะสู้หรือไม่สู้ดี",
+            "เป็นความผิดพลาดจากการนึกคำศัพท์อื่นไม่ออก",
+            "เพื่อทำให้บทเพลงมีจังหวะช้าลงและฟังดูเศร้าสร้อย"
+          ],
+          ans: 0,
+          reason: "กลวิธีการซ้ำคำ (Repetition) คำว่า 'สู้' ถึง 3 ครั้งติดกันในวรรคเดียวช่วยสร้างจังหวะที่กระแทกกระทั้น เร้าอารมณ์ฮึกเหิม และตอกย้ำความเด็ดเดี่ยวไม่ยอมแพ้",
+          recap: "การซ้ำคำในเพลงปลุกใจ = เพิ่มพลังจังหวะ + ตอกย้ำความเด็ดเดี่ยว + จดจำง่าย",
+          trick: "ซ้ำคำว่า 'สู้' 3 ครั้งติด → เน้นพลังฮึกเหิม เด็ดเดี่ยว!",
+          tip: "เวลาขับร้องวรรคนี้ นักร้องควรเน้นเสียงพยางค์คำว่า 'สู้' ให้หนักแน่นชัดเจน"
+        },
+        {
+          id: 58, unit: 5, diff: "ปานกลาง", solSvg: "sol_lyric",
+          q: 'บทที่ 2 ของเพลง "เราสู้": <span class="lyric-quote">"ลูกหลานเหลนโหลนภายหน้า จะได้มีพสุธาอาศัย อนาคตจะต้องมีประเทศไทย มิยอมให้ผู้ใดมาทำลาย"</span> สอนให้คนไทยมีจิตสำนึกในด้านใดมากที่สุด',
+          options: [
+            "การมองการณ์ไกลและมีความรับผิดชอบในการรักษาแผ่นดินและทรัพยากรไว้เป็นมรดกให้คนรุ่นหลังอย่างยั่งยืน",
+            "การใช้ทรัพยากรทั้งหมดให้หมดไปในรุ่นของเราเท่านั้น",
+            "การสนใจเฉพาะอดีตโดยไม่วางแผนเพื่ออนาคต",
+            "การแข่งขันเอาชนะเพื่อนร่วมชาติเดียวกัน"
+          ],
+          ans: 0,
+          reason: "คำว่า 'ลูกหลานเหลนโหลนภายหน้า จะได้มีพสุธาอาศัย' สะท้อนจิตสำนึกเรื่องความยั่งยืน (Sustainability) และการรักษาบ้านเมืองให้ดีส่งต่อแก่เยาวชนรุ่นหลัง",
+          recap: "บทที่ 2 = ความรับผิดชอบต่ออนาคตและคนรุ่นหลัง (ลูกหลานเหลนโหลน)",
+          trick: "ลูกหลานเหลนโหลน = คนรุ่นหลัง → รักษาแผ่นดินไว้อย่างยั่งยืนเพื่ออนาคต!",
+          tip: "เชื่อมโยงได้กับการอนุรักษ์สิ่งแวดล้อมและการเป็นพลเมืองดีในปัจจุบัน"
+        },
+        {
+          id: 59, unit: 5, diff: "ยาก", solSvg: "sol_lyric",
+          q: "นักเรียนชั้น ม.2 ในยุคปัจจุบันสามารถนำคติธรรมจากเพลงพระราชนิพนธ์ 'เราสู้' มาประยุกต์ใช้ในการเป็นพลเมืองดิจิทัลและนักเรียนที่ดีในโรงเรียนได้ตรงประเด็นที่สุดในข้อใด",
+          options: [
+            "ร่วมมือสามัคคีดูแลรักษาชื่อเสียงและสาธารณสมบัติของโรงเรียน ไม่ส่งต่อข่าวปลอมที่ทำลายสังคม และตั้งใจศึกษาหาความรู้เพื่อพัฒนาประเทศในอนาคต",
+            "ใช้ถ้อยคำรุนแรงโจมตีผู้ที่เห็นต่างในโซเชียลมีเดียเพื่อแสดงความกล้าหาญ",
+            "ปฏิเสธการเรียนรู้ภาษาต่างประเทศและเทคโนโลยีสมัยใหม่ทั้งหมด",
+            "แข่งขันเอาชนะเพื่อนด้วยวิธีทุจริตเพื่อให้ได้คะแนนสูงสุด"
+          ],
+          ans: 0,
+          reason: "'การสู้เพื่อบ้านเมือง' ในยุคสงบสุขไม่ได้หมายถึงการจับอาวุธรบ แต่คือการทำหน้าที่ของตนให้ดีที่สุด รักษาความสามัคคี ปกป้องสังคมจากข่าวปลอม/ภัยไซเบอร์ และพัฒนาตนเองเพื่อประเทศชาติ",
+          recap: "การประยุกต์ 'เราสู้' ยุคปัจจุบัน = ทำหน้าที่นักเรียนให้ดี + สามัคคี + ใช้สื่อดิจิทัลอย่างสร้างสรรค์",
+          trick: "ตัดความรุนแรง/ปิดกั้นโลก/ทุจริตออก → เหลือการทำหน้าที่พลเมืองดีอย่างสร้างสรรค์!",
+          tip: "นี่คือการเชื่อมโยงคุณค่านาฏศิลป์สู่ชีวิตประจำวันและโลกดิจิทัลอย่างแท้จริง"
+        },
+        {
+          id: 60, unit: 5, diff: "ยาก", solSvg: "sol_lyric",
+          q: "หากโรงเรียนจัดทำคลิปวิดีโอเผยแพร่การแสดงนาฏศิลป์เพลงพระราชนิพนธ์ 'เราสู้' ลงบนช่องทางออนไลน์ของโรงเรียนเพื่อส่งเสริมวัฒนธรรมไทย แนวทางปฏิบัติใดที่เหมาะสมและแสดงถึงความเคารพในบทเพลงพระราชนิพนธ์มากที่สุด",
+          options: [
+            "ซักซ้อมท่ารำและขับร้องให้ถูกต้องสง่างาม ระบุข้อมูลประวัติเพลงและผู้ประพันธ์คำร้องให้ถูกต้องครบถ้วน และตัดต่อด้วยภาพลักษณ์ที่สร้างสรรค์สมเกียรติ",
+            "ดัดแปลงเนื้อร้องให้เป็นคำล้อเลียนตลกขบขันเพื่อเรียกยอดผู้ชมให้สูงขึ้น",
+            "ไม่จำเป็นต้องระบุชื่อเพลงหรือประวัติความเป็นมาเพราะทุกคนรู้อยู่แล้ว",
+            "ใส่เอฟเฟกต์เสียงตลกแทรกระหว่างท่อนขับร้องเพื่อความบันเทิง"
+          ],
+          ans: 0,
+          reason: "เพลงพระราชนิพนธ์เป็นมรดกทางวัฒนธรรมอันทรงคุณค่า การเผยแพร่ผ่านสื่อดิจิทัลต้องคงความถูกต้องของเนื้อร้อง ทำนอง ประวัติ (ให้เครดิตครบถ้วน) และนำเสนออย่างสมเกียรติสร้างสรรค์",
+          recap: "การสืบสานเพลงพระราชนิพนธ์ยุคดิจิทัล = ถูกต้องตามต้นฉบับ + ให้เครดิตประวัติครบ + นำเสนออย่างสมเกียรติ",
+          trick: "ห้ามดัดแปลงล้อเลียน! ต้อง 'ถูกต้อง สง่างาม ให้เครดิตประวัติครบถ้วน'",
+          tip: "การเคารพต้นฉบับและให้เครดิตผู้สร้างสรรค์เป็นหัวใจของจริยธรรมสื่อดิจิทัล"
+        }
+      ];
+
+      /* ===================================================================
+         5. APP STATE & CONFIG (30:00 TIMER, 40 ITEMS, 14E:16M:10H)
+         =================================================================== */
+      var TOTAL_SECONDS = 30 * 60; // 30 minutes (09:15 - 09:45)
+      var MODE_ORDER = ["set1", "set2", "random"];
+
+      // Exact quotas per unit: 8, 8, 8, 5, 6, 5 = 40 items | 14E, 16M, 10H
+      var UNIT_QUOTAS = [
+        { e: 3, m: 3, h: 2 }, // Unit 0: 8
+        { e: 3, m: 3, h: 2 }, // Unit 1: 8
+        { e: 3, m: 3, h: 2 }, // Unit 2: 8 -> Music = 24 (9E, 9M, 6H)
+        { e: 2, m: 2, h: 1 }, // Unit 3: 5
+        { e: 2, m: 2, h: 2 }, // Unit 4: 6
+        { e: 1, m: 3, h: 1 }  // Unit 5: 5 -> Dance = 16 (5E, 7M, 4H)
+      ];
+
+      var currentMode = "set1";
+      var activeQuestions = [];
+      var userAnswers = {};
+      var examState = "idle"; // "idle" | "running" | "submitted"
+      var currentFilter = "all";
+
+      var secondsLeft = TOTAL_SECONDS;
+      var timerInterval = null;
+
+      /* ===================================================================
+         6. DOM REFERENCES
+         =================================================================== */
+      var statusChip = document.getElementById("statusChip");
+      var topActionBtn = document.getElementById("topActionBtn");
+      var headerResetBtn = document.getElementById("headerResetBtn");
+      var startExamHeroBtn = document.getElementById("startExamHeroBtn");
+      var startGateCard = document.getElementById("startGateCard");
+      var setSelectorGrid = document.getElementById("setSelectorGrid");
+      var examWorkspace = document.getElementById("examWorkspace");
+      var timeoutBanner = document.getElementById("timeoutBanner");
+
+      var timerPill = document.getElementById("timerPill");
+      var timerText = document.getElementById("timerText");
+      var navToggleBtn = document.getElementById("navToggleBtn");
+      var navDrawer = document.getElementById("navDrawer");
+      var navGrid = document.getElementById("navGrid");
+      var progressText = document.getElementById("progressText");
+      var progressFill = document.getElementById("progressFill");
+      var questionsContainer = document.getElementById("questionsContainer");
+      var submitExamBottomBtn = document.getElementById("submitExamBottomBtn");
+      var scoreDashboard = document.getElementById("scoreDashboard");
+      var filterBar = document.getElementById("filterBar");
+      var emptyFilterMsg = document.getElementById("emptyFilterMsg");
+
+      var confirmModal = document.getElementById("confirmModal");
+      var modalTitle = document.getElementById("modalTitle");
+      var modalDesc = document.getElementById("modalDesc");
+      var unansweredList = document.getElementById("unansweredList");
+      var modalCancelBtn = document.getElementById("modalCancelBtn");
+      var modalConfirmBtn = document.getElementById("modalConfirmBtn");
+
+      var lightboxModal = document.getElementById("lightboxModal");
+      var lightboxTitle = document.getElementById("lightboxTitle");
+      var lightboxContent = document.getElementById("lightboxContent");
+      var lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+
+      var nextSetBtn = document.getElementById("nextSetBtn");
+      var retrySameBtn = document.getElementById("retrySameBtn");
+
+      /* ===================================================================
+         7. UTILITIES
+         =================================================================== */
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function formatTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function getDiffClass(diff) {
+        if (diff === "ง่าย") return "diff-easy";
+        if (diff === "ปานกลาง") return "diff-med";
+        return "diff-hard";
+      }
+
+      /* ===================================================================
+         8. BUILD 40-QUESTION BALANCED SET (6 UNITS, 14E / 16M / 10H)
+         =================================================================== */
+      function buildExamSet(mode) {
+        var selected = [];
+        for (var u = 0; u < 6; u++) {
+          var pool = QUESTION_BANK.filter(function (q) { return q.unit === u; });
+          var easy = pool.filter(function (q) { return q.diff === "ง่าย"; });
+          var med  = pool.filter(function (q) { return q.diff === "ปานกลาง"; });
+          var hard = pool.filter(function (q) { return q.diff === "ยาก"; });
+          var qt = UNIT_QUOTAS[u];
+
+          if (mode === "set1") {
+            selected = selected.concat(easy.slice(0, qt.e), med.slice(0, qt.m), hard.slice(0, qt.h));
+          } else if (mode === "set2") {
+            selected = selected.concat(
+              easy.slice(Math.max(0, easy.length - qt.e)),
+              med.slice(Math.max(0, med.length - qt.m)),
+              hard.slice(Math.max(0, hard.length - qt.h))
+            );
+          } else {
+            selected = selected.concat(
+              shuffleArray(easy).slice(0, qt.e),
+              shuffleArray(med).slice(0, qt.m),
+              shuffleArray(hard).slice(0, qt.h)
+            );
+          }
+        }
+
+        return selected.map(function (qItem, idx) {
+          var indexed = qItem.options.map(function (opt, origIdx) {
+            return { data: opt, isCorrect: origIdx === qItem.ans };
+          });
+          var shuffled = shuffleArray(indexed);
+          var correctIdx = 0;
+          for (var k = 0; k < shuffled.length; k++) {
+            if (shuffled[k].isCorrect) { correctIdx = k; break; }
+          }
+          return {
+            id: qItem.id,
+            unit: qItem.unit,
+            diff: qItem.diff,
+            visual: qItem.visual || null,
+            layout: qItem.layout || "stacked",
+            choiceType: qItem.choiceType || "text",
+            solSvg: qItem.solSvg || "sol_compose",
+            q: qItem.q,
+            reason: qItem.reason,
+            recap: qItem.recap,
+            trick: qItem.trick,
+            tip: qItem.tip,
+            num: idx + 1,
+            shuffledOptions: shuffled.map(function (o) { return o.data; }),
+            correctIdx: correctIdx
+          };
+        });
+      }
+
+      /* ===================================================================
+         9. GATED TIMER (30:00 -> WARNING <= 5:00 -> AUTO-SUBMIT AT 00:00)
+         =================================================================== */
+      function stopTimer() {
+        if (timerInterval !== null) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        secondsLeft = TOTAL_SECONDS;
+        timerPill.classList.remove("warning");
+        timerText.textContent = formatTime(secondsLeft);
+
+        timerInterval = setInterval(function () {
+          if (examState !== "running") { stopTimer(); return; }
+          if (secondsLeft > 0) {
+            secondsLeft--;
+            timerText.textContent = formatTime(secondsLeft);
+            if (secondsLeft <= 300) timerPill.classList.add("warning");
+          }
+          if (secondsLeft <= 0) {
+            stopTimer();
+            timeoutBanner.classList.add("show");
+            gradeAndLockExam();
+          }
+        }, 1000);
+      }
+
+      /* ===================================================================
+         10. STATE TRANSITIONS
+         =================================================================== */
+      function prepareExam(mode) {
+        currentMode = mode;
+        examState = "idle";
+        stopTimer();
+        secondsLeft = TOTAL_SECONDS;
+        timerText.textContent = formatTime(secondsLeft);
+        timerPill.classList.remove("warning");
+
+        var cards = setSelectorGrid.querySelectorAll(".set-card-btn");
+        for (var i = 0; i < cards.length; i++) {
+          cards[i].classList.toggle("active", cards[i].getAttribute("data-mode") === mode);
+        }
+
+        statusChip.textContent = "รอเริ่มทำข้อสอบ";
+        statusChip.className = "status-chip";
+        topActionBtn.textContent = "▶ เริ่มทำข้อสอบ";
+        topActionBtn.className = "btn-top-action";
+        navToggleBtn.disabled = true;
+        navDrawer.classList.remove("open");
+
+        startGateCard.classList.remove("hidden");
+        examWorkspace.classList.add("locked");
+        timeoutBanner.classList.remove("show");
+        scoreDashboard.classList.remove("show");
+        filterBar.classList.remove("show");
+        emptyFilterMsg.classList.remove("show");
+        submitExamBottomBtn.classList.remove("hidden");
+
+        activeQuestions = buildExamSet(mode);
+        userAnswers = {};
+        currentFilter = "all";
+
+        renderQuestions();
+        renderNavGrid();
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function startExamNow() {
+        if (examState !== "idle") return;
+        examState = "running";
+
+        statusChip.textContent = "กำลังทำข้อสอบ";
+        statusChip.className = "status-chip running";
+        topActionBtn.textContent = "✓ ยืนยันส่งข้อสอบ";
+        topActionBtn.className = "btn-top-action mode-submit";
+        navToggleBtn.disabled = false;
+
+        startGateCard.classList.add("hidden");
+        examWorkspace.classList.remove("locked");
+
+        startTimer();
+
+        var firstCard = document.getElementById("q-card-0");
+        if (firstCard) firstCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      /* ===================================================================
+         11. RENDER QUESTIONS & NAVIGATOR
+         =================================================================== */
+      function renderQuestions() {
+        var html = activeQuestions.map(function (q, qIdx) {
+          var uMeta = UNITS[q.unit];
+          var hasSide = q.visual && q.layout === "side";
+
+          var visualBlock = "";
+          if (q.visual && SVG_BANK[q.visual]) {
+            visualBlock =
+              '<figure class="visual-figure" tabindex="0" role="button" aria-label="ขยายภาพประกอบข้อที่ ' + q.num + '" data-zoom-key="' + q.visual + '" data-zoom-title="ภาพประกอบข้อที่ ' + q.num + '">' +
+                SVG_BANK[q.visual] +
+                '<span class="zoom-hint">🔍 แตะ/คลิกที่ภาพเพื่อขยายเต็มจอ</span>' +
+              '</figure>';
+          }
+
+          var isVisualChoice = q.choiceType === "visual";
+          var optionsHtml = q.shuffledOptions.map(function (opt, optIdx) {
+            var penSvg =
+              '<span class="choice-letter-wrap">' +
+                '<span class="choice-letter">' + THAI_LETTERS[optIdx] + '</span>' +
+                '<svg class="pen-circle-svg" viewBox="0 0 44 44" aria-hidden="true">' +
+                  '<path class="pen-circle-path" d="M23,4 C11,3 4,12 4,22 C4,33 13,40 24,39 C35,38 41,30 40,19 C39,9 31,4 20,6" />' +
+                '</svg>' +
+              '</span>';
+
+            if (isVisualChoice) {
+              return (
+                '<button type="button" class="option-btn" data-q="' + qIdx + '" data-opt="' + optIdx + '">' +
+                  '<div class="visual-opt-head">' + penSvg + '<span class="status-pill" style="display:none;"></span></div>' +
+                  '<div class="visual-opt-svg">' + (SVG_BANK[opt.svg] || "") + '</div>' +
+                  '<div class="visual-opt-caption">' + opt.label + '</div>' +
+                '</button>'
+              );
+            }
+
+            return (
+              '<button type="button" class="option-btn" data-q="' + qIdx + '" data-opt="' + optIdx + '">' +
+                penSvg +
+                '<span class="option-content">' + opt + '</span>' +
+                '<span class="status-pill" style="display:none;"></span>' +
+              '</button>'
+            );
+          }).join("");
+
+          var solDiagram = SOL_SVG[q.solSvg] || SOL_SVG.sol_compose;
+
+          return (
+            '<article class="question-card" id="q-card-' + qIdx + '" data-q="' + qIdx + '">' +
+              '<div class="q-header">' +
+                '<div class="q-badges-left">' +
+                  '<span class="q-num-badge">ข้อที่ ' + q.num + ' (0.5 คะแนน)</span>' +
+                  '<span class="diff-badge ' + getDiffClass(q.diff) + '">ระดับ: ' + q.diff + '</span>' +
+                '</div>' +
+                '<span class="q-unit-tag ' + (uMeta.part === 2 ? "dance" : "") + '">' + uMeta.short + '</span>' +
+              '</div>' +
+              '<div class="q-body-adaptive ' + (hasSide ? "has-side-visual" : "") + '">' +
+                '<div class="q-text">' + q.q + '</div>' +
+                visualBlock +
+              '</div>' +
+              '<div class="options-list ' + (isVisualChoice ? "visual-grid-2x2" : "") + '">' + optionsHtml + '</div>' +
+              '<button type="button" class="tutor-toggle-btn" data-toggle="' + qIdx + '">เปิดดูเฉลยติวเข้ม 4 มิติ</button>' +
+              '<div class="tutor-box" id="tutor-box-' + qIdx + '">' +
+                '<div class="tutor-title">เฉลยติวเข้ม 4 มิติ SMTE (ข้อที่ ' + q.num + ')</div>' +
+                '<div class="tutor-item"><strong>1. เหตุผลและวิธีคิด</strong><span>' + q.reason + '</span></div>' +
+                '<div class="tutor-item t-recap"><strong>2. สรุปติวเสริม (แก่นสำคัญ)</strong><span>' + q.recap + '</span></div>' +
+                '<div class="tutor-item t-trick"><strong>3. ทริคตัดช้อยส์ / สูตรจำ SMTE</strong><span>' + q.trick + '</span></div>' +
+                '<div class="tutor-item t-tip"><strong>4. คำแนะนำและจุดระวังในห้องสอบ</strong><span>' + q.tip + '</span><div class="tutor-visual-wrap">' + solDiagram + '</div></div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        questionsContainer.innerHTML = html;
+      }
+
+      function renderNavGrid() {
+        navGrid.innerHTML = activeQuestions.map(function (q, idx) {
+          return '<button type="button" class="nav-num" data-jump="' + idx + '" id="nav-num-' + idx + '">' + q.num + '</button>';
+        }).join("");
+      }
+
+      function updateProgress() {
+        var doneCount = Object.keys(userAnswers).length;
+        progressText.textContent = "ตอบแล้ว " + doneCount + " / 40 ข้อ";
+        progressFill.style.width = ((doneCount / 40) * 100) + "%";
+      }
+
+      /* ===================================================================
+         12. INTERACTIONS (CIRCLING, LIGHTBOX, KEYBOARD)
+         =================================================================== */
+      function openLightbox(key, title) {
+        if (key && SVG_BANK[key]) {
+          lightboxTitle.textContent = title;
+          lightboxContent.innerHTML = SVG_BANK[key];
+          lightboxModal.classList.add("open");
+        }
+      }
+
+      questionsContainer.addEventListener("click", function (e) {
+        var fig = e.target.closest(".visual-figure");
+        if (fig) {
+          openLightbox(fig.getAttribute("data-zoom-key"), fig.getAttribute("data-zoom-title"));
+          return;
+        }
+
+        var toggleBtn = e.target.closest(".tutor-toggle-btn");
+        if (toggleBtn) {
+          var idx = toggleBtn.getAttribute("data-toggle");
+          var box = document.getElementById("tutor-box-" + idx);
+          var isOpen = box.classList.toggle("open");
+          toggleBtn.textContent = isOpen ? "ซ่อนเฉลยติวเข้ม" : "เปิดดูเฉลยติวเข้ม 4 มิติ";
+          return;
+        }
+
+        var btn = e.target.closest(".option-btn");
+        if (!btn || examState !== "running") return;
+
+        var qIdx = Number(btn.getAttribute("data-q"));
+        var optIdx = Number(btn.getAttribute("data-opt"));
+        userAnswers[qIdx] = optIdx;
+
+        var card = document.getElementById("q-card-" + qIdx);
+        card.classList.remove("highlight-missing");
+
+        var allBtns = card.querySelectorAll(".option-btn");
+        for (var i = 0; i < allBtns.length; i++) {
+          if (i === optIdx) {
+            allBtns[i].classList.remove("selected");
+            void allBtns[i].offsetWidth;
+            allBtns[i].classList.add("selected");
+          } else {
+            allBtns[i].classList.remove("selected");
+          }
+        }
+
+        var navNum = document.getElementById("nav-num-" + qIdx);
+        if (navNum) navNum.classList.add("answered");
+
+        updateProgress();
+      });
+
+      questionsContainer.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          var fig = e.target.closest(".visual-figure");
+          if (fig) {
+            e.preventDefault();
+            openLightbox(fig.getAttribute("data-zoom-key"), fig.getAttribute("data-zoom-title"));
+          }
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          lightboxModal.classList.remove("open");
+          confirmModal.classList.remove("open");
+        }
+      });
+
+      lightboxCloseBtn.addEventListener("click", function () { lightboxModal.classList.remove("open"); });
+      lightboxModal.addEventListener("click", function (e) {
+        if (e.target === lightboxModal) lightboxModal.classList.remove("open");
+      });
+
+      /* ===================================================================
+         13. SUBMIT CONFIRMATION, LOCK & 2D GRADING
+         =================================================================== */
+      function requestSubmit() {
+        if (examState !== "running") return;
+        var unanswered = [];
+        for (var i = 0; i < activeQuestions.length; i++) {
+          if (userAnswers[i] === undefined) unanswered.push(i);
+        }
+
+        var answeredCount = 40 - unanswered.length;
+        if (unanswered.length > 0) {
+          modalTitle.textContent = "ตอบแล้ว " + answeredCount + "/40 ข้อ (เว้นว่าง " + unanswered.length + " ข้อ)";
+          modalDesc.textContent = "ข้อที่เว้นว่างจะได้ 0 คะแนน แตะเลขข้อด้านล่างเพื่อกระโดดไปทำต่อ หรือกดยืนยันส่งข้อสอบได้เลย (หลังส่งจะล็อกคำตอบทันที)";
+          unansweredList.innerHTML = unanswered.map(function (idx) {
+            return '<button type="button" class="jump-chip" data-jump-miss="' + idx + '">ข้อ ' + (idx + 1) + '</button>';
+          }).join("");
+          unansweredList.style.display = "flex";
+        } else {
+          modalTitle.textContent = "ยืนยันส่งข้อสอบทั้ง 40 ข้อหรือไม่?";
+          modalDesc.textContent = "คุณทำครบทั้ง 40 ข้อแล้ว! หลังกดยืนยันระบบจะล็อกคำตอบทั้งหมด หยุดเวลา และแสดงคะแนนเต็ม 20.0 พร้อมเฉลยติวเข้ม 4 มิติทันที";
+          unansweredList.innerHTML = "";
+          unansweredList.style.display = "none";
+        }
+
+        confirmModal.classList.add("open");
+      }
+
+      unansweredList.addEventListener("click", function (e) {
+        var chip = e.target.closest(".jump-chip");
+        if (!chip) return;
+        var idx = Number(chip.getAttribute("data-jump-miss"));
+        confirmModal.classList.remove("open");
+        var card = document.getElementById("q-card-" + idx);
+        if (card) {
+          card.classList.add("highlight-missing");
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+
+      modalCancelBtn.addEventListener("click", function () { confirmModal.classList.remove("open"); });
+      modalConfirmBtn.addEventListener("click", function () {
+        confirmModal.classList.remove("open");
+        gradeAndLockExam();
+      });
+
+      function gradeAndLockExam() {
+        examState = "submitted";
+        stopTimer();
+
+        statusChip.textContent = "ส่งข้อสอบแล้ว";
+        statusChip.className = "status-chip finished";
+        topActionBtn.textContent = "↻ เปลี่ยนชุดใหม่";
+        topActionBtn.className = "btn-top-action mode-reset";
+        submitExamBottomBtn.classList.add("hidden");
+
+        var correctCount = 0;
+        var unitStats = UNITS.map(function (u) { return { name: u.full, part: u.part, correct: 0, total: 0 }; });
+        var diffStats = {
+          "ง่าย":     { name: "ง่าย (พื้นฐาน)", correct: 0, total: 0 },
+          "ปานกลาง": { name: "ปานกลาง (ประยุกต์)", correct: 0, total: 0 },
+          "ยาก":     { name: "ยาก (วิเคราะห์ SMTE)", correct: 0, total: 0 }
+        };
+
+        activeQuestions.forEach(function (q, qIdx) {
+          var chosen = userAnswers[qIdx];
+          var isRight = chosen === q.correctIdx;
+
+          unitStats[q.unit].total++;
+          diffStats[q.diff].total++;
+          if (isRight) {
+            correctCount++;
+            unitStats[q.unit].correct++;
+            diffStats[q.diff].correct++;
+          }
+
+          var card = document.getElementById("q-card-" + qIdx);
+          card.classList.remove("highlight-missing");
+          card.setAttribute("data-result", isRight ? "correct" : "wrong");
+
+          var btns = card.querySelectorAll(".option-btn");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].disabled = true;
+            btns[i].classList.remove("selected");
+            var pill = btns[i].querySelector(".status-pill");
+
+            if (i === q.correctIdx) {
+              btns[i].classList.add("state-correct");
+              pill.textContent = "✓ เฉลย";
+              pill.className = "status-pill pill-correct";
+              pill.style.display = "inline-block";
+            } else if (i === chosen && !isRight) {
+              btns[i].classList.add("state-wrong");
+              pill.textContent = "✗ ที่เลือก";
+              pill.className = "status-pill pill-wrong";
+              pill.style.display = "inline-block";
+            }
+          }
+
+          var tutorBox = document.getElementById("tutor-box-" + qIdx);
+          var toggleBtn = card.querySelector(".tutor-toggle-btn");
+          if (!isRight) {
+            tutorBox.classList.add("open");
+          } else {
+            toggleBtn.classList.add("show");
+          }
+
+          var navNum = document.getElementById("nav-num-" + qIdx);
+          if (navNum) {
+            navNum.classList.remove("answered");
+            navNum.classList.add(isRight ? "correct" : "wrong");
+          }
+        });
+
+        renderScoreDashboard(correctCount, unitStats, [diffStats["ง่าย"], diffStats["ปานกลาง"], diffStats["ยาก"]]);
+        setupFilterTabs(correctCount);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderBarItem(st) {
+        var ratio = st.total > 0 ? st.correct / st.total : 1;
+        var pct = Math.round(ratio * 100);
+        var color = pct >= 80 ? "#15803D" : (pct >= 55 ? "#B45309" : "#B91C1C");
+        return (
+          '<div class="u-row">' +
+            '<div class="u-label-row">' +
+              '<span>' + st.name + '</span>' +
+              '<span style="color:' + color + '; white-space:nowrap;">' + st.correct + '/' + st.total + ' ข้อ (' + pct + '%)</span>' +
+            '</div>' +
+            '<div class="u-bar-bg"><div class="u-bar-fill" style="width:' + pct + '%; background:' + color + ';"></div></div>' +
+          '</div>'
+        );
+      }
+
+      function renderScoreDashboard(correctCount, unitStats, diffList) {
+        var score = (correctCount * 0.5).toFixed(1);
+        var pct = Math.round((correctCount / 40) * 100);
+        var usedSec = TOTAL_SECONDS - secondsLeft;
+
+        document.getElementById("scoreNum").textContent = score;
+        var gradeBadge = document.getElementById("gradeBadge");
+        var scoreHeadline = document.getElementById("scoreHeadline");
+        var scoreSubtext = document.getElementById("scoreSubtext");
+
+        var gText = "", gClass = "", msg = "";
+        if (correctCount >= 36) {
+          gText = "ระดับ SMTE: ดีเยี่ยม (A+)";
+          gClass = "grade-excellent";
+          msg = "ยอดเยี่ยมมากครับ! แม่นยำทั้งสาระดนตรีและนาฏศิลป์เพลงพระราชนิพนธ์ \"เราสู้\" พร้อมคว้าคะแนนเต็มในห้องสอบจริงแล้ว!";
+        } else if (correctCount >= 30) {
+          gText = "ระดับ SMTE: ดีมาก (A)";
+          gClass = "grade-verygood";
+          msg = "ทำได้ดีมากครับ! เก็บรายละเอียดทริคในข้อที่พลาดอีกเล็กน้อยก็จะได้คะแนนเต็ม 20.0 แน่นอน";
+        } else if (correctCount >= 24) {
+          gText = "ระดับ SMTE: ดี (B)";
+          gClass = "grade-good";
+          msg = "พื้นฐานดีแล้วครับ แนะนำให้อ่านกล่องเฉลยติวเข้ม 4 มิติในข้อที่ผิดและลองเปลี่ยนเป็นชุดที่ 2 เพื่อเพิ่มความแม่นยำ";
+        } else {
+          gText = "ระดับ SMTE: ควรเร่งทบทวน";
+          gClass = "grade-review";
+          msg = "ไม่เป็นไรเลยครับ! การซ้อมก่อนสอบช่วยให้เห็นจุดอ่อนชัดเจน อ่านเฉลยพร้อมภาพสรุป Mini-SVG ด้านล่างแล้วสู้ใหม่อีกรอบครับ";
+        }
+
+        gradeBadge.textContent = gText;
+        gradeBadge.className = "grade-badge " + gClass;
+        scoreHeadline.textContent = "ได้ " + score + " / 20.0 คะแนน (" + pct + "%) • ถูก " + correctCount + "/40 ข้อ • ใช้เวลา " + formatTime(usedSec) + " นาที";
+        scoreSubtext.textContent = msg;
+
+        var musicHtml = '<div class="part-group-title music">ส่วนที่ 1: สาระดนตรี (24 ข้อ)</div>' +
+          unitStats.filter(function (s) { return s.part === 1; }).map(renderBarItem).join("");
+        var danceHtml = '<div class="part-group-title">ส่วนที่ 2: สาระนาฏศิลป์ เพลงพระราชนิพนธ์ "เราสู้" (16 ข้อ)</div>' +
+          unitStats.filter(function (s) { return s.part === 2; }).map(renderBarItem).join("");
+
+        document.getElementById("unitBars").innerHTML = musicHtml + danceHtml;
+        document.getElementById("diffBars").innerHTML = diffList.map(renderBarItem).join("");
+
+        var weakest = unitStats[0];
+        var lowestRatio = 2;
+        for (var i = 0; i < unitStats.length; i++) {
+          var r = unitStats[i].total > 0 ? unitStats[i].correct / unitStats[i].total : 1;
+          if (r < lowestRatio) { lowestRatio = r; weakest = unitStats[i]; }
+        }
+
+        var priorityTip = document.getElementById("priorityTip");
+        if (correctCount === 40) {
+          priorityTip.innerHTML = "<strong>คำแนะนำ:</strong> ทำถูกครบทั้ง 40 ข้อ! ลองกดเปลี่ยนเป็น <strong>ชุดที่ 2 (เข้มข้นเปลี่ยนชุดใหม่)</strong> เพื่อฝึกโจทย์ใหม่อีก 20 ข้อในคลังได้เลยครับ";
+        } else {
+          priorityTip.innerHTML = "<strong>หน่วยที่ควรเร่งทบทวนด่วนที่สุด:</strong> <u>" + weakest.name + "</u> (ถูก " + weakest.correct + "/" + weakest.total + " ข้อ) แนะนำให้ดูเฉลยติวเข้ม 4 มิติในข้อที่ผิดด้านล่างและจำทริคตัดช้อยส์ให้แม่นครับ";
+        }
+
+        scoreDashboard.classList.add("show");
+      }
+
+      function setupFilterTabs(correctCount) {
+        var wrongCount = 40 - correctCount;
+        document.getElementById("tabWrong").textContent = "เฉพาะข้อที่ผิด (" + wrongCount + ")";
+        document.getElementById("tabAll").textContent = "ดูทั้งหมด (40 ข้อ)";
+        document.getElementById("tabCorrect").textContent = "เฉพาะข้อที่ถูก (" + correctCount + ")";
+        filterBar.classList.add("show");
+        applyFilter(wrongCount > 0 ? "wrong" : "all");
+      }
+
+      function applyFilter(filterType) {
+        currentFilter = filterType;
+        var tabs = document.querySelectorAll(".filter-tab");
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].classList.toggle("active", tabs[i].getAttribute("data-filter") === filterType);
+        }
+
+        var visibleCount = 0;
+        var cards = document.querySelectorAll(".question-card");
+        for (var j = 0; j < cards.length; j++) {
+          var res = cards[j].getAttribute("data-result");
+          var show = (filterType === "all") || (filterType === res);
+          cards[j].classList.toggle("hidden-by-filter", !show);
+          if (show) visibleCount++;
+        }
+
+        emptyFilterMsg.classList.toggle("show", visibleCount === 0 && filterType === "wrong");
+      }
+
+      /* ===================================================================
+         14. EVENT LISTENERS
+         =================================================================== */
+      topActionBtn.addEventListener("click", function () {
+        if (examState === "idle") {
+          startExamNow();
+        } else if (examState === "running") {
+          requestSubmit();
+        } else {
+          var nextIdx = (MODE_ORDER.indexOf(currentMode) + 1) % MODE_ORDER.length;
+          prepareExam(MODE_ORDER[nextIdx]);
+        }
+      });
+
+      headerResetBtn.addEventListener("click", function () { prepareExam(currentMode); });
+      startExamHeroBtn.addEventListener("click", startExamNow);
+      submitExamBottomBtn.addEventListener("click", requestSubmit);
+
+      setSelectorGrid.addEventListener("click", function (e) {
+        var btn = e.target.closest(".set-card-btn");
+        if (!btn) return;
+        prepareExam(btn.getAttribute("data-mode"));
+      });
+
+      filterBar.addEventListener("click", function (e) {
+        var tab = e.target.closest(".filter-tab");
+        if (!tab) return;
+        applyFilter(tab.getAttribute("data-filter"));
+      });
+
+      navToggleBtn.addEventListener("click", function () {
+        if (examState === "idle") return;
+        navDrawer.classList.toggle("open");
+      });
+
+      navGrid.addEventListener("click", function (e) {
+        var btn = e.target.closest(".nav-num");
+        if (!btn) return;
+        var idx = Number(btn.getAttribute("data-jump"));
+        if (examState === "submitted" && currentFilter !== "all") applyFilter("all");
+        navDrawer.classList.remove("open");
+        var card = document.getElementById("q-card-" + idx);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      nextSetBtn.addEventListener("click", function () {
+        var nextIdx = (MODE_ORDER.indexOf(currentMode) + 1) % MODE_ORDER.length;
+        prepareExam(MODE_ORDER[nextIdx]);
+      });
+
+      retrySameBtn.addEventListener("click", function () {
+        prepareExam(currentMode);
+      });
+
+      window.addEventListener("DOMContentLoaded", function () {
+        prepareExam("set1");
+      });
+    })();
+  </script>
+</body>
+</html>
