@@ -1,0 +1,3250 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>สอบกลางภาค ภาษาไทย 4 (ท22102) ม.2 SMTE โรงเรียนศึกษานารี</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — สมุดไทย • ครามวรรณคดี • ทองคำเปลว (100% Offline)
+       ===================================================================== */
+    :root {
+      color-scheme: light;
+      --bg-page: #FAF8F3;
+      --bg-card: #FFFFFF;
+      --indigo: #312E81;
+      --indigo-dark: #1E1B4B;
+      --indigo-soft: #EEF2FF;
+      --indigo-border: #C7D2FE;
+      --vermilion: #9A3412;
+      --vermilion-soft: #FFF7ED;
+      --vermilion-border: #FED7AA;
+      --gold: #B45309;
+      --gold-bright: #D97706;
+      --gold-soft: #FFFBEB;
+      --gold-border: #FDE68A;
+      --ink-blue: #1D4ED8;
+      --ink-blue-soft: #EFF6FF;
+      --green: #15803D;
+      --green-soft: #F0FDF4;
+      --green-border: #86EFAC;
+      --red: #B91C1C;
+      --red-soft: #FEF2F2;
+      --red-border: #FCA5A5;
+      --purple: #6D28D9;
+      --text-main: #1C1917;
+      --text-muted: #57534E;
+      --border: #E5DFD3;
+      --shadow-sm: 0 2px 8px rgba(30, 27, 75, 0.06);
+      --shadow-md: 0 10px 26px rgba(30, 27, 75, 0.11);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Sarabun', 'TH Sarabun New', 'Noto Sans Thai Looped', 'Leelawadee UI', 'Tahoma', 'Thonburi', 'Sukhumvit Set', system-ui, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.68;
+      font-size: 16px;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    figure:focus-visible {
+      outline: 3px solid var(--gold-bright);
+      outline-offset: 2px;
+    }
+
+    svg text {
+      font-family: 'Sarabun', 'TH Sarabun New', 'Noto Sans Thai Looped', 'Leelawadee UI', 'Tahoma', 'Thonburi', 'Sukhumvit Set', system-ui, sans-serif;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+    svg text.no-halo { stroke: none; }
+
+    /* =====================================================================
+       2. STICKY TOP CONTROL BAR & 50:00 GATED TIMER
+       ===================================================================== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.97);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 16px 8px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--indigo-dark);
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      background: linear-gradient(135deg, var(--indigo-dark), var(--indigo), var(--vermilion));
+      color: #ffffff;
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #F3EFE6;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .status-chip.running {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+    .status-chip.finished {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold-border);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-top-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--green) 0%, #0F766E 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      min-height: 48px;
+      box-shadow: 0 3px 10px rgba(21, 128, 61, 0.28);
+      transition: transform 0.12s ease;
+    }
+    .btn-top-action.mode-submit {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--vermilion) 100%);
+      box-shadow: 0 3px 10px rgba(49, 46, 129, 0.28);
+    }
+    .btn-top-action.mode-reset {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+    }
+    .btn-top-action:active { transform: scale(0.97); }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold-border);
+      color: #92400E;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      min-height: 48px;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-pill.warning {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: #F3EFE6;
+      color: var(--indigo-dark);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      min-height: 48px;
+      border: 1px solid var(--border);
+    }
+    .ctrl-btn:active { transform: scale(0.96); }
+    .ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .ctrl-btn.reset-mini {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold-border);
+    }
+
+    .set-switcher {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .set-switcher::-webkit-scrollbar { display: none; }
+
+    .set-tab {
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-muted);
+      min-height: 38px;
+      transition: all 0.15s ease;
+    }
+    .set-tab.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(49, 46, 129, 0.25);
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .progress-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--indigo-dark);
+      white-space: nowrap;
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #E5DFD3;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--indigo), var(--vermilion), var(--gold-bright));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* =====================================================================
+       3. QUICK NAVIGATOR DRAWER (1-50)
+       ===================================================================== */
+    .nav-drawer {
+      display: none;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px 14px;
+      background: #FAF8F3;
+      border-top: 1px solid var(--border);
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+    .nav-drawer.open { display: block; }
+
+    .nav-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot {
+      width: 12px; height: 12px; border-radius: 4px;
+      border: 1.5px solid #D6CFC2; background: #fff;
+    }
+    .legend-dot.done { background: var(--indigo); border-color: var(--indigo); }
+    .legend-dot.correct { background: var(--green); border-color: var(--green); }
+    .legend-dot.wrong { background: var(--red); border-color: var(--red); }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+    @media (max-width: 640px) { .nav-grid { grid-template-columns: repeat(5, 1fr); } }
+
+    .nav-num {
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid #D6CFC2;
+      background: #ffffff;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-num.answered { background: var(--indigo); border-color: var(--indigo); color: #fff; }
+    .nav-num.correct { background: var(--green); border-color: var(--green); color: #fff; }
+    .nav-num.wrong { background: var(--red); border-color: var(--red); color: #fff; }
+
+    /* =====================================================================
+       4. MAIN CONTAINER, HERO BANNER & START GATE
+       ===================================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .exam-banner {
+      background: linear-gradient(135deg, var(--indigo-dark) 0%, var(--indigo) 56%, var(--vermilion) 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid #F59E0B;
+    }
+    .exam-banner::after {
+      content: "";
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 170px; height: 170px;
+      border-radius: 50%;
+      background: rgba(254, 243, 199, 0.12);
+      pointer-events: none;
+    }
+
+    .banner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(254, 243, 199, 0.35);
+      color: #FEF3C7;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .exam-banner h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .exam-banner p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #FDE68A;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .meta-chip {
+      font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 11px;
+      border-radius: 8px;
+      color: #FFFBEB;
+      font-weight: 600;
+    }
+
+    /* Start Gate Card */
+    .start-gate-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 2px solid var(--gold-border);
+      box-shadow: var(--shadow-md);
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .start-gate-card.hidden { display: none; }
+
+    .calib-badge {
+      display: inline-block;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border: 1px solid var(--indigo-border);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .start-gate-card h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: var(--indigo-dark);
+    }
+    .start-gate-card p {
+      margin: 0 auto 16px;
+      max-width: 680px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .gate-rules {
+      text-align: left;
+      max-width: 780px;
+      margin: 0 auto 20px;
+      background: #FAF8F3;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+    }
+    .gate-rules ul { margin: 6px 0 0; padding-left: 20px; }
+    .gate-rules li { margin-bottom: 5px; }
+
+    .btn-start-hero {
+      width: 100%;
+      max-width: 380px;
+      min-height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--green) 0%, #0F766E 100%);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(21, 128, 61, 0.30);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-start-hero:active { transform: scale(0.98); }
+
+    .exam-workspace.locked { display: none; }
+
+    .timeout-banner {
+      display: none;
+      background: var(--red-soft);
+      border: 2px solid var(--red-border);
+      color: var(--red);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .timeout-banner.show { display: block; }
+
+    /* =====================================================================
+       5. 2D SCORE DASHBOARD
+       ===================================================================== */
+    .score-dashboard {
+      display: none;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 2px solid var(--gold-border);
+      box-shadow: var(--shadow-md);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+    }
+    .score-dashboard.show {
+      display: block;
+      animation: fadeSlideUp 0.35s ease;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .score-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .score-circle {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--indigo-dark), var(--indigo), var(--vermilion));
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid #F59E0B;
+      flex-shrink: 0;
+    }
+    .score-circle .big-num { font-size: 30px; font-weight: 700; line-height: 1.05; }
+    .score-circle .sub-num { font-size: 12px; color: #FEF3C7; margin-top: 2px; }
+
+    .score-info { flex: 1; min-width: 220px; }
+
+    .grade-badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .grade-excellent { background: #DCFCE7; color: #166534; }
+    .grade-verygood { background: #DBEAFE; color: #1E40AF; }
+    .grade-good { background: #FEF9C3; color: #854D0E; }
+    .grade-review { background: #FEE2E2; color: #991B1B; }
+
+    .score-info h2 { margin: 0 0 4px; font-size: 18px; color: var(--indigo-dark); }
+    .score-info p { margin: 0; font-size: 14.5px; color: var(--text-muted); }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    @media (min-width: 720px) { .analysis-grid { grid-template-columns: 1.45fr 1fr; } }
+
+    .analysis-panel {
+      background: #FAF8F3;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .analysis-panel h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--indigo-dark);
+    }
+
+    .part-group-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--vermilion);
+      background: var(--vermilion-soft);
+      border-left: 3px solid var(--vermilion);
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin: 10px 0 8px;
+    }
+    .part-group-title.lit {
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      border-left-color: var(--indigo);
+      margin-top: 0;
+    }
+
+    .u-row { margin-bottom: 9px; }
+    .u-row:last-child { margin-bottom: 0; }
+    .u-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 3px;
+      gap: 8px;
+    }
+    .u-bar-bg {
+      height: 8px;
+      background: #E5DFD3;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .u-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .priority-tip {
+      margin-top: 14px;
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #78350F;
+    }
+
+    .dashboard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-primary, .btn-secondary {
+      flex: 1;
+      min-width: 170px;
+      min-height: 50px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--indigo), var(--vermilion));
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: #F3EFE6;
+      color: var(--indigo-dark);
+      border: 1.5px solid #D6CFC2;
+    }
+
+    /* =====================================================================
+       6. FILTER TABS
+       ===================================================================== */
+    .filter-bar {
+      display: none;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .filter-bar.show { display: flex; }
+
+    .filter-tab {
+      flex: 1;
+      min-width: 125px;
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .filter-tab.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+    }
+    .filter-tab.wrong-tab.active {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    /* =====================================================================
+       7. QUESTION CARD, POETRY BOX & SVG FIGURE
+       ===================================================================== */
+    .question-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+      margin-bottom: 16px;
+      scroll-margin-top: 155px;
+      transition: border-color 0.2s ease;
+    }
+    .question-card.highlight-missing {
+      border: 2px solid #EA580C;
+      box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.14);
+    }
+    .question-card.hidden-by-filter { display: none; }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-badges-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .q-num-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--indigo-dark);
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .diff-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .diff-easy { background: #DCFCE7; color: #166534; }
+    .diff-med  { background: #FEF3C7; color: #92400E; }
+    .diff-hard { background: #FEE2E2; color: #991B1B; }
+
+    .q-unit-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--indigo);
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .q-unit-tag.lang {
+      color: var(--vermilion);
+      background: var(--vermilion-soft);
+      border-color: var(--vermilion-border);
+    }
+    .q-unit-tag svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .q-body-adaptive {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .q-body-adaptive.has-side-visual { grid-template-columns: 1.12fr 1fr; }
+    }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 0;
+      line-height: 1.68;
+    }
+
+    .poem-box {
+      display: block;
+      margin: 8px 0 4px;
+      padding: 10px 14px;
+      background: #FFFBEB;
+      border-left: 4px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      color: var(--indigo-dark);
+      font-weight: 600;
+      font-size: 15.5px;
+      line-height: 1.75;
+    }
+
+    .visual-figure {
+      margin: 0;
+      background: #FAF8F3;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      cursor: zoom-in;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    @media (hover: hover) {
+      .visual-figure:hover {
+        border-color: var(--gold);
+        box-shadow: 0 4px 12px rgba(180, 83, 9, 0.12);
+      }
+    }
+    .visual-figure svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+    .zoom-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* =====================================================================
+       8. OPTIONS LIST, 2x2 VISUAL GRID & SVG PEN CIRCLE UX
+       ===================================================================== */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .options-list.visual-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 440px) { .options-list.visual-grid-2x2 { gap: 8px; } }
+
+    .option-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #E2DCD0;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .visual-grid-2x2 .option-btn {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 10px;
+      gap: 8px;
+    }
+    .visual-opt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .visual-opt-svg {
+      background: #FAF8F3;
+      border-radius: 8px;
+      padding: 6px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .visual-opt-svg svg { max-width: 100%; height: auto; display: block; }
+    .visual-opt-caption {
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-main);
+    }
+
+    @media (hover: hover) {
+      .option-btn:hover:not(:disabled) { background: #FAF8F3; border-color: #C7BEB0; }
+      .ctrl-btn:hover:not(:disabled) { background: #E5DFD3; }
+      .set-tab:hover:not(.active) { border-color: var(--indigo-border); color: var(--indigo); }
+    }
+
+    .option-btn.selected { background: var(--ink-blue-soft); border-color: #93C5FD; }
+    .option-btn:disabled { cursor: default; }
+    .option-btn.state-correct { background: var(--green-soft); border-color: var(--green-border); }
+    .option-btn.state-wrong { background: var(--red-soft); border-color: var(--red-border); }
+
+    .choice-letter-wrap {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .choice-letter {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--indigo-dark);
+      z-index: 2;
+      position: relative;
+    }
+    .pen-circle-svg {
+      position: absolute;
+      inset: 0;
+      width: 38px;
+      height: 38px;
+      z-index: 1;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .pen-circle-path {
+      fill: none;
+      stroke: var(--ink-blue);
+      stroke-width: 2.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 140;
+      stroke-dashoffset: 140;
+      opacity: 0;
+    }
+    .option-btn.selected .pen-circle-path {
+      opacity: 1;
+      animation: drawCircle 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .option-btn.state-correct .pen-circle-path { stroke: var(--green); opacity: 1; stroke-dashoffset: 0; }
+    .option-btn.state-wrong .pen-circle-path { stroke: var(--red); opacity: 1; stroke-dashoffset: 0; }
+    @keyframes drawCircle {
+      0% { stroke-dashoffset: 140; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .option-content { flex: 1; }
+
+    .status-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill-correct { background: #DCFCE7; color: var(--green); }
+    .pill-wrong { background: #FEE2E2; color: var(--red); }
+
+    /* =====================================================================
+       9. 4-DIMENSION TUTOR BOX + MINI-SVG VISUAL SOLUTION
+       ===================================================================== */
+    .tutor-toggle-btn {
+      display: none;
+      margin-top: 12px;
+      width: 100%;
+      min-height: 48px;
+      border-radius: 10px;
+      background: #F3EFE6;
+      color: var(--indigo-dark);
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 8px 12px;
+      border: 1px solid #D6CFC2;
+    }
+    .tutor-toggle-btn.show { display: block; }
+
+    .tutor-box {
+      display: none;
+      margin-top: 14px;
+      border-radius: 12px;
+      background: #FAF8F3;
+      border: 1.5px solid var(--gold-border);
+      padding: 14px;
+      font-size: 14.5px;
+    }
+    .tutor-box.open {
+      display: block;
+      animation: fadeSlideUp 0.25s ease;
+    }
+
+    .tutor-title {
+      font-weight: 700;
+      color: var(--indigo-dark);
+      font-size: 15px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--gold-border);
+    }
+
+    .tutor-item {
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 3px solid var(--indigo);
+    }
+    .tutor-item:last-child { margin-bottom: 0; }
+    .tutor-item.t-recap { border-left-color: var(--vermilion); }
+    .tutor-item.t-trick { border-left-color: var(--gold); }
+    .tutor-item.t-tip   { border-left-color: var(--green); }
+
+    .tutor-item strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--indigo-dark);
+      margin-bottom: 2px;
+    }
+    .tutor-item.t-recap strong { color: var(--vermilion); }
+    .tutor-item.t-trick strong { color: var(--gold); }
+    .tutor-item.t-tip strong   { color: var(--green); }
+
+    .tutor-visual-wrap {
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+    .tutor-visual-wrap svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* =====================================================================
+       10. SUBMIT FOOTER & MODALS
+       ===================================================================== */
+    .submit-section { margin-top: 24px; text-align: center; }
+
+    .btn-submit-exam {
+      width: 100%;
+      min-height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--indigo-dark) 0%, var(--indigo) 56%, var(--vermilion) 100%);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(30, 27, 75, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-submit-exam:active { transform: scale(0.98); }
+    .btn-submit-exam.hidden { display: none; }
+
+    .empty-filter-msg {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+      background: #ffffff;
+      border-radius: var(--radius);
+      border: 1.5px dashed var(--green-border);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .empty-filter-msg.show { display: block; }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 27, 75, 0.72);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 22px 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+    .modal-box h3 { margin: 4px 0 8px; font-size: 19px; color: var(--indigo-dark); }
+    .modal-box p { margin: 0 0 14px; font-size: 15px; color: var(--text-muted); }
+
+    .unanswered-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin: 0 0 16px;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+    .jump-chip {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 38px;
+    }
+
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-btn {
+      flex: 1;
+      min-height: 48px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .modal-cancel { background: #F3EFE6; color: var(--text-main); }
+    .modal-confirm { background: var(--indigo); color: #ffffff; }
+
+    .lightbox-box {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 16px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+    .lightbox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lightbox-title { font-weight: 700; color: var(--indigo-dark); font-size: 15.5px; }
+    .lightbox-close {
+      background: #F3EFE6;
+      color: var(--indigo-dark);
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      min-height: 44px;
+    }
+    .lightbox-content svg { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- SHARED SVG DEFINITIONS -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <marker id="arrIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="#312E81"/>
+      </marker>
+      <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="#B45309"/>
+      </marker>
+      <marker id="arrVerm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="#9A3412"/>
+      </marker>
+      <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </symbol>
+      <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </symbol>
+      <symbol id="ic-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- STICKY TOP CONTROL BAR -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-mini">
+          <span class="brand-pill">SMTE ศึกษานารี | ภาษาไทย 4 (ท22102)</span>
+          <span class="status-chip" id="statusChip">รอเริ่มทำข้อสอบ</span>
+        </div>
+        <div class="header-controls">
+          <div class="timer-pill" id="timerPill" aria-label="เวลาคงเหลือ">
+            <svg width="16" height="16" aria-hidden="true"><use href="#ic-clock"/></svg>
+            <span id="timerText">50:00</span>
+          </div>
+          <button type="button" class="ctrl-btn" id="navToggleBtn" disabled>ข้อ 1–50 ▾</button>
+          <button type="button" class="ctrl-btn reset-mini" id="headerResetBtn">↻ รีเซ็ต / เริ่มใหม่</button>
+          <button type="button" class="btn-top-action" id="topActionBtn">▶ เริ่มทำข้อสอบ</button>
+        </div>
+      </div>
+
+      <div class="set-switcher" id="setSwitcher">
+        <button type="button" class="set-tab active" data-mode="set1">ชุดที่ 1: มาตรฐาน SMTE (50 ข้อ)</button>
+        <button type="button" class="set-tab" data-mode="set2">ชุดที่ 2: เข้มข้นเปลี่ยนชุดใหม่ (50 ข้อ)</button>
+        <button type="button" class="set-tab" data-mode="random">ชุดสุ่มผสมใหม่ (50 ข้อ)</button>
+      </div>
+
+      <div class="progress-row">
+        <span class="progress-text" id="progressText">ตอบแล้ว 0 / 50 ข้อ</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Navigator Drawer (1-50) -->
+    <div class="nav-drawer" id="navDrawer">
+      <div class="nav-legend">
+        <span class="legend-item"><span class="legend-dot"></span> ยังไม่ตอบ</span>
+        <span class="legend-item"><span class="legend-dot done"></span> ตอบแล้ว</span>
+        <span class="legend-item"><span class="legend-dot correct"></span> ถูก</span>
+        <span class="legend-item"><span class="legend-dot wrong"></span> ผิด</span>
+      </div>
+      <div class="nav-grid" id="navGrid"></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <section class="exam-banner">
+      <div class="banner-badge">
+        <svg width="14" height="14" aria-hidden="true"><use href="#ic-book"/></svg>
+        <span>โรงเรียนศึกษานารี • ม.2 ห้องเรียนพิเศษ SMTE • วันพฤหัสบดีที่ 24 ธ.ค. 2569 (12:30–13:20 น.)</span>
+      </div>
+      <h1>แบบทดสอบจำลองกลางภาค วิชาภาษาไทย 4 (ท22102)</h1>
+      <p>ภาคเรียนที่ 2 ปีการศึกษา 2569 • วรรณคดีและวรรณกรรม (2 หน่วย) + หลักภาษาไทย (4 หน่วย) • คลัง 75 ข้อ + SVG ระดับตำราเรียน</p>
+      <div class="meta-row">
+        <span class="meta-chip">50 ข้อ (ข้อละ 0.4 คะแนน)</span>
+        <span class="meta-chip">คะแนนเต็ม 20.0 คะแนน</span>
+        <span class="meta-chip">เวลาสอบ 50 นาที</span>
+        <span class="meta-chip">100% Offline-Safe</span>
+      </div>
+    </section>
+
+    <!-- START GATE CARD -->
+    <section class="start-gate-card" id="startGateCard">
+      <span class="calib-badge">เกณฑ์ความยาก SMTE Midterm ≈ 35 : 40 : 25 (ง่าย 18 • ปานกลาง 20 • ยาก 12 ต่อรอบ)</span>
+      <h2>พร้อมเริ่มทำแบบทดสอบภาษาไทย 4 หรือยัง?</h2>
+      <p>ระบบล็อกข้อสอบทั้ง 50 ข้อและหยุดเวลาไว้ที่ <strong>50:00 นาที</strong> คุณสามารถเลือกสลับชุดข้อสอบจากแถบด้านบนก่อนกดปุ่มเริ่มได้</p>
+
+      <div class="gate-rules">
+        <strong>โครงสร้างข้อสอบ 2 ส่วน 6 หน่วยการเรียนรู้ (50 ข้อ / เต็ม 20.0 คะแนน • ข้อละ 0.4 คะแนน):</strong>
+        <ul>
+          <li><strong>ส่วนที่ 1 วรรณคดีและวรรณกรรม (20 ข้อ):</strong> หน่วย 1 รามเกียรติ์ ตอน นารายณ์ปราบนนทก (10 ข้อ) • หน่วย 2 ดอกสร้อยรำพึงในป่าช้า (10 ข้อ)</li>
+          <li><strong>ส่วนที่ 2 หลักภาษาไทย (30 ข้อ):</strong> หน่วย 3 กลอนแปด/กลอนสุภาพ (8 ข้อ) • หน่วย 4 ชนิดของประโยคตามโครงสร้าง (8 ข้อ) • หน่วย 5 ชนิดของประโยคตามเจตนา 6 ชนิด (7 ข้อ) • หน่วย 6 การพูดในโอกาสต่าง ๆ (7 ข้อ)</li>
+          <li>แตะหรือคลิกตัวเลือก ก/ข/ค/ง เพื่อวาดวงกลมลายเส้นปากกา และแตะที่ภาพประกอบ SVG เพื่อขยายดูเต็มจอได้</li>
+        </ul>
+      </div>
+
+      <button type="button" class="btn-start-hero" id="startExamHeroBtn">
+        ▶ เริ่มทำข้อสอบ (จับเวลา 50:00)
+      </button>
+    </section>
+
+    <!-- EXAM WORKSPACE (LOCKED UNTIL START) -->
+    <div class="exam-workspace locked" id="examWorkspace">
+      <div class="timeout-banner" id="timeoutBanner">
+        หมดเวลาทำข้อสอบ (00:00) — ระบบได้ส่งข้อสอบ ล็อกคำตอบทั้งหมด และตรวจคะแนนให้อัตโนมัติแล้วครับ
+      </div>
+
+      <!-- 2D SCORE DASHBOARD -->
+      <section class="score-dashboard" id="scoreDashboard">
+        <div class="score-hero">
+          <div class="score-circle">
+            <span class="big-num" id="scoreNum">0.0</span>
+            <span class="sub-num">เต็ม 20.0</span>
+          </div>
+          <div class="score-info">
+            <span class="grade-badge" id="gradeBadge">-</span>
+            <h2 id="scoreHeadline">สรุปผลคะแนนสอบ</h2>
+            <p id="scoreSubtext">-</p>
+          </div>
+        </div>
+
+        <div class="analysis-grid">
+          <div class="analysis-panel">
+            <h3>มิติที่ 1: วิเคราะห์คะแนนรายหน่วย (6 หน่วย)</h3>
+            <div id="unitBars"></div>
+          </div>
+          <div class="analysis-panel">
+            <h3>มิติที่ 2: วิเคราะห์ตามระดับความยาก</h3>
+            <div id="diffBars"></div>
+          </div>
+        </div>
+
+        <div class="priority-tip" id="priorityTip"></div>
+
+        <div class="dashboard-actions">
+          <button type="button" class="btn-primary" id="nextSetBtn">↻ เปลี่ยนชุดข้อสอบใหม่</button>
+          <button type="button" class="btn-secondary" id="retrySameBtn">↺ ทำชุดเดิมซ้ำ (สลับช้อยส์ ก–ง)</button>
+        </div>
+      </section>
+
+      <!-- FILTER TABS -->
+      <div class="filter-bar" id="filterBar">
+        <button type="button" class="filter-tab wrong-tab" data-filter="wrong" id="tabWrong">เฉพาะข้อที่ผิด (0)</button>
+        <button type="button" class="filter-tab" data-filter="all" id="tabAll">ดูทั้งหมด (50 ข้อ)</button>
+        <button type="button" class="filter-tab" data-filter="correct" id="tabCorrect">เฉพาะข้อที่ถูก (0)</button>
+      </div>
+
+      <div class="empty-filter-msg" id="emptyFilterMsg">
+        ยอดเยี่ยมมาก! คุณทำถูกครบทั้ง 50 ข้อ ได้คะแนนเต็ม 20.0 / 20.0 คะแนน!
+      </div>
+
+      <!-- QUESTIONS CONTAINER -->
+      <div id="questionsContainer"></div>
+
+      <!-- BOTTOM SUBMIT BUTTON -->
+      <section class="submit-section">
+        <button type="button" class="btn-submit-exam" id="submitExamBottomBtn">
+          ✓ ยืนยันส่งข้อสอบ (50 ข้อ • เต็ม 20.0 คะแนน)
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <!-- SUBMIT CONFIRMATION MODAL -->
+  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">ยืนยันส่งข้อสอบหรือไม่?</h3>
+      <p id="modalDesc">-</p>
+      <div class="unanswered-list" id="unansweredList"></div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn modal-cancel" id="modalCancelBtn">กลับไปตรวจทาน</button>
+        <button type="button" class="modal-btn modal-confirm" id="modalConfirmBtn">ยืนยันส่งข้อสอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAP-TO-ZOOM LIGHTBOX MODAL -->
+  <div class="modal-overlay" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-box">
+      <div class="lightbox-header">
+        <span class="lightbox-title" id="lightboxTitle">ภาพประกอบข้อสอบ</span>
+        <button type="button" class="lightbox-close" id="lightboxCloseBtn">✕ ปิด (Esc)</button>
+      </div>
+      <div class="lightbox-content" id="lightboxContent"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===================================================================
+         1. UNIT METADATA (6 UNITS: 2 LIT + 4 LANG)
+         =================================================================== */
+      var UNITS = [
+        { id: 0, part: 1, icon: "#ic-book", short: "หน่วย 1: นารายณ์ปราบนนทก",         full: "หน่วย 1: รามเกียรติ์ ตอน นารายณ์ปราบนนทก" },
+        { id: 1, part: 1, icon: "#ic-book", short: "หน่วย 2: ดอกสร้อยรำพึงในป่าช้า",    full: "หน่วย 2: ดอกสร้อยรำพึงในป่าช้า" },
+        { id: 2, part: 2, icon: "#ic-pen",  short: "หน่วย 3: กลอนแปด (กลอนสุภาพ)",      full: "หน่วย 3: คำประพันธ์ประเภทกลอนแปด (กลอนสุภาพ)" },
+        { id: 3, part: 2, icon: "#ic-pen",  short: "หน่วย 4: ประโยคตามโครงสร้าง",        full: "หน่วย 4: ชนิดของประโยค (แบ่งตามโครงสร้าง)" },
+        { id: 4, part: 2, icon: "#ic-pen",  short: "หน่วย 5: ประโยคตามเจตนา 6 ชนิด",     full: "หน่วย 5: ชนิดของประโยค (แบ่งตามเจตนา)" },
+        { id: 5, part: 2, icon: "#ic-pen",  short: "หน่วย 6: การพูดในโอกาสต่าง ๆ",       full: "หน่วย 6: การพูดในโอกาสต่าง ๆ" }
+      ];
+
+      var THAI_LETTERS = ["ก", "ข", "ค", "ง"];
+
+      /* ===================================================================
+         2. INLINE SVG BANK (12 TEXTBOOK DIAGRAMS + 3 SETS OF 2x2 CHOICES)
+         =================================================================== */
+      var SVG_BANK = {
+        lit_nontok_seq: '<svg viewBox="0 0 430 145" preserveAspectRatio="xMidYMid meet"><rect width="430" height="145" rx="10" fill="#ffffff"/><text x="215" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#312E81">ลำดับเหตุการณ์สำคัญ: รามเกียรติ์ ตอน นารายณ์ปราบนนทก</text><g text-anchor="middle">' +
+          '<rect x="10" y="36" width="90" height="88" rx="8" fill="#EEF2FF" stroke="#312E81" stroke-width="1.8"/><text x="55" y="56" font-size="11" font-weight="700" fill="#312E81">1. เชิงเขาไกรลาส</text><text x="55" y="76" font-size="10" fill="#44403C">นนทกล้างเท้า</text><text x="55" y="92" font-size="10" fill="#44403C">ถูกแกล้งจนหัวล้าน</text><text x="55" y="108" font-size="10" font-weight="700" fill="#9A3412">ขอนิ้วเพชร</text>' +
+          '<line x1="100" y1="80" x2="114" y2="80" stroke="#312E81" stroke-width="2" marker-end="url(#arrIndigo)"/>' +
+          '<rect x="116" y="36" width="90" height="88" rx="8" fill="#FFF7ED" stroke="#9A3412" stroke-width="1.8"/><text x="161" y="56" font-size="11" font-weight="700" fill="#9A3412">2. หลงอำนาจ</text><text x="161" y="76" font-size="10" fill="#44403C">ชี้เทวดาล้มตาย</text><text x="161" y="92" font-size="10" fill="#44403C">พระอิศวรให้</text><text x="161" y="108" font-size="10" font-weight="700" fill="#312E81">พระนารายณ์ปราบ</text>' +
+          '<line x1="206" y1="80" x2="220" y2="80" stroke="#9A3412" stroke-width="2" marker-end="url(#arrVerm)"/>' +
+          '<rect x="222" y="36" width="90" height="88" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/><text x="267" y="56" font-size="11" font-weight="700" fill="#92400E">3. นางเทพอัปสร</text><text x="267" y="76" font-size="10" fill="#44403C">หลอกรำตามท่า</text><text x="267" y="92" font-size="10" font-weight="700" fill="#B91C1C">นาคาม้วนหาง</text><text x="267" y="108" font-size="10" fill="#44403C">ชี้ขาตนเองหัก</text>' +
+          '<line x1="312" y1="80" x2="326" y2="80" stroke="#B45309" stroke-width="2" marker-end="url(#arrGold)"/>' +
+          '<rect x="328" y="36" width="92" height="88" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/><text x="374" y="56" font-size="11" font-weight="700" fill="#166534">4. คำสาป</text><text x="374" y="76" font-size="10" fill="#44403C">นนทก → ทศกัณฐ์</text><text x="374" y="92" font-size="10" fill="#44403C">(10 เศียร 20 กร)</text><text x="374" y="108" font-size="10" font-weight="700" fill="#15803D">พระราม 2 กร</text>' +
+          '</g></svg>',
+
+        lit_curse_cmp: '<svg viewBox="0 0 420 155" preserveAspectRatio="xMidYMid meet"><rect width="420" height="155" rx="10" fill="#FAF8F3"/><text x="210" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#312E81">การเปรียบเทียบผลแห่งคำสาปก่อนสิ้นใจของนนทก</text>' +
+          '<rect x="14" y="36" width="188" height="104" rx="10" fill="#FFF7ED" stroke="#9A3412" stroke-width="2"/><text x="108" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9A3412">นนทก → ทศกัณฐ์</text><text x="108" y="80" text-anchor="middle" font-size="11" fill="#44403C">• 10 เศียร 20 กร</text><text x="108" y="98" text-anchor="middle" font-size="11" fill="#44403C">• เหาะเหินเดินอากาศได้</text><text x="108" y="116" text-anchor="middle" font-size="11" fill="#44403C">• อาวุธครบทุกมือ (กษัตริย์ลงกา)</text>' +
+          '<text x="210" y="94" text-anchor="middle" font-size="16" font-weight="700" fill="#B45309">VS</text>' +
+          '<rect x="218" y="36" width="188" height="104" rx="10" fill="#EEF2FF" stroke="#312E81" stroke-width="2"/><text x="312" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312E81">พระนารายณ์ → พระราม</text><text x="312" y="80" text-anchor="middle" font-size="11" fill="#44403C">• มนุษย์ธรรมดา 2 กร</text><text x="312" y="98" text-anchor="middle" font-size="11" fill="#44403C">• เพื่อลบคำสบประมาทของนนทก</text><text x="312" y="116" text-anchor="middle" font-size="11" fill="#44403C">• ตามไปสังหารด้วยธรรมะ</text></svg>',
+
+        lit_doksroi_scene: '<svg viewBox="0 0 420 165" preserveAspectRatio="xMidYMid meet"><rect width="420" height="165" rx="10" fill="#1E1B4B"/><circle cx="355" cy="44" r="22" fill="#FDE68A"/><path d="M0,126 Q120,104 240,120 T420,115 L420,165 L0,165 Z" fill="#312E81"/><path d="M70,118 L86,58 L102,118 Z" fill="#1E293B"/><rect x="82" y="118" width="8" height="14" fill="#1E293B"/><rect x="195" y="96" width="22" height="32" rx="10" fill="#CBD5E1"/><rect x="236" y="102" width="20" height="26" rx="8" fill="#94A3B8"/><text x="210" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#FEF3C7" class="no-halo">ฉากพลบค่ำใน "ดอกสร้อยรำพึงในป่าช้า"</text><text x="210" y="148" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FDE68A" class="no-halo">วังเอ๋ยวังเวง หง่างเหง่งย่ำค่ำระฆังขาน → ก่อเกิดความสงบและมรณานุสติ</text></svg>',
+
+        lit_doksroi_eq: '<svg viewBox="0 0 420 155" preserveAspectRatio="xMidYMid meet"><rect width="420" height="155" rx="10" fill="#ffffff"/><text x="210" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#312E81">แก่นคิด "ดอกสร้อยรำพึงในป่าช้า": ความเสมอภาคแห่งความตาย</text>' +
+          '<rect x="16" y="38" width="142" height="44" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/><text x="87" y="57" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">ผู้มียศถาบรรดาศักดิ์</text><text x="87" y="73" text-anchor="middle" font-size="10" fill="#57534E">ทรัพย์สมบัติ เกียรติยศ</text>' +
+          '<rect x="16" y="96" width="142" height="44" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/><text x="87" y="115" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">ชาวบ้านผู้สุจริต</text><text x="87" y="131" text-anchor="middle" font-size="10" fill="#57534E">ทำประโยชน์ตามกำลัง</text>' +
+          '<line x1="158" y1="60" x2="225" y2="86" stroke="#312E81" stroke-width="2.2" marker-end="url(#arrIndigo)"/>' +
+          '<line x1="158" y1="118" x2="225" y2="92" stroke="#312E81" stroke-width="2.2" marker-end="url(#arrIndigo)"/>' +
+          '<rect x="230" y="54" width="174" height="70" rx="10" fill="#EEF2FF" stroke="#312E81" stroke-width="2.2"/><text x="317" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="#312E81">ความตายเสมอภาคกัน</text><text x="317" y="96" text-anchor="middle" font-size="10.5" fill="#44403C">นำทรัพย์สินไปไม่ได้</text><text x="317" y="113" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9A3412">คงเหลือไว้เพียง "ความดี"</text></svg>',
+
+        lang_klon8_map: '<svg viewBox="0 0 430 175" preserveAspectRatio="xMidYMid meet"><rect width="430" height="175" rx="10" fill="#ffffff"/><text x="215" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#312E81">แผนผังฉันทลักษณ์กลอนแปด (กลอนสุภาพ) 1 บท 4 วรรค</text>' +
+          '<g font-size="10.5" font-weight="700">' +
+          '<text x="20" y="48" fill="#312E81">วรรคสดับ (1)</text><text x="230" y="48" fill="#9A3412">วรรครับ (2)</text>' +
+          '<text x="20" y="126" fill="#15803D">วรรครอง (3)</text><text x="230" y="126" fill="#B45309">วรรคส่ง (4)</text>' +
+          '</g>' +
+          '<g fill="#EEF2FF" stroke="#312E81" stroke-width="1.6">' +
+          '<circle cx="30" cy="64" r="6"/><circle cx="48" cy="64" r="6"/><circle cx="66" cy="64" r="6"/><circle cx="84" cy="64" r="6"/><circle cx="102" cy="64" r="6"/><circle cx="120" cy="64" r="6"/><circle cx="138" cy="64" r="6"/><circle cx="156" cy="64" r="6" fill="#9A3412"/>' +
+          '<circle cx="240" cy="64" r="6"/><circle cx="258" cy="64" r="6"/><circle cx="276" cy="64" r="6" fill="#9A3412"/><circle cx="294" cy="64" r="6"/><circle cx="312" cy="64" r="6"/><circle cx="330" cy="64" r="6"/><circle cx="348" cy="64" r="6"/><circle cx="366" cy="64" r="6" fill="#1D4ED8"/>' +
+          '<circle cx="30" cy="142" r="6"/><circle cx="48" cy="142" r="6"/><circle cx="66" cy="142" r="6"/><circle cx="84" cy="142" r="6"/><circle cx="102" cy="142" r="6"/><circle cx="120" cy="142" r="6"/><circle cx="138" cy="142" r="6"/><circle cx="156" cy="142" r="6" fill="#1D4ED8"/>' +
+          '<circle cx="240" cy="142" r="6"/><circle cx="258" cy="142" r="6"/><circle cx="276" cy="142" r="6" fill="#1D4ED8"/><circle cx="294" cy="142" r="6"/><circle cx="312" cy="142" r="6"/><circle cx="330" cy="142" r="6"/><circle cx="348" cy="142" r="6"/><circle cx="366" cy="142" r="6" fill="#15803D"/>' +
+          '</g>' +
+          '<path d="M156,70 Q216,96 276,70" fill="none" stroke="#9A3412" stroke-width="2.2"/>' +
+          '<path d="M366,70 C366,105 156,95 156,136" fill="none" stroke="#1D4ED8" stroke-width="2.2"/>' +
+          '<path d="M156,148 Q216,170 276,148" fill="none" stroke="#1D4ED8" stroke-width="2.2"/>' +
+          '<text x="398" y="146" font-size="10" font-weight="700" fill="#15803D">เชื่อมบท 2</text></svg>',
+
+        lang_klon8_tones: '<svg viewBox="0 0 430 150" preserveAspectRatio="xMidYMid meet"><rect width="430" height="150" rx="10" fill="#FFFBEB"/><text x="215" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">เกณฑ์เสียงวรรณยุกต์ท้ายวรรคของกลอนแปด (กลอนสุภาพ)</text><g text-anchor="middle">' +
+          '<rect x="12" y="36" width="94" height="98" rx="8" fill="#fff" stroke="#312E81" stroke-width="1.8"/><text x="59" y="56" font-size="11.5" font-weight="700" fill="#312E81">1. วรรคสดับ</text><text x="59" y="78" font-size="10.5" fill="#15803D" font-weight="700">ใช้ได้ทุกเสียง</text><text x="59" y="98" font-size="9.5" fill="#57534E">(นิยมสามัญ จัตวา</text><text x="59" y="114" font-size="9.5" fill="#57534E">โท เอก ตามลำดับ)</text>' +
+          '<rect x="116" y="36" width="94" height="98" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/><text x="163" y="56" font-size="11.5" font-weight="700" fill="#991B1B">2. วรรครับ</text><text x="163" y="78" font-size="10.5" fill="#15803D" font-weight="700">นิยม: จัตวา</text><text x="163" y="98" font-size="10" fill="#B91C1C" font-weight="700">ห้าม: สามัญ, ตรี</text><text x="163" y="114" font-size="9.5" fill="#57534E">(เอก โท พอใช้ได้)</text>' +
+          '<rect x="220" y="36" width="94" height="98" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/><text x="267" y="56" font-size="11.5" font-weight="700" fill="#166534">3. วรรครอง</text><text x="267" y="78" font-size="10.5" fill="#15803D" font-weight="700">นิยม: สามัญ / ตรี</text><text x="267" y="98" font-size="9.5" fill="#57534E">ไม่นิยมเสียงจัตวา</text><text x="267" y="114" font-size="9.5" fill="#57534E">เอก โท</text>' +
+          '<rect x="324" y="36" width="94" height="98" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/><text x="371" y="56" font-size="11.5" font-weight="700" fill="#1E40AF">4. วรรคส่ง</text><text x="371" y="78" font-size="10.5" fill="#1D4ED8" font-weight="700">นิยม: สามัญ / ตรี</text><text x="371" y="98" font-size="9.5" fill="#57534E">เสียงจบไพเราะ</text><text x="371" y="114" font-size="9.5" fill="#57534E">เชื่อมบทถัดไป</text>' +
+          '</g></svg>',
+
+        lang_sent_struct: '<svg viewBox="0 0 430 160" preserveAspectRatio="xMidYMid meet"><rect width="430" height="160" rx="10" fill="#ffffff"/><text x="215" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#312E81">ชนิดของประโยคแบ่งตามโครงสร้าง 3 ชนิด</text><g text-anchor="middle">' +
+          '<rect x="12" y="36" width="128" height="110" rx="8" fill="#EEF2FF" stroke="#312E81" stroke-width="1.8"/><text x="76" y="56" font-size="12" font-weight="700" fill="#312E81">1. ประโยคสามัญ</text><text x="76" y="76" font-size="10.5" fill="#44403C">1 ประธาน + 1 กริยา</text><text x="76" y="94" font-size="10.5" fill="#44403C">ใจความเดียว</text><text x="76" y="116" font-size="10" font-weight="700" fill="#1D4ED8">"ฝนตกหนักมาก"</text>' +
+          '<rect x="151" y="36" width="128" height="110" rx="8" fill="#FFF7ED" stroke="#9A3412" stroke-width="1.8"/><text x="215" y="56" font-size="12" font-weight="700" fill="#9A3412">2. ประโยครวม</text><text x="215" y="76" font-size="10.5" fill="#44403C">สามัญ + สันธาน + สามัญ</text><text x="215" y="94" font-size="10.5" fill="#44403C">(และ แต่ หรือ จึง)</text><text x="215" y="116" font-size="10" font-weight="700" fill="#9A3412">"พี่อ่าน แต่ น้องเล่น"</text>' +
+          '<rect x="290" y="36" width="128" height="110" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/><text x="354" y="56" font-size="12" font-weight="700" fill="#166534">3. ประโยคซ้อน</text><text x="354" y="76" font-size="10.5" fill="#44403C">มุขยฯ + อนุประโยค</text><text x="354" y="94" font-size="10.5" fill="#44403C">(ที่ ซึ่ง อัน ผู้ ว่า ให้)</text><text x="354" y="116" font-size="10" font-weight="700" fill="#15803D">"คน ที่ ใส่เสื้อขาว"</text>' +
+          '</g></svg>',
+
+        lang_sent_intent: '<svg viewBox="0 0 430 165" preserveAspectRatio="xMidYMid meet"><rect width="430" height="165" rx="10" fill="#FAF8F3"/><text x="215" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#312E81">ชนิดของประโยคแบ่งตามเจตนาในการสื่อสาร 6 ชนิด</text><g font-size="11" font-weight="700" text-anchor="middle">' +
+          '<rect x="12" y="36" width="128" height="52" rx="8" fill="#fff" stroke="#312E81"/><text x="76" y="56" fill="#312E81">1. บอกเล่า</text><text x="76" y="74" font-size="10" fill="#57534E">แจ้งเรื่องราวทั่วไป</text>' +
+          '<rect x="151" y="36" width="128" height="52" rx="8" fill="#fff" stroke="#B91C1C"/><text x="215" y="56" fill="#B91C1C">2. ปฏิเสธ</text><text x="215" y="74" font-size="10" fill="#57534E">ไม่, มิได้, ไม่ได้</text>' +
+          '<rect x="290" y="36" width="128" height="52" rx="8" fill="#fff" stroke="#1D4ED8"/><text x="354" y="56" fill="#1D4ED8">3. คำถาม</text><text x="354" y="74" font-size="10" fill="#57534E">ใคร อะไร ที่ไหน หรือไม่</text>' +
+          '<rect x="12" y="100" width="128" height="52" rx="8" fill="#fff" stroke="#9A3412"/><text x="76" y="120" fill="#9A3412">4. คำสั่ง</text><text x="76" y="138" font-size="10" fill="#57534E">จง, อย่า, ห้าม</text>' +
+          '<rect x="151" y="100" width="128" height="52" rx="8" fill="#fff" stroke="#15803D"/><text x="215" y="120" fill="#15803D">5. ขอร้อง</text><text x="215" y="138" font-size="10" fill="#57534E">โปรด, กรุณา, ช่วย, วาน</text>' +
+          '<rect x="290" y="100" width="128" height="52" rx="8" fill="#fff" stroke="#B45309"/><text x="354" y="120" fill="#B45309">6. แสดงความต้องการ</text><text x="354" y="138" font-size="10" fill="#57534E">อยาก, ต้องการ, ปรารถนา</text>' +
+          '</g></svg>',
+
+        lang_speak_bless: '<svg viewBox="0 0 420 155" preserveAspectRatio="xMidYMid meet"><rect width="420" height="155" rx="10" fill="#ffffff"/><text x="210" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#312E81">หลักมารยาทการพูดอวยพรตามวัยและฐานะ</text>' +
+          '<rect x="14" y="36" width="188" height="104" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/><text x="108" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">ผู้น้อยอวยพรผู้ใหญ่</text><text x="108" y="80" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">✓ ต้องอาราธนาสิ่งศักดิ์สิทธิ์</text><text x="108" y="98" text-anchor="middle" font-size="10" fill="#44403C">"ขออาราธนาคุณพระศรีรัตนตรัย</text><text x="108" y="114" text-anchor="middle" font-size="10" fill="#44403C">โปรดดลบันดาลให้ท่าน..."</text><text x="108" y="131" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">✗ ห้ามพูด "ผมขออวยพรให้ท่าน"</text>' +
+          '<rect x="218" y="36" width="188" height="104" rx="10" fill="#EEF2FF" stroke="#312E81" stroke-width="2"/><text x="312" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#312E81">ผู้ใหญ่อวยพรผู้น้อย / เพื่อน</text><text x="312" y="80" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">✓ อวยพรโดยตรงได้</text><text x="312" y="98" text-anchor="middle" font-size="10" fill="#44403C">"ครูขออวยพรให้นักเรียน</text><text x="312" y="114" text-anchor="middle" font-size="10" fill="#44403C">ประสบความสำเร็จในการสอบ"</text></svg>',
+
+        lang_speak_intro: '<svg viewBox="0 0 420 145" preserveAspectRatio="xMidYMid meet"><rect width="420" height="145" rx="10" fill="#FAF8F3"/><text x="210" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#312E81">หลักมารยาทสากลในการพูดแนะนำผู้อื่นให้รู้จักกัน</text>' +
+          '<rect x="14" y="38" width="188" height="90" rx="10" fill="#EEF2FF" stroke="#312E81" stroke-width="2"/><text x="108" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#312E81">1. ต่างวัย / ต่างตำแหน่ง</text><text x="108" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#9A3412">แนะนำผู้น้อย → ให้ผู้ใหญ่รู้จักก่อน</text><text x="108" y="102" text-anchor="middle" font-size="10" fill="#44403C">"คุณพ่อครับ นี่เพื่อนผมชื่อต้นครับ"</text>' +
+          '<rect x="218" y="38" width="188" height="90" rx="10" fill="#FFF7ED" stroke="#9A3412" stroke-width="2"/><text x="312" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#9A3412">2. วัยใกล้เคียงกัน ต่างเพศ</text><text x="312" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#312E81">แนะนำผู้ชาย → ให้ผู้หญิงรู้จักก่อน</text><text x="312" y="102" text-anchor="middle" font-size="10" fill="#44403C">"พลอย นี่เพื่อนเราชื่อนนท์นะ"</text></svg>',
+
+        // --- 2x2 VISUAL GRID OPTIONS (3 ITEMS) ---
+        opt_k8_ok:  '<svg viewBox="0 0 140 72"><text x="10" y="22" font-size="9" font-weight="700" fill="#312E81">บท 1 วรรค 4</text><circle cx="62" cy="18" r="5" fill="#15803D"/><text x="10" y="56" font-size="9" font-weight="700" fill="#9A3412">บท 2 วรรค 2</text><circle cx="118" cy="52" r="5" fill="#15803D"/><path d="M67,18 C118,18 118,32 118,47" fill="none" stroke="#15803D" stroke-width="2.4"/></svg>',
+        opt_k8_no1: '<svg viewBox="0 0 140 72"><text x="10" y="22" font-size="9" font-weight="700" fill="#312E81">บท 1 วรรค 4</text><circle cx="62" cy="18" r="5" fill="#B91C1C"/><text x="10" y="56" font-size="9" font-weight="700" fill="#9A3412">บท 2 วรรค 1</text><circle cx="62" cy="52" r="5" fill="#B91C1C"/><line x1="62" y1="23" x2="62" y2="47" stroke="#B91C1C" stroke-width="2.4"/></svg>',
+        opt_k8_no2: '<svg viewBox="0 0 140 72"><text x="10" y="22" font-size="9" font-weight="700" fill="#312E81">บท 1 วรรค 3</text><circle cx="62" cy="18" r="5" fill="#B91C1C"/><text x="10" y="56" font-size="9" font-weight="700" fill="#9A3412">บท 2 วรรค 3</text><circle cx="62" cy="52" r="5" fill="#B91C1C"/><line x1="62" y1="23" x2="62" y2="47" stroke="#B91C1C" stroke-width="2.4"/></svg>',
+        opt_k8_no3: '<svg viewBox="0 0 140 72"><text x="10" y="22" font-size="9" font-weight="700" fill="#312E81">บท 1 วรรค 2</text><circle cx="62" cy="18" r="5" fill="#B91C1C"/><text x="10" y="56" font-size="9" font-weight="700" fill="#9A3412">บท 2 วรรค 4</text><circle cx="118" cy="52" r="5" fill="#B91C1C"/><path d="M67,18 C118,18 118,32 118,47" fill="none" stroke="#B91C1C" stroke-width="2.4"/></svg>',
+
+        opt_ss_complex: '<svg viewBox="0 0 140 68"><rect x="10" y="10" width="120" height="48" rx="8" fill="#EEF2FF" stroke="#312E81" stroke-width="2"/><text x="70" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#312E81">มุขยประโยค (หลัก)</text><rect x="24" y="30" width="92" height="22" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="1.6"/><text x="70" y="45" text-anchor="middle" font-size="9" font-weight="700" fill="#166534">อนุประโยค (ที่/ซึ่ง/อัน)</text></svg>',
+        opt_ss_simple:  '<svg viewBox="0 0 140 68"><rect x="16" y="18" width="108" height="32" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/><text x="70" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">ประธาน + กริยา (1 ใจความ)</text></svg>',
+        opt_ss_comp:    '<svg viewBox="0 0 140 68"><rect x="8" y="20" width="46" height="28" rx="6" fill="#EFF6FF" stroke="#1D4ED8"/><text x="31" y="38" text-anchor="middle" font-size="9" font-weight="700">สามัญ 1</text><text x="70" y="38" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9A3412">แต่</text><rect x="86" y="20" width="46" height="28" rx="6" fill="#EFF6FF" stroke="#1D4ED8"/><text x="109" y="38" text-anchor="middle" font-size="9" font-weight="700">สามัญ 2</text></svg>',
+        opt_ss_frag:    '<svg viewBox="0 0 140 68"><rect x="18" y="20" width="104" height="28" rx="6" fill="#F3EFE6" stroke="#78716C" stroke-dasharray="4,3"/><text x="70" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#57534E">กลุ่มคำ (ไม่มีกริยา)</text></svg>',
+
+        opt_ds_ok:  '<svg viewBox="0 0 140 68"><rect x="12" y="10" width="116" height="22" rx="5" fill="#FFFBEB" stroke="#B45309"/><text x="70" y="25" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">คำ + "เอ๋ย" + คำ + คำ (4 คำ)</text><rect x="12" y="38" width="116" height="22" rx="5" fill="#EEF2FF" stroke="#312E81"/><text x="70" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="#312E81">ลงท้ายบทด้วย "เอย"</text></svg>',
+        opt_ds_no1: '<svg viewBox="0 0 140 68"><rect x="12" y="10" width="116" height="22" rx="5" fill="#FEF2F2" stroke="#B91C1C"/><text x="70" y="25" text-anchor="middle" font-size="10" font-weight="700" fill="#991B1B">ขึ้นต้นด้วย "เมื่อนั้น"</text><rect x="12" y="38" width="116" height="22" rx="5" fill="#FAF8F3" stroke="#78716C"/><text x="70" y="53" text-anchor="middle" font-size="10" fill="#57534E">ไม่บังคับคำลงท้าย</text></svg>',
+        opt_ds_no2: '<svg viewBox="0 0 140 68"><rect x="12" y="10" width="116" height="22" rx="5" fill="#FEF2F2" stroke="#B91C1C"/><text x="70" y="25" text-anchor="middle" font-size="10" font-weight="700" fill="#991B1B">วรรคแรก 5 คำ ไม่มีเอ๋ย</text><rect x="12" y="38" width="116" height="22" rx="5" fill="#FAF8F3" stroke="#78716C"/><text x="70" y="53" text-anchor="middle" font-size="10" fill="#57534E">ลงท้ายด้วย "นา"</text></svg>',
+        opt_ds_no3: '<svg viewBox="0 0 140 68"><rect x="12" y="10" width="116" height="22" rx="5" fill="#FEF2F2" stroke="#B91C1C"/><text x="70" y="25" text-anchor="middle" font-size="10" font-weight="700" fill="#991B1B">ขึ้นต้นด้วย "เอ๋ย" คำแรก</text><rect x="12" y="38" width="116" height="22" rx="5" fill="#FAF8F3" stroke="#78716C"/><text x="70" y="53" text-anchor="middle" font-size="10" fill="#57534E">ลงท้ายด้วย "เถิด"</text></svg>'
+      };
+
+      /* ===================================================================
+         3. MINI-SVG VISUAL SOLUTIONS FOR EVERY TUTOR BOX (6 UNITS)
+         =================================================================== */
+      var SOL_SVG = {
+        sol_u0: '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><polygon points="34,48 52,14 70,48" fill="#EEF2FF" stroke="#312E81" stroke-width="2"/><circle cx="52" cy="14" r="5" fill="#F59E0B"/><text x="220" y="27" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312E81">นารายณ์ปราบนนทก (ร.1 • กลอนบทละคร)</text><text x="220" y="45" text-anchor="middle" font-size="10.5" fill="#9A3412">นิ้วเพชร → นาคาม้วนหาง → สาปเป็นทศกัณฐ์ (10 เศียร 20 กร)</text></svg>',
+        sol_u1: '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><circle cx="42" cy="31" r="16" fill="#1E1B4B"/><circle cx="48" cy="26" r="10" fill="#FDE68A"/><text x="218" y="27" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312E81">ดอกสร้อยรำพึงในป่าช้า (พระยาอุปกิตฯ / Thomas Gray)</text><text x="218" y="45" text-anchor="middle" font-size="10.5" fill="#92400E">วรรคแรก 4 คำ (คำที่ 2 "เอ๋ย") จบ "เอย" • มรณานุสติ</text></svg>',
+        sol_u2: '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><circle cx="24" cy="32" r="6" fill="#9A3412"/><path d="M30,32 Q50,14 70,32" fill="none" stroke="#9A3412" stroke-width="2.2"/><circle cx="76" cy="32" r="6" fill="#1D4ED8"/><text x="225" y="27" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312E81">กลอนแปด: สดับ(ทุกเสียง) | รับ(จัตวา ห้ามสามัญ/ตรี)</text><text x="225" y="45" text-anchor="middle" font-size="10.5" fill="#15803D">รอง &amp; ส่ง (นิยมสามัญ/ตรี) • บท 1 วรรค 4 → บท 2 วรรค 2</text></svg>',
+        sol_u3: '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><circle cx="38" cy="18" r="8" fill="#312E81"/><line x1="38" y1="26" x2="22" y2="46" stroke="#312E81" stroke-width="2"/><line x1="38" y1="26" x2="54" y2="46" stroke="#15803D" stroke-width="2"/><circle cx="22" cy="48" r="5" fill="#312E81"/><circle cx="54" cy="48" r="5" fill="#15803D"/><text x="218" y="27" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312E81">สามัญ (1 ใจความ) | รวม (สันธานเชื่อมเท่ากัน)</text><text x="218" y="45" text-anchor="middle" font-size="10.5" fill="#15803D">ซ้อน = มุขยประโยค + อนุประโยค (ที่ ซึ่ง อัน ผู้ ว่า ให้)</text></svg>',
+        sol_u4: '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><circle cx="42" cy="31" r="18" fill="#FFF7ED" stroke="#9A3412" stroke-width="2"/><text x="42" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#9A3412">?!</text><text x="216" y="27" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9A3412">ดู "เจตนาแท้จริง" ไม่ใช่ดูแค่รูปคำ!</text><text x="216" y="45" text-anchor="middle" font-size="10.5" fill="#44403C">บอกเล่า • ปฏิเสธ • คำถาม • คำสั่ง • ขอร้อง • ต้องการ</text></svg>',
+        sol_u5: '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><circle cx="32" cy="26" r="8" fill="#EEF2FF" stroke="#312E81" stroke-width="2"/><line x1="42" y1="26" x2="64" y2="26" stroke="#B45309" stroke-width="2.2" marker-end="url(#arrGold)"/><circle cx="76" cy="26" r="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/><text x="225" y="27" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312E81">มารยาทการพูด: อวยพรผู้ใหญ่ = อาราธนาสิ่งศักดิ์สิทธิ์</text><text x="225" y="45" text-anchor="middle" font-size="10.5" fill="#92400E">แนะนำผู้น้อย→ผู้ใหญ่ก่อน | แนะนำผู้ชาย→ผู้หญิงก่อน</text></svg>'
+      };
+
+      /* ===================================================================
+         4. 75 UNIQUE VERIFIED QUESTIONS (6 UNITS)
+            Unit 0: 15 (6E,6M,3H) | Unit 1: 15 (6E,6M,3H)
+            Unit 2: 12 (4E,5M,3H) | Unit 3: 12 (3E,5M,4H)
+            Unit 4: 11 (3E,4M,4H) | Unit 5: 10 (4E,4M,2H)
+         =================================================================== */
+      var QUESTION_BANK = [
+        // ==================== หน่วย 1: นารายณ์ปราบนนทก (15 ข้อ: 6E, 6M, 3H) ====================
+        {
+          id: 1, unit: 0, diff: "ง่าย", visual: "lit_nontok_seq", layout: "stacked", solSvg: "sol_u0",
+          q: "บทละครเรื่อง รามเกียรติ์ ตอน นารายณ์ปราบนนทก เป็นพระราชนิพนธ์ในพระมหากษัตริย์พระองค์ใด และแต่งด้วยคำประพันธ์ชนิดใด",
+          options: [
+            "พระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช (รัชกาลที่ 1) — กลอนบทละคร",
+            "พระบาทสมเด็จพระพุทธเลิศหล้านภาลัย (รัชกาลที่ 2) — โคลงสี่สุภาพ",
+            "พระบาทสมเด็จพระมงกุฎเกล้าเจ้าอยู่หัว (รัชกาลที่ 6) — กาพย์ยานี 11",
+            "สุนทรภู่ — กลอนนิราศ"
+          ],
+          ans: 0,
+          reason: "บทละครเรื่อง รามเกียรติ์ ฉบับสมบูรณ์ (ใช้เรียนตอนนารายณ์ปราบนนทก) เป็นพระราชนิพนธ์ในรัชกาลที่ 1 แต่งด้วย 'กลอนบทละคร'",
+          recap: "รามเกียรติ์ (ฉบับเรียน ม.2) = รัชกาลที่ 1 | กลอนบทละคร ขึ้นต้นด้วย เมื่อนั้น / บัดนั้น / มาจะกล่าวบทไป",
+          trick: "นารายณ์ปราบนนทก = ร.1 + กลอนบทละคร!",
+          tip: "อย่าสับสนกับรามเกียรติ์ฉบับ ร.2 ซึ่งทรงพระราชนิพนธ์เฉพาะบางตอนเพื่อใช้เล่นละครใน"
+        },
+        {
+          id: 2, unit: 0, diff: "ง่าย", solSvg: "sol_u0",
+          q: "คำขึ้นต้นกลอนบทละครข้อใดที่ใช้สำหรับ 'ตัวละครที่มีศักดิ์สูง' เช่น พระอิศวร หรือ พระนารายณ์",
+          options: ["เมื่อนั้น", "บัดนั้น", "มาจะกล่าวบทไป", "จึงตรัสว่า"],
+          ans: 0,
+          reason: "ธรรมเนียมกลอนบทละคร: 'เมื่อนั้น' ใช้กับตัวละครชั้นสูง/กษัตริย์/เทพเจ้า (พระอิศวร, พระนารายณ์), 'บัดนั้น' ใช้กับตัวละครสามัญ/เสนา/นนทก, 'มาจะกล่าวบทไป' ใช้ขึ้นต้นเรื่องหรือเปลี่ยนฉากใหม่",
+          recap: "เมื่อนั้น (ชั้นสูง) | บัดนั้น (ชั้นผู้น้อย/นนทก) | มาจะกล่าวบทไป (ขึ้นเรื่อง/เปลี่ยนตอน)",
+          trick: "จำสั้น ๆ: สูง = เมื่อนั้น | น้อย = บัดนั้น | เปลี่ยนฉาก = มาจะกล่าวบทไป!",
+          tip: "ในเรื่องนี้นนทกใช้ 'บัดนั้น' เพราะเป็นยักษ์ชั้นผู้น้อยมีหน้าที่ล้างเท้าให้เทวดา"
+        },
+        {
+          id: 3, unit: 0, diff: "ง่าย", solSvg: "sol_u0",
+          q: "นนทกมีหน้าที่ประจำอยู่ที่บริเวณใด และเหตุใดจึงเกิดความแค้นจนต้องไปขอพรจากพระอิศวร",
+          options: [
+            "ล้างเท้าให้เทวดาบริเวณเชิงเขาไกรลาส แต่มักถูกเทวดากลั่นแกล้งลูบหัวถอนผมจนหัวล้าน",
+            "เฝ้าประตูสวรรค์ชั้นดาวดึงส์ แต่ถูกเทวดาขโมยอาวุธไป",
+            "เป็นแม่ทัพกรุงลงกา แต่แพ้สงครามให้พระอินทร์",
+            "ดูแลสวนขวัญบนเขาพระสุเมรุ แต่ถูกนางอัปสรดุด่า"
+          ],
+          ans: 0,
+          reason: "นนทกทำหน้าที่ล้างเท้าให้เหล่าเทวดาที่มาเข้าเฝ้าพระอิศวรที่เชิงเขาไกรลาส เป็นเวลานานนับโกฏิปี แต่มักถูกเทวดาข่มเหงลูบหัวตบหัวถอนผมเล่นจนหัวล้านจึงเกิดความคับแค้นใจ",
+          recap: "สถานที่: เชิงเขาไกรลาส | หน้าที่: ล้างเท้าเทวดา | เหตุแค้น: ถูกกลั่นแกล้งจนหัวล้าน",
+          trick: "เชิงเขาไกรลาส + ล้างเท้า + ถูกแกล้งจนหัวล้าน → ขอนิ้วเพชร!",
+          tip: "พระอิศวรประทานพรให้นนทกเพราะเห็นว่านนทกทำงานรับใช้มานานด้วยความซื่อสัตย์"
+        },
+        {
+          id: 4, unit: 0, diff: "ง่าย", solSvg: "sol_u0",
+          q: "พระนารายณ์ทรงแปลงกายเป็นสิ่งใดเพื่อมาปราบนนทก และหลอกให้นนทกรำตามจนถึงท่ารำใดจึงชี้ถูกขาของตนเอง",
+          options: [
+            "นางเทพอัปสร (นางอัปสร) — ท่ารำนาคาม้วนหาง",
+            "พญาครุฑ — ท่ารำพรหมสี่หน้า",
+            "ฤๅษีเฒ่า — ท่ารำเทพพนม",
+            "กินรี — ท่ารำสอดสร้อยมาลา"
+          ],
+          ans: 0,
+          reason: "พระนารายณ์แปลงกายเป็นนางเทพอัปสรผู้เลอโฉม ล่อให้นนทกหลงใหลและร่ายรำตามจนถึงท่า 'นาคาม้วนหาง' ที่ต้องชี้มือลงที่เข่า/ขา นนทกเผลอใช้นิ้วเพชรชี้ขาตนเองจนล้มลง",
+          recap: "นางเทพอัปสร + รำแม่บท 19 ท่า → จุดจบที่ท่า 'นาคาม้วนหาง'",
+          trick: "จำชื่อท่าจบชีวิตนนทก: 'นาคาม้วนหาง' (ชี้ขาตัวเองหัก!)",
+          tip: "ท่ารำในตอนนี้เป็นแหล่งอ้างอิงชื่อแม่บทนาฏศิลป์ไทยที่สำคัญมาก"
+        },
+        {
+          id: 5, unit: 0, diff: "ง่าย", visual: "lit_curse_cmp", layout: "side", solSvg: "sol_u0",
+          q: "จากแผนภาพคำสาปก่อนตาย พระนารายณ์ทรงสาปให้นนทกไปเกิดเป็นใคร และพระองค์จะอวตารลงไปเกิดเป็นใครเพื่อตามไปสังหาร",
+          options: [
+            "นนทกไปเกิดเป็นทศกัณฐ์ (10 เศียร 20 กร) ส่วนพระนารายณ์อวตารเป็นพระราม (มนุษย์ธรรมดา 2 กร)",
+            "นนทกไปเกิดเป็นหนุมาน ส่วนพระนารายณ์อวตารเป็นพระลักษมณ์",
+            "นนทกไปเกิดเป็นพาลี ส่วนพระนารายณ์อวตารเป็นสุครีพ",
+            "นนทกไปเกิดเป็นอินทรชิต ส่วนพระนารายณ์อวตารเป็นพระพรต"
+          ],
+          ans: 0,
+          reason: "นนทกต่อว่าพระนารายณ์ว่ามีถึง 4 กรยังต้องแปลงกายเป็นหญิงมาหลอก พระนารายณ์จึงสาปให้นนทกไปเกิดเป็นทศกัณฐ์ (10 เศียร 20 กร) เหาะเหินเดินอากาศได้ ส่วนพระองค์จะเกิดเป็นมนุษย์ 2 กร (พระราม) ไปปราบให้สมศักดิ์ศรี",
+          recap: "นนทก → ทศกัณฐ์ (10 หน้า 20 มือ) | พระนารายณ์ → พระราม (มนุษย์ 2 มือ)",
+          trick: "ทศ (10) + กัณฐ์ (คอ/เศียร) = 10 เศียร 20 กร!",
+          tip: "เหตุการณ์นี้คือจุดกำเนิดความแค้นและสงครามทั้งหมดในเรื่องรามเกียรติ์"
+        },
+        {
+          id: 6, unit: 0, diff: "ง่าย", solSvg: "sol_u0",
+          q: "ข้อคิดสำคัญที่สุดที่ได้จากบทละครเรื่อง รามเกียรติ์ ตอน นารายณ์ปราบนนทก ตรงกับข้อใด",
+          options: [
+            "การใช้อำนาจเกินขอบเขต หลงระเริง และขาดสติยั้งคิดด้วยความโกรธย่อมนำภัยพิบัติมาสู่ตนเอง",
+            "เมื่อถูกผู้อื่นกลั่นแกล้งควรแก้แค้นให้รุนแรงที่สุดเท่าที่จะทำได้",
+            "ความงามภายนอกเป็นสิ่งเดียวที่ตัดสินคุณค่าของบุคคล",
+            "ผู้มีอำนาจไม่จำเป็นต้องรับฟังเหตุผลของผู้น้อย"
+          ],
+          ans: 0,
+          reason: "นนทกได้พรนิ้วเพชรมาแต่ขาดสติ ใช้อำนาจในทางที่ผิดฆ่าเทวดาไม่เลือกหน้า และหลงใหลในรูปโฉมจนลืมตัวชี้ขาตนเอง สะท้อนว่าอำนาจที่ปราศจากสติและคุณธรรมย่อมทำลายผู้ถือครองเอง",
+          recap: "ข้อคิดหลัก 2 ด้าน: 1) ไม่ใช้อำนาจเกินขอบเขต/ไม่ใช้อารมณ์โกรธตัดสินปัญหา 2) ไม่ควรรังแกข่มเหงผู้น้อย (Anti-Bullying)",
+          trick: "ตัดช้อยส์ที่สนับสนุนการแก้แค้นหรือหลงอำนาจออกทันที!",
+          tip: "เรื่องนี้ให้คติเตือนใจทั้งฝั่ง 'ผู้รังแก' (เทวดา) และฝั่ง 'ผู้ใช้อำนาจผิดทาง' (นนทก)"
+        },
+        {
+          id: 7, unit: 0, diff: "ปานกลาง", solSvg: "sol_u0",
+          q: 'จากบทกลอน: <span class="poem-box">"เอ็นดูมันอยู่แต่ก่อนมา เหมือนหนึ่งลูกยาไม่ห่างไกล<br>ครั้นจะมิให้พรตามใจ ก็จะน้อยใจไปเสียเปล่า"</span> บทกลอนนี้สะท้อนอุปนิสัยและบทบาทของตัวละครใด',
+          options: [
+            "พระอิศวร — ทรงมีความเมตตากรุณาต่อบริวารที่รับใช้มานานจนประทานพรนิ้วเพชรให้",
+            "พระนารายณ์ — ทรงสงสารนนทกจึงไม่ยอมสังหาร",
+            "พระอินทร์ — ทรงขอโทษนนทกที่เทวดากลั่นแกล้ง",
+            "นนทก — มีความเมตตาต่อเหล่าเทวดา"
+          ],
+          ans: 0,
+          reason: "พระอิศวรทรงเมตตานนทกที่รับใช้ล้างเท้าเทวดามานาน จึงประทานพรนิ้วเพชรให้ตามคำขอโดยมิได้คาดคิดว่านนทกจะนำไปใช้ในทางที่ผิด",
+          recap: "พระอิศวร = ผู้ประทานพรนิ้วเพชร | พระนารายณ์ = ผู้แปลงกายมาปราบนนทก",
+          trick: "เห็น 'เอ็นดู / ให้พร' = พระอิศวร (อย่าสลับกับพระนารายณ์!)",
+          tip: "ในคติพราหมณ์ พระอิศวรเป็นผู้ประทานพร พระนารายณ์เป็นผู้ปราบยุคเข็ญ"
+        },
+        {
+          id: 8, unit: 0, diff: "ปานกลาง", solSvg: "sol_u0",
+          q: 'จากบทกลอน: <span class="poem-box">"งามทรงวงพักตร์ดังดวงจันทร์ งามกรรณงามขนงก่งงอน<br>งามเนตรดังเนตรมฤคมาศ งามนาสาพิลาสเพียงขอ"</span> บทกลอนนี้ใช้โวหารภาพพจน์ชนิดใดเด่นชัดที่สุด',
+          options: ["อุปมา (การเปรียบเทียบว่าเหมือน/ดัง/เพียง)", "บุคลาธิษฐาน (ทำให้สิ่งไม่มีชีวิตมีกิริยาเหมือนคน)", "ปฏิพากย์ (การใช้คำตรงข้ามกัน)", "สัทพจน์ (การเลียนเสียงธรรมชาติ)"],
+          ans: 0,
+          reason: "มีคำเปรียบเทียบชัดเจนคือ 'ดัง' (ดังดวงจันทร์, ดังเนตรมฤคมาศ) และ 'เพียง' (เพียงขอ) ซึ่งเปรียบเทียบความงามของนางเทพอัปสรกับสิ่งสวยงามในธรรมชาติ เรียกว่า อุปมาโวหาร",
+          recap: "คำเชื่อมอุปมา: ดั่ง, ดัง, ดุจ, เพียง, เหมือน, เสมือน, ราวกับ, ปาน",
+          trick: "เห็นคำว่า 'ดัง' และ 'เพียง' → ตอบ 'อุปมา' ทันที!",
+          tip: "มฤคมาศ = เนื้อทราย/กวางทอง (เปรียบดวงตากลมโตสวยงามเหมือนตากวาง)"
+        },
+        {
+          id: 9, unit: 0, diff: "ปานกลาง", solSvg: "sol_u0",
+          q: "เหตุใดนนทกจึงกล่าวตัดพ้อต่อว่าพระนารายณ์ก่อนสิ้นใจว่า 'ไยพระองค์จึงทำเช่นนี้ ไม่สมศักดิ์ศรี'",
+          options: [
+            "เพราะนนทกเห็นว่าพระนารายณ์มีฤทธิ์มากและมีถึงสี่กร แต่กลับแปลงกายเป็นหญิงสาวมาหลอกลวงตนที่มีเพียงสองมือ",
+            "เพราะพระนารายณ์ไม่ยอมสอนท่ารำให้นนทกจนครบทุกท่า",
+            "เพราะพระนารายณ์ไม่ยอมพาไปเข้าเฝ้าพระอิศวร",
+            "เพราะนนทกต้องการขอพรเพิ่มอีกหนึ่งข้อแต่ไม่ได้รับ"
+          ],
+          ans: 0,
+          reason: "เมื่อพระนารายณ์คืนร่างเดิมเป็น 4 กร นนทกจึงต่อว่าด้วยความเจ็บใจว่าพระองค์มีถึงสี่กรยังต้องใช้อุบายแปลงเป็นหญิงมาหลอกตนที่มีเพียงสองมือ ซึ่งนำไปสู่คำสาปทศกัณฐ์กับพระราม",
+          recap: "คำต่อว่าของนนทก = จุดเปลี่ยนสำคัญที่ทำให้พระนารายณ์สาปให้เกิดชาติหน้าแบบ 'ยักษ์ 20 กร vs มนุษย์ 2 กร'",
+          trick: "นนทกบ่นเรื่อง '4 กรมาหลอก 2 กร' → ชาติหน้าเลยได้ 20 กรสู้กับ 2 กร!",
+          tip: "บทสนทนาโต้ตอบระหว่างนนทกกับพระนารายณ์แสดงถึงชั้นเชิงการเจรจาและศักดิ์ศรีของตัวละคร"
+        },
+        {
+          id: 10, unit: 0, diff: "ปานกลาง", solSvg: "sol_u0",
+          q: "การที่นนทกหลงใหลในรูปโฉมของนางเทพอัปสรจนยอมทำตามทุกอย่างและลืมระวังตัว สอดคล้องกับสำนวนไทยข้อใดมากที่สุด",
+          options: ["หลงกลจนตกหลุมพราง / แพ้ภัยตนเอง", "น้ำขึ้นให้รีบตัก", "กบในกะลาครอบ", "ตีวัวกระทบคราด"],
+          ans: 0,
+          reason: "นนทกขาดสติเพราะความหลง (กิเลส) จึงหลงกลอุบายของพระนารายณ์จนใช้นิ้วเพชรของตนเองทำร้ายตนเอง เรียกว่า 'แพ้ภัยตนเอง'",
+          recap: "กิเลสที่ทำลายนนทก 2 อย่าง: โทสะ (ความโกรธแค้นฆ่าเทวดา) + โมหะ/ราคะ (ความหลงใหลนางอัปสร)",
+          trick: "ใช้อาวุธตัวเองชี้ขาตัวเอง = แพ้ภัยตนเอง!",
+          tip: "นิ้วเพชรเปรียบเสมือนอำนาจที่ให้คุณก็ได้ ให้โทษก็ได้ขึ้นอยู่กับสติของผู้ใช้"
+        },
+        {
+          id: 11, unit: 0, diff: "ปานกลาง", solSvg: "sol_u0",
+          q: 'จากคำศัพท์ในเรื่องนารายณ์ปราบนนทก: <span class="poem-box">"ตรีเนตร", "สี่กร", "คทา", "สังข์", "จักร", "ธรณี"</span> คำว่า <b>"สี่กร"</b> และอาวุธ <b>"สังข์ จักร คทา"</b> เป็นลักษณะประจำพระองค์ของเทพเจ้าองค์ใด',
+          options: ["พระนารายณ์", "พระอิศวร", "พระพรหม", "พระอินทร์"],
+          ans: 0,
+          reason: "พระนารายณ์มี 4 พระกร ทรงถืออาวุธประจำพระองค์ 4 อย่าง คือ สังข์ จักร คทา และธรณี (ดอกบัว) ส่วน 'ตรีเนตร' (3 ตา) คือพระอิศวร",
+          recap: "พระนารายณ์ = 4 กร (สังข์ จักร คทา ธรณี) | พระอิศวร = ตรีเนตร (3 ตา), ทรงโคอุสุภราช",
+          trick: "4 กร + สังข์ จักร คทา = พระนารายณ์!",
+          tip: "จำอาวุธประจำพระองค์เทพเจ้าช่วยแปลบทพรรณนาในวรรณคดีไทยได้แม่นยำขึ้นมาก"
+        },
+        {
+          id: 12, unit: 0, diff: "ปานกลาง", solSvg: "sol_u0",
+          q: "เหตุการณ์ที่เหล่าเทวดามักลูบหัวตบหัวนนทกจนผมร่วงหัวล้านขณะนนทกทำหน้าที่ล้างเท้า สะท้อนปัญหาสังคมใดที่ยังคงพบเห็นได้ในโรงเรียนและสังคมปัจจุบัน",
+          options: [
+            "การกลั่นแกล้งรังแกผู้น้อยหรือผู้ที่มีสถานะด้อยกว่า (Bullying)",
+            "ปัญหาการจราจรติดขัดในเมืองใหญ่",
+            "ปัญหาภาวะโลกร้อนและฝุ่น PM2.5",
+            "ปัญหาการขาดแคลนแรงงานในภาคอุตสาหกรรม"
+          ],
+          ans: 0,
+          reason: "พฤติกรรมของเหล่าเทวดาคือการใช้อำนาจและสถานะที่เหนือกว่ากลั่นแกล้งดูหมิ่นผู้น้อย (Bullying) จนสะสมเป็นความคับแค้นและก่อให้เกิดความรุนแรงตามมา",
+          recap: "บทเรียนร่วมสมัยจากนารายณ์ปราบนนทก: หยุดการกลั่นแกล้ง (Bullying) เพราะอาจบานปลายเป็นความรุนแรง",
+          trick: "ผู้ใหญ่/คนมีอำนาจรังแกผู้น้อยซ้ำ ๆ = Bullying!",
+          tip: "การเชื่อมโยงวรรณคดีกับประเด็นสังคมร่วมสมัยเป็นจุดเด่นของข้อสอบ SMTE"
+        },
+        {
+          id: 13, unit: 0, diff: "ยาก", solSvg: "sol_u0",
+          q: "หากวิเคราะห์ตัวละคร 'นนทก' อย่างรอบด้านตามหลักการวิจารณ์วรรณคดี ข้อใดประเมินพฤติกรรมของนนทกได้อย่างเที่ยงธรรมที่สุด",
+          options: [
+            "นนทกน่าเห็นใจในช่วงแรกที่ถูกเทวดาข่มเหงรังแก แต่นนทกทำผิดพลาดร้ายแรงเมื่อได้อำนาจแล้วกลับใช้อารมณ์โกรธแก้แค้นเกินกว่าเหตุจนทำลายผู้อื่นและตนเอง",
+            "นนทกเป็นฝ่ายผิดทั้งหมดตั้งแต่ต้นโดยไม่มีเหตุผลใดที่น่าเห็นใจเลย",
+            "นนทกทำถูกต้องทุกประการในการใช้นิ้วเพชรชี้ฆ่าเทวดาทุกคน",
+            "นนทกไม่เคยได้รับพรจากพระอิศวรแต่แอบขโมยนิ้วเพชรมาเอง"
+          ],
+          ans: 0,
+          reason: "การวิเคราะห์วรรณคดีระดับสูงต้องมองเหตุและผลอย่างรอบด้าน: ต้นเหตุความแค้นมาจากเทวดารังแก (น่าเห็นใจ) แต่เมื่อนนทกได้อำนาจกลับขาดเมตตาและสติ ใช้อำนาจในทางที่ผิดจึงต้องรับผลกรรม",
+          recap: "วรรณคดีไทยสร้างตัวละครที่มีมิติความเป็นมนุษย์ (มีทั้งด้านน่าเห็นใจและด้านผิดพลาด)",
+          trick: "มอง 2 ด้านอย่างเป็นกลาง: น่าเห็นใจตอนถูกแกล้ง แต่ผิดที่ใช้อำนาจแก้แค้นเกินขอบเขต!",
+          tip: "ข้อสอบวิเคราะห์ระดับยากมักหลีกเลี่ยงคำตอบแบบขาว–ดำสุดโต่ง"
+        },
+        {
+          id: 14, unit: 0, diff: "ยาก", solSvg: "sol_u0",
+          q: "จากตอนนารายณ์ปราบนนทก ข้อใดเปรียบเทียบ 'บทบาทของสติปัญญา' ในการแก้ปัญหาของพระนารายณ์กับ 'การใช้อารมณ์' ของนนทกได้ชัดเจนที่สุด",
+          options: [
+            "พระนารายณ์ทรงใช้อุบายและสติปัญญาปราบศัตรูที่มีอาวุธร้ายแรงโดยไม่ต้องสูญเสียกำลังพล ส่วนนนทกใช้อารมณ์โกรธและความหลงจึงพ่ายแพ้ด้วยอาวุธของตน",
+            "พระนารายณ์ทรงใช้อารมณ์โกรธเข้าต่อสู้โดยไม่วางแผน ส่วนนนทกใช้สติปัญญาวางแผนล่วงหน้า",
+            "ทั้งพระนารายณ์และนนทกต่างใช้อารมณ์ในการตัดสินปัญหาเหมือนกัน",
+            "เรื่องนี้ไม่เกี่ยวข้องกับการใช้สติปัญญาเลย"
+          ],
+          ans: 0,
+          reason: "นิ้วเพชรของนนทกอันตรายมากหากเข้าปะทะตรง ๆ พระนารายณ์จึงใช้กลยุทธ์และปัญญา (แปลงเป็นนางอัปสรให้รำตาม) เอาชนะได้อย่างแยบยล ตรงข้ามกับนนทกที่ขาดสติ",
+          recap: "ปัญญาเอาชนะกำลังและอารมณ์ได้เสมอ",
+          trick: "พระนารายณ์ = ปัญญา/อุบาย | นนทก = อารมณ์โกรธ/ความหลง!",
+          tip: "สอดคล้องกับสำนวน 'ใช้ปัญญานำหน้า ดีกว่าใช้กำลังหักหาญ'"
+        },
+        {
+          id: 15, unit: 0, diff: "ยาก", solSvg: "sol_u0",
+          q: "การที่พระนารายณ์ทรงยอมรับคำท้าและสาปให้พระองค์เองไปเกิดเป็น 'มนุษย์ 2 กร' สู้กับ 'ทศกัณฐ์ 10 เศียร 20 กร' สะท้อนคติความเชื่อและคุณธรรมข้อใดของวรรณคดีไทย",
+          options: [
+            "ความเชื่อมั่นว่าฝ่ายธรรมะแม้จะมีกำลังกายน้อยกว่า ย่อมสามารถเอาชนะฝ่ายอธรรมที่มีอำนาจและกำลังมากกว่าได้ในที่สุด",
+            "ความเชื่อว่าผู้ที่มีมือมากกว่าย่อมชนะเสมอ",
+            "ความเชื่อว่ามนุษย์ไม่สามารถต่อสู้กับยักษ์ได้",
+            "ความเชื่อว่าการแก้แค้นไม่มีวันสิ้นสุด"
+          ],
+          ans: 0,
+          reason: "โครงเรื่องหลักของรามเกียรติ์คือ 'ธรรมะย่อมชนะอธรรม' แม้พระรามจะเป็นมนุษย์ 2 กร และทศกัณฐ์มีถึง 20 กร แต่ด้วยความชอบธรรมและสติปัญญา ฝ่ายธรรมะย่อมได้รับชัยชนะ",
+          recap: "แก่นเรื่องรามเกียรติ์: ธรรมะย่อมชนะอธรรม (2 กรแห่งธรรมะ ชนะ 20 กรแห่งอธรรม)",
+          trick: "2 กร สู้ 20 กร = ธรรมะย่อมชนะอธรรม!",
+          tip: "จำแนวคิดนี้ไว้ใช้ตอบคำถามคุณค่าด้านสังคมและคติธรรมได้ทุกข้อ"
+        },
+
+        // ==================== หน่วย 2: ดอกสร้อยรำพึงในป่าช้า (15 ข้อ: 6E, 6M, 3H) ====================
+        {
+          id: 16, unit: 1, diff: "ง่าย", solSvg: "sol_u1",
+          q: "วรรณคดีเรื่อง 'ดอกสร้อยรำพึงในป่าช้า' เป็นผลงานการแปลและดัดแปลงของใคร และมีที่มาจากกวีนิพนธ์ภาษาอังกฤษเรื่องใด",
+          options: [
+            "พระยาอุปกิตศิลปสาร (นิ่ม กาญจนาชีวะ) — แปลจาก Elegy Written in a Country Churchyard ของ Thomas Gray",
+            "สุนทรภู่ — แปลจาก Romeo and Juliet ของ William Shakespeare",
+            "รัชกาลที่ 6 — แปลจาก The Merchant of Venice ของ William Shakespeare",
+            "ศรีปราชญ์ — แปลจาก Odyssey ของ Homer"
+          ],
+          ans: 0,
+          reason: "พระยาอุปกิตศิลปสาร (นิ่ม กาญจนาชีวะ) ใช้นามปากกาว่า 'อ.น.ก.' แปลและดัดแปลงมาจากบทกวีชื่อดังของกวีชาวอังกฤษ ทอมัส เกรย์ (Thomas Gray) เรื่อง Elegy Written in a Country Churchyard",
+          recap: "ผู้แต่ง: พระยาอุปกิตศิลปสาร (นิ่ม กาญจนาชีวะ / นามปากกา อ.น.ก.) | ต้นฉบับ: Thomas Gray",
+          trick: "ดอกสร้อยรำพึงในป่าช้า = พระยาอุปกิตฯ (อ.น.ก.) + Thomas Gray!",
+          tip: "นามปากกา 'อ.น.ก.' ย่อมาจาก อุป-นิ่ม-กาญจนาชีวะ ออกสอบบ่อยมาก"
+        },
+        {
+          id: 17, unit: 1, diff: "ง่าย", choiceType: "visual", solSvg: "sol_u1",
+          q: "แผนภาพโครงสร้างในข้อใดแสดงเอกลักษณ์ของคำประพันธ์ประเภท 'กลอนดอกสร้อย' ได้ถูกต้องที่สุด",
+          options: [
+            { svg: "opt_ds_ok",  label: "วรรคแรก 4 คำ (คำที่ 2 'เอ๋ย') จบบทด้วย 'เอย'" },
+            { svg: "opt_ds_no1", label: "ขึ้นต้นด้วย 'เมื่อนั้น' ไม่บังคับคำลงท้าย" },
+            { svg: "opt_ds_no2", label: "วรรคแรก 5 คำ ไม่มีเอ๋ย จบด้วย 'นา'" },
+            { svg: "opt_ds_no3", label: "ขึ้นต้นด้วย 'เอ๋ย' เป็นคำแรก จบด้วย 'เถิด'" }
+          ],
+          ans: 0,
+          reason: "กลอนดอกสร้อยมีเอกลักษณ์คือ วรรคแรกมี 4 คำ โดยคำที่ 2 ต้องเป็นคำว่า 'เอ๋ย' (เช่น วังเอ๋ยวังเวง) และลงท้ายบทด้วยคำว่า 'เอย' เสมอ",
+          recap: "สูตรจำกลอนดอกสร้อย: วรรคแรก 4 คำ (คำที่ 2 = เอ๋ย) ... จบบท = เอย",
+          trick: "นึกถึง 'วังเอ๋ยวังเวง ... เอย' → คำที่ 2 คือ 'เอ๋ย' จบด้วย 'เอย'!",
+          tip: "ต่างจากกลอนสักวาที่ขึ้นต้นด้วยคำว่า 'สักวา' และจบด้วย 'เอย'"
+        },
+        {
+          id: 18, unit: 1, diff: "ง่าย", visual: "lit_doksroi_scene", layout: "stacked", solSvg: "sol_u1",
+          q: 'จากฉากเปิดเรื่อง: <span class="poem-box">"วังเอ๋ยวังเวง หง่างเหง่งย่ำค่ำระฆังขาน<br>ฝูงวัวควายพ่ายลาทิวากาล ค่อยค่อยผ่านท้องทุ่งมุ่งถิ่นตน"</span> บทกลอนนี้บรรยายบรรยากาศในช่วงเวลาใดและให้อารมณ์ความรู้สึกอย่างไร',
+          options: [
+            "เวลาพลบค่ำ (ใกล้ค่ำ) ให้ความรู้สึกสงบ เงียบเหงา วังเวง และชวนให้ปลงต่อสังขาร",
+            "เวลาเที่ยงวัน ให้ความรู้สึกคึกคักสนุกสนาน",
+            "เวลาเช้าตรู่ ให้ความรู้สึกตื่นเต้นเร้าใจ",
+            "เวลาฝนตกหนัก ให้ความรู้สึกโกรธแค้น"
+          ],
+          ans: 0,
+          reason: "คำว่า 'ย่ำค่ำระฆังขาน' และ 'ลาทิวากาล' (หมดเวลากลางวัน) บ่งบอกเวลาพลบค่ำ สร้างบรรยากาศสงบวังเวงเหมาะแก่การรำพึงถึงความไม่เที่ยงของชีวิต",
+          recap: "ทิวากาล = เวลากลางวัน | ย่ำค่ำ = เวลาพลบค่ำ | หง่างเหง่ง = สัทพจน์เลียนเสียงระฆัง",
+          trick: "วังเวง + ย่ำค่ำ + ลาทิวากาล = พลบค่ำ สงบ ปลงสังขาร!",
+          tip: "คำว่า 'หง่างเหง่ง' เป็นโวหารภาพพจน์แบบ 'สัทพจน์' (เลียนเสียงธรรมชาติ)"
+        },
+        {
+          id: 19, unit: 1, diff: "ง่าย", visual: "lit_doksroi_eq", layout: "stacked", solSvg: "sol_u1",
+          q: "จากแผนภาพแก่นคิดของเรื่อง 'ดอกสร้อยรำพึงในป่าช้า' ผู้แต่งต้องการสื่อสารความจริงสำคัญข้อใดเกี่ยวกับชีวิตมนุษย์",
+          options: [
+            "ทุกคนไม่ว่ารวย จน มียศศักดิ์ หรือเป็นชาวบ้านธรรมดา เมื่อตายไปล้วนเสมอภาคกัน นำทรัพย์สินและเกียรติยศติดตัวไปไม่ได้",
+            "คนร่ำรวยสามารถใช้เงินซื้อชีวิตให้เป็นอมตะได้",
+            "ชาวบ้านธรรมดาที่ไม่มีชื่อเสียงถือว่าไม่มีคุณค่าต่อสังคม",
+            "ควรสะสมทรัพย์สมบัติให้มากที่สุดโดยไม่สนใจการทำความดี"
+          ],
+          ans: 0,
+          reason: "แก่นเรื่องสำคัญคือความเสมอภาคแห่งความตาย (มรณานุสติ) ยศถาบรรดาศักดิ์และทรัพย์สมบัติล้วนเป็นของชั่วคราว เมื่อสิ้นลมหายใจทุกคนก็กลับคืนสู่ผืนดินเท่าเทียมกัน",
+          recap: "มรณานุสติ = การระลึกถึงความตายเพื่อให้ไม่ประมาทและเร่งทำความดี",
+          trick: "ป่าช้า = จุดจบที่ทุกคนเท่าเทียมกัน (รวย–จน–มียศ ตายเหมือนกันหมด)!",
+          tip: "สอดคล้องกับหลักพุทธธรรมเรื่องไตรลักษณ์ (อนิจจัง ทุกขัง อนัตตา)"
+        },
+        {
+          id: 20, unit: 1, diff: "ง่าย", solSvg: "sol_u1",
+          q: "ในเรื่อง 'ดอกสร้อยรำพึงในป่าช้า' ผู้แต่งได้กล่าว 'ยกย่องคุณค่าของชาวบ้านธรรมดา' ในด้านใด",
+          options: [
+            "แม้ไม่มีชื่อเสียงโด่งดังหรือยศถาบรรดาศักดิ์ แต่ก็ใช้ชีวิตอย่างสุจริต ทำงานหนัก และทำประโยชน์ให้สังคมตามกำลังความสามารถ",
+            "เพราะชาวบ้านทุกคนได้เป็นกษัตริย์และแม่ทัพ",
+            "เพราะชาวบ้านไม่จำเป็นต้องทำงานหาเลี้ยงชีพ",
+            "เพราะชาวบ้านมีอนุสาวรีย์ทองคำใหญ่โตในป่าช้า"
+          ],
+          ans: 0,
+          reason: "ผู้แต่งเตือนไม่ให้ผู้มีอำนาจดูแคลนชาวบ้านธรรมดา เพราะแม้ชีวิตจะเรียบง่ายไม่โด่งดัง แต่ก็ดำรงตนอย่างซื่อสัตย์สุจริต ไม่เบียดเบียนใคร และทำหน้าที่ของตนอย่างมีเกียรติ",
+          recap: "คุณค่าของคนไม่ได้วัดที่ชื่อเสียงหรือความร่ำรวย แต่อยู่ที่ความสุจริตและประโยชน์ที่ทำไว้",
+          trick: "ชาวบ้านธรรมดา = เรียบง่าย สุจริต ทำประโยชน์ตามกำลัง!",
+          tip: "แนวคิดนี้ช่วยปลูกฝังการเคารพศักดิ์ศรีความเป็นมนุษย์อย่างเท่าเทียม"
+        },
+        {
+          id: 21, unit: 1, diff: "ง่าย", solSvg: "sol_u1",
+          q: "ข้อคิดเรื่อง 'มรณานุสติ' ที่ได้จากดอกสร้อยรำพึงในป่าช้า ควรถูกนำไปปฏิบัติในชีวิตประจำวันอย่างไรจึงจะถูกต้องที่สุด",
+          options: [
+            "ไม่ประมาทในชีวิต หมั่นทำความดีและสร้างคุณค่าให้ตนเองและสังคมขณะที่ยังมีลมหายใจ",
+            "เกิดความท้อแท้สิ้นหวัง ไม่ต้องเรียนหนังสือหรือทำงานเพราะอย่างไรก็ต้องตาย",
+            "ใช้จ่ายเงินอย่างฟุ่มเฟือยให้หมดทุกบาทในวันนี้",
+            "หลีกหนีผู้คนไปอาศัยอยู่ในป่าช้าตลอดชีวิต"
+          ],
+          ans: 0,
+          reason: "มรณานุสติที่ถูกต้องไม่ใช่การท้อแท้หดหู่ แต่เป็นการตระหนักว่าเวลามีจำกัด จึงต้องไม่ประมาท รีบสร้างความดีและใช้ชีวิตให้เกิดประโยชน์สูงสุด",
+          recap: "มรณานุสติเชิงบวก = ไม่ประมาท + เร่งทำความดี + สร้างคุณค่าให้ชีวิต",
+          trick: "ตัดช้อยส์ท้อแท้/ฟุ่มเฟือย/หนีสังคม → เหลือ 'ไม่ประมาทและทำความดี'!",
+          tip: "เชื่อมโยงกับพุทธศาสนสุภาษิต 'อปฺปมาโท อมตํ ปทํ' ได้อย่างลงตัว"
+        },
+        {
+          id: 22, unit: 1, diff: "ปานกลาง", solSvg: "sol_u1",
+          q: 'จากบทกลอน: <span class="poem-box">"เพชรดีมีค่าอยู่ใต้ทะเลลึก และดอกไม้สวยงามที่บานแล้วร่วงโรยไปกลางป่าลึกโดยไม่มีใครเห็น"</span> กวีเปรียบเทียบสิ่งเหล่านี้กับบุคคลใดในป่าช้า',
+          options: [
+            "ชาวบ้านผู้มีความรู้ความสามารถและจิตใจงดงาม แต่ขาดโอกาสแสดงฝีมือให้โลกได้รับรู้จึงจากไปอย่างเงียบ ๆ",
+            "กษัตริย์และขุนนางที่มีชื่อเสียงโด่งดังไปทั่วโลก",
+            "พ่อค้าอัญมณีที่ร่ำรวยจากการขายเพชร",
+            "นักท่องเที่ยวที่เดินทางไปชมดอกไม้ในป่า"
+          ],
+          ans: 0,
+          reason: "กวีใช้อุปมา 'เพชรใต้มหาสมุทร' และ 'บุปผาชาติกลางป่า/ทะเลทราย' เปรียบกับคนดีมีฝีมือในชนบทที่อาจมีศักยภาพยิ่งใหญ่แต่ขาดโอกาสทางการศึกษาและสังคม จึงใช้ชีวิตเรียบง่ายจนสิ้นอายุขัย",
+          recap: "เพชรใต้ทะเล / ดอกไม้กลางป่า = คนเก่งคนดีที่ขาดโอกาสแสดงตัวตนให้โลกเห็น",
+          trick: "ของมีค่าแต่ไม่มีคนเห็น = ชาวบ้านผู้มีพรสวรรค์แต่ขาดโอกาส!",
+          tip: "บทนี้เป็นบทที่โด่งดังและซาบซึ้งที่สุดบทหนึ่งของกวีนิพนธ์ Thomas Gray"
+        },
+        {
+          id: 23, unit: 1, diff: "ปานกลาง", solSvg: "sol_u1",
+          q: "การที่พระยาอุปกิตศิลปสารเลือก 'ดัดแปลง' บริบทในบทกวีต้นฉบับของอังกฤษให้เข้ากับวิถีชีวิตและคติธรรมไทย (เช่น การใช้คำว่า 'ป่าช้า', 'ย่ำค่ำระฆังขาน', 'วัวควาย') สะท้อนพระปรีชาสามารถด้านวรรณศิลป์อย่างไร",
+          options: [
+            "สามารถถ่ายทอดอารมณ์และความหมายของต้นฉบับได้อย่างสมบูรณ์ ขณะเดียวกันก็ปรับให้เข้าถึงใจผู้อ่านชาวไทยได้อย่างเป็นธรรมชาติ",
+            "ทำให้เนื้อหาผิดเพี้ยนไปจากต้นฉบับจนไม่เหลือเค้าเดิม",
+            "แสดงว่าผู้แปลไม่เข้าใจภาษาอังกฤษจึงต้องแต่งเรื่องใหม่ทั้งหมด",
+            "เพื่อเปลี่ยนให้เป็นบทละครตลกสำหรับแสดงในงานวัด"
+          ],
+          ans: 0,
+          reason: "ศิลปะการแปลวรรณคดีชั้นครูคือการแปลเอาความและอารมณ์ (Transcreation) ปรับภาพลักษณ์ให้เข้ากับวัฒนธรรมไทย (เช่น ฝูงวัวควาย ระฆังวัด) ทำให้ผู้อ่านไทยซาบซึ้งได้ทันที",
+          recap: "จุดเด่นการแปลของพระยาอุปกิตศิลปสาร: คงแก่นคิดสากลของ Thomas Gray + ใช้สำนวนและบรรยากาศไทยอย่างงดงาม",
+          trick: "ปรับบริบทเป็นไทย (วัวควาย/ระฆังวัด) = ถ่ายทอดอารมณ์เข้าถึงใจคนไทยได้เป็นธรรมชาติ!",
+          tip: "ต้นฉบับเดิมชื่อ Elegy Written in a Country Churchyard (สุสานข้างโบสถ์ชนบทในอังกฤษ)"
+        },
+        {
+          id: 24, unit: 1, diff: "ปานกลาง", solSvg: "sol_u1",
+          q: 'คำว่า <b>"หง่างเหง่งย่ำค่ำระฆังขาน"</b> ในบทแรกของดอกสร้อยรำพึงในป่าช้า มีการใช้โวหารภาพพจน์ชนิดใด',
+          options: ["สัทพจน์ (เลียนเสียงระฆัง)", "อุปลักษณ์ (เปรียบว่าเป็น)", "อติพจน์ (กล่าวเกินจริง)", "ปฏิพากย์ (คำตรงข้าม)"],
+          ans: 0,
+          reason: "คำว่า 'หง่างเหง่ง' เป็นการเลียนเสียงธรรมชาติของระฆังวัดที่ดังกังวานยามพลบค่ำ จึงเป็นภาพพจน์ชนิด 'สัทพจน์' ทำให้ผู้อ่านเกิดจินตภาพทางเสียงชัดเจน",
+          recap: "สัทพจน์ = คำเลียนเสียง เช่น หง่างเหง่ง (ระฆัง), ครืนครืน (ฟ้าร้อง), ซู่ซ่า (ฝนตก)",
+          trick: "หง่างเหง่ง = เสียงระฆัง → สัท (เสียง) + พจน์ (คำ) = สัทพจน์!",
+          tip: "ข้อสอบวรรณคดี ม.2 มักออกถามเรื่องสัทพจน์จากวรรค 'หง่างเหง่งย่ำค่ำระฆังขาน' บ่อยมาก"
+        },
+        {
+          id: 25, unit: 1, diff: "ปานกลาง", solSvg: "sol_u1",
+          q: "เหตุใดผู้แต่งจึงกล่าวว่า ชีวิตอันเรียบง่ายของชาวบ้านธรรมดาในชนบทแม้จะไม่มีชื่อเสียงโด่งดัง แต่ก็มีข้อดีในทางศีลธรรมประการหนึ่ง",
+          options: [
+            "เพราะช่วยให้ห่างไกลจากการแก่งแย่งชิงดี การใช้อำนาจเบียดเบียนผู้อื่น และการก่อบาปกรรมเพื่อแลกกับชื่อเสียงหรืออำนาจ",
+            "เพราะชาวบ้านสามารถทำผิดกฎหมายได้โดยไม่มีใครรู้",
+            "เพราะชาวบ้านไม่ต้องปฏิบัติตามหลักศีลธรรมใด ๆ",
+            "เพราะชาวบ้านไม่ต้องเผชิญกับความตาย"
+          ],
+          ans: 0,
+          reason: "กวีชี้ให้เห็นว่าความเรียบง่ายและไร้อำนาจวาสนาช่วยคุ้มครองชาวบ้านไม่ให้ต้องหลงใหลแก่งแย่งอำนาจหรือก่อกรรมทำเข็ญเหมือนผู้มีอำนาจบางคนที่ทำลายผู้อื่นเพื่อขึ้นสู่บัลลังก์",
+          recap: "ความสันโดษและสุจริตของชาวบ้านช่วยป้องกันไม่ให้หลงทำบาปเพื่อแย่งชิงอำนาจ",
+          trick: "ชีวิตเรียบง่าย = ห่างไกลการแก่งแย่งอำนาจและไม่เบียดเบียนใคร!",
+          tip: "แนวคิดนี้เชื่อมโยงกับความพอเพียงและความไม่เบียดเบียน"
+        },
+        {
+          id: 26, unit: 1, diff: "ปานกลาง", solSvg: "sol_u1",
+          q: 'ในบทกลอนดอกสร้อยรำพึงในป่าช้า กวีกล่าวว่าอนุสาวรีย์หินอ่อนหรือคำสรรเสริญหรูหราบนหลุมศพมีผลต่อผู้ที่ล่วงลับไปแล้วอย่างไร',
+          options: [
+            "ไม่สามารถเรียกวิญญาณหรือชุบชีวิตผู้ตายให้ฟื้นคืนชีพขึ้นมาได้อีก",
+            "สามารถทำให้ผู้ตายฟื้นคืนชีพขึ้นมาได้ในวันรุ่งขึ้น",
+            "ทำให้ผู้ตายมีอำนาจปกครองผู้อื่นต่อได้",
+            "ทำให้ความดีของผู้ตายเพิ่มขึ้นเป็นสองเท่า"
+          ],
+          ans: 0,
+          reason: "กวีเตือนสติว่าอนุสาวรีย์ที่งดงามหรือคำเยินยอหน้าหลุมศพเป็นเพียงสิ่งปลอบใจคนเป็น ไม่สามารถปลุกคนตายให้ฟื้นคืนมาได้ ความดีที่ทำไว้ตอนมีชีวิตต่างหากที่สำคัญ",
+          recap: "เกียรติยศและอนุสาวรีย์หลังความตายไม่อาจเรียกชีวิตคืนมาได้",
+          trick: "อนุสาวรีย์หรูหรา = เรียกลมหายใจคืนมาไม่ได้!",
+          tip: "เป็นการย้ำเตือนไม่ให้ยึดติดกับเปลือกนอกและวัตถุ"
+        },
+        {
+          id: 27, unit: 1, diff: "ปานกลาง", solSvg: "sol_u1",
+          q: "ข้อใดกล่าว 'ไม่ถูกต้อง' เกี่ยวกับวรรณคดีเรื่อง ดอกสร้อยรำพึงในป่าช้า",
+          options: [
+            "แต่งด้วยคำประพันธ์ประเภทกลอนบทละครและขึ้นต้นด้วยคำว่า 'เมื่อนั้น'",
+            "ผู้แต่งคือพระยาอุปกิตศิลปสาร (นิ่ม กาญจนาชีวะ)",
+            "ดัดแปลงมาจากกวีนิพนธ์ภาษาอังกฤษของทอมัส เกรย์",
+            "มีจุดมุ่งหมายให้ผู้อ่านเกิดมรณานุสติและเห็นคุณค่าของความดี"
+          ],
+          ans: 0,
+          reason: "ดอกสร้อยรำพึงในป่าช้าแต่งด้วย 'กลอนดอกสร้อย' (คำที่ 2 คือ 'เอ๋ย' จบด้วย 'เอย') ไม่ใช่กลอนบทละคร (กลอนบทละครคือเรื่องรามเกียรติ์ ตอน นารายณ์ปราบนนทก)",
+          recap: "แยก 2 เรื่องให้ชัด: นารายณ์ปราบนนทก = กลอนบทละคร | ดอกสร้อยรำพึงในป่าช้า = กลอนดอกสร้อย",
+          trick: "อ่านคำว่า 'ไม่ถูกต้อง' ให้ชัด! 'เมื่อนั้น' เป็นของกลอนบทละคร ไม่ใช่กลอนดอกสร้อย!",
+          tip: "ข้อสอบชอบสลับฉันทลักษณ์ระหว่าง 2 วรรณคดีที่เรียนในเทอมเดียวกัน"
+        },
+        {
+          id: 28, unit: 1, diff: "ยาก", solSvg: "sol_u1",
+          q: "เมื่อเปรียบเทียบข้อคิดจาก 'นารายณ์ปราบนนทก' กับ 'ดอกสร้อยรำพึงในป่าช้า' ข้อใดสรุปจุดร่วมทางคุณธรรมของวรรณคดีทั้งสองเรื่องได้เฉียบคมที่สุด",
+          options: [
+            "ทั้งสองเรื่องเตือนสติมนุษย์ไม่ให้หลงมัวเมาในอำนาจ ยศศักดิ์ หรือความโกรธ เพราะท้ายที่สุดทุกชีวิตล้วนอยู่ภายใต้กฎแห่งความไม่เที่ยงและผลแห่งการกระทำของตน",
+            "ทั้งสองเรื่องเน้นการสู้รบด้วยอาวุธวิเศษเหมือนกัน",
+            "ทั้งสองเรื่องแปลมาจากวรรณคดีภาษาอังกฤษเหมือนกัน",
+            "ทั้งสองเรื่องแต่งขึ้นในสมัยรัชกาลที่ 1 เหมือนกัน"
+          ],
+          ans: 0,
+          reason: "นารายณ์ปราบนนทกสอนไม่ให้หลงอำนาจและขาดสติ ส่วนดอกสร้อยรำพึงในป่าช้าสอนไม่ให้หลงยศศักดิ์ทรัพย์สินเพราะความตายไม่ละเว้นใคร จุดร่วมคือการเตือนสติให้ตั้งอยู่ในความดีและไม่หลงมัวเมา",
+          recap: "จุดร่วม 2 วรรณคดี ม.2 เทอม 2: เตือนสติไม่ให้หลงอำนาจ/ยศศักดิ์ + ตั้งมั่นในความดี",
+          trick: "ตัดช้อยส์ข้อมูลผิด (แปลอังกฤษ/ร.1/สู้รบ) → เหลือจุดร่วมทางคุณธรรม!",
+          tip: "โจทย์เปรียบเทียบข้ามเรื่องเป็นสไตล์ข้อสอบวิเคราะห์ระดับยากของห้อง SMTE"
+        },
+        {
+          id: 29, unit: 1, diff: "ยาก", solSvg: "sol_u1",
+          q: "ในสังคมยุคโซเชียลมีเดียที่ผู้คนมักวัดคุณค่าของตนเองจาก 'ยอดไลก์ ยอดผู้ติดตาม และของแบรนด์เนม' แนวคิดจากเรื่องดอกสร้อยรำพึงในป่าช้าสามารถนำมาเตือนสติเยาวชนได้อย่างไร",
+          options: [
+            "ให้ตระหนักว่าชื่อเสียงและวัตถุภายนอกเป็นสิ่งไม่ยั่งยืน คุณค่าแท้จริงของคนอยู่ที่การทำหน้าที่ของตนอย่างสุจริตและเป็นประโยชน์ต่อผู้อื่นแม้ไม่มีใครเห็น",
+            "ให้เลิกใช้โซเชียลมีเดียและไม่คบค้าสมาคมกับใครเลย",
+            "ให้พยายามสร้างกระแสทุกวิถีทางเพื่อให้มีชื่อเสียงก่อนตาย",
+            "ให้เชื่อว่าคนที่ไม่ดังในโซเชียลมีเดียไม่มีคุณค่าในสังคม"
+          ],
+          ans: 0,
+          reason: "ดอกสร้อยรำพึงในป่าช้ายกย่อง 'คนธรรมดาที่ทำความดีอย่างเงียบ ๆ' ซึ่งตรงข้ามกับค่านิยมยึดติดยอดไลก์และเปลือกนอกในยุคปัจจุบัน",
+          recap: "คุณค่าแท้จริง = ความสุจริตและประโยชน์ต่อสังคม (ไม่ใช่ยอดไลก์หรือวัตถุภายนอก)",
+          trick: "เชื่อมโยง 'ชาวบ้านสุจริตไร้ชื่อเสียง' กับ 'ทำความดีโดยไม่ยึดติดยอดไลก์'!",
+          tip: "เป็นการประยุกต์วรรณคดีไทยสู่ชีวิตประจำวันยุคดิจิทัล"
+        },
+        {
+          id: 30, unit: 1, diff: "ยาก", solSvg: "sol_u1",
+          q: "เหตุใดกวีจึงเลือกใช้ 'ป่าช้าในยามพลบค่ำ' เป็นฉากหลักในการถ่ายทอดแนวคิดของเรื่อง แทนที่จะใช้ฉากงานเลี้ยงในพระราชวัง",
+          options: [
+            "เพราะบรรยากาศอันเงียบสงบของป่าช้าและแสงตะวันลับขอบฟ้าช่วยเสริมอารมณ์ให้ผู้อ่านเห็นภาพความร่วงโรยของสังขารและความเสมอภาคแห่งความตายได้อย่างลึกซึ้ง",
+            "เพราะกวีไม่เคยเห็นบรรยากาศงานเลี้ยงในเมือง",
+            "เพราะต้องการแต่งเรื่องผีเพื่อทำให้ผู้อ่านหวาดกลัว",
+            "เพราะป่าช้ามีเสียงดังคึกคักเหมาะแก่การแต่งกลอน"
+          ],
+          ans: 0,
+          reason: "ฉากและเวลา (Setting) มีพลังในการสร้างอารมณ์ร่วม: พลบค่ำเปรียบเสมือนบั้นปลายชีวิต และป่าช้าคือสถานที่ที่รวมผู้ล่วงลับทุกชนชั้นไว้ด้วยกันอย่างเท่าเทียม",
+          recap: "ศิลปะการใช้ฉาก (Setting): แสงตะวันลับขอบฟ้า = สัญลักษณ์บั้นปลายชีวิต | ป่าช้า = ความเสมอภาค",
+          trick: "พลบค่ำ + ป่าช้า = สัญลักษณ์ความร่วงโรยและจุดหมายปลายทางเดียวกันของทุกชีวิต!",
+          tip: "วรรณคดีเรื่องนี้ไม่ได้แต่งให้กลัวผี แต่แต่งให้ 'ปลง' และ 'เข้าใจชีวิต'"
+        },
+
+        // ==================== หน่วย 3: คำประพันธ์ประเภทกลอนแปด (12 ข้อ: 4E, 5M, 3H) ====================
+        {
+          id: 31, unit: 2, diff: "ง่าย", visual: "lang_klon8_map", layout: "stacked", solSvg: "sol_u2",
+          q: "จากแผนผังฉันทลักษณ์กลอนแปด (กลอนสุภาพ) ชื่อเรียกของวรรคทั้ง 4 ใน 1 บท เรียงตามลำดับจากวรรคที่ 1 ถึงวรรคที่ 4 คือข้อใด",
+          options: [
+            "วรรคสดับ → วรรครับ → วรรครอง → วรรคส่ง",
+            "วรรครับ → วรรคสดับ → วรรคส่ง → วรรครอง",
+            "วรรคสดับ → วรรครอง → วรรครับ → วรรคส่ง",
+            "วรรคส่ง → วรรครับ → วรรครอง → วรรคสดับ"
+          ],
+          ans: 0,
+          reason: "ลำดับชื่อวรรคกลอนสุภาพทั้ง 4 วรรคคือ 1) วรรคสดับ 2) วรรครับ 3) วรรครอง 4) วรรคส่ง (แต่ละวรรคมี 7–9 คำ นิยม 8 คำ)",
+          recap: "จำลำดับ 4 วรรค: สดับ – รับ – รอง – ส่ง",
+          trick: "ท่องคำย่อ 4 พยางค์: 'สะ – รับ – รอง – ส่ง'!",
+          tip: "จำชื่อวรรคให้แม่น เพราะต้องใช้คู่กับกฎเสียงวรรณยุกต์ท้ายวรรคทุกข้อ"
+        },
+        {
+          id: 32, unit: 2, diff: "ง่าย", visual: "lang_klon8_tones", layout: "stacked", solSvg: "sol_u2",
+          q: "จากเกณฑ์เสียงวรรณยุกต์ท้ายวรรคของกลอนแปด วรรคใดที่ 'นิยมใช้เสียงจัตวา' และ 'ห้ามใช้เสียงสามัญกับเสียงตรี'",
+          options: ["วรรครับ (วรรคที่ 2)", "วรรคสดับ (วรรคที่ 1)", "วรรครอง (วรรคที่ 3)", "วรรคส่ง (วรรคที่ 4)"],
+          ans: 0,
+          reason: "วรรครับ (วรรคที่ 2) นิยมลงเสียงจัตวา (เสียงเอกและโทพออนุโลมใช้ได้) แต่ห้ามลงเสียงสามัญและเสียงตรี เพราะจะทำให้เสียงกลอนขาดความไพเราะ",
+          recap: "สดับ=ทุกเสียง | รับ=จัตวา (ห้ามสามัญ/ตรี) | รอง=สามัญ/ตรี | ส่ง=สามัญ/ตรี",
+          trick: "จำคู่ตรงข้าม: วรรครับ (ห้ามสามัญ/ตรี) ↔ วรรครอง-ส่ง (นิยมสามัญ/ตรี)!",
+          tip: "กฎเสียงวรรณยุกต์ท้ายวรรคเป็นหัวใจของข้อสอบกลอนแปด ม.2 ทุกรอบ"
+        },
+        {
+          id: 33, unit: 2, diff: "ง่าย", choiceType: "visual", solSvg: "sol_u2",
+          q: "แผนผังในภาพใดแสดงการโยง 'สัมผัสระหว่างบท' ของกลอนแปด (จากบทที่ 1 ไปยังบทที่ 2) ได้ถูกต้อง",
+          options: [
+            { svg: "opt_k8_ok",  label: "คำสุดท้ายวรรค 4 (บท 1) → คำสุดท้ายวรรค 2 (บท 2)" },
+            { svg: "opt_k8_no1", label: "คำสุดท้ายวรรค 4 (บท 1) → คำสุดท้ายวรรค 1 (บท 2)" },
+            { svg: "opt_k8_no2", label: "คำสุดท้ายวรรค 3 (บท 1) → คำสุดท้ายวรรค 3 (บท 2)" },
+            { svg: "opt_k8_no3", label: "คำสุดท้ายวรรค 2 (บท 1) → คำสุดท้ายวรรค 4 (บท 2)" }
+          ],
+          ans: 0,
+          reason: "สัมผัสระหว่างบทของกลอนแปด: คำสุดท้ายของวรรคที่ 4 (วรรคส่ง) ในบทแรก ต้องส่งสัมผัสไปยังคำสุดท้ายของวรรคที่ 2 (วรรครับ) ในบทถัดไป",
+          recap: "สัมผัสระหว่างบทกลอนแปด = ท้ายวรรค 4 (บทแรก) → ท้ายวรรค 2 (บทถัดไป)",
+          trick: "จำเลขคู่: '4 บทแรก → 2 บทใหม่'!",
+          tip: "ระวังอย่าสลับไปโยงเข้าวรรค 1 ของบทถัดไป (ผิดฉันทลักษณ์)"
+        },
+        {
+          id: 34, unit: 2, diff: "ง่าย", solSvg: "sol_u2",
+          q: "ใน 1 บทของกลอนแปด ข้อใดกล่าวถึง 'สัมผัสนอกบังคับภายในบท' ได้ถูกต้อง",
+          options: [
+            "คำสุดท้ายวรรค 1 สัมผัสคำที่ 3 (หรือ 5) วรรค 2, คำสุดท้ายวรรค 2 สัมผัสคำสุดท้ายวรรค 3, และคำสุดท้ายวรรค 3 สัมผัสคำที่ 3 (หรือ 5) วรรค 4",
+            "คำสุดท้ายวรรค 1 สัมผัสคำสุดท้ายวรรค 4 เท่านั้น",
+            "คำแรกของทุกวรรคต้องสัมผัสสระกันทั้งหมด",
+            "กลอนแปดไม่บังคับสัมผัสนอกแต่บังคับเฉพาะสัมผัสใน"
+          ],
+          ans: 0,
+          reason: "สัมผัสนอกบังคับใน 1 บทมี 3 คู่หลัก: (ท้ายวรรค 1 → คำที่ 3/5 วรรค 2), (ท้ายวรรค 2 → ท้ายวรรค 3), และ (ท้ายวรรค 3 → คำที่ 3/5 วรรค 4)",
+          recap: "สัมผัสนอก = สัมผัสสระ (สระเดียวกันและมาตราตัวสะกดเดียวกัน) ที่บังคับตามแผนผัง",
+          trick: "จำเส้นโยงในบท: 1→2(คำ3) | 2→3(ท้าย) | 3→4(คำ3)!",
+          tip: "สัมผัสใน (ในวรรคเดียวกัน) ไม่บังคับแต่ช่วยเพิ่มความไพเราะให้กลอน"
+        },
+        {
+          id: 35, unit: 2, diff: "ปานกลาง", solSvg: "sol_u2",
+          q: "คำในข้อใดมี 'เสียงวรรณยุกต์จัตวา' ซึ่งเหมาะที่จะนำมาลงท้าย 'วรรครับ (วรรคที่ 2)' ของกลอนแปดมากที่สุด",
+          options: ["สวย", "ฟ้า", "งาม", "รัก"],
+          ans: 0,
+          reason: "ผันเสียงทีละคำ: 'สวย' (อักษรสูง คำเป็น ไม่มีรูปวรรณยุกต์ = เสียงจัตวา ✓) | 'ฟ้า' (อักษรต่ำ ไม้โท = เสียงตรี ✗ ห้ามใช้วรรครับ) | 'งาม' (อักษรต่ำ คำเป็น = เสียงสามัญ ✗ ห้ามใช้) | 'รัก' (อักษรต่ำ คำตายสั้น = เสียงตรี ✗ ห้ามใช้)",
+          recap: "เช็กเสียงจัตวา: อักษรสูงคำเป็นพื้นเสียง (สวย, ใส, หวาน, หอม, ขาว) หรืออักษรกลางใส่ไม้จัตวา (จ๋า, เก๋)",
+          trick: "วรรครับห้ามสามัญ/ตรี → ตัด งาม(สามัญ), ฟ้า(ตรี), รัก(ตรี) เหลือ 'สวย' (จัตวา) เป๊ะ!",
+          tip: "ฝึกผันเสียงวรรณยุกต์ตามไตรยางศ์ให้แม่น เพราะคำที่ไม่มีรูปวรรณยุกต์อาจเป็นเสียงจัตวาหรือตรีได้"
+        },
+        {
+          id: 36, unit: 2, diff: "ปานกลาง", solSvg: "sol_u2",
+          q: "คำในข้อใดมีเสียงวรรณยุกต์ที่ 'นิยม' นำมาลงท้าย 'วรรครอง (วรรคที่ 3)' และ 'วรรคส่ง (วรรคที่ 4)' ของกลอนแปดทั้งหมด",
+          options: ["ใจ, ดี, ฟ้า, รัก", "สวย, ขาว, หอม, หวาน", "ป่า, ใหญ่, ใหม่, ใส", "เขา, เรา, ฉัน, เธอ"],
+          ans: 0,
+          reason: "วรรครองและวรรคส่งนิยมเสียง 'สามัญ' หรือ 'ตรี': ใจ(สามัญ), ดี(สามัญ), ฟ้า(ตรี), รัก(ตรี) ถูกต้องทั้งหมด! ส่วน สวย/ขาว/หอม/หวาน/ฉัน/เขา เป็นเสียงจัตวา, ป่า/ใหญ่/ใหม่ เป็นเสียงเอก",
+          recap: "วรรครอง & วรรคส่ง = นิยมเสียง สามัญ หรือ ตรี",
+          trick: "เช็กคำหลอก: 'เขา' และ 'ฉัน' เป็นอักษรสูงคำเป็น = เสียงจัตวา (ไม่ใช่สามัญ!)",
+          tip: "ระวัง! คำว่า 'ฉัน, ขา, เขา, สวย' ไม่มีรูปวรรณยุกต์แต่เป็น 'เสียงจัตวา'"
+        },
+        {
+          id: 37, unit: 2, diff: "ปานกลาง", solSvg: "sol_u2",
+          q: 'จงเลือกคำที่เหมาะสมที่สุดเติมลงในช่องว่างของกลอนแปดต่อไปนี้ (ต้องตรงทั้งสัมผัสและเสียงวรรณยุกต์ท้ายวรรครับ):<span class="poem-box">"อันความดีมีค่ากว่าเงินตรา &nbsp;&nbsp;&nbsp; ควรรักษาไว้ให้มั่นอย่าหวั่น______"</span>',
+          options: ["ไหว", "ใจ", "ไป", "ได้"],
+          ans: 0,
+          reason: "ตำแหน่งที่เติมคือท้าย 'วรรครับ (วรรคที่ 2)' ซึ่งห้ามเสียงสามัญและตรี และนิยมเสียงจัตวา: 'ไหว' (ห นำ ว = อักษรสูง คำเป็น = เสียงจัตวา ✓ และความหมาย 'อย่าหวั่นไหว' ตรงเป๊ะ!) ส่วน ใจ(สามัญ ✗), ไป(สามัญ ✗), ได้(โท)",
+          recap: "เติมคำท้ายวรรครับ: 1) ความหมายเข้ากับกลอน 2) เสียงวรรณยุกต์ต้องเป็น จัตวา (ห้ามสามัญ/ตรี)",
+          trick: "'อย่าหวั่นไหว' — ไหว (ห นำ) เป็นเสียงจัตวา ไพเราะถูกฉันทลักษณ์ 100%!",
+          tip: "คำว่า 'ตรา' ส่งสัมผัสไปหา 'ษา' (คำที่ 3 ของวรรค 2) ถูกต้องแล้ว"
+        },
+        {
+          id: 38, unit: 2, diff: "ปานกลาง", solSvg: "sol_u2",
+          q: "คู่คำใดต่อไปนี้ 'สามารถใช้เป็นสัมผัสนอก (สัมผัสสระ)' ในกลอนแปดได้ถูกต้อง",
+          options: ["ความ – งาม", "รัก – รัง", "ดี – ดิน", "ไป – ป่า"],
+          ans: 0,
+          reason: "สัมผัสสระต้องมี 'สระเดียวกัน' และ 'มาตราตัวสะกดเดียวกัน': ความ–งาม (สระอา + แม่กม เหมือนกัน ✓) ส่วน รัก(แม่กก)–รัง(แม่กง), ดี(แม่กกา)–ดิน(แม่กน), ไป(ไอ)–ป่า(อา) ไม่สัมผัสกัน",
+          recap: "เงื่อนไขสัมผัสสระ: สระเสียงเดียวกัน + ตัวสะกดมาตราเดียวกัน (ต่างพยัญชนะต้นและวรรณยุกต์ได้)",
+          trick: "ความ – งาม: สระอา + ม สะกดเหมือนกันเป๊ะ!",
+          tip: "คำว่า 'ไป – ใจ' (สระไอ) กับ 'ไกล – วัย' (สระไอ/อะ+ย) ถือว่าสัมผัสสระกันได้ในกลอนไทย"
+        },
+        {
+          id: 39, unit: 2, diff: "ปานกลาง", solSvg: "sol_u2",
+          q: 'พิจารณาบทกลอนแปดต่อไปนี้: <span class="poem-box">"ศึกษานารีศรีสง่าสง่างาม &nbsp;&nbsp;&nbsp; เลื่องลือนามความรู้คู่คุณธรรม<br>ศิษย์ทุกคนตั้งใจเพียรใฝ่เรียน &nbsp;&nbsp;&nbsp; หมั่นพากเพียรฝึกฝนจนเชี่ยวชาญ"</span> บทกลอนนี้มีข้อบกพร่องด้านฉันทลักษณ์จุดใด',
+          options: [
+            "คำสุดท้ายวรรค 2 ('ธรรม') ไม่สัมผัสกับคำสุดท้ายวรรค 3 ('เรียน') และ 'ธรรม' เป็นเสียงสามัญซึ่งห้ามลงท้ายวรรครับ",
+            "คำสุดท้ายวรรค 1 ('งาม') ไม่สัมผัสกับคำที่ 3 วรรค 2 ('นาม')",
+            "วรรคที่ 4 มีจำนวนคำเกิน 9 คำ",
+            "ไม่มีข้อบกพร่องใด ๆ ถูกต้องตามฉันทลักษณ์ทุกประการ"
+          ],
+          ans: 0,
+          reason: "วรรค 2 ลงท้ายด้วย 'ธรรม' (เสียงสามัญ ✗ ผิดกฎวรรครับ) และไม่สัมผัสสระกับท้ายวรรค 3 คือ 'เรียน' (สระอำ กับ สระเอีย+แม่กน ไม่สัมผัสกัน)",
+          recap: "ตรวจฉันทลักษณ์กลอนแปด 3 ขั้น: 1) นับจำนวนคำ 7–9 คำ 2) เช็ก 3 คู่สัมผัสนอก 3) เช็กเสียงวรรณยุกต์ท้ายวรรค",
+          trick: "จับคู่ท้ายวรรค 2 ('ธรรม') กับท้ายวรรค 3 ('เรียน') → ไม่คล้องจองกันเลย เห็นชัดทันที!",
+          tip: "การฝึกตรวจแก้กลอนผิดเป็นข้อสอบมาตรฐานของวิชาภาษาไทย ม.2"
+        },
+        {
+          id: 40, unit: 2, diff: "ยาก", solSvg: "sol_u2",
+          q: 'หากบทที่ 1 ของกลอนแปดลงท้ายวรรคส่ง (วรรคที่ 4) ด้วยคำว่า <b>"แผ่นดินไทย"</b> ข้อใดสามารถเป็น <b>วรรครับ (วรรคที่ 2) ของบทที่ 2</b> ได้ถูกต้องทั้งสัมผัสระหว่างบทและเสียงวรรณยุกต์ท้ายวรรค',
+          options: [
+            "จะยืนหยัดรักษาไว้ให้สดใส",
+            "จะยืนหยัดรักษาไว้ด้วยหัวใจ",
+            "จะยืนหยัดรักษาไว้ตลอดไป",
+            "จะยืนหยัดรักษาไว้คู่แผ่นดิน"
+          ],
+          ans: 0,
+          reason: "ท้ายวรรค 2 ของบทที่ 2 ต้อง: 1) สัมผัสสระกับ 'ไทย' (สระไอ) และ 2) ห้ามเสียงสามัญ/ตรี (นิยมเสียงจัตวา) → 'ใส' เป็นเสียงจัตวา (อักษรสูง คำเป็น ✓) ส่วน 'ใจ' และ 'ไป' เป็นเสียงสามัญ (✗ ห้ามใช้วรรครับ) และ 'ดิน' ไม่สัมผัสกับ 'ไทย'",
+          recap: "สัมผัสระหว่างบท: ท้ายวรรค 4 (บท 1) → ท้ายวรรค 2 (บท 2) โดยท้ายวรรค 2 ยังต้องเคารพกฎ 'ห้ามสามัญ/ตรี'!",
+          trick: "เช็ก 2 ด่าน: สัมผัส 'ไทย' (ตัด 'ดิน') + วรรครับห้ามสามัญ (ตัด 'ใจ', 'ไป') → เหลือ 'ใส' (จัตวา)!",
+          tip: "นี่คือข้อสอบระดับยากที่รวมทั้งสัมผัสระหว่างบทและการผันเสียงวรรณยุกต์ไว้ในข้อเดียว"
+        },
+        {
+          id: 41, unit: 2, diff: "ยาก", solSvg: "sol_u2",
+          q: "ข้อใดมีการแบ่งจังหวะการอ่านกลอนแปด 8 คำ (3–2–3) ที่ 'ไม่เหมาะสม' เพราะตัดคำขาดความหมาย",
+          options: [
+            "เรารัก / ประเทศ / ไทยยิ่งนัก (ควรอ่าน 3–2–3 หรือ 3–3–2 ไม่ฉีกคำว่า 'ประเทศไทย')",
+            "อันความดี / มีค่า / กว่าเงินทอง",
+            "ยามสายัณห์ / ตะวัน / พลันลับฟ้า",
+            "หมั่นพากเพียร / เรียนรู้ / คู่คุณธรรม"
+          ],
+          ans: 0,
+          reason: "การแบ่งจังหวะอ่านกลอนแปดนิยม 3–2–3 แต่ต้องไม่ฉีกคำประสมหรือคำศัพท์เดียวกันให้ขาดความหมาย เช่น 'ประเทศ / ไทย' ควรถูกรวมไว้ในจังหวะเดียวกัน (เช่น เรารัก / ประเทศไทย / ยิ่งนัก)",
+          recap: "หลักการอ่านทำนองเสนาะกลอนแปด: นิยมแบ่ง 3–2–3 (ถ้า 9 คำเป็น 3–3–3) โดยยึดความหมายของคำเป็นสำคัญ",
+          trick: "ห้ามเว้นวรรคกลางคำเดียวกัน (ประเทศ / ไทย)!",
+          tip: "การอ่านกลอนให้ไพเราะต้องเอื้อนเสียงตามวรรคตอนและไม่ฉีกคำ"
+        },
+        {
+          id: 42, unit: 2, diff: "ยาก", solSvg: "sol_u2",
+          q: 'พิจารณาคำท้ายวรรค 4 คำต่อไปนี้: <b>"ความฝัน (วรรค 1) — สดใส (วรรค 2) — ก้าวไป (วรรค 3) — ยั่งยืน (วรรค 4)"</b> หากนำไปแต่งเป็นกลอนแปด 1 บท ข้อใดประเมินความถูกต้องของเสียงวรรณยุกต์ท้ายวรรคทั้ง 4 ได้ถูกต้อง',
+          options: [
+            "ถูกต้องตามเกณฑ์นิยมทุกวรรค (สดับ=จัตวา, รับ=จัตวา, รอง=สามัญ, ส่ง=สามัญ)",
+            "ผิดที่วรรค 1 เพราะวรรคสดับห้ามใช้เสียงจัตวา",
+            "ผิดที่วรรค 2 เพราะ 'ใส' เป็นเสียงสามัญ",
+            "ผิดที่วรรค 3 เพราะวรรครองห้ามใช้เสียงสามัญ"
+          ],
+          ans: 0,
+          reason: "ตรวจเสียงทีละวรรค: วรรค 1 'ฝัน' (จัตวา — สดับใช้ได้ทุกเสียง ✓) | วรรค 2 'ใส' (จัตวา — รับนิยมจัตวา ✓) | วรรค 3 'ไป' (สามัญ — รองนิยมสามัญ/ตรี ✓) | วรรค 4 'ยืน' (สามัญ — ส่งนิยมสามัญ/ตรี ✓) ถูกต้องทุกวรรค!",
+          recap: "เสียงที่ลงตัวที่สุดของกลอนแปด: สดับ(สามัญ/จัตวา) – รับ(จัตวา) – รอง(สามัญ/ตรี) – ส่ง(สามัญ/ตรี)",
+          trick: "ผันเสียงทีละคำ: ฝัน(จัตวา) – ใส(จัตวา) – ไป(สามัญ) – ยืน(สามัญ) → ผ่านฉลุยทั้ง 4 วรรค!",
+          tip: "อย่าลืมว่า 'ฝัน' และ 'ใส' เป็นอักษรสูงคำเป็น จึงมีเสียงจัตวาทั้งคู่"
+        },
+
+        // ==================== หน่วย 4: ชนิดของประโยคแบ่งตามโครงสร้าง (12 ข้อ: 3E, 5M, 4H) ====================
+        {
+          id: 43, unit: 3, diff: "ง่าย", visual: "lang_sent_struct", layout: "stacked", solSvg: "sol_u3",
+          q: "จากแผนผังโครงสร้างประโยค 3 ชนิด ประโยคในข้อใดเป็น 'ประโยคสามัญ (ประโยคความเดียว)'",
+          options: [
+            "นักเรียนชั้น ม.2 โรงเรียนศึกษานารีตั้งใจอ่านหนังสือสอบกลางภาคอย่างขยันขันแข็ง",
+            "พี่ชอบอ่านวรรณคดีไทยแต่น้องชอบเขียนโปรแกรมภาษาไพทอน",
+            "ฉันชื่นชมเพื่อนที่ตั้งใจช่วยเหลือสังคม",
+            "เพราะฝนตกหนักมากถนนหน้าโรงเรียนจึงน้ำท่วมขัง"
+          ],
+          ans: 0,
+          reason: "แม้ประโยคจะยาวแต่มีเพียง 1 ภาคประธาน (นักเรียนชั้น ม.2 รร.ศึกษานารี) และ 1 ภาคแสดงหลัก (ตั้งใจอ่านหนังสือสอบ...) ไม่มีคำสันธานเชื่อมอีกประโยคและไม่มีอนุประโยคซ้อน จึงเป็นประโยคสามัญ",
+          recap: "ความยาวของประโยคไม่ได้ตัดสินว่าเป็นสามัญ/รวม/ซ้อน ให้ดูจำนวน 'ใจความหลักและกริยาแท้'",
+          trick: "ประโยคสามัญอาจยาวมากได้เพราะมีส่วนขยายเยอะ! เช็กแค่ว่ามีกริยาหลัก 1 ตัว ไม่มีคำเชื่อมประโยค!",
+          tip: "ข้อสอบชอบเอาประโยคสามัญยาว ๆ มาหลอกให้คิดว่าเป็นประโยครวมหรือซ้อน"
+        },
+        {
+          id: 44, unit: 3, diff: "ง่าย", solSvg: "sol_u3",
+          q: "ประโยค 'เธอจะเลือกเข้าชมรมดนตรีไทยหรือชมรมหุ่นยนต์' เป็นประโยครวม (ประโยคความรวม) ที่มีใจความลักษณะใด",
+          options: [
+            "ให้เลือกอย่างใดอย่างหนึ่ง (เชื่อมด้วยสันธาน 'หรือ')",
+            "คล้อยตามกัน",
+            "ขัดแย้งกัน",
+            "เป็นเหตุเป็นผลกัน"
+          ],
+          ans: 0,
+          reason: "คำสันธาน 'หรือ' ใช้เชื่อมประโยคความรวมที่มีเนื้อความให้เลือกอย่างใดอย่างหนึ่ง (เธอจะเลือกเข้าชมรมดนตรีไทย + เธอจะเลือกเข้าชมรมหุ่นยนต์)",
+          recap: "ประโยครวม 4 ชนิด: คล้อยตาม (และ, ทั้ง...และ) | ขัดแย้ง (แต่, กว่า...ก็) | เลือกอย่างใดอย่างหนึ่ง (หรือ, มิฉะนั้น) | เหตุผล (จึง, เพราะ...จึง)",
+          trick: "เห็น 'หรือ' = เลือกอย่างใดอย่างหนึ่ง!",
+          tip: "จำ 4 กลุ่มสันธานของประโยครวมให้แม่น ออกสอบทุกปี"
+        },
+        {
+          id: 45, unit: 3, diff: "ง่าย", choiceType: "visual", solSvg: "sol_u3",
+          q: "แผนภาพโครงสร้างในข้อใดอธิบายลักษณะของ 'ประโยคซ้อน (ประโยคความซ้อน)' ได้ถูกต้องที่สุด",
+          options: [
+            { svg: "opt_ss_complex", label: "มุขยประโยค (หลัก) + อนุประโยค (ย่อย) ซ้อนอยู่ภายใน" },
+            { svg: "opt_ss_simple",  label: "ประธาน + กริยา เพียง 1 ใจความ" },
+            { svg: "opt_ss_comp",    label: "ประโยคสามัญ 2 ประโยคเชื่อมด้วยสันธานเท่าเทียมกัน" },
+            { svg: "opt_ss_frag",    label: "กลุ่มคำที่ไม่มีภาคแสดง" }
+          ],
+          ans: 0,
+          reason: "ประโยคซ้อนประกอบด้วยประโยคหลัก (มุขยประโยค) โดยมีประโยคย่อย (อนุประโยค) ซ้อนอยู่เพื่อทำหน้าที่ขยายหรือเป็นส่วนประกอบของประโยคหลัก มักเชื่อมด้วย ที่ ซึ่ง อัน ผู้ ว่า ให้ เพราะ เมื่อ",
+          recap: "ประโยคซ้อน = มุขยประโยค (ใหญ่) + อนุประโยค (เล็กซ้อนข้างใน)",
+          trick: "มองหาภาพ 'กล่องเล็กซ้อนอยู่ในกล่องใหญ่' = ประโยคซ้อน!",
+          tip: "อนุประโยคแบ่งเป็น 3 ชนิด: นามานุประโยค (ว่า/ให้), คุณานุประโยค (ที่/ซึ่ง/อัน/ผู้), วิเศษณานุประโยค (เมื่อ/จน/เพราะ)"
+        },
+        {
+          id: 46, unit: 3, diff: "ปานกลาง", solSvg: "sol_u3",
+          q: "ประโยคในข้อใดเป็น 'ประโยคซ้อน (ประโยคความซ้อน)' ที่มีอนุประโยคทำหน้าที่ขยายคำนาม (คุณานุประโยค)",
+          options: [
+            "นักเรียนที่ได้รับรางวัลชนะเลิศการแต่งกลอนสุภาพกำลังขึ้นรับเกียรติบัตร",
+            "พ่อและแม่ไปร่วมงานวันแม่ที่โรงเรียนศึกษานารี",
+            "อากาศวันนี้ร้อนอบอ้าวแต่ลมพัดเย็นสบาย",
+            "น้องกินข้าวเสร็จแล้วจึงไปทำการบ้าน"
+          ],
+          ans: 0,
+          reason: "ประโยคหลักคือ 'นักเรียนกำลังขึ้นรับเกียรติบัตร' โดยมีอนุประโยค 'ที่ได้รับรางวัลชนะเลิศการแต่งกลอนสุภาพ' (เชื่อมด้วยประพันธสรรพนาม 'ที่') ซ้อนเข้ามาขยายคำนาม 'นักเรียน'",
+          recap: "คุณานุประโยค = อนุประโยคที่ขึ้นต้นด้วย ที่ ซึ่ง อัน ผู้ และตามด้วยกริยา เพื่อขยายคำนามข้างหน้า",
+          trick: "เห็น 'คำนาม + ที่/ซึ่ง/อัน/ผู้ + กริยา' → ประโยคซ้อน 100%!",
+          tip: "ระวัง! 'ที่โรงเรียน' ในข้อ ข เป็นแค่คำบุพบทบอกสถานที่ (ตามด้วยคำนาม ไม่ใช่กริยา) จึงเป็นประโยครวม/สามัญ ไม่ใช่ซ้อน"
+        },
+        {
+          id: 47, unit: 3, diff: "ปานกลาง", solSvg: "sol_u3",
+          q: "ประโยค 'แม้ว่าฝุ่น PM2.5 จะสูงเกินมาตรฐาน แต่ชาวกรุงเทพฯ ก็ยังคงต้องออกไปทำงานตามปกติ' เป็นประโยครวมที่มีใจความลักษณะใด",
+          options: ["ขัดแย้งกัน", "คล้อยตามกัน", "เป็นเหตุเป็นผลกัน", "ให้เลือกอย่างใดอย่างหนึ่ง"],
+          ans: 0,
+          reason: "คำสันธานคู่ 'แม้ว่า...แต่...ก็' เชื่อมประโยค 2 ประโยคที่มีความหมายขัดแย้งกัน (ฝุ่นสูงควรอยู่บ้าน แต่ต้องออกไปทำงาน)",
+          recap: "สันธานขัดแย้ง: แต่, แต่ทว่า, ถึง...ก็, แม้ว่า...แต่...ก็, กว่า...ก็",
+          trick: "เห็น 'แม้ว่า...แต่' = ขัดแย้งกัน!",
+          tip: "สังเกตการเชื่อมโยงข่าวปัจจุบัน (PM2.5) เข้ากับโครงสร้างประโยคภาษาไทย"
+        },
+        {
+          id: 48, unit: 3, diff: "ปานกลาง", solSvg: "sol_u3",
+          q: "ประโยค 'คุณครูทราบว่านักเรียนทุกคนตั้งใจฝึกทำข้อสอบจำลองออนไลน์' จัดเป็นประโยคชนิดใดตามโครงสร้าง",
+          options: [
+            "ประโยคซ้อน (มีอนุประโยค 'ว่านักเรียนทุกคนตั้งใจ...' ทำหน้าที่เป็นกรรมของกริยา 'ทราบ')",
+            "ประโยคสามัญ (ความเดียว)",
+            "ประโยครวมใจความคล้อยตามกัน",
+            "ประโยครวมใจความเป็นเหตุเป็นผลกัน"
+          ],
+          ans: 0,
+          reason: "ประโยคหลักคือ 'คุณครูทราบ [สิ่งนี้]' โดยมีอนุประโยค 'ว่านักเรียนทุกคนตั้งใจฝึกทำข้อสอบจำลองออนไลน์' ซ้อนเข้ามาทำหน้าที่เป็นกรรม (นามานุประโยค)",
+          recap: "กริยา 'ทราบว่า, คิดว่า, เห็นว่า, พูดว่า, เชื่อว่า' + ประโยคย่อย = ประโยคซ้อน (นามานุประโยค)",
+          trick: "เห็นคำว่า 'ว่า' ตามด้วยประโยค (ประธาน+กริยา) → ประโยคซ้อนทันที!",
+          tip: "นามานุประโยคสามารถทำหน้าที่เป็นประธานหรือกรรมของประโยคหลักได้"
+        },
+        {
+          id: 49, unit: 3, diff: "ปานกลาง", solSvg: "sol_u3",
+          q: "ข้อใด 'ไม่ใช่' ประโยคซ้อน (ประโยคความซ้อน)",
+          options: [
+            "หนังสือเล่มนี้วางอยู่บนโต๊ะที่ห้องสมุด",
+            "หนังสือที่วางอยู่บนโต๊ะเป็นของฉัน",
+            "ฉันดีใจมากที่เธอสอบติดห้องเรียนพิเศษ",
+            "แม่บอกให้ฉันรีบเข้านอนก่อนสี่ทุ่ม"
+          ],
+          ans: 0,
+          reason: "'ที่ห้องสมุด' มีคำว่า 'ที่' ทำหน้าที่เป็นคำบุพบทบอกสถานที่ (ตามด้วยคำนาม 'ห้องสมุด' ไม่มีกริยา) จึงเป็นเพียงส่วนขยายสถานที่ใน 'ประโยคสามัญ' เท่านั้น ส่วนข้ออื่นมีกริยาในอนุประโยคทุกข้อ",
+          recap: "แยกคำว่า 'ที่': ที่ + สถานที่/เวลา (บุพบท → สามัญ) vs ที่ + กริยา/ประโยค (เชื่อมอนุประโยค → ซ้อน)",
+          trick: "กับดักยอดฮิต! อย่าเห็นคำว่า 'ที่' แล้วรีบกาประโยคซ้อน ให้ดูคำหลัง 'ที่' ก่อนว่าเป็นสถานที่หรือกริยา!",
+          tip: "ข้อสอบระดับ SMTE ชอบทดสอบความต่างระหว่าง 'ที่' (บุพบท) กับ 'ที่' (ประพันธสรรพนาม)"
+        },
+        {
+          id: 50, unit: 3, diff: "ปานกลาง", solSvg: "sol_u3",
+          q: "ประโยค 'น้ำค้างอ่านหนังสือจนดึกจึงตื่นสายในตอนเช้า' เป็นประโยคชนิดใดตามโครงสร้าง",
+          options: [
+            "ประโยครวม (ใจความเป็นเหตุเป็นผลกัน)",
+            "ประโยคสามัญ",
+            "ประโยครวม (ใจความขัดแย้งกัน)",
+            "ประโยครวม (ใจความให้เลือกอย่างใดอย่างหนึ่ง)"
+          ],
+          ans: 0,
+          reason: "เกิดจาก 2 ประโยคสามัญคือ 'น้ำค้างอ่านหนังสือจนดึก' (เหตุ) และ 'น้ำค้างตื่นสายในตอนเช้า' (ผล) เชื่อมด้วยสันธาน 'จึง' เป็นประโยครวมใจความเป็นเหตุเป็นผลกัน",
+          recap: "สันธานเหตุผลของประโยครวม: จึง, ดังนั้น...จึง, เพราะ...จึง, ฉะนั้น...จึง",
+          trick: "เห็น 'จึง' เชื่อมเหตุกับผล = ประโยครวมใจความเป็นเหตุเป็นผล!",
+          tip: "บางครั้งประธานในประโยคหลัง (น้ำค้าง) ถูกละไว้ในฐานที่เข้าใจได้"
+        },
+        {
+          id: 51, unit: 3, diff: "ยาก", solSvg: "sol_u3",
+          q: "เปรียบเทียบ 2 ประโยคต่อไปนี้:\n(1) 'แก้วกับกิ่งแต่งงานกันเมื่อปีที่แล้ว'\n(2) 'แก้วกับกิ่งไปดูคอนเสิร์ตเมื่อคืนนี้'\nข้อใดวิเคราะห์โครงสร้างของทั้งสองประโยคได้ถูกต้องตามหลักภาษาไทย",
+          options: [
+            "ประโยค (1) เป็นประโยคสามัญ (ทำกริยาร่วมกันแยกไม่ได้) ส่วนประโยค (2) เป็นประโยครวม (แยกเป็น 2 ประโยคย่อยได้)",
+            "ทั้งประโยค (1) และ (2) เป็นประโยคสามัญเหมือนกัน",
+            "ทั้งประโยค (1) และ (2) เป็นประโยครวมเหมือนกัน",
+            "ประโยค (1) เป็นประโยคซ้อน ส่วนประโยค (2) เป็นประโยคสามัญ"
+          ],
+          ans: 0,
+          reason: "(1) 'แต่งงานกัน' เป็นกริยาที่ต้องทำร่วมกัน แยกเป็น 'แก้วแต่งงานกัน' ไม่ได้ จึงเป็นประโยคสามัญ 1 ใจความ | (2) แยกได้เป็น 'แก้วไปดูคอนเสิร์ต' + 'กิ่งไปดูคอนเสิร์ต' จึงเป็นประโยครวมใจความคล้อยตามกัน",
+          recap: "กฎคำว่า 'กับ': กริยาทำร่วมกันแยกไม่ได้ (แต่งงานกัน, ทะเลาะกัน, ชนกัน) = สามัญ | แยกทำได้ = รวม",
+          trick: "ลองแยกเป็น 2 ประโยคดู! 'แก้วแต่งงานกัน' พูดคนเดียวไม่ได้ → สามัญ!",
+          tip: "นี่คือข้อสอบระดับยากที่ออกบ่อยมากในสนามสอบโรงเรียนดังและ Pre-Test ศึกษานารี"
+        },
+        {
+          id: 52, unit: 3, diff: "ยาก", solSvg: "sol_u3",
+          q: "ประโยคในข้อใดเป็น 'ประโยคซ้อน' ที่มี 'วิเศษณานุประโยค' (อนุประโยคขยายกริยาบอกเวลาหรือสาเหตุ)",
+          options: [
+            "นักวิ่งออกตัวพุ่งไปข้างหน้าทันทีเมื่อกรรมการเป่านกหวีด",
+            "ทั้งครูและนักเรียนต่างร่วมแรงร่วมใจกันจัดนิทรรศการ",
+            "เธอต้องตั้งใจฝึกซ้อมมิฉะนั้นจะแพ้ในการแข่งขัน",
+            "นักเรียนทุกคนยืนเคารพธงชาติหน้าเสาธง"
+          ],
+          ans: 0,
+          reason: "ประโยคหลักคือ 'นักวิ่งออกตัวพุ่งไปข้างหน้าทันที' โดยมีอนุประโยคบอกเวลา 'เมื่อกรรมการเป่านกหวีด' ซ้อนเข้ามาขยายกริยา 'ออกตัว' เรียกว่า วิเศษณานุประโยค",
+          recap: "วิเศษณานุประโยค = อนุประโยคที่เชื่อมด้วย เมื่อ, ขณะที่, จน, กว่า, เพราะ เพื่อขยายกริยาหรือคำวิเศษณ์",
+          trick: "เห็น 'เมื่อ + ประธาน + กริยา' ขยายเวลาของกริยาหลัก = ประโยคซ้อน!",
+          tip: "ข้อ ข และ ค เป็นประโยครวม ส่วนข้อ ง เป็นประโยคสามัญ"
+        },
+        {
+          id: 53, unit: 3, diff: "ยาก", solSvg: "sol_u3",
+          q: "ข้อความข่าว: 'โรงเรียนศึกษานารีจัดโครงการคัดแยกขยะซึ่งช่วยลดปริมาณขยะพลาสติกได้มากกว่าร้อยละ 40' มีโครงสร้างเป็นประโยคชนิดใด",
+          options: [
+            "ประโยคซ้อน (มีอนุประโยค 'ซึ่งช่วยลดปริมาณขยะพลาสติก...' ขยายคำนาม 'โครงการคัดแยกขยะ')",
+            "ประโยคสามัญ",
+            "ประโยครวมใจความคล้อยตามกัน",
+            "ประโยครวมใจความขัดแย้งกัน"
+          ],
+          ans: 0,
+          reason: "ประโยคหลักคือ 'โรงเรียนศึกษานารีจัดโครงการคัดแยกขยะ' และมีอนุประโยค 'ซึ่งช่วยลดปริมาณขยะพลาสติกได้มากกว่าร้อยละ 40' เชื่อมด้วยประพันธสรรพนาม 'ซึ่ง' มาขยายคำนามข้างหน้า",
+          recap: "ที่ / ซึ่ง / อัน / ผู้ + กริยา = คุณานุประโยคในประโยคซ้อน",
+          trick: "เห็น 'ซึ่ง + ช่วยลด (กริยา)' → ประโยคซ้อนแน่นอน!",
+          tip: "ในข่าวหนังสือพิมพ์และบทความวิชาการมักใช้ประโยคซ้อนเพื่ออัดข้อมูลให้กระชับ"
+        },
+        {
+          id: 54, unit: 3, diff: "ยาก", solSvg: "sol_u3",
+          q: "ประโยคในข้อใด 'ไม่เป็นประโยค' (เป็นเพียงกลุ่มคำหรือนามวลีที่ขาดภาคแสดงหลัก)",
+          options: [
+            "รถยนต์ไฟฟ้าสีขาวที่จอดอยู่บริเวณหน้าหอประชุมโรงเรียน",
+            "รถยนต์ไฟฟ้าสีขาวจอดอยู่บริเวณหน้าหอประชุมโรงเรียน",
+            "ฉันเห็นรถยนต์ไฟฟ้าสีขาวจอดอยู่หน้าหอประชุมโรงเรียน",
+            "รถยนต์ไฟฟ้าสีขาวคันนี้ประหยัดพลังงานมาก"
+          ],
+          ans: 0,
+          reason: "ข้อ ก มีคำว่า 'ที่จอดอยู่บริเวณหน้าหอประชุมโรงเรียน' เป็นเพียงส่วนขยายคำนาม 'รถยนต์ไฟฟ้าสีขาว' แต่ยังไม่มีกริยาหลักของประโยค (ไม่รู้ว่ารถคันนี้ทำอะไรหรือเป็นอย่างไร) จึงเป็นเพียงกลุ่มคำ",
+          recap: "กับดักประโยคซ้อนปลอม: นาม + ที่ + กริยา แต่ 'ไม่มีกริยาหลักของตัวเอง' = ไม่เป็นประโยค (เป็นแค่กลุ่มคำ!)",
+          trick: "ลองตัดส่วนหลัง 'ที่...' ทิ้ง: เหลือแค่ 'รถยนต์ไฟฟ้าสีขาว' (ไม่มีกริยาหลัก!) → ไม่เป็นประโยค!",
+          tip: "วิธีตัดส่วนขยายหลัง 'ที่' ทิ้งเป็นทริคเช็กประโยคที่แม่นยำ 100%"
+        },
+
+        // ==================== หน่วย 5: ชนิดของประโยคแบ่งตามเจตนา 6 ชนิด (11 ข้อ: 3E, 4M, 4H) ====================
+        {
+          id: 55, unit: 4, diff: "ง่าย", visual: "lang_sent_intent", layout: "stacked", solSvg: "sol_u4",
+          q: "จากแผนผังประโยคแบ่งตามเจตนา 6 ชนิด ประโยค 'กรุณาถอดรองเท้าก่อนเข้าห้องปฏิบัติการคอมพิวเตอร์' เป็นประโยคชนิดใด",
+          options: ["ประโยคขอร้อง", "ประโยคคำสั่ง", "ประโยคบอกเล่า", "ประโยคแสดงความต้องการ"],
+          ans: 0,
+          reason: "มีคำว่า 'กรุณา' ซึ่งเป็นการขอความร่วมมืออย่างสุภาพ (เช่น โปรด, กรุณา, ช่วย, วาน) จึงเป็นประโยคขอร้อง",
+          recap: "คีย์เวิร์ดประโยคขอร้อง: โปรด, กรุณา, ช่วย, วาน, ขอความกรุณา",
+          trick: "เห็น 'กรุณา / โปรด / ช่วย' = ประโยคขอร้อง!",
+          tip: "ต่างจากประโยคคำสั่งที่ใช้คำเชิงบังคับ เช่น จง, ห้าม, อย่า"
+        },
+        {
+          id: 56, unit: 4, diff: "ง่าย", solSvg: "sol_u4",
+          q: "ประโยค 'ห้ามนำอาหารและเครื่องดื่มเข้ามาในห้องสมุด' จัดเป็นประโยคชนิดใดตามเจตนาในการสื่อสาร",
+          options: ["ประโยคคำสั่ง", "ประโยคปฏิเสธ", "ประโยคขอร้อง", "ประโยคบอกเล่า"],
+          ans: 0,
+          reason: "คำว่า 'ห้าม' และ 'อย่า' มีเจตนาบังคับไม่ให้กระทำสิ่งใดสิ่งหนึ่ง จึงจัดเป็น 'ประโยคคำสั่ง' (ไม่ใช่ประโยคปฏิเสธ)",
+          recap: "ประโยคคำสั่งมีทั้งสั่งให้ทำ (จง, ไป, นั่งลง) และสั่งห้ามไม่ให้ทำ (ห้าม, อย่า)",
+          trick: "กับดัก! 'ห้าม' และ 'อย่า' = ประโยคคำสั่ง (ไม่นับเป็นประโยคปฏิเสธ!)",
+          tip: "ประโยคปฏิเสธต้องใช้คำว่า ไม่, มิได้, ไม่ได้, หาไม่ เพื่อแจ้งว่าสิ่งนั้นไม่เป็นจริง"
+        },
+        {
+          id: 57, unit: 4, diff: "ง่าย", solSvg: "sol_u4",
+          q: "ประโยค 'ฉันปรารถนาจะสอบเข้าเรียนต่อในคณะแพทยศาสตร์ให้ได้ในอนาคต' เป็นประโยคชนิดใดตามเจตนาในการสื่อสาร",
+          options: ["ประโยคแสดงความต้องการ", "ประโยคบอกเล่า", "ประโยคขอร้อง", "ประโยคคำสั่ง"],
+          ans: 0,
+          reason: "มีคำแสดงความปรารถนาชัดเจนคือ 'ปรารถนา' (อยู่ในกลุ่ม อยาก, ต้องการ, ปรารถนา, ประสงค์) จึงเป็นประโยคแสดงความต้องการ",
+          recap: "ประโยคแสดงความต้องการ: มีคำว่า อยาก, ต้องการ, ปรารถนา, ประสงค์",
+          trick: "เห็น 'อยาก / ต้องการ / ปรารถนา' = ประโยคแสดงความต้องการ!",
+          tip: "ประโยคแสดงความต้องการเป็น 1 ใน 6 ชนิดตามหลักสูตร ม.2"
+        },
+        {
+          id: 58, unit: 4, diff: "ปานกลาง", solSvg: "sol_u4",
+          q: "ประโยค 'วันนี้เธอจะไปซ้อมดนตรีที่โรงเรียนหรือไม่' มีเจตนาในการสื่อสารเป็นประโยคชนิดใด",
+          options: ["ประโยคคำถาม", "ประโยคปฏิเสธ", "ประโยคบอกเล่า", "ประโยคขอร้อง"],
+          ans: 0,
+          reason: "คำว่า 'หรือไม่' ท้ายประโยคเป็นการถามเพื่อต้องการคำตอบ (ไป หรือ ไม่ไป) ไม่ใช่การปฏิเสธ จึงเป็น 'ประโยคคำถาม'",
+          recap: "คำแสดงคำถาม: ใคร, อะไร, ที่ไหน, เมื่อไร, ทำไม, อย่างไร, กี่, หรือ, หรือไม่, ไหม",
+          trick: "ระวังกับดัก! เห็นคำว่า 'ไม่' ใน 'หรือไม่' อย่าเผลอกาปฏิเสธ เพราะทั้งก้อนคือคำถาม!",
+          tip: "ดูเจตนาหลักของประโยคเสมอว่าผู้พูด 'ต้องการคำตอบ' หรือไม่"
+        },
+        {
+          id: 59, unit: 4, diff: "ปานกลาง", solSvg: "sol_u4",
+          q: "ประโยคในข้อใดเป็น 'ประโยคปฏิเสธ' อย่างแท้จริง",
+          options: [
+            "นักเรียนห้องนี้มิได้ลอกการบ้านของเพื่อนเลยแม้แต่ข้อเดียว",
+            "อย่าส่งเสียงดังรบกวนผู้อื่นในโรงภาพยนตร์",
+            "เธอไม่ได้อ่านหนังสือบทนี้ใช่ไหม",
+            "ห้ามจอดรถขวางทางเข้าออกประตูโรงเรียน"
+          ],
+          ans: 0,
+          reason: "ข้อ ก ใช้คำว่า 'มิได้' เพื่อแจ้งปฏิเสธข้อเท็จจริง ส่วนข้อ ข และ ง เป็นประโยคคำสั่ง (อย่า/ห้าม) และข้อ ค เป็นประโยคคำถาม (ใช่ไหม)",
+          recap: "ประโยคปฏิเสธ = บอกเล่าในเชิงปฏิเสธ (ไม่, มิ, มิได้, ไม่ได้, เปล่า) โดยไม่บังคับและไม่ถาม",
+          trick: "ตัด 'อย่า/ห้าม' (คำสั่ง) และ 'ใช่ไหม' (คำถาม) ทิ้ง → เหลือ 'มิได้' (ปฏิเสธ)!",
+          tip: "คำว่า 'มิได้' เป็นคำปฏิเสธในภาษาเขียนระดับทางการ"
+        },
+        {
+          id: 60, unit: 4, diff: "ปานกลาง", solSvg: "sol_u4",
+          q: "ประโยค 'ใคร ๆ ก็รู้ว่าการออกกำลังกายเป็นประจำช่วยให้ร่างกายแข็งแรง' มีเจตนาในการสื่อสารเป็นประโยคชนิดใด",
+          options: ["ประโยคบอกเล่า", "ประโยคคำถาม", "ประโยคคำสั่ง", "ประโยคแสดงความต้องการ"],
+          ans: 0,
+          reason: "คำว่า 'ใคร ๆ' ในประโยคนี้เป็นอนิยมสรรพนาม (หมายถึง ทุกคน) ผู้พูดไม่ได้ต้องการคำตอบ แต่แจ้งข้อความให้ทราบทั่วไป จึงเป็น 'ประโยคบอกเล่า'",
+          recap: "อนิยมสรรพนาม (ใคร ๆ, อะไร ๆ, ที่ไหน ๆ) ไม่ใช่คำถาม!",
+          trick: "กับดักระดับตำนาน! 'ใคร ๆ ก็รู้' = ทุกคนรู้ (ไม่ต้องตอบ) → ประโยคบอกเล่า!",
+          tip: "ประโยคคำถามแท้จริงต้องมีเจตนาต้องการคำตอบจากผู้ฟัง"
+        },
+        {
+          id: 61, unit: 4, diff: "ปานกลาง", solSvg: "sol_u4",
+          q: "ประโยคในข้อใดมีเจตนาเป็น 'ประโยคคำสั่ง' ทั้งคู่",
+          options: [
+            "จงตั้งใจทำข้อสอบให้เต็มที่ / อย่าลืมตรวจสอบชื่อบนกระดาษคำตอบ",
+            "โปรดรักษาความสะอาด / กรุณาเข้าแถวให้เป็นระเบียบ",
+            "ช่วยหยิบสมุดให้หน่อย / วานปิดหน้าต่างทีนะ",
+            "พรุ่งนี้มีการบ้านไหม / เธอส่งงานแล้วหรือยัง"
+          ],
+          ans: 0,
+          reason: "ข้อ ก ใช้ 'จง' (สั่งให้ทำ) และ 'อย่า' (สั่งห้าม/เตือนเชิงบังคับ) จึงเป็นคำสั่งทั้งคู่ ส่วนข้อ ข และ ค เป็นประโยคขอร้อง และข้อ ง เป็นประโยคคำถาม",
+          recap: "จง, อย่า, ห้าม = คำสั่ง | โปรด, กรุณา, ช่วย, วาน = ขอร้อง",
+          trick: "จับคู่คำชัด ๆ: จง + อย่า = คำสั่งทั้งคู่!",
+          tip: "ระวังความแตกต่างระหว่างคำสั่ง (บังคับ) กับขอร้อง (สุภาพขอความร่วมมือ)"
+        },
+        {
+          id: 62, unit: 4, diff: "ยาก", solSvg: "sol_u4",
+          q: "ประโยค 'ช่วยลดเสียงโทรศัพท์ในห้องสมุดหน่อยได้ไหมครับ' แม้จะมีคำว่า 'ได้ไหม' อยู่ท้ายประโยค แต่เจตนาที่แท้จริงของผู้พูดคือประโยคชนิดใด",
+          options: [
+            "ประโยคขอร้อง (ขอความร่วมมืออย่างสุภาพในรูปประโยคคำถาม)",
+            "ประโยคคำถามที่ต้องการคำตอบเพียง 'ได้' หรือ 'ไม่ได้' เท่านั้น",
+            "ประโยคบอกเล่า",
+            "ประโยคปฏิเสธ"
+          ],
+          ans: 0,
+          reason: "ในภาษาไทยเรามักใช้รูปประโยคคำถาม (...ได้ไหม / ...ได้หรือเปล่า) เพื่อสื่อเจตนา 'ขอร้อง' ให้ดูสุภาพและนุ่มนวลขึ้น ผู้พูดต้องการให้ผู้ฟังลดเสียงลงจริง ๆ",
+          recap: "การวิเคราะห์เจตนาเชิงวัจนปฏิบัติศาสตร์: ดู 'เป้าหมายที่ผู้พูดอยากให้เกิดขึ้น' มากกว่ารูปประโยคภายนอก",
+          trick: "มีคำว่า 'ช่วย...หน่อยได้ไหม' = เจตนาขอร้องอย่างสุภาพ!",
+          tip: "ข้อสอบระดับยาก SMTE ชอบวัดเรื่อง 'รูปประโยคไม่ตรงกับเจตนา'"
+        },
+        {
+          id: 63, unit: 4, diff: "ยาก", solSvg: "sol_u4",
+          q: "ประโยค 'เธอจะไปไหนก็ไปเถอะ ฉันไม่ว่าอะไรหรอก' คำว่า 'ไหน' และ 'อะไร' ในประโยคนี้ทำหน้าที่ใด และประโยคนี้มีเจตนาใด",
+          options: [
+            "เป็นอนิยมสรรพนาม (ไม่ชี้เฉพาะ) ไม่ใช่คำถาม — เจตนาเป็นประโยคบอกเล่า/อนุญาต",
+            "เป็นปฤจฉาสรรพนาม — เจตนาเป็นประโยคคำถามที่ต้องการคำตอบ",
+            "เป็นคำสันธาน — เจตนาเป็นประโยคขอร้อง",
+            "เป็นคำอุทาน — เจตนาเป็นประโยคคำสั่ง"
+          ],
+          ans: 0,
+          reason: "'ไปไหนก็ไป' และ 'ไม่ว่าอะไร' ไม่ได้ถามหาสถานที่หรือสิ่งของ แต่ใช้อนิยมสรรพนามบอกความไม่เจาะจง จึงไม่ใช่ประโยคคำถาม",
+          recap: "เช็กคำว่า ใคร อะไร ไหน เมื่อไร: ถ้าไม่ต้องการคำตอบ = อนิยมสรรพนาม (ไม่ใช่ประโยคคำถาม)",
+          trick: "ลองถามตัวเองว่า 'ผู้ฟังต้องตอบชื่อสถานที่ไหม?' ไม่ต้อง → ไม่ใช่คำถาม!",
+          tip: "การแยกปฤจฉาสรรพนาม (ถาม) กับอนิยมสรรพนาม (ไม่ชี้เฉพาะ) ออกสอบบ่อยใน ม.2–ม.3"
+        },
+        {
+          id: 64, unit: 4, diff: "ยาก", solSvg: "sol_u4",
+          q: "ข้อความป้ายประกาศ: 'ห้องนี้ติดเครื่องปรับอากาศ กรุณาปิดประตูทุกครั้ง' มีเจตนาของประโยค 2 ประโยคเรียงตามลำดับข้อใด",
+          options: [
+            "ประโยคบอกเล่า ตามด้วย ประโยคขอร้อง",
+            "ประโยคคำสั่ง ตามด้วย ประโยคปฏิเสธ",
+            "ประโยคบอกเล่า ตามด้วย ประโยคคำถาม",
+            "ประโยคแสดงความต้องการ ตามด้วย ประโยคคำสั่ง"
+          ],
+          ans: 0,
+          reason: "ประโยคแรก 'ห้องนี้ติดเครื่องปรับอากาศ' แจ้งข้อเท็จจริง (บอกเล่า) ส่วนประโยคหลัง 'กรุณาปิดประตูทุกครั้ง' ขอความร่วมมืออย่างสุภาพ (ขอร้อง)",
+          recap: "ในป้ายประกาศจริงมักใช้ 'บอกเล่า (เหตุผล)' นำหน้า 'ขอร้อง' เพื่อให้ผู้อ่านเต็มใจปฏิบัติตาม",
+          trick: "แจ้งเหตุผล (บอกเล่า) + กรุณา... (ขอร้อง)!",
+          tip: "เป็นการวิเคราะห์ข้อความสื่อสารจริงในชีวิตประจำวัน"
+        },
+        {
+          id: 65, unit: 4, diff: "ยาก", solSvg: "sol_u4",
+          q: "ประโยค 'เธอจะให้ฉันช่วยถือของไหม' กับ 'ฉันไม่อยากให้เธอต้องลำบาก' เป็นประโยคเจตนาใดตามลำดับ",
+          options: [
+            "ประโยคคำถาม และ ประโยคปฏิเสธ (เชิงไม่ต้องการ)",
+            "ประโยคคำสั่ง และ ประโยคขอร้อง",
+            "ประโยคบอกเล่า และ ประโยคคำถาม",
+            "ประโยคขอร้อง และ ประโยคคำสั่ง"
+          ],
+          ans: 0,
+          reason: "'เธอจะให้ฉันช่วยถือของไหม' เป็นการถามความสมัครใจ (ประโยคคำถาม) ส่วน 'ฉันไม่อยากให้เธอต้องลำบาก' มีคำปฏิเสธ 'ไม่' นำหน้าความต้องการ (ประโยคปฏิเสธ)",
+          recap: "สังเกตคำลงท้าย 'ไหม' (คำถาม) และคำว่า 'ไม่อยาก' (ปฏิเสธความต้องการ)",
+          trick: "ไหม = คำถาม | ไม่อยาก = ปฏิเสธ!",
+          tip: "อ่านประโยคทั้งสองให้ครบก่อนเทียบลำดับในตัวเลือก"
+        },
+
+        // ==================== หน่วย 6: การพูดในโอกาสต่าง ๆ (10 ข้อ: 4E, 4M, 2H) ====================
+        {
+          id: 66, unit: 5, diff: "ง่าย", visual: "lang_speak_bless", layout: "stacked", solSvg: "sol_u5",
+          q: "จากแผนผังมารยาทการพูดอวยพร หากนักเรียนชั้น ม.2 เป็นตัวแทนกล่าวคำอวยพรเนื่องในวันคล้ายวันเกิดของ 'ผู้อำนวยการโรงเรียน' ควรเลือกใช้ถ้อยคำใดจึงจะถูกต้องตามกาลเทศะมากที่สุด",
+          options: [
+            "\"ในโอกาสวันคล้ายวันเกิดของท่านผู้อำนวยการ กระผมขออาราธนาคุณพระศรีรัตนตรัยและสิ่งศักดิ์สิทธิ์ โปรดดลบันดาลให้ท่านมีสุขภาพแข็งแรงครับ\"",
+            "\"สุขสันต์วันเกิดครับ ผอ. ผมขออวยพรให้ ผอ. ร่ำรวยเงินทองและมีความสุขมาก ๆ นะครับ\"",
+            "\"ผมขอให้ท่านผู้อำนวยการอายุยืนยาวและสมปรารถนาทุกประการครับ\"",
+            "\"วันนี้เป็นวันเกิดท่าน ขอให้ท่านไม่เจ็บไม่ไข้นะครับ\""
+          ],
+          ans: 0,
+          reason: "มารยาทไทยในการอวยพรผู้ใหญ่หรือผู้มีอาวุโสสูงกว่า ผู้น้อยจะไม่อวยพรด้วยตนเองตรง ๆ ('ผมขออวยพรให้...') แต่ต้อง 'อาราธนาคุณพระศรีรัตนตรัยหรือสิ่งศักดิ์สิทธิ์' เป็นผู้ดลบันดาลพรให้",
+          recap: "กฎเหล็กการอวยพร: ผู้น้อย→ผู้ใหญ่ = ต้องอาราธนาคุณพระศรีรัตนตรัย/สิ่งศักดิ์สิทธิ์เสมอ!",
+          trick: "เห็น 'ผู้น้อยอวยพรผู้ใหญ่' → มองหาคำว่า 'ขออาราธนาคุณพระศรีรัตนตรัย...' ทันที!",
+          tip: "ข้อสอบเรื่องการอวยพรผู้ใหญ่ออกบ่อยมากในโรงเรียนศึกษานารีและ O-NET"
+        },
+        {
+          id: 67, unit: 5, diff: "ง่าย", visual: "lang_speak_intro", layout: "stacked", solSvg: "sol_u5",
+          q: "จากแผนผังมารยาทการแนะนำผู้อื่นให้รู้จักกัน หากนักเรียนต้องการแนะนำ 'เพื่อนสนิทวัยเดียวกัน' ให้รู้จักกับ 'คุณพ่อของตนเอง' ควรพูดแนะนำอย่างไรจึงจะถูกต้องตามมารยาท",
+          options: [
+            "แนะนำเพื่อน (ผู้น้อย) ให้คุณพ่อ (ผู้ใหญ่) รู้จักก่อน เช่น \"คุณพ่อครับ นี่ต้นเพื่อนสนิทของผมครับ\"",
+            "แนะนำคุณพ่อ (ผู้ใหญ่) ให้เพื่อน (ผู้น้อย) รู้จักก่อน เช่น \"ต้น นี่คุณพ่อของเราเอง\"",
+            "ไม่ต้องแนะนำใคร ปล่อยให้ทั้งสองคนยืนเงียบ ๆ",
+            "บอกเฉพาะชื่อเล่นของเพื่อนโดยไม่ต้องเอ่ยถึงคุณพ่อ"
+          ],
+          ans: 0,
+          reason: "หลักมารยาทสากลและไทย: ต้องแนะนำ 'ผู้น้อยให้ผู้ใหญ่รู้จักก่อน' โดยหันไปเรียนผู้ใหญ่ก่อนแล้วจึงแนะนำชื่อและสถานะของผู้น้อย (เช่น คุณพ่อครับ นี่ต้นครับ)",
+          recap: "หลักแนะนำผู้อื่น 2 ข้อ: 1) ผู้น้อย → ผู้ใหญ่ก่อน | 2) ผู้ชาย → ผู้หญิงก่อน (กรณีวัยใกล้เคียงกัน)",
+          trick: "เรียกผู้ใหญ่ก่อน แล้วค่อยแนะนำผู้น้อย: 'คุณพ่อครับ นี่ต้นครับ'!",
+          tip: "เมื่อแนะนำเสร็จ ผู้น้อยควรยกมือไหว้ทำความเคารพผู้ใหญ่ทันที"
+        },
+        {
+          id: 68, unit: 5, diff: "ง่าย", solSvg: "sol_u5",
+          q: "ในการพูด 'แสดงความเสียใจ' เมื่อเพื่อนสูญเสียคุณย่าหรือสอบไม่ผ่านตามที่ตั้งใจไว้ ข้อใดเป็นหลักปฏิบัติที่ถูกต้องที่สุด",
+          options: [
+            "ใช้ถ้อยคำสุภาพ แสดงความเห็นอกเห็นใจ ให้กำลังใจด้วยความจริงใจ และไม่พูดซ้ำเติม",
+            "พูดตำหนิว่าเพื่อนไม่ตั้งใจเตรียมตัวให้ดีตั้งแต่แรก",
+            "เล่าเรื่องตลกเสียงดังเพื่อเปลี่ยนบรรยากาศทันที",
+            "เปรียบเทียบเพื่อนกับคนที่เก่งกว่าเพื่อให้เพื่อนฮึดสู้"
+          ],
+          ans: 0,
+          reason: "การพูดแสดงความเสียใจต้องเน้นความสุภาพ เห็นอกเห็นใจ ให้กำลังใจ และหลีกเลี่ยงคำพูดซ้ำเติมหรือเปรียบเทียบที่จะทำให้ผู้ฟังเสียใจมากขึ้น",
+          recap: "การพูดแสดงความเสียใจ = สุภาพ + เห็นอกเห็นใจ + ให้กำลังใจ + ไม่ซ้ำเติม",
+          trick: "ตัดช้อยส์ตำหนิ/เปรียบเทียบ/เล่นตลกออก → เหลือสุภาพและให้กำลังใจ!",
+          tip: "สีหน้าและน้ำเสียงที่อ่อนโยนจริงใจสำคัญพอ ๆ กับถ้อยคำที่ใช้"
+        },
+        {
+          id: 69, unit: 5, diff: "ง่าย", solSvg: "sol_u5",
+          q: "องค์ประกอบสำคัญของการพูด 'แสดงความยินดี' เมื่อเพื่อนได้รับรางวัลชนะเลิศการแข่งขันตอบปัญหาวิทยาศาสตร์คือข้อใด",
+          options: [
+            "แสดงความชื่นชมอย่างจริงใจ กล่าวถึงความสำเร็จและความสามารถ/ความพยายามของผู้รับ พร้อมให้กำลังใจในก้าวต่อไป",
+            "กล่าวว่าเพื่อนโชคดีที่ได้รางวัลเพราะคู่แข่งไม่เก่ง",
+            "พูดโอ้อวดความสำเร็จของตนเองให้เพื่อนฟังแทน",
+            "กล่าวสั้น ๆ ด้วยน้ำเสียงประชดประชัน"
+          ],
+          ans: 0,
+          reason: "การพูดแสดงความยินดีที่ดีต้องชื่นชมความสำเร็จและความพยายามของผู้อื่นอย่างจริงใจ ไม่ลดทอนคุณค่าความสามารถของเขา",
+          recap: "พูดแสดงความยินดี = ชื่นชมจริงใจ + ยกย่องความพยายาม/ความสามารถ + อวยพรก้าวต่อไป",
+          trick: "ชื่นชมความสามารถจริง ๆ (ห้ามพูดว่า 'ฟลุค' หรือ 'โชคดี'!) ",
+          tip: "การพูดชื่นชมอย่างจริงใจช่วยเสริมสร้างมิตรภาพที่ดีในสังคม"
+        },
+        {
+          id: 70, unit: 5, diff: "ปานกลาง", solSvg: "sol_u5",
+          q: "ในการประชุมออนไลน์ของชมรมเยาวชน หากนักเรียนต้องพูด 'แนะนำตนเอง' ต่อหน้าครูที่ปรึกษาและสมาชิกใหม่จากต่างโรงเรียน ควรเลือกให้ข้อมูลชุดใดจึงจะเหมาะสมกับกาลเทศะที่สุด",
+          options: [
+            "ชื่อ–นามสกุล ชื่อเล่น ระดับชั้น โรงเรียน ความสนใจที่เกี่ยวข้องกับชมรม และความยินดีที่ได้ร่วมงาน",
+            "ชื่อเล่น ที่อยู่บ้านอย่างละเอียด หมายเลขบัตรประชาชน และรหัสผ่านอีเมล",
+            "เล่าประวัติส่วนตัวตั้งแต่เกิดอย่างละเอียดนาน 15 นาที",
+            "บอกเพียงชื่อเล่นสั้น ๆ แล้วปิดกล้องปิดไมค์ทันที"
+          ],
+          ans: 0,
+          reason: "การแนะนำตนเองในงานทางการ/กึ่งทางการต้องกระชับ สุภาพ บอกข้อมูลพื้นฐานที่จำเป็น (ชื่อ ชั้น โรงเรียน บทบาท/ความสนใจ) และต้องระมัดระวังไม่เปิดเผยข้อมูลส่วนบุคคลที่อ่อนไหว (PDPA) ในที่สาธารณะ",
+          recap: "แนะนำตนเองที่ดี: กระชับ + สุภาพ + ข้อมูลตรงกาลเทศะ + ปลอดภัยไม่เปิดเผยข้อมูลส่วนตัวเกินจำเป็น",
+          trick: "ห้ามบอกเลขบัตรประชาชน/ที่อยู่ละเอียดบนออนไลน์! บอกแค่ชื่อ ชั้น รร. และความสนใจ!",
+          tip: "เชื่อมโยงมารยาทการพูดกับความปลอดภัยทางไซเบอร์ (PDPA)"
+        },
+        {
+          id: 71, unit: 5, diff: "ปานกลาง", solSvg: "sol_u5",
+          q: "ข้อความ 'ขอให้มีความสุขสดชื่น เงินทองไหลมาเทมา อยู่เย็นเป็นสุข และมีสิริมงคลแก่ทุกคนในครอบครัว' เหมาะสำหรับใช้กล่าวอวยพรในโอกาสใดมากที่สุด",
+          options: ["งานทำบุญขึ้นบ้านใหม่", "งานศพ", "งานแสดงความเสียใจ", "งานประชุมวิชาการ"],
+          ans: 0,
+          reason: "คำว่า 'อยู่เย็นเป็นสุข' และ 'มีสิริมงคลแก่ทุกคนในครอบครัว' เป็นคำอวยพรเฉพาะที่นิยมใช้ในงานทำบุญขึ้นบ้านใหม่",
+          recap: "เลือกคำอวยพรให้ตรงโอกาส: วันเกิด (สุขภาพแข็งแรงสมปรารถนา) | ขึ้นบ้านใหม่ (อยู่เย็นเป็นสุข) | แต่งงาน (ครองรักยืนยาว)",
+          trick: "เห็นคำว่า 'อยู่เย็นเป็นสุข' → งานทำบุญขึ้นบ้านใหม่!",
+          tip: "สังเกตบริบทคำสำคัญในคำอวยพรจะช่วยให้เลือกโอกาสได้ตรงเป๊ะ"
+        },
+        {
+          id: 72, unit: 5, diff: "ปานกลาง", solSvg: "sol_u5",
+          q: "เมื่อมีคณะวิทยากรจากภายนอกเดินทางมาบรรยายพิเศษให้แก่นักเรียนห้อง SMTE ตัวแทนนักเรียนที่ได้รับมอบหมายให้กล่าว 'คำต้อนรับ' ควรเน้นสาระสำคัญข้อใด",
+          options: [
+            "แสดงความยินดีและให้เกียรติคณะวิทยากร กล่าวถึงความสำคัญของการมาเยือน และขอต้อนรับเข้าสู่โรงเรียนด้วยความอบอุ่นอย่างกระชับสุภาพ",
+            "ถามวิทยากรว่าบรรยายอีกกี่นาทีจะจบเพราะนักเรียนหิวข้าว",
+            "กล่าวขอบคุณและเชิญวิทยากรเดินทางกลับทันทีตั้งแต่ยังไม่เริ่มบรรยาย",
+            "พูดเล่าเรื่องส่วนตัวของตนเองโดยไม่เอ่ยชื่อคณะวิทยากร"
+          ],
+          ans: 0,
+          reason: "การพูดต้อนรับมีจุดประสงค์เพื่อสร้างความประทับใจแรก ให้เกียรติผู้มาเยือน แสดงความยินดีและอบอุ่นอย่างกระชับและสุภาพ",
+          recap: "พูดต้อนรับ = ยินดีต้อนรับ + ให้เกียรติผู้มาเยือน + กระชับอบอุ่น",
+          trick: "ต้อนรับ = ทำก่อนเริ่มงาน (ให้เกียรติและอบอุ่น) | ขอบคุณ = ทำหลังจบงาน!",
+          tip: "ควรตรวจสอบชื่อและตำแหน่งของวิทยากรให้ถูกต้อง 100% ก่อนขึ้นพูดเสมอ"
+        },
+        {
+          id: 73, unit: 5, diff: "ปานกลาง", solSvg: "sol_u5",
+          q: "หลังจบการบรรยายพิเศษ ตัวแทนนักเรียนกล่าว 'คำขอบคุณ' วิทยากร ข้อใดเป็นถ้อยคำที่สมบูรณ์และเหมาะสมที่สุด",
+          options: [
+            "\"ในนามของนักเรียนชั้น ม.2 SMTE ขอขอบพระคุณท่านวิทยากรเป็นอย่างสูงที่สละเวลามาถ่ายทอดความรู้และประสบการณ์อันมีค่ายิ่งในวันนี้ครับ\"",
+            "\"ขอบใจมากนะที่มาสอนพวกเราวันนี้ ขอให้กลับบ้านดี ๆ นะ\"",
+            "\"ขอบคุณครับ จบแล้วนะครับ เชิญทุกคนแยกย้ายได้เลย\"",
+            "\"วันนี้วิทยากรพูดเร็วไปหน่อย แต่ก็ขอบคุณที่มานะครับ\""
+          ],
+          ans: 0,
+          reason: "การขอบคุณผู้ใหญ่/วิทยากรต้องใช้คำสุภาพระดับทางการ ('ขอขอบพระคุณ...เป็นอย่างสูง') ระบุสิ่งที่ได้รับประโยชน์ (ความรู้และประสบการณ์) และไม่ใช้คำว่า 'ขอบใจ' (ใช้กับผู้น้อย)",
+          recap: "ขอบพระคุณ (ผู้ใหญ่/ผู้มีพระคุณ) | ขอบคุณ (คนทั่วไป/วัยเดียวกัน) | ขอบใจ (ผู้ใหญ่พูดกับผู้น้อย)",
+          trick: "ตัด 'ขอบใจ' (ใช้กับเด็กกว่า) และคำพูดไม่สุภาพ → เหลือ 'ขอขอบพระคุณเป็นอย่างสูง'!",
+          tip: "การใช้ ขอบพระคุณ / ขอบคุณ / ขอบใจ ให้ถูกระดับบุคคลเป็นจุดออกสอบยอดฮิต"
+        },
+        {
+          id: 74, unit: 5, diff: "ยาก", solSvg: "sol_u5",
+          q: "ในงานเลี้ยงรุ่นที่มีเพื่อนชาย (บีม) และเพื่อนหญิง (มิน) ซึ่งมีอายุเท่ากันและยังไม่เคยรู้จักกันมาก่อน หากพลอยต้องการแนะนำทั้งสองคนให้รู้จักกันตามมารยาทสากล พลอยควรพูดอย่างไร",
+          options: [
+            "หันไปทางมิน (ผู้หญิง) ก่อนแล้วแนะนำบีม (ผู้ชาย) เช่น \"มินจ๊ะ นี่บีมเพื่อนสมัยประถมของเราจ้ะ บีม นี่มินเพื่อนร่วมห้อง ม.2\"",
+            "หันไปทางบีม (ผู้ชาย) ก่อนแล้วแนะนำมิน (ผู้หญิง)",
+            "เรียกชื่อทั้งสองคนพร้อมกันโดยไม่บอกว่าใครเป็นใคร",
+            "ให้มินเดินไปแนะนำตัวกับบีมก่อนเสมอ"
+          ],
+          ans: 0,
+          reason: "ตามมารยาทสากล (Lady First) เมื่อบุคคลทั้งสองมีวัยและสถานะใกล้เคียงกันแต่ต่างเพศ ให้แนะนำ 'ผู้ชายให้ผู้หญิงรู้จักก่อน' โดยเอ่ยชื่อผู้หญิงก่อนแล้วจึงแนะนำผู้ชาย",
+          recap: "มารยาทแนะนำผู้อื่น: ต่างวัย = ผู้น้อย→ผู้ใหญ่ก่อน | วัยเดียวกันต่างเพศ = ผู้ชาย→ผู้หญิงก่อน",
+          trick: "วัยเท่ากันต่างเพศ = Lady First (เรียกชื่อผู้หญิงก่อน แล้วแนะนำผู้ชายให้รู้จัก)!",
+          tip: "ข้อสอบระดับยากมักทดสอบทั้งกฎต่างวัยและกฎต่างเพศสลับกัน"
+        },
+        {
+          id: 75, unit: 5, diff: "ยาก", solSvg: "sol_u5",
+          q: "เพื่อนร่วมห้องส่งข้อความมาบอกว่าคุณตาเพิ่งเสียชีวิตและกำลังเสียใจมาก หากนักเรียนต้องพิมพ์ข้อความแสดงความเสียใจผ่านแชตออนไลน์ ข้อความใดเหมาะสมและสะท้อนวุฒิภาวะทางอารมณ์มากที่สุด",
+          options: [
+            "\"เราขอแสดงความเสียใจอย่างสุดซึ้งกับการจากไปของคุณตาด้วยนะ ขอให้คุณตาไปสู่สุคติ หากมีอะไรให้เราช่วยบอกได้เสมอ เป็นกำลังใจให้นะ\"",
+            "\"เสียใจด้วยนะ แต่อย่าร้องไห้เลย คนแก่ก็ต้องตายทุกคนแหละ\"",
+            "\"RIP นะเพื่อน ไว้ว่าง ๆ ค่อยมาเล่นเกมกันใหม่\"",
+            "ส่งเฉพาะสติกเกอร์รูปหัวเราะเพื่อหวังให้เพื่อนหายเศร้า"
+          ],
+          ans: 0,
+          reason: "ข้อความที่เหมาะสมต้องแสดงความเสียใจอย่างสุภาพจริงใจ ('ขอแสดงความเสียใจอย่างสุดซึ้ง') อวยพรให้ผู้ล่วงลับไปสู่สุคติ และเสนอความช่วยเหลือพร้อมให้กำลังใจโดยไม่ใช้คำพูดตัดบทหรือเย็นชา",
+          recap: "มารยาทการสื่อสารในภาวะโศกเศร้า (ทั้งพูดและแชต): จริงใจ + สุภาพ + อบอุ่น + ไม่พูดตัดบท",
+          trick: "ตัดคำพูดเย็นชา ('ก็ต้องตายทุกคนแหละ') และสติกเกอร์ไม่เหมาะกาลเทศะออก!",
+          tip: "มารยาทการพูดในโอกาสต่าง ๆ สามารถประยุกต์ใช้ได้ทั้งการพูดต่อหน้าและการสื่อสารออนไลน์"
+        }
+      ];
+
+      /* ===================================================================
+         5. APP STATE & CONFIG (50:00 TIMER, 50 ITEMS, 0.4 PTS/ITEM = 20.0)
+         =================================================================== */
+      var TOTAL_SECONDS = 50 * 60; // 50 minutes (12:30 - 13:20)
+      var MODE_ORDER = ["set1", "set2", "random"];
+
+      // Exact quotas per unit: 10, 10, 8, 8, 7, 7 = 50 items | 18E, 20M, 12H
+      var UNIT_QUOTAS = [
+        { e: 4, m: 4, h: 2 }, // Unit 0: 10
+        { e: 4, m: 4, h: 2 }, // Unit 1: 10 -> Lit  = 20 (8E, 8M, 4H)
+        { e: 3, m: 3, h: 2 }, // Unit 2: 8
+        { e: 2, m: 4, h: 2 }, // Unit 3: 8
+        { e: 2, m: 3, h: 2 }, // Unit 4: 7
+        { e: 3, m: 2, h: 2 }  // Unit 5: 7  -> Lang = 30 (10E, 12M, 8H)
+      ];
+
+      var currentMode = "set1";
+      var activeQuestions = [];
+      var userAnswers = {};
+      var examState = "idle"; // "idle" | "running" | "submitted"
+      var currentFilter = "all";
+
+      var secondsLeft = TOTAL_SECONDS;
+      var timerInterval = null;
+
+      /* ===================================================================
+         6. DOM REFERENCES
+         =================================================================== */
+      var statusChip = document.getElementById("statusChip");
+      var topActionBtn = document.getElementById("topActionBtn");
+      var headerResetBtn = document.getElementById("headerResetBtn");
+      var startExamHeroBtn = document.getElementById("startExamHeroBtn");
+      var startGateCard = document.getElementById("startGateCard");
+      var setSwitcher = document.getElementById("setSwitcher");
+      var examWorkspace = document.getElementById("examWorkspace");
+      var timeoutBanner = document.getElementById("timeoutBanner");
+
+      var timerPill = document.getElementById("timerPill");
+      var timerText = document.getElementById("timerText");
+      var navToggleBtn = document.getElementById("navToggleBtn");
+      var navDrawer = document.getElementById("navDrawer");
+      var navGrid = document.getElementById("navGrid");
+      var progressText = document.getElementById("progressText");
+      var progressFill = document.getElementById("progressFill");
+      var questionsContainer = document.getElementById("questionsContainer");
+      var submitExamBottomBtn = document.getElementById("submitExamBottomBtn");
+      var scoreDashboard = document.getElementById("scoreDashboard");
+      var filterBar = document.getElementById("filterBar");
+      var emptyFilterMsg = document.getElementById("emptyFilterMsg");
+
+      var confirmModal = document.getElementById("confirmModal");
+      var modalTitle = document.getElementById("modalTitle");
+      var modalDesc = document.getElementById("modalDesc");
+      var unansweredList = document.getElementById("unansweredList");
+      var modalCancelBtn = document.getElementById("modalCancelBtn");
+      var modalConfirmBtn = document.getElementById("modalConfirmBtn");
+
+      var lightboxModal = document.getElementById("lightboxModal");
+      var lightboxTitle = document.getElementById("lightboxTitle");
+      var lightboxContent = document.getElementById("lightboxContent");
+      var lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+
+      var nextSetBtn = document.getElementById("nextSetBtn");
+      var retrySameBtn = document.getElementById("retrySameBtn");
+
+      /* ===================================================================
+         7. UTILITIES
+         =================================================================== */
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function formatTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function getDiffClass(diff) {
+        if (diff === "ง่าย") return "diff-easy";
+        if (diff === "ปานกลาง") return "diff-med";
+        return "diff-hard";
+      }
+
+      /* ===================================================================
+         8. BUILD 50-QUESTION BALANCED SET (6 UNITS, 18E / 20M / 12H)
+         =================================================================== */
+      function buildExamSet(mode) {
+        var selected = [];
+        for (var u = 0; u < 6; u++) {
+          var pool = QUESTION_BANK.filter(function (q) { return q.unit === u; });
+          var easy = pool.filter(function (q) { return q.diff === "ง่าย"; });
+          var med  = pool.filter(function (q) { return q.diff === "ปานกลาง"; });
+          var hard = pool.filter(function (q) { return q.diff === "ยาก"; });
+          var qt = UNIT_QUOTAS[u];
+
+          if (mode === "set1") {
+            selected = selected.concat(easy.slice(0, qt.e), med.slice(0, qt.m), hard.slice(0, qt.h));
+          } else if (mode === "set2") {
+            selected = selected.concat(
+              easy.slice(Math.max(0, easy.length - qt.e)),
+              med.slice(Math.max(0, med.length - qt.m)),
+              hard.slice(Math.max(0, hard.length - qt.h))
+            );
+          } else {
+            selected = selected.concat(
+              shuffleArray(easy).slice(0, qt.e),
+              shuffleArray(med).slice(0, qt.m),
+              shuffleArray(hard).slice(0, qt.h)
+            );
+          }
+        }
+
+        return selected.map(function (qItem, idx) {
+          var indexed = qItem.options.map(function (opt, origIdx) {
+            return { data: opt, isCorrect: origIdx === qItem.ans };
+          });
+          var shuffled = shuffleArray(indexed);
+          var correctIdx = 0;
+          for (var k = 0; k < shuffled.length; k++) {
+            if (shuffled[k].isCorrect) { correctIdx = k; break; }
+          }
+          return {
+            id: qItem.id,
+            unit: qItem.unit,
+            diff: qItem.diff,
+            visual: qItem.visual || null,
+            layout: qItem.layout || "stacked",
+            choiceType: qItem.choiceType || "text",
+            solSvg: qItem.solSvg || "sol_u0",
+            q: qItem.q,
+            reason: qItem.reason,
+            recap: qItem.recap,
+            trick: qItem.trick,
+            tip: qItem.tip,
+            num: idx + 1,
+            shuffledOptions: shuffled.map(function (o) { return o.data; }),
+            correctIdx: correctIdx
+          };
+        });
+      }
+
+      /* ===================================================================
+         9. GATED TIMER (50:00 -> WARNING <= 5:00 -> AUTO-SUBMIT AT 00:00)
+         =================================================================== */
+      function stopTimer() {
+        if (timerInterval !== null) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        secondsLeft = TOTAL_SECONDS;
+        timerPill.classList.remove("warning");
+        timerText.textContent = formatTime(secondsLeft);
+
+        timerInterval = setInterval(function () {
+          if (examState !== "running") { stopTimer(); return; }
+          if (secondsLeft > 0) {
+            secondsLeft--;
+            timerText.textContent = formatTime(secondsLeft);
+            if (secondsLeft <= 300) timerPill.classList.add("warning");
+          }
+          if (secondsLeft <= 0) {
+            stopTimer();
+            timeoutBanner.classList.add("show");
+            gradeAndLockExam();
+          }
+        }, 1000);
+      }
+
+      /* ===================================================================
+         10. STATE TRANSITIONS
+         =================================================================== */
+      function prepareExam(mode) {
+        currentMode = mode;
+        examState = "idle";
+        stopTimer();
+        secondsLeft = TOTAL_SECONDS;
+        timerText.textContent = formatTime(secondsLeft);
+        timerPill.classList.remove("warning");
+
+        var tabs = setSwitcher.querySelectorAll(".set-tab");
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].classList.toggle("active", tabs[i].getAttribute("data-mode") === mode);
+        }
+
+        statusChip.textContent = "รอเริ่มทำข้อสอบ";
+        statusChip.className = "status-chip";
+        topActionBtn.textContent = "▶ เริ่มทำข้อสอบ";
+        topActionBtn.className = "btn-top-action";
+        navToggleBtn.disabled = true;
+        navDrawer.classList.remove("open");
+
+        startGateCard.classList.remove("hidden");
+        examWorkspace.classList.add("locked");
+        timeoutBanner.classList.remove("show");
+        scoreDashboard.classList.remove("show");
+        filterBar.classList.remove("show");
+        emptyFilterMsg.classList.remove("show");
+        submitExamBottomBtn.classList.remove("hidden");
+
+        activeQuestions = buildExamSet(mode);
+        userAnswers = {};
+        currentFilter = "all";
+
+        renderQuestions();
+        renderNavGrid();
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function startExamNow() {
+        if (examState !== "idle") return;
+        examState = "running";
+
+        statusChip.textContent = "กำลังทำข้อสอบ";
+        statusChip.className = "status-chip running";
+        topActionBtn.textContent = "✓ ยืนยันส่งข้อสอบ";
+        topActionBtn.className = "btn-top-action mode-submit";
+        navToggleBtn.disabled = false;
+
+        startGateCard.classList.add("hidden");
+        examWorkspace.classList.remove("locked");
+
+        startTimer();
+
+        var firstCard = document.getElementById("q-card-0");
+        if (firstCard) firstCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      /* ===================================================================
+         11. RENDER QUESTIONS & NAVIGATOR
+         =================================================================== */
+      function renderQuestions() {
+        var html = activeQuestions.map(function (q, qIdx) {
+          var uMeta = UNITS[q.unit];
+          var hasSide = q.visual && q.layout === "side";
+
+          var visualBlock = "";
+          if (q.visual && SVG_BANK[q.visual]) {
+            visualBlock =
+              '<figure class="visual-figure" tabindex="0" role="button" aria-label="ขยายภาพประกอบข้อที่ ' + q.num + '" data-zoom-key="' + q.visual + '" data-zoom-title="ภาพประกอบข้อที่ ' + q.num + '">' +
+                SVG_BANK[q.visual] +
+                '<span class="zoom-hint">🔍 แตะ/คลิกที่ภาพเพื่อขยายเต็มจอ</span>' +
+              '</figure>';
+          }
+
+          var isVisualChoice = q.choiceType === "visual";
+          var optionsHtml = q.shuffledOptions.map(function (opt, optIdx) {
+            var penSvg =
+              '<span class="choice-letter-wrap">' +
+                '<span class="choice-letter">' + THAI_LETTERS[optIdx] + '</span>' +
+                '<svg class="pen-circle-svg" viewBox="0 0 44 44" aria-hidden="true">' +
+                  '<path class="pen-circle-path" d="M23,4 C11,3 4,12 4,22 C4,33 13,40 24,39 C35,38 41,30 40,19 C39,9 31,4 20,6" />' +
+                '</svg>' +
+              '</span>';
+
+            if (isVisualChoice) {
+              return (
+                '<button type="button" class="option-btn" data-q="' + qIdx + '" data-opt="' + optIdx + '">' +
+                  '<div class="visual-opt-head">' + penSvg + '<span class="status-pill" style="display:none;"></span></div>' +
+                  '<div class="visual-opt-svg">' + (SVG_BANK[opt.svg] || "") + '</div>' +
+                  '<div class="visual-opt-caption">' + opt.label + '</div>' +
+                '</button>'
+              );
+            }
+
+            return (
+              '<button type="button" class="option-btn" data-q="' + qIdx + '" data-opt="' + optIdx + '">' +
+                penSvg +
+                '<span class="option-content">' + opt + '</span>' +
+                '<span class="status-pill" style="display:none;"></span>' +
+              '</button>'
+            );
+          }).join("");
+
+          var solDiagram = SOL_SVG[q.solSvg] || SOL_SVG.sol_u0;
+
+          return (
+            '<article class="question-card" id="q-card-' + qIdx + '" data-q="' + qIdx + '">' +
+              '<div class="q-header">' +
+                '<div class="q-badges-left">' +
+                  '<span class="q-num-badge">ข้อที่ ' + q.num + ' (0.4 คะแนน)</span>' +
+                  '<span class="diff-badge ' + getDiffClass(q.diff) + '">ระดับ: ' + q.diff + '</span>' +
+                '</div>' +
+                '<span class="q-unit-tag ' + (uMeta.part === 2 ? "lang" : "") + '"><svg aria-hidden="true"><use href="' + uMeta.icon + '"/></svg><span>' + uMeta.short + '</span></span>' +
+              '</div>' +
+              '<div class="q-body-adaptive ' + (hasSide ? "has-side-visual" : "") + '">' +
+                '<div class="q-text" style="white-space:pre-line;">' + q.q + '</div>' +
+                visualBlock +
+              '</div>' +
+              '<div class="options-list ' + (isVisualChoice ? "visual-grid-2x2" : "") + '">' + optionsHtml + '</div>' +
+              '<button type="button" class="tutor-toggle-btn" data-toggle="' + qIdx + '">เปิดดูเฉลยติวเข้ม 4 มิติ</button>' +
+              '<div class="tutor-box" id="tutor-box-' + qIdx + '">' +
+                '<div class="tutor-title">เฉลยติวเข้ม 4 มิติ SMTE (ข้อที่ ' + q.num + ')</div>' +
+                '<div class="tutor-item"><strong>1. เหตุผลและวิธีคิด</strong><span>' + q.reason + '</span></div>' +
+                '<div class="tutor-item t-recap"><strong>2. สรุปติวเสริม (แก่นสำคัญ)</strong><span>' + q.recap + '</span></div>' +
+                '<div class="tutor-item t-trick"><strong>3. ทริคตัดช้อยส์ / สูตรจำ SMTE</strong><span>' + q.trick + '</span></div>' +
+                '<div class="tutor-item t-tip"><strong>4. คำแนะนำและจุดระวังในห้องสอบ</strong><span>' + q.tip + '</span><div class="tutor-visual-wrap">' + solDiagram + '</div></div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        questionsContainer.innerHTML = html;
+      }
+
+      function renderNavGrid() {
+        navGrid.innerHTML = activeQuestions.map(function (q, idx) {
+          return '<button type="button" class="nav-num" data-jump="' + idx + '" id="nav-num-' + idx + '">' + q.num + '</button>';
+        }).join("");
+      }
+
+      function updateProgress() {
+        var doneCount = Object.keys(userAnswers).length;
+        progressText.textContent = "ตอบแล้ว " + doneCount + " / 50 ข้อ";
+        progressFill.style.width = ((doneCount / 50) * 100) + "%";
+      }
+
+      /* ===================================================================
+         12. INTERACTIONS (CIRCLING, LIGHTBOX, KEYBOARD)
+         =================================================================== */
+      function openLightbox(key, title) {
+        if (key && SVG_BANK[key]) {
+          lightboxTitle.textContent = title;
+          lightboxContent.innerHTML = SVG_BANK[key];
+          lightboxModal.classList.add("open");
+        }
+      }
+
+      questionsContainer.addEventListener("click", function (e) {
+        var fig = e.target.closest(".visual-figure");
+        if (fig) {
+          openLightbox(fig.getAttribute("data-zoom-key"), fig.getAttribute("data-zoom-title"));
+          return;
+        }
+
+        var toggleBtn = e.target.closest(".tutor-toggle-btn");
+        if (toggleBtn) {
+          var idx = toggleBtn.getAttribute("data-toggle");
+          var box = document.getElementById("tutor-box-" + idx);
+          var isOpen = box.classList.toggle("open");
+          toggleBtn.textContent = isOpen ? "ซ่อนเฉลยติวเข้ม" : "เปิดดูเฉลยติวเข้ม 4 มิติ";
+          return;
+        }
+
+        var btn = e.target.closest(".option-btn");
+        if (!btn || examState !== "running") return;
+
+        var qIdx = Number(btn.getAttribute("data-q"));
+        var optIdx = Number(btn.getAttribute("data-opt"));
+        userAnswers[qIdx] = optIdx;
+
+        var card = document.getElementById("q-card-" + qIdx);
+        card.classList.remove("highlight-missing");
+
+        var allBtns = card.querySelectorAll(".option-btn");
+        for (var i = 0; i < allBtns.length; i++) {
+          if (i === optIdx) {
+            allBtns[i].classList.remove("selected");
+            void allBtns[i].offsetWidth;
+            allBtns[i].classList.add("selected");
+          } else {
+            allBtns[i].classList.remove("selected");
+          }
+        }
+
+        var navNum = document.getElementById("nav-num-" + qIdx);
+        if (navNum) navNum.classList.add("answered");
+
+        updateProgress();
+      });
+
+      questionsContainer.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          var fig = e.target.closest(".visual-figure");
+          if (fig) {
+            e.preventDefault();
+            openLightbox(fig.getAttribute("data-zoom-key"), fig.getAttribute("data-zoom-title"));
+          }
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          lightboxModal.classList.remove("open");
+          confirmModal.classList.remove("open");
+        }
+      });
+
+      lightboxCloseBtn.addEventListener("click", function () { lightboxModal.classList.remove("open"); });
+      lightboxModal.addEventListener("click", function (e) {
+        if (e.target === lightboxModal) lightboxModal.classList.remove("open");
+      });
+
+      /* ===================================================================
+         13. SUBMIT CONFIRMATION, LOCK & 2D GRADING (0.4 PTS/ITEM = 20.0)
+         =================================================================== */
+      function requestSubmit() {
+        if (examState !== "running") return;
+        var unanswered = [];
+        for (var i = 0; i < activeQuestions.length; i++) {
+          if (userAnswers[i] === undefined) unanswered.push(i);
+        }
+
+        var answeredCount = 50 - unanswered.length;
+        if (unanswered.length > 0) {
+          modalTitle.textContent = "ตอบแล้ว " + answeredCount + "/50 ข้อ (เว้นว่าง " + unanswered.length + " ข้อ)";
+          modalDesc.textContent = "ข้อที่เว้นว่างจะได้ 0 คะแนน แตะเลขข้อด้านล่างเพื่อกระโดดไปทำต่อ หรือกดยืนยันส่งข้อสอบได้เลย (หลังส่งจะล็อกคำตอบทันที)";
+          unansweredList.innerHTML = unanswered.map(function (idx) {
+            return '<button type="button" class="jump-chip" data-jump-miss="' + idx + '">ข้อ ' + (idx + 1) + '</button>';
+          }).join("");
+          unansweredList.style.display = "flex";
+        } else {
+          modalTitle.textContent = "ยืนยันส่งข้อสอบทั้ง 50 ข้อหรือไม่?";
+          modalDesc.textContent = "คุณทำครบทั้ง 50 ข้อแล้ว! หลังกดยืนยันระบบจะล็อกคำตอบทั้งหมด หยุดเวลา และแสดงคะแนนเต็ม 20.0 พร้อมเฉลยติวเข้ม 4 มิติทันที";
+          unansweredList.innerHTML = "";
+          unansweredList.style.display = "none";
+        }
+
+        confirmModal.classList.add("open");
+      }
+
+      unansweredList.addEventListener("click", function (e) {
+        var chip = e.target.closest(".jump-chip");
+        if (!chip) return;
+        var idx = Number(chip.getAttribute("data-jump-miss"));
+        confirmModal.classList.remove("open");
+        var card = document.getElementById("q-card-" + idx);
+        if (card) {
+          card.classList.add("highlight-missing");
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+
+      modalCancelBtn.addEventListener("click", function () { confirmModal.classList.remove("open"); });
+      modalConfirmBtn.addEventListener("click", function () {
+        confirmModal.classList.remove("open");
+        gradeAndLockExam();
+      });
+
+      function gradeAndLockExam() {
+        examState = "submitted";
+        stopTimer();
+
+        statusChip.textContent = "ส่งข้อสอบแล้ว";
+        statusChip.className = "status-chip finished";
+        topActionBtn.textContent = "↻ เปลี่ยนชุดใหม่";
+        topActionBtn.className = "btn-top-action mode-reset";
+        submitExamBottomBtn.classList.add("hidden");
+
+        var correctCount = 0;
+        var unitStats = UNITS.map(function (u) { return { name: u.full, part: u.part, correct: 0, total: 0 }; });
+        var diffStats = {
+          "ง่าย":     { name: "ง่าย (18 ข้อ)", correct: 0, total: 0 },
+          "ปานกลาง": { name: "ปานกลาง (20 ข้อ)", correct: 0, total: 0 },
+          "ยาก":     { name: "ยาก (12 ข้อ)", correct: 0, total: 0 }
+        };
+
+        activeQuestions.forEach(function (q, qIdx) {
+          var chosen = userAnswers[qIdx];
+          var isRight = chosen === q.correctIdx;
+
+          unitStats[q.unit].total++;
+          diffStats[q.diff].total++;
+          if (isRight) {
+            correctCount++;
+            unitStats[q.unit].correct++;
+            diffStats[q.diff].correct++;
+          }
+
+          var card = document.getElementById("q-card-" + qIdx);
+          card.classList.remove("highlight-missing");
+          card.setAttribute("data-result", isRight ? "correct" : "wrong");
+
+          var btns = card.querySelectorAll(".option-btn");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].disabled = true;
+            btns[i].classList.remove("selected");
+            var pill = btns[i].querySelector(".status-pill");
+
+            if (i === q.correctIdx) {
+              btns[i].classList.add("state-correct");
+              pill.textContent = "✓ เฉลย";
+              pill.className = "status-pill pill-correct";
+              pill.style.display = "inline-block";
+            } else if (i === chosen && !isRight) {
+              btns[i].classList.add("state-wrong");
+              pill.textContent = "✗ ที่เลือก";
+              pill.className = "status-pill pill-wrong";
+              pill.style.display = "inline-block";
+            }
+          }
+
+          var tutorBox = document.getElementById("tutor-box-" + qIdx);
+          var toggleBtn = card.querySelector(".tutor-toggle-btn");
+          if (!isRight) {
+            tutorBox.classList.add("open");
+          } else {
+            toggleBtn.classList.add("show");
+          }
+
+          var navNum = document.getElementById("nav-num-" + qIdx);
+          if (navNum) {
+            navNum.classList.remove("answered");
+            navNum.classList.add(isRight ? "correct" : "wrong");
+          }
+        });
+
+        renderScoreDashboard(correctCount, unitStats, [diffStats["ง่าย"], diffStats["ปานกลาง"], diffStats["ยาก"]]);
+        setupFilterTabs(correctCount);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderUnitBar(st) {
+        var ratio = st.total > 0 ? st.correct / st.total : 1;
+        var pct = Math.round(ratio * 100);
+        var uScore = (st.correct * 0.4).toFixed(1);
+        var uMax = (st.total * 0.4).toFixed(1);
+        var color = pct >= 80 ? "#15803D" : (pct >= 55 ? "#B45309" : "#B91C1C");
+        return (
+          '<div class="u-row">' +
+            '<div class="u-label-row">' +
+              '<span>' + st.name + '</span>' +
+              '<span style="color:' + color + '; white-space:nowrap;">' + st.correct + '/' + st.total + ' ข้อ (' + uScore + '/' + uMax + ' คะแนน)</span>' +
+            '</div>' +
+            '<div class="u-bar-bg"><div class="u-bar-fill" style="width:' + pct + '%; background:' + color + ';"></div></div>' +
+          '</div>'
+        );
+      }
+
+      function renderDiffBar(st) {
+        var ratio = st.total > 0 ? st.correct / st.total : 1;
+        var pct = Math.round(ratio * 100);
+        var color = pct >= 80 ? "#15803D" : (pct >= 55 ? "#B45309" : "#B91C1C");
+        return (
+          '<div class="u-row">' +
+            '<div class="u-label-row">' +
+              '<span>' + st.name + '</span>' +
+              '<span style="color:' + color + '; white-space:nowrap;">' + st.correct + '/' + st.total + ' ข้อ (' + pct + '%)</span>' +
+            '</div>' +
+            '<div class="u-bar-bg"><div class="u-bar-fill" style="width:' + pct + '%; background:' + color + ';"></div></div>' +
+          '</div>'
+        );
+      }
+
+      function renderScoreDashboard(correctCount, unitStats, diffList) {
+        var score = (correctCount * 0.4).toFixed(1);
+        var pct = Math.round((correctCount / 50) * 100);
+        var usedSec = TOTAL_SECONDS - secondsLeft;
+
+        document.getElementById("scoreNum").textContent = score;
+        var gradeBadge = document.getElementById("gradeBadge");
+        var scoreHeadline = document.getElementById("scoreHeadline");
+        var scoreSubtext = document.getElementById("scoreSubtext");
+
+        var gText = "", gClass = "", msg = "";
+        if (correctCount >= 45) {
+          gText = "ระดับ SMTE: ดีเยี่ยม (A+)";
+          gClass = "grade-excellent";
+          msg = "ยอดเยี่ยมมากครับ! แม่นยำทั้งวรรณคดี ฉันทลักษณ์กลอนแปด โครงสร้างประโยค และมารยาทการพูด พร้อมคว้าคะแนนเต็มในห้องสอบจริงแล้ว!";
+        } else if (correctCount >= 38) {
+          gText = "ระดับ SMTE: ดีมาก (A)";
+          gClass = "grade-verygood";
+          msg = "ทำได้ดีมากครับ! เก็บรายละเอียดทริคในข้อที่พลาดอีกเล็กน้อยก็จะได้คะแนนเต็ม 20.0 แน่นอน";
+        } else if (correctCount >= 30) {
+          gText = "ระดับ SMTE: ดี (B)";
+          gClass = "grade-good";
+          msg = "พื้นฐานดีแล้วครับ แนะนำให้อ่านกล่องเฉลยติวเข้ม 4 มิติในข้อที่ผิดและลองเปลี่ยนเป็นชุดที่ 2 เพื่อเพิ่มความแม่นยำ";
+        } else {
+          gText = "ระดับ SMTE: ควรเร่งทบทวน";
+          gClass = "grade-review";
+          msg = "ไม่เป็นไรเลยครับ! การซ้อมก่อนสอบช่วยให้เห็นจุดอ่อนชัดเจน อ่านเฉลยพร้อมภาพสรุป Mini-SVG ด้านล่างแล้วสู้ใหม่อีกรอบครับ";
+        }
+
+        gradeBadge.textContent = gText;
+        gradeBadge.className = "grade-badge " + gClass;
+        scoreHeadline.textContent = "ได้ " + score + " / 20.0 คะแนน (" + pct + "%) • ถูก " + correctCount + "/50 ข้อ • ใช้เวลา " + formatTime(usedSec) + " นาที";
+        scoreSubtext.textContent = msg;
+
+        var litHtml = '<div class="part-group-title lit">ส่วนที่ 1: วรรณคดีและวรรณกรรม (20 ข้อ / 8.0 คะแนน)</div>' +
+          unitStats.filter(function (s) { return s.part === 1; }).map(renderUnitBar).join("");
+        var langHtml = '<div class="part-group-title">ส่วนที่ 2: หลักภาษาไทย (30 ข้อ / 12.0 คะแนน)</div>' +
+          unitStats.filter(function (s) { return s.part === 2; }).map(renderUnitBar).join("");
+
+        document.getElementById("unitBars").innerHTML = litHtml + langHtml;
+        document.getElementById("diffBars").innerHTML = diffList.map(renderDiffBar).join("");
+
+        var weakest = unitStats[0];
+        var lowestRatio = 2;
+        for (var i = 0; i < unitStats.length; i++) {
+          var r = unitStats[i].total > 0 ? unitStats[i].correct / unitStats[i].total : 1;
+          if (r < lowestRatio) { lowestRatio = r; weakest = unitStats[i]; }
+        }
+
+        var priorityTip = document.getElementById("priorityTip");
+        if (correctCount === 50) {
+          priorityTip.innerHTML = "<strong>คำแนะนำ:</strong> ทำถูกครบทั้ง 50 ข้อ! ลองกดเปลี่ยนเป็น <strong>ชุดที่ 2 (เข้มข้นเปลี่ยนชุดใหม่)</strong> เพื่อฝึกโจทย์ใหม่อีก 25 ข้อในคลังได้เลยครับ";
+        } else {
+          priorityTip.innerHTML = "<strong>หน่วยที่ควรเร่งทบทวนด่วนที่สุด:</strong> <u>" + weakest.name + "</u> (ถูก " + weakest.correct + "/" + weakest.total + " ข้อ) แนะนำให้ดูเฉลยติวเข้ม 4 มิติในข้อที่ผิดด้านล่างและจำทริคตัดช้อยส์ให้แม่นครับ";
+        }
+
+        scoreDashboard.classList.add("show");
+      }
+
+      function setupFilterTabs(correctCount) {
+        var wrongCount = 50 - correctCount;
+        document.getElementById("tabWrong").textContent = "เฉพาะข้อที่ผิด (" + wrongCount + ")";
+        document.getElementById("tabAll").textContent = "ดูทั้งหมด (50 ข้อ)";
+        document.getElementById("tabCorrect").textContent = "เฉพาะข้อที่ถูก (" + correctCount + ")";
+        filterBar.classList.add("show");
+        applyFilter(wrongCount > 0 ? "wrong" : "all");
+      }
+
+      function applyFilter(filterType) {
+        currentFilter = filterType;
+        var tabs = document.querySelectorAll(".filter-tab");
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].classList.toggle("active", tabs[i].getAttribute("data-filter") === filterType);
+        }
+
+        var visibleCount = 0;
+        var cards = document.querySelectorAll(".question-card");
+        for (var j = 0; j < cards.length; j++) {
+          var res = cards[j].getAttribute("data-result");
+          var show = (filterType === "all") || (filterType === res);
+          cards[j].classList.toggle("hidden-by-filter", !show);
+          if (show) visibleCount++;
+        }
+
+        emptyFilterMsg.classList.toggle("show", visibleCount === 0 && filterType === "wrong");
+      }
+
+      /* ===================================================================
+         14. EVENT LISTENERS
+         =================================================================== */
+      topActionBtn.addEventListener("click", function () {
+        if (examState === "idle") {
+          startExamNow();
+        } else if (examState === "running") {
+          requestSubmit();
+        } else {
+          var nextIdx = (MODE_ORDER.indexOf(currentMode) + 1) % MODE_ORDER.length;
+          prepareExam(MODE_ORDER[nextIdx]);
+        }
+      });
+
+      headerResetBtn.addEventListener("click", function () { prepareExam(currentMode); });
+      startExamHeroBtn.addEventListener("click", startExamNow);
+      submitExamBottomBtn.addEventListener("click", requestSubmit);
+
+      setSwitcher.addEventListener("click", function (e) {
+        var tab = e.target.closest(".set-tab");
+        if (!tab) return;
+        prepareExam(tab.getAttribute("data-mode"));
+      });
+
+      filterBar.addEventListener("click", function (e) {
+        var tab = e.target.closest(".filter-tab");
+        if (!tab) return;
+        applyFilter(tab.getAttribute("data-filter"));
+      });
+
+      navToggleBtn.addEventListener("click", function () {
+        if (examState === "idle") return;
+        navDrawer.classList.toggle("open");
+      });
+
+      navGrid.addEventListener("click", function (e) {
+        var btn = e.target.closest(".nav-num");
+        if (!btn) return;
+        var idx = Number(btn.getAttribute("data-jump"));
+        if (examState === "submitted" && currentFilter !== "all") applyFilter("all");
+        navDrawer.classList.remove("open");
+        var card = document.getElementById("q-card-" + idx);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      nextSetBtn.addEventListener("click", function () {
+        var nextIdx = (MODE_ORDER.indexOf(currentMode) + 1) % MODE_ORDER.length;
+        prepareExam(MODE_ORDER[nextIdx]);
+      });
+
+      retrySameBtn.addEventListener("click", function () {
+        prepareExam(currentMode);
+      });
+
+      window.addEventListener("DOMContentLoaded", function () {
+        prepareExam("set1");
+      });
+    })();
+  </script>
+</body>
+</html>
