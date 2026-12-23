@@ -1,0 +1,3100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>สอบกลางภาค สังคมศึกษา 4 (ส22103) ม.2 SMTE โรงเรียนศึกษานารี</title>
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS — เขียวมรกตเศรษฐกิจ – ทองธรรมะ – งาช้างอบอุ่น (Offline)
+       ===================================================================== */
+    :root {
+      color-scheme: light;
+      --bg-page: #FAF9F5;
+      --bg-card: #FFFFFF;
+      --jade: #0F5132;
+      --jade-dark: #093520;
+      --emerald: #15803D;
+      --emerald-soft: #F0FDF4;
+      --emerald-border: #86EFAC;
+      --gold: #B45309;
+      --gold-bright: #D97706;
+      --gold-soft: #FFFBEB;
+      --gold-border: #F3D999;
+      --ink-blue: #1D4ED8;
+      --ink-blue-soft: #EFF6FF;
+      --red: #B91C1C;
+      --red-soft: #FEF2F2;
+      --red-border: #FCA5A5;
+      --purple: #6D28D9;
+      --text-main: #1C1917;
+      --text-muted: #57534E;
+      --border: #E5E0D5;
+      --shadow-sm: 0 2px 8px rgba(15, 81, 50, 0.06);
+      --shadow-md: 0 10px 26px rgba(15, 81, 50, 0.11);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Sarabun', 'TH Sarabun New', 'Noto Sans Thai Looped', 'Leelawadee UI', 'Tahoma', 'Thonburi', 'Sukhumvit Set', system-ui, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 16px;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      -webkit-appearance: none;
+      appearance: none;
+      touch-action: manipulation;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    figure:focus-visible {
+      outline: 3px solid var(--gold-bright);
+      outline-offset: 2px;
+    }
+
+    svg text {
+      font-family: 'Sarabun', 'TH Sarabun New', 'Noto Sans Thai Looped', 'Leelawadee UI', 'Tahoma', 'Thonburi', 'Sukhumvit Set', system-ui, sans-serif;
+      paint-order: stroke;
+      stroke: #ffffff;
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+    svg text.no-halo { stroke: none; }
+
+    /* =====================================================================
+       2. STICKY TOP CONTROL BAR & GATED TIMER
+       ===================================================================== */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.97);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 16px 8px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--jade-dark);
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      background: linear-gradient(135deg, var(--jade), var(--gold));
+      color: #ffffff;
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #F3EFE6;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .status-chip.running {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+    .status-chip.finished {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold-border);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-top-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--jade) 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      min-height: 48px;
+      box-shadow: 0 3px 10px rgba(15, 81, 50, 0.28);
+      transition: transform 0.12s ease;
+    }
+    .btn-top-action.mode-submit {
+      background: linear-gradient(135deg, var(--jade) 0%, var(--gold) 100%);
+    }
+    .btn-top-action.mode-reset {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+    }
+    .btn-top-action:active { transform: scale(0.97); }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold-border);
+      color: #92400E;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      min-height: 48px;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-pill.warning {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red);
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: #F3EFE6;
+      color: var(--jade-dark);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      min-height: 48px;
+      border: 1px solid var(--border);
+    }
+    .ctrl-btn:active { transform: scale(0.96); }
+    .ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .ctrl-btn.reset-mini {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: var(--gold-border);
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .progress-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--jade-dark);
+      white-space: nowrap;
+    }
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: #E7E2D8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--jade), var(--emerald), var(--gold-bright));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* =====================================================================
+       3. QUICK NAVIGATOR DRAWER (1-40)
+       ===================================================================== */
+    .nav-drawer {
+      display: none;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px 14px;
+      background: #FAF9F5;
+      border-top: 1px solid var(--border);
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+    .nav-drawer.open { display: block; }
+
+    .nav-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot {
+      width: 12px; height: 12px; border-radius: 4px;
+      border: 1.5px solid #D6CFC3; background: #fff;
+    }
+    .legend-dot.done { background: var(--jade); border-color: var(--jade); }
+    .legend-dot.correct { background: var(--emerald); border-color: var(--emerald); }
+    .legend-dot.wrong { background: var(--red); border-color: var(--red); }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+    }
+    @media (max-width: 600px) { .nav-grid { grid-template-columns: repeat(8, 1fr); } }
+    @media (max-width: 420px) { .nav-grid { grid-template-columns: repeat(5, 1fr); } }
+
+    .nav-num {
+      min-height: 44px;
+      border-radius: 8px;
+      border: 1.5px solid #D6CFC3;
+      background: #ffffff;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-num.answered { background: var(--jade); border-color: var(--jade); color: #fff; }
+    .nav-num.correct { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .nav-num.wrong { background: var(--red); border-color: var(--red); color: #fff; }
+
+    /* =====================================================================
+       4. MAIN CONTAINER, HERO BANNER & START GATE
+       ===================================================================== */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .exam-banner {
+      background: linear-gradient(135deg, var(--jade-dark) 0%, var(--jade) 58%, var(--gold) 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 4px solid #F59E0B;
+    }
+    .exam-banner::after {
+      content: "";
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 170px; height: 170px;
+      border-radius: 50%;
+      background: rgba(254, 243, 199, 0.12);
+      pointer-events: none;
+    }
+
+    .banner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(254, 243, 199, 0.35);
+      color: #FEF3C7;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .exam-banner h1 {
+      margin: 0 0 6px;
+      font-size: 21px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .exam-banner p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #FEF3C7;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .meta-chip {
+      font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 11px;
+      border-radius: 8px;
+      color: #FFFBEB;
+      font-weight: 600;
+    }
+
+    /* Start Gate Card */
+    .start-gate-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 2px solid var(--gold-border);
+      box-shadow: var(--shadow-md);
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .start-gate-card.hidden { display: none; }
+
+    .calib-badge {
+      display: inline-block;
+      background: var(--emerald-soft);
+      color: var(--jade);
+      border: 1px solid var(--emerald-border);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .start-gate-card h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      color: var(--jade-dark);
+    }
+    .start-gate-card p {
+      margin: 0 auto 16px;
+      max-width: 680px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .set-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 780px;
+      margin: 0 auto 18px;
+    }
+    @media (max-width: 640px) { .set-selector-grid { grid-template-columns: 1fr; } }
+
+    .set-card-btn {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #FAF9F5;
+      transition: all 0.15s ease;
+      min-height: 76px;
+    }
+    .set-card-btn.active {
+      background: var(--emerald-soft);
+      border-color: var(--jade);
+      box-shadow: 0 4px 12px rgba(15, 81, 50, 0.14);
+    }
+    .set-card-title {
+      display: block;
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--jade-dark);
+      margin-bottom: 3px;
+    }
+    .set-card-sub {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .gate-rules {
+      text-align: left;
+      max-width: 780px;
+      margin: 0 auto 20px;
+      background: #FAF9F5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14.5px;
+    }
+    .gate-rules ul { margin: 6px 0 0; padding-left: 20px; }
+    .gate-rules li { margin-bottom: 5px; }
+
+    .btn-start-hero {
+      width: 100%;
+      max-width: 380px;
+      min-height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--jade) 100%);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(15, 81, 50, 0.30);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-start-hero:active { transform: scale(0.98); }
+
+    .exam-workspace.locked { display: none; }
+
+    .timeout-banner {
+      display: none;
+      background: var(--red-soft);
+      border: 2px solid var(--red-border);
+      color: var(--red);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .timeout-banner.show { display: block; }
+
+    /* =====================================================================
+       5. 2D SCORE DASHBOARD (8 UNITS GROUPED + 3 DIFFICULTIES)
+       ===================================================================== */
+    .score-dashboard {
+      display: none;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 2px solid var(--gold-border);
+      box-shadow: var(--shadow-md);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+    }
+    .score-dashboard.show {
+      display: block;
+      animation: fadeSlideUp 0.35s ease;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .score-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .score-circle {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--jade-dark), var(--jade), var(--gold));
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid #F59E0B;
+      flex-shrink: 0;
+    }
+    .score-circle .big-num { font-size: 30px; font-weight: 700; line-height: 1.05; }
+    .score-circle .sub-num { font-size: 12px; color: #FEF3C7; margin-top: 2px; }
+
+    .score-info { flex: 1; min-width: 220px; }
+
+    .grade-badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .grade-excellent { background: #DCFCE7; color: #166534; }
+    .grade-verygood { background: #DBEAFE; color: #1E40AF; }
+    .grade-good { background: #FEF9C3; color: #854D0E; }
+    .grade-review { background: #FEE2E2; color: #991B1B; }
+
+    .score-info h2 { margin: 0 0 4px; font-size: 18px; color: var(--jade-dark); }
+    .score-info p { margin: 0; font-size: 14.5px; color: var(--text-muted); }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    @media (min-width: 720px) { .analysis-grid { grid-template-columns: 1.4fr 1fr; } }
+
+    .analysis-panel {
+      background: #FAF9F5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .analysis-panel h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--jade-dark);
+    }
+
+    .part-group-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border-left: 3px solid var(--gold);
+      padding: 4px 8px;
+      border-radius: 4px;
+      margin: 10px 0 8px;
+    }
+    .part-group-title.econ {
+      color: var(--jade);
+      background: var(--emerald-soft);
+      border-left-color: var(--jade);
+      margin-top: 0;
+    }
+
+    .u-row { margin-bottom: 9px; }
+    .u-row:last-child { margin-bottom: 0; }
+    .u-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 3px;
+      gap: 8px;
+    }
+    .u-bar-bg {
+      height: 8px;
+      background: #E7E2D8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .u-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .priority-tip {
+      margin-top: 14px;
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #78350F;
+    }
+
+    .dashboard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-primary, .btn-secondary {
+      flex: 1;
+      min-width: 170px;
+      min-height: 50px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--jade), var(--gold));
+      color: #ffffff;
+    }
+    .btn-secondary {
+      background: #F3EFE6;
+      color: var(--jade-dark);
+      border: 1.5px solid #D6CFC3;
+    }
+
+    /* =====================================================================
+       6. FILTER TABS
+       ===================================================================== */
+    .filter-bar {
+      display: none;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .filter-bar.show { display: flex; }
+
+    .filter-tab {
+      flex: 1;
+      min-width: 125px;
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .filter-tab.active {
+      background: var(--jade);
+      border-color: var(--jade);
+      color: #ffffff;
+    }
+    .filter-tab.wrong-tab.active {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    /* =====================================================================
+       7. QUESTION CARD, ADAPTIVE LAYOUT & SVG FIGURE
+       ===================================================================== */
+    .question-card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+      margin-bottom: 16px;
+      scroll-margin-top: 135px;
+      transition: border-color 0.2s ease;
+    }
+    .question-card.highlight-missing {
+      border: 2px solid #EA580C;
+      box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.14);
+    }
+    .question-card.hidden-by-filter { display: none; }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-badges-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .q-num-badge {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--jade-dark);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .diff-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .diff-easy { background: #DCFCE7; color: #166534; }
+    .diff-med  { background: #FEF3C7; color: #92400E; }
+    .diff-hard { background: #FEE2E2; color: #991B1B; }
+
+    .q-unit-tag {
+      font-size: 12px;
+      color: var(--jade);
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .q-unit-tag.buddha {
+      color: #92400E;
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+    }
+
+    .q-body-adaptive {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    @media (min-width: 768px) {
+      .q-body-adaptive.has-side-visual { grid-template-columns: 1.12fr 1fr; }
+    }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    .visual-figure {
+      margin: 0;
+      background: #FAF9F5;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      cursor: zoom-in;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    @media (hover: hover) {
+      .visual-figure:hover {
+        border-color: var(--gold);
+        box-shadow: 0 4px 12px rgba(180, 83, 9, 0.12);
+      }
+    }
+    .visual-figure svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+    .zoom-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* =====================================================================
+       8. OPTIONS LIST, 2x2 VISUAL GRID & SVG PEN CIRCLE UX
+       ===================================================================== */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .options-list.visual-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 440px) { .options-list.visual-grid-2x2 { gap: 8px; } }
+
+    .option-btn {
+      width: 100%;
+      min-height: 54px;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #E2DCD2;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .visual-grid-2x2 .option-btn {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 10px;
+      gap: 8px;
+    }
+    .visual-opt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .visual-opt-svg {
+      background: #FAF9F5;
+      border-radius: 8px;
+      padding: 6px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .visual-opt-svg svg { max-width: 100%; height: auto; display: block; }
+    .visual-opt-caption {
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-main);
+    }
+
+    @media (hover: hover) {
+      .option-btn:hover:not(:disabled) { background: #FAF9F5; border-color: #C7BEB0; }
+      .ctrl-btn:hover:not(:disabled) { background: #E7E2D8; }
+      .set-card-btn:hover:not(.active) { border-color: var(--emerald-border); }
+    }
+
+    .option-btn.selected { background: var(--ink-blue-soft); border-color: #93C5FD; }
+    .option-btn:disabled { cursor: default; }
+    .option-btn.state-correct { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .option-btn.state-wrong { background: var(--red-soft); border-color: var(--red-border); }
+
+    .choice-letter-wrap {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .choice-letter {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--jade-dark);
+      z-index: 2;
+      position: relative;
+    }
+    .pen-circle-svg {
+      position: absolute;
+      inset: 0;
+      width: 38px;
+      height: 38px;
+      z-index: 1;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .pen-circle-path {
+      fill: none;
+      stroke: var(--ink-blue);
+      stroke-width: 2.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 140;
+      stroke-dashoffset: 140;
+      opacity: 0;
+    }
+    .option-btn.selected .pen-circle-path {
+      opacity: 1;
+      animation: drawCircle 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .option-btn.state-correct .pen-circle-path { stroke: var(--emerald); opacity: 1; stroke-dashoffset: 0; }
+    .option-btn.state-wrong .pen-circle-path { stroke: var(--red); opacity: 1; stroke-dashoffset: 0; }
+    @keyframes drawCircle {
+      0% { stroke-dashoffset: 140; }
+      100% { stroke-dashoffset: 0; }
+    }
+
+    .option-content { flex: 1; }
+
+    .status-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill-correct { background: #DCFCE7; color: var(--emerald); }
+    .pill-wrong { background: #FEE2E2; color: var(--red); }
+
+    /* =====================================================================
+       9. 4-DIMENSION TUTOR BOX + MINI-SVG VISUAL SOLUTION
+       ===================================================================== */
+    .tutor-toggle-btn {
+      display: none;
+      margin-top: 12px;
+      width: 100%;
+      min-height: 48px;
+      border-radius: 10px;
+      background: #F3EFE6;
+      color: var(--jade-dark);
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 8px 12px;
+      border: 1px solid #D6CFC3;
+    }
+    .tutor-toggle-btn.show { display: block; }
+
+    .tutor-box {
+      display: none;
+      margin-top: 14px;
+      border-radius: 12px;
+      background: #FAF9F5;
+      border: 1.5px solid var(--gold-border);
+      padding: 14px;
+      font-size: 14.5px;
+    }
+    .tutor-box.open {
+      display: block;
+      animation: fadeSlideUp 0.25s ease;
+    }
+
+    .tutor-title {
+      font-weight: 700;
+      color: var(--jade-dark);
+      font-size: 15px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--gold-border);
+    }
+
+    .tutor-item {
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 3px solid var(--jade);
+    }
+    .tutor-item:last-child { margin-bottom: 0; }
+    .tutor-item.t-recap { border-left-color: var(--ink-blue); }
+    .tutor-item.t-trick { border-left-color: var(--gold); }
+    .tutor-item.t-tip   { border-left-color: var(--purple); }
+
+    .tutor-item strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--jade-dark);
+      margin-bottom: 2px;
+    }
+    .tutor-item.t-recap strong { color: var(--ink-blue); }
+    .tutor-item.t-trick strong { color: var(--gold); }
+    .tutor-item.t-tip strong   { color: var(--purple); }
+
+    .tutor-visual-wrap {
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+    .tutor-visual-wrap svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* =====================================================================
+       10. SUBMIT FOOTER & MODALS
+       ===================================================================== */
+    .submit-section { margin-top: 24px; text-align: center; }
+
+    .btn-submit-exam {
+      width: 100%;
+      min-height: 58px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--jade-dark) 0%, var(--jade) 58%, var(--gold) 100%);
+      color: #ffffff;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(15, 81, 50, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-submit-exam:active { transform: scale(0.98); }
+    .btn-submit-exam.hidden { display: none; }
+
+    .empty-filter-msg {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+      background: #ffffff;
+      border-radius: var(--radius);
+      border: 1.5px dashed var(--emerald-border);
+      color: var(--emerald);
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .empty-filter-msg.show { display: block; }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.72);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 22px 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+    .modal-box h3 { margin: 4px 0 8px; font-size: 19px; color: var(--jade-dark); }
+    .modal-box p { margin: 0 0 14px; font-size: 15px; color: var(--text-muted); }
+
+    .unanswered-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin: 0 0 16px;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+    .jump-chip {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 38px;
+    }
+
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-btn {
+      flex: 1;
+      min-height: 48px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .modal-cancel { background: #F3EFE6; color: var(--text-main); }
+    .modal-confirm { background: var(--jade); color: #ffffff; }
+
+    .lightbox-box {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 16px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    }
+    .lightbox-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lightbox-title { font-weight: 700; color: var(--jade-dark); font-size: 15.5px; }
+    .lightbox-close {
+      background: #F3EFE6;
+      color: var(--jade-dark);
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      min-height: 44px;
+    }
+    .lightbox-content svg { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- SHARED SVG DEFINITIONS -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <pattern id="hatchJade" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="8" height="8" fill="#DCFCE7"/>
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#0F5132" stroke-width="1.3" opacity="0.45"/>
+      </pattern>
+      <pattern id="hatchGold" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+        <rect width="8" height="8" fill="#FEF3C7"/>
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#B45309" stroke-width="1.3" opacity="0.45"/>
+      </pattern>
+      <pattern id="hatchBlue" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="8" height="8" fill="#DBEAFE"/>
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#1D4ED8" stroke-width="1.3" opacity="0.45"/>
+      </pattern>
+      <marker id="arrJade" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="#0F5132"/>
+      </marker>
+      <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="#B45309"/>
+      </marker>
+      <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0,1 L9,5 L0,9 z" fill="#B91C1C"/>
+      </marker>
+      <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </symbol>
+      <symbol id="ic-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="3" x2="12" y2="21"/><path d="M5 7h14"/><path d="M5 7l-2 6h4l-2-6z"/><path d="M19 7l-2 6h4l-2-6z"/><line x1="8" y1="21" x2="16" y2="21"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- TOP STICKY CONTROL BAR -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-mini">
+          <span class="brand-pill">สังคมศึกษา 4 • ส22103 • ม.2 SMTE</span>
+          <span class="status-chip" id="statusChip">รอเริ่มทำข้อสอบ</span>
+        </div>
+        <div class="header-controls">
+          <div class="timer-pill" id="timerPill" aria-label="เวลาคงเหลือ">
+            <svg width="16" height="16" aria-hidden="true"><use href="#ic-clock"/></svg>
+            <span id="timerText">60:00</span>
+          </div>
+          <button type="button" class="ctrl-btn" id="navToggleBtn" disabled>ข้อ 1–40 ▾</button>
+          <button type="button" class="ctrl-btn reset-mini" id="headerResetBtn">↻ รีเซ็ต / เริ่มใหม่</button>
+          <button type="button" class="btn-top-action" id="topActionBtn">▶ เริ่มทำข้อสอบ</button>
+        </div>
+      </div>
+
+      <div class="progress-row">
+        <span class="progress-text" id="progressText">ตอบแล้ว 0 / 40 ข้อ</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Navigator Drawer (1-40) -->
+    <div class="nav-drawer" id="navDrawer">
+      <div class="nav-legend">
+        <span class="legend-item"><span class="legend-dot"></span> ยังไม่ตอบ</span>
+        <span class="legend-item"><span class="legend-dot done"></span> ตอบแล้ว</span>
+        <span class="legend-item"><span class="legend-dot correct"></span> ถูก</span>
+        <span class="legend-item"><span class="legend-dot wrong"></span> ผิด</span>
+      </div>
+      <div class="nav-grid" id="navGrid"></div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <section class="exam-banner">
+      <div class="banner-badge">
+        <svg width="14" height="14" aria-hidden="true"><use href="#ic-scale"/></svg>
+        <span>โรงเรียนศึกษานารี • ม.2 ห้องเรียนพิเศษ SMTE • วันพฤหัสบดีที่ 24 ธ.ค. 2569 (08:10–09:10 น.)</span>
+      </div>
+      <h1>แบบทดสอบจำลองกลางภาค วิชาสังคมศึกษา 4 (ส22103)</h1>
+      <p>ภาคเรียนที่ 2 ปีการศึกษา 2569 • เศรษฐศาสตร์ ม.2 (5 หน่วย) + พระพุทธศาสนา ม.2 (3 หน่วย) • คลัง 60 ข้อ + SVG ระดับตำราเรียน</p>
+      <div class="meta-row">
+        <span class="meta-chip">40 ข้อ (ข้อละ 0.5 คะแนน)</span>
+        <span class="meta-chip">คะแนนเต็ม 20.0 คะแนน</span>
+        <span class="meta-chip">เวลาสอบ 60 นาที</span>
+        <span class="meta-chip">100% Offline-Safe</span>
+      </div>
+    </section>
+
+    <!-- START GATE CARD -->
+    <section class="start-gate-card" id="startGateCard">
+      <span class="calib-badge">เกณฑ์ความยาก SMTE Midterm 35 : 40 : 25 (ง่าย 14 • ปานกลาง 16 • ยาก 10 ต่อรอบ)</span>
+      <h2>เลือกชุดข้อสอบและกดปุ่มเริ่มทำข้อสอบ</h2>
+      <p>ระบบล็อกข้อสอบทั้ง 40 ข้อและหยุดเวลาไว้ที่ <strong>60:00 นาที</strong> คุณสามารถเลือกเปลี่ยนชุดข้อสอบด้านล่างก่อนกดเริ่มได้</p>
+
+      <div class="set-selector-grid" id="setSelectorGrid">
+        <button type="button" class="set-card-btn active" data-mode="set1">
+          <span class="set-card-title">ชุดที่ 1: มาตรฐาน SMTE (40 ข้อ)</span>
+          <span class="set-card-sub">เศรษฐศาสตร์ 24 ข้อ + พระพุทธศาสนา 16 ข้อ ครบ 8 หน่วย</span>
+        </button>
+        <button type="button" class="set-card-btn" data-mode="set2">
+          <span class="set-card-title">ชุดที่ 2: เข้มข้นเปลี่ยนชุดใหม่ (40 ข้อ)</span>
+          <span class="set-card-sub">เพิ่มโจทย์ใหม่ 20 ข้อที่ไม่ซ้ำชุดที่ 1 ครบ 8 หน่วยเท่าเดิม</span>
+        </button>
+        <button type="button" class="set-card-btn" data-mode="random">
+          <span class="set-card-title">ชุดสุ่มผสมใหม่ (40 ข้อ)</span>
+          <span class="set-card-sub">สุ่มใหม่ 40 ข้อจากคลัง 60 ข้อ คงสัดส่วน 35:40:25 &amp; สลับช้อยส์</span>
+        </button>
+      </div>
+
+      <div class="gate-rules">
+        <strong>ขอบเขตเนื้อหา 2 ส่วน 8 หน่วยการเรียนรู้ (40 ข้อ / 20.0 คะแนน):</strong>
+        <ul>
+          <li><strong>ส่วนที่ 1 เศรษฐศาสตร์ ม.2 (24 ข้อ):</strong> หน่วย 1 การผลิตสินค้าและบริการ (5) • หน่วย 2 การออมและการลงทุน (5) • หน่วย 3 เศรษฐกิจพอเพียง 3 ห่วง 2 เงื่อนไข (5) • หน่วย 4 การคุ้มครองผู้บริโภค พ.ร.บ. 2522 (5) • หน่วย 5 ระบบเศรษฐกิจ 3 ระบบ (4)</li>
+          <li><strong>ส่วนที่ 2 พระพุทธศาสนา ม.2 (16 ข้อ):</strong> หน่วย 6 โครงสร้างพระไตรปิฎก 3 ปิฎก (5) • หน่วย 7 หลักธรรมสำคัญ พระรัตนตรัย ธรรมคุณ 6 อริยสัจ 4 (6) • หน่วย 8 พุทธศาสนสุภาษิตประยุกต์ชีวิตจริง (5)</li>
+        </ul>
+      </div>
+
+      <button type="button" class="btn-start-hero" id="startExamHeroBtn">
+        ▶ เริ่มทำข้อสอบ (จับเวลา 60:00)
+      </button>
+    </section>
+
+    <!-- EXAM WORKSPACE (LOCKED UNTIL START) -->
+    <div class="exam-workspace locked" id="examWorkspace">
+      <div class="timeout-banner" id="timeoutBanner">
+        หมดเวลาทำข้อสอบ (00:00) — ระบบได้ส่งข้อสอบ ล็อกคำตอบทั้งหมด และตรวจคะแนนให้อัตโนมัติแล้วครับ
+      </div>
+
+      <!-- 2D SCORE DASHBOARD -->
+      <section class="score-dashboard" id="scoreDashboard">
+        <div class="score-hero">
+          <div class="score-circle">
+            <span class="big-num" id="scoreNum">0.0</span>
+            <span class="sub-num">เต็ม 20.0</span>
+          </div>
+          <div class="score-info">
+            <span class="grade-badge" id="gradeBadge">-</span>
+            <h2 id="scoreHeadline">สรุปผลคะแนนสอบ</h2>
+            <p id="scoreSubtext">-</p>
+          </div>
+        </div>
+
+        <div class="analysis-grid">
+          <div class="analysis-panel">
+            <h3>มิติที่ 1: วิเคราะห์คะแนนรายหน่วย (8 หน่วย)</h3>
+            <div id="unitBars"></div>
+          </div>
+          <div class="analysis-panel">
+            <h3>มิติที่ 2: วิเคราะห์ตามระดับความยาก</h3>
+            <div id="diffBars"></div>
+          </div>
+        </div>
+
+        <div class="priority-tip" id="priorityTip"></div>
+
+        <div class="dashboard-actions">
+          <button type="button" class="btn-primary" id="nextSetBtn">↻ เปลี่ยนชุดข้อสอบใหม่</button>
+          <button type="button" class="btn-secondary" id="retrySameBtn">↺ ทำชุดเดิมซ้ำ (สลับช้อยส์ ก–ง)</button>
+        </div>
+      </section>
+
+      <!-- FILTER TABS -->
+      <div class="filter-bar" id="filterBar">
+        <button type="button" class="filter-tab wrong-tab" data-filter="wrong" id="tabWrong">เฉพาะข้อที่ผิด (0)</button>
+        <button type="button" class="filter-tab" data-filter="all" id="tabAll">ดูทั้งหมด (40 ข้อ)</button>
+        <button type="button" class="filter-tab" data-filter="correct" id="tabCorrect">เฉพาะข้อที่ถูก (0)</button>
+      </div>
+
+      <div class="empty-filter-msg" id="emptyFilterMsg">
+        ยอดเยี่ยมมาก! คุณทำถูกครบทั้ง 40 ข้อ ได้คะแนนเต็ม 20.0 / 20.0 คะแนน!
+      </div>
+
+      <!-- QUESTIONS CONTAINER -->
+      <div id="questionsContainer"></div>
+
+      <!-- BOTTOM SUBMIT BUTTON -->
+      <section class="submit-section">
+        <button type="button" class="btn-submit-exam" id="submitExamBottomBtn">
+          ✓ ยืนยันส่งข้อสอบ (40 ข้อ • เต็ม 20.0 คะแนน)
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <!-- SUBMIT CONFIRMATION MODAL -->
+  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">ยืนยันส่งข้อสอบหรือไม่?</h3>
+      <p id="modalDesc">-</p>
+      <div class="unanswered-list" id="unansweredList"></div>
+      <div class="modal-actions">
+        <button type="button" class="modal-btn modal-cancel" id="modalCancelBtn">กลับไปตรวจทาน</button>
+        <button type="button" class="modal-btn modal-confirm" id="modalConfirmBtn">ยืนยันส่งข้อสอบ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAP-TO-ZOOM LIGHTBOX MODAL -->
+  <div class="modal-overlay" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-box">
+      <div class="lightbox-header">
+        <span class="lightbox-title" id="lightboxTitle">ภาพประกอบข้อสอบ</span>
+        <button type="button" class="lightbox-close" id="lightboxCloseBtn">✕ ปิด (Esc)</button>
+      </div>
+      <div class="lightbox-content" id="lightboxContent"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===================================================================
+         1. UNIT METADATA (8 UNITS: 5 ECON + 3 BUDDHISM)
+         =================================================================== */
+      var UNITS = [
+        { id: 0, part: 1, short: "หน่วย 1: การผลิตสินค้าและบริการ",      full: "หน่วย 1: การผลิตสินค้าและบริการ" },
+        { id: 1, part: 1, short: "หน่วย 2: การออมและการลงทุน",           full: "หน่วย 2: การออมและการลงทุน" },
+        { id: 2, part: 1, short: "หน่วย 3: ปรัชญาเศรษฐกิจพอเพียง",       full: "หน่วย 3: ปรัชญาของเศรษฐกิจพอเพียง" },
+        { id: 3, part: 1, short: "หน่วย 4: การคุ้มครองผู้บริโภค",         full: "หน่วย 4: การคุ้มครองผู้บริโภค" },
+        { id: 4, part: 1, short: "หน่วย 5: ระบบเศรษฐกิจ",                full: "หน่วย 5: ระบบเศรษฐกิจ (3 ระบบ)" },
+        { id: 5, part: 2, short: "หน่วย 6: โครงสร้างพระไตรปิฎก",         full: "หน่วย 6: โครงสร้างและสาระสำคัญของพระไตรปิฎก" },
+        { id: 6, part: 2, short: "หน่วย 7: หลักธรรมพระพุทธศาสนา",        full: "หน่วย 7: หลักธรรมทางพระพุทธศาสนา" },
+        { id: 7, part: 2, short: "หน่วย 8: พุทธศาสนสุภาษิต",             full: "หน่วย 8: พุทธศาสนสุภาษิต" }
+      ];
+
+      var THAI_LETTERS = ["ก", "ข", "ค", "ง"];
+
+      /* ===================================================================
+         2. INLINE SVG BANK (12 TEXTBOOK DIAGRAMS + 3 SETS OF 2x2 CHOICES)
+         =================================================================== */
+      var SVG_BANK = {
+        // 1) ปัจจัยการผลิต 4 ประเภทและผลตอบแทน
+        econ_factors: '<svg viewBox="0 0 430 165" preserveAspectRatio="xMidYMid meet"><rect width="430" height="165" rx="10" fill="#ffffff"/><text x="215" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0F5132">ปัจจัยการผลิต 4 ประเภท (Factors of Production) และผลตอบแทน</text><g text-anchor="middle">' +
+          '<rect x="12" y="38" width="94" height="110" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/><text x="59" y="60" font-size="12" font-weight="700" fill="#0F5132">1. ที่ดิน</text><text x="59" y="80" font-size="10.5" fill="#44403C">ดิน น้ำ แร่</text><text x="59" y="96" font-size="10.5" fill="#44403C">ทรัพยากรธรรมชาติ</text><rect x="22" y="114" width="74" height="24" rx="5" fill="#15803D"/><text x="59" y="130" font-size="11" font-weight="700" fill="#fff" class="no-halo">ค่าเช่า (Rent)</text>' +
+          '<rect x="116" y="38" width="94" height="110" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.8"/><text x="163" y="60" font-size="12" font-weight="700" fill="#1E40AF">2. แรงงาน</text><text x="163" y="80" font-size="10.5" fill="#44403C">กำลังกายและ</text><text x="163" y="96" font-size="10.5" fill="#44403C">สติปัญญาคน</text><rect x="126" y="114" width="74" height="24" rx="5" fill="#1D4ED8"/><text x="163" y="130" font-size="11" font-weight="700" fill="#fff" class="no-halo">ค่าจ้าง (Wage)</text>' +
+          '<rect x="220" y="38" width="94" height="110" rx="8" fill="#FFFBEB" stroke="#B45309" stroke-width="1.8"/><text x="267" y="60" font-size="12" font-weight="700" fill="#92400E">3. ทุน</text><text x="267" y="80" font-size="10.5" fill="#44403C">เครื่องจักร อาคาร</text><text x="267" y="96" font-size="10.5" fill="#44403C">อุปกรณ์ผลิต</text><rect x="230" y="114" width="74" height="24" rx="5" fill="#B45309"/><text x="267" y="130" font-size="10.5" font-weight="700" fill="#fff" class="no-halo">ดอกเบี้ย</text>' +
+          '<rect x="324" y="38" width="94" height="110" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/><text x="371" y="60" font-size="12" font-weight="700" fill="#991B1B">4. ผู้ประกอบการ</text><text x="371" y="80" font-size="10.5" fill="#44403C">วางแผนบริหาร</text><text x="371" y="96" font-size="10.5" fill="#44403C">และรับความเสี่ยง</text><rect x="334" y="114" width="74" height="24" rx="5" fill="#B91C1C"/><text x="371" y="130" font-size="11" font-weight="700" fill="#fff" class="no-halo">กำไร (Profit)</text>' +
+          '</g></svg>',
+
+        // 2) กระบวนการผลิตแบบยั่งยืน / BCG & ภูมิปัญญาท้องถิ่น
+        econ_green_prod: '<svg viewBox="0 0 420 150" preserveAspectRatio="xMidYMid meet"><rect width="420" height="150" rx="10" fill="#F0FDF4"/><text x="210" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0F5132">กระบวนการผลิตอย่างมีคุณธรรมและยั่งยืน (BCG / ภูมิปัญญาท้องถิ่น)</text>' +
+          '<rect x="14" y="42" width="110" height="84" rx="10" fill="#fff" stroke="#15803D" stroke-width="2"/><text x="69" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#0F5132">ปัจจัยนำเข้า</text><text x="69" y="86" text-anchor="middle" font-size="10.5" fill="#44403C">วัตถุดิบท้องถิ่น</text><text x="69" y="104" text-anchor="middle" font-size="10.5" fill="#44403C">ภูมิปัญญาชุมชน</text>' +
+          '<line x1="124" y1="84" x2="152" y2="84" stroke="#0F5132" stroke-width="2.4" marker-end="url(#arrJade)"/>' +
+          '<rect x="155" y="42" width="110" height="84" rx="10" fill="#DCFCE7" stroke="#0F5132" stroke-width="2"/><text x="210" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#0F5132">Eco-Process</text><text x="210" y="86" text-anchor="middle" font-size="10.5" fill="#166534">คุ้มค่า คุมต้นทุน</text><text x="210" y="104" text-anchor="middle" font-size="10.5" fill="#166534">ลดมลพิษ ซื่อสัตย์</text>' +
+          '<line x1="265" y1="84" x2="293" y2="84" stroke="#0F5132" stroke-width="2.4" marker-end="url(#arrJade)"/>' +
+          '<rect x="296" y="42" width="110" height="84" rx="10" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/><text x="351" y="66" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">Green Product</text><text x="351" y="86" text-anchor="middle" font-size="10.5" fill="#78350F">สินค้า OTOP / GI</text><text x="351" y="104" text-anchor="middle" font-size="10.5" fill="#78350F">ปลอดภัย ยั่งยืน</text></svg>',
+
+        // 3) กราฟความเสี่ยง vs ผลตอบแทน + โซนเตือนภัยแชร์ลูกโซ่
+        econ_risk_return: '<svg viewBox="0 0 420 195" preserveAspectRatio="xMidYMid meet"><rect width="420" height="195" rx="10" fill="#ffffff"/><text x="210" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0F5132">ความสัมพันธ์ระหว่างความเสี่ยงกับผลตอบแทน (High Risk – High Return)</text>' +
+          '<line x1="55" y1="35" x2="55" y2="162" stroke="#1C1917" stroke-width="2.2"/><line x1="55" y1="162" x2="395" y2="162" stroke="#1C1917" stroke-width="2.2"/>' +
+          '<text x="24" y="46" font-size="11" font-weight="700" fill="#0F5132">ผลตอบแทน</text><text x="372" y="178" text-anchor="end" font-size="11" font-weight="700" fill="#0F5132">ระดับความเสี่ยง →</text>' +
+          '<line x1="75" y1="148" x2="365" y2="48" stroke="#15803D" stroke-width="3"/>' +
+          '<circle cx="95" cy="141" r="6" fill="#15803D"/><text x="108" y="152" font-size="11" font-weight="700" fill="#15803D">เงินฝาก/พันธบัตร</text>' +
+          '<circle cx="210" cy="101" r="6" fill="#1D4ED8"/><text x="220" y="114" font-size="11" font-weight="700" fill="#1D4ED8">กองทุนรวม</text>' +
+          '<circle cx="335" cy="58" r="6" fill="#B45309"/><text x="335" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">หุ้น / ธุรกิจ</text>' +
+          '<rect x="72" y="38" width="142" height="44" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2" stroke-dasharray="4,3"/><text x="143" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">⚠ โซนอันตราย (แชร์ลูกโซ่)</text><text x="143" y="72" text-anchor="middle" font-size="10" fill="#991B1B">อ้างเสี่ยง 0% แต่กำไร 30%/เดือน</text></svg>',
+
+        // 4) แผนภูมิวงกลมจัดสรรรายได้ครัวเรือน
+        econ_budget_pie: '<svg viewBox="0 0 400 175" preserveAspectRatio="xMidYMid meet"><rect width="400" height="175" rx="10" fill="#ffffff"/><text x="200" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0F5132">ตัวอย่างการจัดสรรรายได้ครัวเรือนอย่างมีวินัย (ต่อเดือน)</text>' +
+          '<circle cx="115" cy="100" r="56" fill="url(#hatchJade)" stroke="#0F5132" stroke-width="2"/>' +
+          '<path d="M115,100 L115,44 A56,56 0 0,1 168,118 Z" fill="url(#hatchGold)" stroke="#B45309" stroke-width="2"/>' +
+          '<path d="M115,100 L168,118 A56,56 0 0,1 115,156 Z" fill="url(#hatchBlue)" stroke="#1D4ED8" stroke-width="2"/>' +
+          '<g font-size="12" font-weight="700"><rect x="205" y="52" width="14" height="14" rx="3" fill="url(#hatchJade)" stroke="#0F5132"/><text x="226" y="64" fill="#0F5132">ค่าใช้จ่ายจำเป็น (50%)</text>' +
+          '<rect x="205" y="84" width="14" height="14" rx="3" fill="url(#hatchGold)" stroke="#B45309"/><text x="226" y="96" fill="#92400E">เงินออมฉุกเฉิน 3–6 เดือน (30%)</text>' +
+          '<rect x="205" y="116" width="14" height="14" rx="3" fill="url(#hatchBlue)" stroke="#1D4ED8"/><text x="226" y="128" fill="#1E40AF">เงินลงทุนต่อยอด (20%)</text></g></svg>',
+
+        // 5) แผนภาพ 3 ห่วง 2 เงื่อนไข ปรัชญาเศรษฐกิจพอเพียง
+        econ_sep_3h2e: '<svg viewBox="0 0 420 195" preserveAspectRatio="xMidYMid meet"><rect width="420" height="195" rx="10" fill="#FAF9F5"/><text x="210" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#0F5132">ปรัชญาของเศรษฐกิจพอเพียง: 3 ห่วง 2 เงื่อนไข</text>' +
+          '<circle cx="145" cy="78" r="44" fill="#DCFCE7" fill-opacity="0.7" stroke="#0F5132" stroke-width="2.4"/><text x="135" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#0F5132">พอประมาณ</text>' +
+          '<circle cx="210" cy="78" r="44" fill="#FEF3C7" fill-opacity="0.7" stroke="#B45309" stroke-width="2.4"/><text x="210" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">มีเหตุผล</text>' +
+          '<circle cx="275" cy="78" r="44" fill="#DBEAFE" fill-opacity="0.7" stroke="#1D4ED8" stroke-width="2.4"/><text x="285" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#1E40AF">มีภูมิคุ้มกัน</text><text x="285" y="91" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF">ที่ดีในตัว</text>' +
+          '<rect x="34" y="136" width="168" height="44" rx="8" fill="#ffffff" stroke="#0F5132" stroke-width="2"/><text x="118" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#0F5132">เงื่อนไขความรู้</text><text x="118" y="171" text-anchor="middle" font-size="10.5" fill="#44403C">รอบรู้ • รอบคอบ • ระมัดระวัง</text>' +
+          '<rect x="218" y="136" width="168" height="44" rx="8" fill="#ffffff" stroke="#B45309" stroke-width="2"/><text x="302" y="155" text-anchor="middle" font-size="12" font-weight="700" fill="#92400E">เงื่อนไขคุณธรรม</text><text x="302" y="171" text-anchor="middle" font-size="10.5" fill="#44403C">ซื่อสัตย์ • อดทน • เพียร • มีสติ</text></svg>',
+
+        // 6) สิทธิผู้บริโภค 5 ประการ พ.ร.บ. 2522 + สคบ. 1166
+        econ_consumer5: '<svg viewBox="0 0 430 170" preserveAspectRatio="xMidYMid meet"><rect width="430" height="170" rx="10" fill="#ffffff"/><text x="215" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#0F5132">สิทธิผู้บริโภค 5 ประการ ตาม พ.ร.บ. คุ้มครองผู้บริโภค พ.ศ. 2522</text>' +
+          '<g font-size="11" font-weight="700" text-anchor="middle">' +
+          '<rect x="10" y="34" width="76" height="86" rx="8" fill="#EFF6FF" stroke="#1D4ED8"/><text x="48" y="56" fill="#1E40AF">1. ข่าวสาร</text><text x="48" y="76" font-size="10" fill="#334155">ฉลากถูกต้อง</text><text x="48" y="92" font-size="10" fill="#334155">ไม่โฆษณาเกินจริง</text>' +
+          '<rect x="93" y="34" width="76" height="86" rx="8" fill="#F0FDF4" stroke="#15803D"/><text x="131" y="56" fill="#166534">2. เลือกอิสระ</text><text x="131" y="76" font-size="10" fill="#334155">ไม่ถูกบังคับซื้อ</text><text x="131" y="92" font-size="10" fill="#334155">หรือผูกขาด</text>' +
+          '<rect x="176" y="34" width="76" height="86" rx="8" fill="#FFFBEB" stroke="#B45309"/><text x="214" y="56" fill="#92400E">3. ปลอดภัย</text><text x="214" y="76" font-size="10" fill="#334155">ได้มาตรฐาน</text><text x="214" y="92" font-size="10" fill="#334155">อย. / มอก.</text>' +
+          '<rect x="259" y="34" width="76" height="86" rx="8" fill="#F5F3FF" stroke="#6D28D9"/><text x="297" y="56" fill="#5B21B6">4. สัญญาเป็นธรรม</text><text x="297" y="76" font-size="10" fill="#334155">ไม่เอาเปรียบ</text><text x="297" y="92" font-size="10" fill="#334155">เงื่อนไขชัดเจน</text>' +
+          '<rect x="342" y="34" width="78" height="86" rx="8" fill="#FEF2F2" stroke="#B91C1C"/><text x="381" y="56" fill="#991B1B">5. ชดเชย</text><text x="381" y="76" font-size="10" fill="#334155">เปลี่ยน/คืนเงิน</text><text x="381" y="92" font-size="10" fill="#334155">เมื่อเสียหาย</text>' +
+          '</g><rect x="85" y="132" width="260" height="28" rx="14" fill="#0F5132"/><text x="215" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#FEF3C7" class="no-halo">สายด่วน สคบ. 1166 (ร้องเรียนออนไลน์ได้ 24 ชม.)</text></svg>',
+
+        // 7) ภาพจำลองหน้าจอโฆษณาออนไลน์ไม่ตรงปก / สัญญาไม่เป็นธรรม
+        econ_online_ad: '<svg viewBox="0 0 380 185" preserveAspectRatio="xMidYMid meet"><rect width="380" height="185" rx="10" fill="#F3EFE6"/><rect x="40" y="12" width="300" height="162" rx="12" fill="#ffffff" stroke="#1C1917" stroke-width="2.2"/><rect x="40" y="12" width="300" height="32" rx="10" fill="#B91C1C"/><text x="190" y="33" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff" class="no-halo">FLASH SALE! ครีมหน้าขาวใสใน 3 ชั่วโมง</text>' +
+          '<text x="58" y="66" font-size="12" font-weight="700" fill="#1C1917">• การันตีขาวถาวร 100% (ไม่มีเลข อย. แสดง)</text>' +
+          '<text x="58" y="90" font-size="12" font-weight="700" fill="#1C1917">• ใช้ภาพรีวิวก่อน–หลังที่ตัดต่อเกินจริง</text>' +
+          '<rect x="56" y="106" width="268" height="48" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.5"/>' +
+          '<text x="190" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991B1B">เงื่อนไขร้านค้า: "ซื้อแล้วห้ามเปลี่ยนหรือคืนเงิน</text>' +
+          '<text x="190" y="144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991B1B">ทุกกรณี แม้สินค้าชำรุดหรือส่งผิดรุ่น"</text></svg>',
+
+        // 8) สเปกตรัมเปรียบเทียบระบบเศรษฐกิจ 3 ระบบ
+        econ_systems_spec: '<svg viewBox="0 0 430 165" preserveAspectRatio="xMidYMid meet"><rect width="430" height="165" rx="10" fill="#ffffff"/><text x="215" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#0F5132">สเปกตรัมบทบาทเอกชนและรัฐในระบบเศรษฐกิจ 3 ระบบ</text>' +
+          '<line x1="40" y1="68" x2="390" y2="68" stroke="#0F5132" stroke-width="4"/><circle cx="70" cy="68" r="10" fill="#1D4ED8"/><circle cx="215" cy="68" r="10" fill="#15803D"/><circle cx="360" cy="68" r="10" fill="#B91C1C"/>' +
+          '<g text-anchor="middle" font-size="11.5" font-weight="700"><text x="70" y="48" fill="#1D4ED8">1. ทุนนิยม</text><text x="215" y="48" fill="#15803D">2. แบบผสม (ไทย)</text><text x="360" y="48" fill="#B91C1C">3. สังคมนิยม</text></g>' +
+          '<g font-size="10.5" fill="#44403C" text-anchor="middle">' +
+          '<rect x="14" y="88" width="122" height="64" rx="8" fill="#EFF6FF" stroke="#1D4ED8"/><text x="75" y="108" font-weight="700" fill="#1E40AF">เอกชนเสรีสูงสุด</text><text x="75" y="125">กลไกราคา &amp; กำไร</text><text x="75" y="141">รัฐแทรกแซงน้อย</text>' +
+          '<rect x="154" y="88" width="122" height="64" rx="8" fill="#F0FDF4" stroke="#15803D"/><text x="215" y="108" font-weight="700" fill="#166534">เอกชน + รัฐร่วมดูแล</text><text x="215" y="125">เอกชนแข่งขันเสรี</text><text x="215" y="141">รัฐคุมสาธารณูปโภค</text>' +
+          '<rect x="294" y="88" width="122" height="64" rx="8" fill="#FEF2F2" stroke="#B91C1C"/><text x="355" y="108" font-weight="700" fill="#991B1B">รัฐควบคุมปัจจัยหลัก</text><text x="355" y="125">เน้นสวัสดิการทั่วถึง</text><text x="355" y="141">ลดความเหลื่อมล้ำ</text>' +
+          '</g></svg>',
+
+        // 9) แผนภูมิโครงสร้างพระไตรปิฎก 3 ปิฎก
+        bud_tripitaka: '<svg viewBox="0 0 430 185" preserveAspectRatio="xMidYMid meet"><rect width="430" height="185" rx="10" fill="#FFFBEB"/><text x="215" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">โครงสร้างพระไตรปิฎก 3 ปิฎก (รวม 84,000 พระธรรมขันธ์)</text>' +
+          '<line x1="55" y1="145" x2="385" y2="145" stroke="#78350F" stroke-width="2.2"/>' +
+          '<rect x="75" y="95" width="76" height="50" fill="url(#hatchJade)" stroke="#0F5132" stroke-width="2"/><text x="113" y="87" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F5132">21,000</text><text x="113" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F5132">พระวินัยปิฎก</text><text x="113" y="177" text-anchor="middle" font-size="10" fill="#57534E">(ศีล/สังฆกรรม)</text>' +
+          '<rect x="177" y="95" width="76" height="50" fill="url(#hatchBlue)" stroke="#1D4ED8" stroke-width="2"/><text x="215" y="87" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">21,000</text><text x="215" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1D4ED8">พระสุตตันตปิฎก</text><text x="215" y="177" text-anchor="middle" font-size="10" fill="#57534E">(คำสอน/เรื่องเล่า/ชาดก)</text>' +
+          '<rect x="279" y="45" width="76" height="100" fill="url(#hatchGold)" stroke="#B45309" stroke-width="2"/><text x="317" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">42,000</text><text x="317" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">พระอภิธรรมปิฎก</text><text x="317" y="177" text-anchor="middle" font-size="10" fill="#57534E">(วิชาการล้วน/7 คัมภีร์)</text></svg>',
+
+        // 10) วงจรแก้ปัญหาตามกรอบอริยสัจ 4
+        bud_ariyasaj4: '<svg viewBox="0 0 420 175" preserveAspectRatio="xMidYMid meet"><rect width="420" height="175" rx="10" fill="#ffffff"/><text x="210" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#0F5132">กรอบการแก้ปัญหาแบบพุทธวิธี: อริยสัจ 4 (เหตุและผล 2 คู่)</text>' +
+          '<rect x="18" y="36" width="180" height="56" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/><text x="108" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#991B1B">1. ทุกข์ (ปัญหา — ควรรู้)</text><text x="108" y="78" text-anchor="middle" font-size="10.5" fill="#7F1D1D">ผลของปัญหาที่เกิดขึ้นจริง</text>' +
+          '<line x1="222" y1="64" x2="202" y2="64" stroke="#B91C1C" stroke-width="2.4" marker-end="url(#arrRed)"/>' +
+          '<rect x="224" y="36" width="180" height="56" rx="8" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/><text x="314" y="58" text-anchor="middle" font-size="12.5" font-weight="700" fill="#C2410C">2. สมุทัย (สาเหตุ — ควรละ)</text><text x="314" y="78" text-anchor="middle" font-size="10.5" fill="#9A3412">ตัณหา 3 / อบายมุข / ความประมาท</text>' +
+          '<rect x="18" y="106" width="180" height="56" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="2"/><text x="108" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">3. นิโรธ (เป้าหมาย — ควรแจ้ง)</text><text x="108" y="148" text-anchor="middle" font-size="10.5" fill="#14532D">ภาวะดับทุกข์ / แก้ปัญหาสำเร็จ</text>' +
+          '<line x1="222" y1="134" x2="202" y2="134" stroke="#0F5132" stroke-width="2.4" marker-end="url(#arrJade)"/>' +
+          '<rect x="224" y="106" width="180" height="56" rx="8" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/><text x="314" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E40AF">4. มรรค (วิธีแก้ — ควรเจริญ)</text><text x="314" y="148" text-anchor="middle" font-size="10.5" fill="#1E3A8A">อริยมรรค 8 / อิทธิบาท 4 / ความเพียร</text></svg>',
+
+        // 11) แผนผังพระรัตนตรัย & ธรรมคุณ 6
+        bud_dhammakun6: '<svg viewBox="0 0 420 165" preserveAspectRatio="xMidYMid meet"><rect width="420" height="165" rx="10" fill="#FFFBEB"/><text x="210" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">ธรรมคุณ 6 ประการ (คุณลักษณะของพระธรรมคำสอน)</text>' +
+          '<g font-size="11" font-weight="700" text-anchor="middle">' +
+          '<rect x="14" y="36" width="124" height="52" rx="8" fill="#fff" stroke="#B45309"/><text x="76" y="56" fill="#92400E">1. สวากขาโต</text><text x="76" y="74" font-size="10" fill="#57534E">ตรัสไว้ดีแล้ว</text>' +
+          '<rect x="148" y="36" width="124" height="52" rx="8" fill="#fff" stroke="#B45309"/><text x="210" y="56" fill="#92400E">2. สันทิฏฐิโก</text><text x="210" y="74" font-size="10" fill="#57534E">ผู้ปฏิบัติเห็นได้เอง</text>' +
+          '<rect x="282" y="36" width="124" height="52" rx="8" fill="#fff" stroke="#B45309"/><text x="344" y="56" fill="#92400E">3. อกาลิโก</text><text x="344" y="74" font-size="10" fill="#57534E">ไม่จำกัดกาลเวลา</text>' +
+          '<rect x="14" y="98" width="124" height="52" rx="8" fill="#fff" stroke="#0F5132"/><text x="76" y="118" fill="#0F5132">4. เอหิปัสสิโก</text><text x="76" y="136" font-size="10" fill="#57534E">ควรเรียกให้มาพิสูจน์</text>' +
+          '<rect x="148" y="98" width="124" height="52" rx="8" fill="#fff" stroke="#0F5132"/><text x="210" y="118" fill="#0F5132">5. โอปนยิโก</text><text x="210" y="136" font-size="10" fill="#57534E">ควรน้อมนำเข้ามาใส่ตัว</text>' +
+          '<rect x="282" y="98" width="124" height="52" rx="8" fill="#fff" stroke="#0F5132"/><text x="344" y="118" fill="#0F5132">6. ปัจจัตตัง</text><text x="344" y="136" font-size="10" fill="#57534E">วิญญูชนพึงรู้เฉพาะตน</text>' +
+          '</g></svg>',
+
+        // 12) อุปมาพุทธศาสนสุภาษิต จิตฺตํ ทนฺตํ สุขาวหํ
+        bud_proverb_boat: '<svg viewBox="0 0 420 165" preserveAspectRatio="xMidYMid meet"><rect width="420" height="165" rx="10" fill="#F0FDF4"/><text x="210" y="21" text-anchor="middle" font-size="13" font-weight="700" fill="#0F5132">อุปมาพุทธศาสนสุภาษิต: "จิตฺตํ ทนฺตํ สุขาวหํ" (จิตที่ฝึกดีแล้วย่อมนำสุขมาให้)</text>' +
+          '<rect x="14" y="36" width="188" height="114" rx="10" fill="#ffffff" stroke="#15803D" stroke-width="2"/><path d="M45,98 Q108,118 171,98 L160,115 H56 Z" fill="url(#hatchJade)" stroke="#0F5132" stroke-width="2"/><line x1="108" y1="54" x2="108" y2="98" stroke="#0F5132" stroke-width="2.5"/><polygon points="108,56 146,84 108,84" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/><text x="108" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803D">จิตที่ฝึกดีแล้ว = เรือมีหางเสือ</text>' +
+          '<rect x="218" y="36" width="188" height="114" rx="10" fill="#FEF2F2" stroke="#B91C1C" stroke-width="2"/><path d="M250,94 Q312,112 372,86 L360,108 H262 Z" fill="#FECACA" stroke="#B91C1C" stroke-width="2" transform="rotate(-10 312 96)"/><path d="M235,118 Q275,108 312,118 T390,118" fill="none" stroke="#1D4ED8" stroke-width="2"/><text x="312" y="136" text-anchor="middle" font-size="11.5" font-weight="700" fill="#B91C1C">จิตที่ไร้สติ = เรือไร้หางเสือ</text></svg>',
+
+        // --- 2x2 VISUAL GRID OPTIONS ---
+        // Set 1: สัญลักษณ์มาตรฐานคุ้มครองผู้บริโภค
+        opt_std_fda: '<svg viewBox="0 0 130 68"><circle cx="65" cy="34" r="24" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2.4"/><text x="65" y="40" text-anchor="middle" font-size="17" font-weight="700" fill="#1D4ED8">อย.</text></svg>',
+        opt_std_tis: '<svg viewBox="0 0 130 68"><circle cx="65" cy="34" r="24" fill="#F0FDF4" stroke="#0F5132" stroke-width="2.4"/><text x="65" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#0F5132">มอก.</text></svg>',
+        opt_std_no5: '<svg viewBox="0 0 130 68"><rect x="35" y="10" width="60" height="48" rx="6" fill="#FEF3C7" stroke="#B45309" stroke-width="2.2"/><text x="65" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">ประหยัดไฟ</text><text x="65" y="49" text-anchor="middle" font-size="18" font-weight="700" fill="#B91C1C">เบอร์ 5</text></svg>',
+        opt_std_q:   '<svg viewBox="0 0 130 68"><circle cx="65" cy="34" r="24" fill="#DCFCE7" stroke="#15803D" stroke-width="2.4"/><text x="65" y="42" text-anchor="middle" font-size="22" font-weight="700" fill="#15803D">Q</text></svg>',
+
+        // Set 2: แผนภาพบทบาทรัฐ-เอกชนในระบบเศรษฐกิจ
+        opt_sys_mix: '<svg viewBox="0 0 130 66"><rect x="14" y="18" width="62" height="30" rx="5" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/><text x="45" y="37" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0F5132">เอกชน 65%</text><rect x="78" y="18" width="38" height="30" rx="5" fill="#FEF3C7" stroke="#B45309" stroke-width="2"/><text x="97" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">รัฐ 35%</text></svg>',
+        opt_sys_cap: '<svg viewBox="0 0 130 66"><rect x="14" y="18" width="88" height="30" rx="5" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/><text x="58" y="37" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E40AF">เอกชน 90%</text><rect x="104" y="18" width="12" height="30" rx="3" fill="#E5E7EB" stroke="#64748B"/></svg>',
+        opt_sys_soc: '<svg viewBox="0 0 130 66"><rect x="14" y="18" width="18" height="30" rx="3" fill="#E5E7EB" stroke="#64748B"/><rect x="34" y="18" width="82" height="30" rx="5" fill="#FEE2E2" stroke="#B91C1C" stroke-width="2"/><text x="75" y="37" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991B1B">รัฐควบคุม 85%</text></svg>',
+        opt_sys_trd: '<svg viewBox="0 0 130 66"><rect x="18" y="18" width="94" height="30" rx="5" fill="#F3EFE6" stroke="#78350F" stroke-width="2"/><text x="65" y="37" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350F">จารีตประเพณี 100%</text></svg>',
+
+        // Set 3: แผนภูมิแท่งสัดส่วนพระธรรมขันธ์ 3 ปิฎก
+        opt_tri_ok:  '<svg viewBox="0 0 130 66"><line x1="14" y1="54" x2="116" y2="54" stroke="#78350F" stroke-width="1.8"/><rect x="24" y="32" width="22" height="22" fill="#86EFAC" stroke="#0F5132"/><rect x="54" y="32" width="22" height="22" fill="#93C5FD" stroke="#1D4ED8"/><rect x="84" y="10" width="22" height="44" fill="#FCD34D" stroke="#B45309"/><text x="35" y="64" text-anchor="middle" font-size="8.5" font-weight="700">วินัย</text><text x="65" y="64" text-anchor="middle" font-size="8.5" font-weight="700">สุตฯ</text><text x="95" y="64" text-anchor="middle" font-size="8.5" font-weight="700">อภิฯ</text></svg>',
+        opt_tri_no1: '<svg viewBox="0 0 130 66"><line x1="14" y1="54" x2="116" y2="54" stroke="#78350F" stroke-width="1.8"/><rect x="24" y="10" width="22" height="44" fill="#86EFAC" stroke="#0F5132"/><rect x="54" y="32" width="22" height="22" fill="#93C5FD" stroke="#1D4ED8"/><rect x="84" y="32" width="22" height="22" fill="#FCD34D" stroke="#B45309"/><text x="35" y="64" text-anchor="middle" font-size="8.5" font-weight="700">วินัย</text><text x="65" y="64" text-anchor="middle" font-size="8.5" font-weight="700">สุตฯ</text><text x="95" y="64" text-anchor="middle" font-size="8.5" font-weight="700">อภิฯ</text></svg>',
+        opt_tri_no2: '<svg viewBox="0 0 130 66"><line x1="14" y1="54" x2="116" y2="54" stroke="#78350F" stroke-width="1.8"/><rect x="24" y="24" width="22" height="30" fill="#86EFAC" stroke="#0F5132"/><rect x="54" y="24" width="22" height="30" fill="#93C5FD" stroke="#1D4ED8"/><rect x="84" y="24" width="22" height="30" fill="#FCD34D" stroke="#B45309"/><text x="35" y="64" text-anchor="middle" font-size="8.5" font-weight="700">วินัย</text><text x="65" y="64" text-anchor="middle" font-size="8.5" font-weight="700">สุตฯ</text><text x="95" y="64" text-anchor="middle" font-size="8.5" font-weight="700">อภิฯ</text></svg>',
+        opt_tri_no3: '<svg viewBox="0 0 130 66"><line x1="14" y1="54" x2="116" y2="54" stroke="#78350F" stroke-width="1.8"/><rect x="24" y="32" width="22" height="22" fill="#86EFAC" stroke="#0F5132"/><rect x="54" y="10" width="22" height="44" fill="#93C5FD" stroke="#1D4ED8"/><rect x="84" y="32" width="22" height="22" fill="#FCD34D" stroke="#B45309"/><text x="35" y="64" text-anchor="middle" font-size="8.5" font-weight="700">วินัย</text><text x="65" y="64" text-anchor="middle" font-size="8.5" font-weight="700">สุตฯ</text><text x="95" y="64" text-anchor="middle" font-size="8.5" font-weight="700">อภิฯ</text></svg>'
+      };
+
+      /* ===================================================================
+         3. MINI-SVG VISUAL SOLUTIONS FOR EVERY TUTOR BOX (8 TOPICS)
+         =================================================================== */
+      var SOL_SVG = {
+        sol_prod: '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><circle cx="42" cy="31" r="18" fill="#DCFCE7" stroke="#0F5132" stroke-width="2"/><text x="42" y="35" text-anchor="middle" font-size="10" font-weight="700" fill="#0F5132">4 ปัจจัย</text><line x1="62" y1="31" x2="104" y2="31" stroke="#0F5132" stroke-width="2.4" marker-end="url(#arrJade)"/><rect x="108" y="14" width="236" height="34" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/><text x="226" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#0F5132">ที่ดิน→เช่า | แรงงาน→จ้าง | ทุน→ดอกเบี้ย | ผู้ประกอบการ→กำไร</text></svg>',
+        sol_save: '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><polyline points="24,48 75,38 125,20" fill="none" stroke="#15803D" stroke-width="2.6"/><circle cx="75" cy="38" r="4" fill="#1D4ED8"/><circle cx="125" cy="20" r="4" fill="#B45309"/><text x="242" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F5132">ออม = มั่นคงฉุกเฉิน | ลงทุน = ต่อยอด</text><text x="242" y="45" text-anchor="middle" font-size="10.5" fill="#B91C1C">ระวัง! การันตีรวยไวไร้เสี่ยง = แชร์ลูกโซ่</text></svg>',
+        sol_sep:  '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><circle cx="42" cy="31" r="14" fill="#DCFCE7" stroke="#0F5132" stroke-width="1.8"/><circle cx="64" cy="31" r="14" fill="#FEF3C7" stroke="#B45309" stroke-width="1.8"/><circle cx="86" cy="31" r="14" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.8"/><text x="230" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F5132">3 ห่วง: พอประมาณ • มีเหตุผล • มีภูมิคุ้มกัน</text><text x="230" y="45" text-anchor="middle" font-size="10.5" fill="#92400E">บนฐาน 2 เงื่อนไข: ความรู้ + คุณธรรม</text></svg>',
+        sol_cons: '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><path d="M44,12 L68,20 V34 C68,46 56,53 44,56 C32,53 20,46 20,34 V20 Z" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/><text x="44" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">5 สิทธิ</text><text x="218" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F5132">พ.ร.บ. คุ้มครองผู้บริโภค 2522 (สคบ. 1166)</text><text x="218" y="45" text-anchor="middle" font-size="10.5" fill="#44403C">ข่าวสาร • เลือกอิสระ • ปลอดภัย • สัญญาเป็นธรรม • ชดเชย</text></svg>',
+        sol_sys:  '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><line x1="25" y1="31" x2="145" y2="31" stroke="#0F5132" stroke-width="3"/><circle cx="35" cy="31" r="6" fill="#1D4ED8"/><circle cx="85" cy="31" r="6" fill="#15803D"/><circle cx="135" cy="31" r="6" fill="#B91C1C"/><text x="256" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F5132">ทุนนิยม ↔ แบบผสม (ไทย) ↔ สังคมนิยม</text><text x="256" y="45" text-anchor="middle" font-size="10.5" fill="#44403C">ดูที่ "ใครเป็นเจ้าของปัจจัยผลิต &amp; บทบาทรัฐ"</text></svg>',
+        sol_tri:  '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><rect x="20" y="30" width="22" height="20" fill="#86EFAC" stroke="#0F5132"/><rect x="48" y="30" width="22" height="20" fill="#93C5FD" stroke="#1D4ED8"/><rect x="76" y="14" width="22" height="36" fill="#FCD34D" stroke="#B45309"/><text x="232" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400E">พระไตรปิฎก 84,000 พระธรรมขันธ์</text><text x="232" y="45" text-anchor="middle" font-size="10.5" fill="#44403C">วินัย(21k) • สุตตันตะ(21k) • อภิธรรม(42k)</text></svg>',
+        sol_dham: '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><circle cx="46" cy="31" r="18" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/><circle cx="46" cy="31" r="6" fill="#B45309"/><text x="216" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F5132">กรอบอริยสัจ 4: ทุกข์ ← สมุทัย | นิโรธ ← มรรค</text><text x="216" y="45" text-anchor="middle" font-size="10.5" fill="#92400E">แก้ปัญหาที่ต้นเหตุด้วยหลักธรรมและปัญญา</text></svg>',
+        sol_prov: '<svg viewBox="0 0 360 62" preserveAspectRatio="xMidYMid meet"><path d="M22,42 Q52,52 82,42 L76,50 H28 Z" fill="#DCFCE7" stroke="#0F5132" stroke-width="1.8"/><line x1="52" y1="16" x2="52" y2="42" stroke="#0F5132" stroke-width="2"/><polygon points="52,18 74,34 52,34" fill="#FEF3C7" stroke="#B45309"/><text x="224" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F5132">พุทธศาสนสุภาษิต: ฝึกจิต • ไม่ประมาท • พึ่งตน</text><text x="224" y="45" text-anchor="middle" font-size="10.5" fill="#57534E">จับคีย์เวิร์ดบาลี: จิตฺตํ(จิต) • ปมาโท(ประมาท) • อตฺตา(ตน)</text></svg>'
+      };
+
+      /* ===================================================================
+         4. QUESTION BANK: 60 UNIQUE VERIFIED ITEMS (8 UNITS)
+            Difficulty totals: 21 Easy (35%), 24 Medium (40%), 15 Hard (25%)
+         =================================================================== */
+      var QUESTION_BANK = [
+        // ==================== หน่วย 1: การผลิตสินค้าและบริการ (8 ข้อ: 3E, 3M, 2H) ====================
+        {
+          id: 1, unit: 0, diff: "ง่าย", visual: "econ_factors", layout: "stacked", solSvg: "sol_prod",
+          q: "จากแผนผังปัจจัยการผลิต 4 ประเภท หากนักเรียนเปิดร้านขายน้ำปั่นผลไม้ ข้อใดจัดเป็น 'ปัจจัยการผลิตประเภททุน' ในทางเศรษฐศาสตร์",
+          options: ["เครื่องปั่นน้ำผลไม้และตู้แช่เย็น", "เงินสดที่เก็บไว้ในกระเป๋าสำหรับทอนลูกค้า", "พนักงานที่ยืนปั่นน้ำผลไม้หน้าร้าน", "เจ้าของร้านที่คิดสูตรและบริหารจัดการ"],
+          ans: 0,
+          reason: "ในทางเศรษฐศาสตร์ 'ทุน (Capital)' หมายถึง สิ่งที่มนุษย์สร้างขึ้นเพื่อใช้เป็นเครื่องมือช่วยผลิตสินค้าและบริการ เช่น เครื่องจักร เครื่องปั่น ตู้แช่ อาคารโรงงาน ส่วนเงินสดเป็นเพียงสื่อกลางการแลกเปลี่ยนไม่ใช่ปัจจัยทุนโดยตรง",
+          recap: "ปัจจัยการผลิต 4 อย่าง: ที่ดิน (ทรัพยากรธรรมชาติ), แรงงาน (คน), ทุน (เครื่องมือ/เครื่องจักร), ผู้ประกอบการ (ผู้บริหาร)",
+          trick: "กับดักยอดฮิต! เงินสด ≠ ปัจจัยทุนในเศรษฐศาสตร์ (เครื่องปั่น/เครื่องจักรต่างหากที่เป็นทุน!)",
+          tip: "ข้อสอบ Pre-Test ศึกษานารีออกเรื่อง 'อะไรเป็นทุน' บ่อยมาก ให้เลือกเครื่องมือ/อุปกรณ์ผลิตเสมอ"
+        },
+        {
+          id: 2, unit: 0, diff: "ง่าย", solSvg: "sol_prod",
+          q: "ความหมายของ 'การผลิตสินค้าและบริการ' ในทางเศรษฐศาสตร์ครอบคลุมถึงกิจกรรมใดมากที่สุด",
+          options: [
+            "การนำทรัพยากรหรือปัจจัยการผลิตมาแปรรูปและเพิ่มมูลค่าให้เกิดสินค้าหรือบริการที่ตอบสนองความต้องการของมนุษย์",
+            "เฉพาะการสร้างสินค้าที่จับต้องได้ในโรงงานอุตสาหกรรมขนาดใหญ่เท่านั้น",
+            "การซื้อสินค้ามาเก็บไว้เฉย ๆ โดยไม่ก่อให้เกิดอรรถประโยชน์เพิ่มขึ้น",
+            "การใช้ทรัพยากรธรรมชาติให้หมดไปอย่างรวดเร็วที่สุด"
+          ],
+          ans: 0,
+          reason: "การผลิตในทางเศรษฐศาสตร์รวมทั้งการแปรรูปสินค้า (เช่น ทำขนม) และการให้บริการ (เช่น ขนส่ง สอนหนังสือ รักษาพยาบาล) ที่ช่วยเพิ่มอรรถประโยชน์ตอบสนองความต้องการของมนุษย์",
+          recap: "การผลิต = การสร้างหรือเพิ่มอรรถประโยชน์ (Utility) ทั้งสินค้าที่จับต้องได้และบริการ",
+          trick: "เห็นคำว่า 'เฉพาะโรงงาน' หรือ 'จับต้องได้เท่านั้น' ให้ตัดทิ้ง เพราะ 'บริการ' ก็ถือเป็นการผลิต!",
+          tip: "บริการ เช่น การตัดผม การขนส่ง การท่องเที่ยว จัดเป็นการผลิตขั้นตติยภูมิ"
+        },
+        {
+          id: 3, unit: 0, diff: "ง่าย", solSvg: "sol_prod",
+          q: "ผลตอบแทนของปัจจัยการผลิตทั้ง 4 ประเภท ได้แก่ ที่ดิน แรงงาน ทุน และผู้ประกอบการ ตรงกับข้อใดตามลำดับ",
+          options: [
+            "ค่าเช่า, ค่าจ้าง, ดอกเบี้ย, กำไร",
+            "กำไร, ค่าจ้าง, ค่าเช่า, ดอกเบี้ย",
+            "ค่าเช่า, ดอกเบี้ย, ค่าจ้าง, กำไร",
+            "ดอกเบี้ย, ค่าเช่า, กำไร, ค่าจ้าง"
+          ],
+          ans: 0,
+          reason: "ผลตอบแทนมาตรฐานทางเศรษฐศาสตร์: ที่ดิน → ค่าเช่า (Rent), แรงงาน → ค่าจ้าง (Wage), ทุน → ดอกเบี้ย (Interest), ผู้ประกอบการ → กำไร (Profit)",
+          recap: "จำคู่ให้แม่น: ดิน–เช่า | แรง–จ้าง | ทุน–ดอกเบี้ย | ผู้ประกอบการ–กำไร",
+          trick: "ท่องสั้น ๆ: 'เช่า – จ้าง – ดอก – กำไร'",
+          tip: "ผู้ประกอบการเป็นผู้รับความเสี่ยงสูงสุด ผลตอบแทนจึงเป็น 'กำไร' (ซึ่งอาจขาดทุนก็ได้)"
+        },
+        {
+          id: 4, unit: 0, diff: "ปานกลาง", visual: "econ_green_prod", layout: "stacked", solSvg: "sol_prod",
+          q: "จากแผนผังกระบวนการผลิตแบบยั่งยืน ชุมชนแห่งหนึ่งนำเปลือกทุเรียนเหลือทิ้งมาแปรรูปเป็นถ่านอัดแท่งไร้ควันและบรรจุภัณฑ์ชีวภาพ สะท้อนหลักการผลิตสำคัญข้อใดชัดเจนที่สุด",
+          options: [
+            "การลดผลกระทบต่อสิ่งแวดล้อมและนำทรัพยากรท้องถิ่นมาสร้างมูลค่าเพิ่มอย่างคุ้มค่า (BCG Economy)",
+            "การผลิตโดยเน้นลดต้นทุนด้วยการละเลยคุณภาพสินค้า",
+            "การนำเข้าวัตถุดิบราคาแพงจากต่างประเทศทั้งหมด",
+            "การผลิตเพื่อเก็งกำไรระยะสั้นโดยไม่สนใจชุมชน"
+          ],
+          ans: 0,
+          reason: "การนำวัสดุเหลือทิ้งทางการเกษตรในท้องถิ่นมาแปรรูปเป็นสินค้าที่เป็นมิตรต่อสิ่งแวดล้อม (Zero Waste / BCG) ช่วยลดมลพิษและเพิ่มรายได้ให้ชุมชนอย่างยั่งยืน",
+          recap: "หลักการผลิตอย่างมีคุณธรรม: วางแผนก่อนผลิต, คุ้มค่าคุมต้นทุน, ซื่อสัตย์ต่อผู้บริโภค, รักษ์สิ่งแวดล้อม, ต่อยอดภูมิปัญญาท้องถิ่น",
+          trick: "เห็น 'วัสดุเหลือทิ้ง → แปรรูปเป็นมิตรสิ่งแวดล้อม' = การผลิตยั่งยืน / BCG!",
+          tip: "เชื่อมโยงแนวคิด BCG Economy (Bio-Circular-Green) ที่ออกสอบบ่อยในยุคปัจจุบัน"
+        },
+        {
+          id: 5, unit: 0, diff: "ปานกลาง", solSvg: "sol_prod",
+          q: "ผู้ผลิตสินค้าในข้อใดปฏิบัติตน 'ขัดต่อ' หลักการผลิตสินค้าและบริการอย่างมีคุณธรรม",
+          options: [
+            "พ่อค้าใส่สารฟอกขาวเกินมาตรฐานลงในถั่วงอกเพื่อให้ดูขาวสะอาดน่าซื้อและเก็บได้นาน",
+            "แม่ค้าติดป้ายแสดงราคาและวันหมดอายุบนกล่องขนมอย่างชัดเจน",
+            "โรงงานติดตั้งระบบบำบัดน้ำเสียก่อนปล่อยน้ำลงสู่ลำคลองสาธารณะ",
+            "กลุ่มแม่บ้านใช้สีธรรมชาติจากดอกอัญชันและใบเตยทำขนมไทยขาย"
+          ],
+          ans: 0,
+          reason: "การใส่สารเคมีอันตรายเกินมาตรฐานเพื่อหลอกตาผู้บริโภคเป็นการขาดความซื่อสัตย์และไม่รับผิดชอบต่อความปลอดภัยของผู้บริโภค",
+          recap: "ผู้ผลิตที่มีคุณธรรมต้องซื่อสัตย์ ไม่ปลอมปนสารอันตราย และไม่เอาเปรียบผู้บริโภค",
+          trick: "อ่านคำว่า 'ขัดต่อ' ให้ชัด แล้วเลือกพฤติกรรมที่เอาเปรียบ/เป็นอันตรายต่อผู้บริโภค",
+          tip: "สารฟอกขาวในอาหารเป็นอันตรายต่อสุขภาพและผิดกฎหมายอาหารและยา"
+        },
+        {
+          id: 6, unit: 0, diff: "ปานกลาง", solSvg: "sol_prod",
+          q: "ก่อนเริ่มต้นผลิตสินค้าชนิดใหม่ ผู้ประกอบการควรตั้งคำถามปัญหาพื้นฐานทางเศรษฐกิจข้อใดเป็น 'อันดับแรก'",
+          options: ["จะผลิตอะไร (What to produce)", "จะผลิตอย่างไร (How to produce)", "จะผลิตเพื่อใคร (For whom to produce)", "จะกู้เงินจากธนาคารใด"],
+          ans: 0,
+          reason: "ปัญหาพื้นฐานทางเศรษฐกิจ 3 ข้อเรียงตามลำดับคือ 1) ผลิตอะไร (What) 2) ผลิตอย่างไร (How) 3) ผลิตเพื่อใคร (For whom) จึงต้องตัดสินใจเลือกสินค้าที่ตลาดต้องการก่อนเป็นอันดับแรก",
+          recap: "3 คำถามพื้นฐานการผลิต: What (อะไร) → How (อย่างไร) → For whom (เพื่อใคร)",
+          trick: "จำลำดับ: อะไร → อย่างไร → เพื่อใคร!",
+          tip: "ข้อสอบเก่าศึกษานารีเคยออกถามตรงตัวว่า 'ต้องคำนึงถึงข้อใดเป็นอันดับแรก'"
+        },
+        {
+          id: 7, unit: 0, diff: "ยาก", solSvg: "sol_prod",
+          q: "การจดทะเบียน 'สิ่งบ่งชี้ทางภูมิศาสตร์ (GI)' เช่น ทุเรียนนนทบุรี หรือส้มโอทับทิมสยามปากพนัง ส่งผลดีต่อการผลิตและเศรษฐกิจชุมชนอย่างไรมากที่สุด",
+          options: [
+            "ช่วยคุ้มครองอัตลักษณ์และมาตรฐานสินค้าท้องถิ่น ป้องกันการแอบอ้างชื่อ และเพิ่มมูลค่าสินค้าให้เกษตรกรขายได้ราคาสูงขึ้น",
+            "บังคับให้เกษตรกรทุกจังหวัดต้องปลูกพืชชนิดเดียวกันทั้งหมด",
+            "ทำให้สินค้าท้องถิ่นไม่สามารถส่งออกไปขายต่างประเทศได้",
+            "ลดต้นทุนการผลิตลงเหลือศูนย์บาท"
+          ],
+          ans: 0,
+          reason: "GI (Geographical Indication) คือทรัพย์สินทางปัญญาที่เชื่อมโยงคุณภาพสินค้ากับแหล่งภูมิศาสตร์ ช่วยการันตีของแท้ เพิ่มมูลค่าทางการตลาด และกระตุ้นเศรษฐกิจท้องถิ่น",
+          recap: "การต่อยอดภูมิปัญญาและทรัพยากรท้องถิ่น (OTOP / GI) ช่วยสร้างความได้เปรียบทางการแข่งขันอย่างยั่งยืน",
+          trick: "GI = การันตีของแท้ประจำถิ่น → กันแอบอ้าง + เพิ่มมูลค่า!",
+          tip: "เป็นตัวอย่างการประยุกต์ภูมิปัญญาท้องถิ่นร่วมสมัยที่ออกสอบระดับ SMTE"
+        },
+        {
+          id: 8, unit: 0, diff: "ยาก", solSvg: "sol_prod",
+          q: "โรงงานผลิตเสื้อผ้าแห่งหนึ่งพบว่าต้นทุนค่าไฟฟ้าพุ่งสูงขึ้น จึงปรับแผนติดตั้งแผงโซลาร์เซลล์บนหลังคาและนำเศษผ้ามาเย็บเป็นกระเป๋าผ้าแถมลูกค้า กลยุทธ์นี้สอดคล้องกับหลักการผลิตข้อใดมากที่สุด",
+          options: [
+            "การวางแผนควบคุมต้นทุนระยะยาวควบคู่กับการใช้ทรัพยากรอย่างคุ้มค่าและเป็นมิตรต่อสิ่งแวดล้อม",
+            "การลดคุณภาพเนื้อผ้าเพื่อทำกำไรสูงสุดระยะสั้น",
+            "การผูกขาดตลาดเสื้อผ้าไม่ให้คู่แข่งเข้ามาขาย",
+            "การเลิกจ้างแรงงานทั้งหมดเพื่อลดค่าใช้จ่าย"
+          ],
+          ans: 0,
+          reason: "โซลาร์เซลล์ช่วยลดต้นทุนพลังงานระยะยาวและการนำเศษผ้ามาทำกระเป๋าช่วยลดขยะสิ่งทอ (Zero Waste) พร้อมสร้างความพึงพอใจให้ลูกค้าโดยไม่ลดคุณภาพสินค้า",
+          recap: "การผลิตที่มีประสิทธิภาพ = ลดต้นทุนอย่างสร้างสรรค์ + ไม่ลดคุณภาพ + รักษ์โลก",
+          trick: "โซลาร์เซลล์ (ลดต้นทุนระยะยาว) + เศษผ้าเป็นกระเป๋า (คุ้มค่า/ลดขยะ)!",
+          tip: "โจทย์วิเคราะห์ SMTE มักรวม 2 แนวคิด (คุมต้นทุน + สิ่งแวดล้อม) ไว้ในสถานการณ์เดียวกัน"
+        },
+
+        // ==================== หน่วย 2: การออมและการลงทุน (8 ข้อ: 3E, 3M, 2H) ====================
+        {
+          id: 9, unit: 1, diff: "ง่าย", visual: "econ_budget_pie", layout: "side", solSvg: "sol_save",
+          q: "จากแผนภูมิการจัดสรรรายได้ครัวเรือน เหตุใดนักวางแผนการเงินจึงแนะนำให้ทุกคนมี 'เงินออมสำรองฉุกเฉิน' อย่างน้อย 3–6 เท่าของค่าใช้จ่ายต่อเดือนก่อนเริ่มลงทุนที่มีความเสี่ยง",
+          options: [
+            "เพื่อสร้างเสถียรภาพทางการเงินให้ครัวเรือน มีเงินใช้จ่ายยามเจ็บป่วยหรือขาดรายได้กะทันหันโดยไม่ต้องกู้หนี้นอกระบบ",
+            "เพื่อนำไปซื้อสินค้าฟุ่มเฟือยในช่วงลดราคาประจำปี",
+            "เพราะกฎหมายบังคับว่าห้ามนำเงินไปลงทุนหากไม่มีเงินฝาก 1 ล้านบาท",
+            "เพื่อให้ได้ผลตอบแทนสูงกว่าการลงทุนในตลาดหุ้น"
+          ],
+          ans: 0,
+          reason: "เงินออมสำรองฉุกเฉินทำหน้าที่เป็นเกราะป้องกันความเสี่ยง (สภาพคล่องสูง ถอนใช้ได้ทันที) ช่วยให้ครัวเรือนผ่านพ้นวิกฤตได้โดยไม่ก่อหนี้สิน",
+          recap: "บทบาทการออม: 1) สร้างความมั่นคงให้ครัวเรือน 2) เป็นแหล่งเงินทุนหมุนเวียนให้ธนาคารปล่อยกู้พัฒนาเศรษฐกิจประเทศ",
+          trick: "ออมฉุกเฉิน 3–6 เดือน = เกราะกันล้มยามป่วย/ตกงาน (ไม่ต้องกู้นอกระบบ!)",
+          tip: "สมการการออมที่ดีที่สุดคือ: รายได้ − เงินออม = รายจ่าย (ออมก่อนใช้)"
+        },
+        {
+          id: 10, unit: 1, diff: "ง่าย", solSvg: "sol_save",
+          q: "ข้อใดอธิบายความแตกต่างระหว่าง 'การออม' กับ 'การลงทุน' ได้ถูกต้องที่สุด",
+          options: [
+            "การออมเน้นเก็บรักษาเงินต้นให้ปลอดภัยและมีสภาพคล่องสูง ส่วนการลงทุนเป็นการนำเงินออมไปต่อยอดให้เกิดผลตอบแทนเพิ่มขึ้นโดยยอมรับความเสี่ยงที่สูงขึ้น",
+            "การออมมีความเสี่ยงสูงกว่าการลงทุนเสมอ",
+            "การลงทุนไม่ต้องใช้เงินออมเลยและไม่มีโอกาสขาดทุน",
+            "การออมและการลงทุนมีความหมายเหมือนกันทุกประการ"
+          ],
+          ans: 0,
+          reason: "การออม (เช่น ฝากออมทรัพย์) เสี่ยงต่ำ ผลตอบแทนต่ำ สภาพคล่องสูง ส่วนการลงทุน (เช่น หุ้น กองทุน อสังหาฯ ธุรกิจ) คาดหวังผลตอบแทนสูงกว่าแต่มีความเสี่ยงที่จะขาดทุนได้",
+          recap: "ออม = เน้นปลอดภัย/สภาพคล่อง | ลงทุน = เน้นสร้างผลตอบแทน/มูลค่าเพิ่ม (มีโอกาสได้กำไรหรือขาดทุน)",
+          trick: "ออม = เซฟเงินต้น | ลงทุน = ต่อยอดงอกเงย (ต้องรับความเสี่ยง)",
+          tip: "เงินออมของประชาชนในธนาคารจะถูกปล่อยกู้ต่อให้ภาคธุรกิจ กลายเป็นแหล่งทุนพัฒนาเศรษฐกิจ"
+        },
+        {
+          id: 11, unit: 1, diff: "ง่าย", solSvg: "sol_save",
+          q: "ข้อใดต่อไปนี้จัดเป็น 'การลงทุน' เพื่อสร้างผลตอบแทนหรือมูลค่าเพิ่มทั้งหมด",
+          options: [
+            "การซื้อหุ้นสามัญ, การซื้อหน่วยลงทุนในกองทุนรวม และการเปิดร้านเบเกอรี่",
+            "การซื้อโทรศัพท์รุ่นใหม่ล่าสุดเพื่อความสวยงามและการท่องเที่ยวต่างประเทศ",
+            "การเก็บธนบัตรไว้ในกระปุกออมสินที่บ้านโดยไม่นำไปฝากธนาคาร",
+            "การซื้ออาหารกลางวันและค่าโดยสารรถประจำทาง"
+          ],
+          ans: 0,
+          reason: "หุ้น กองทุนรวม และธุรกิจร้านเบเกอรี่ ล้วนเป็นการจัดสรรเงินเพื่อมุ่งหวังผลตอบแทนในอนาคต (เงินปันผล ส่วนต่างราคา หรือกำไร)",
+          recap: "ช่องทางการลงทุนหลัก: ธุรกิจส่วนตัว, หุ้น, กองทุนรวม, พันธบัตร/หุ้นกู้, อสังหาริมทรัพย์, ทองคำ",
+          trick: "เช็กว่า 'ทำแล้วมีโอกาสงอกเงยเป็นรายได้/กำไรในอนาคตไหม?' → หุ้น กองทุน ธุรกิจ!",
+          tip: "การซื้อของใช้ส่วนตัวหรือเที่ยวจัดเป็น 'การบริโภค' ไม่ใช่การลงทุน"
+        },
+        {
+          id: 12, unit: 1, diff: "ปานกลาง", visual: "econ_risk_return", layout: "stacked", solSvg: "sol_save",
+          q: "จากกราฟความสัมพันธ์ระหว่างความเสี่ยงกับผลตอบแทน หากมีเพจออนไลน์ชักชวนลงทุนโดยอ้างว่า 'การันตีผลตอบแทน 30% ต่อเดือน ความเสี่ยง 0% เพียงแค่โอนเงินและชวนเพื่อนมาสมัคร' พิจารณาตามหลักการเงินแล้วเข้าข่ายลักษณะใด",
+          options: [
+            "เข้าข่ายแชร์ลูกโซ่หรือการหลอกลวงลงทุนออนไลน์ เพราะขัดต่อหลัก High Risk – High Return ไม่มีสินทรัพย์ใดที่ผลตอบแทนสูงมากโดยไร้ความเสี่ยง",
+            "เป็นการลงทุนที่ดีที่สุดเพราะให้ผลตอบแทนสูงกว่าพันธบัตรรัฐบาล",
+            "เป็นการออมภาคบังคับที่รับรองโดยธนาคารแห่งประเทศไทย",
+            "เป็นการกระจายความเสี่ยงที่ถูกต้องตามหลักเศรษฐศาสตร์"
+          ],
+          ans: 0,
+          reason: "ในโลกการเงินจริง ผลตอบแทนสูงย่อมมาพร้อมความเสี่ยงสูง (High Risk – High Return) การการันตีผลตอบแทนสูงเกินจริง (30%/เดือน = 360%/ปี) โดยอ้างว่าไม่เสี่ยงและเน้นหาสมาชิกเพิ่มคือสัญญาณอันตรายของแชร์ลูกโซ่",
+          recap: "จุดสังเกตแชร์ลูกโซ่: 1) การันตีผลตอบแทนสูงเกินจริง 2) อ้างว่าไร้ความเสี่ยง 3) เร่งรัดให้รีบโอนและชวนคนต่อ",
+          trick: "จำกฎเหล็ก: 'กำไรสูงเว่อร์ + เสี่ยง 0% + ชวนเพื่อน' = แชร์ลูกโซ่ 100%!",
+          tip: "โจทย์ทันเหตุการณ์ (Financial Literacy) ออกบ่อยมากในข้อสอบสังคมยุคปัจจุบัน"
+        },
+        {
+          id: 13, unit: 1, diff: "ปานกลาง", solSvg: "sol_save",
+          q: "คำกล่าวในวงการลงทุนที่ว่า 'อย่าใส่ไข่ทั้งหมดไว้ในตะกร้าใบเดียว (Don't put all your eggs in one basket)' หมายถึงหลักการลงทุนข้อใด",
+          options: [
+            "การกระจายความเสี่ยง (Diversification) โดยแบ่งเงินลงทุนในสินทรัพย์หลายประเภท เพื่อลดความเสียหายหากสินทรัพย์ใดขาดทุน",
+            "การนำเงินทั้งหมดไปซื้อหุ้นเพียงบริษัทเดียวที่ได้กำไรสูงสุด",
+            "การไม่นำเงินไปฝากธนาคารแต่เก็บไว้เป็นเงินสดทั้งหมด",
+            "การกู้เงินมาลงทุนให้ได้จำนวนมากที่สุดในครั้งเดียว"
+          ],
+          ans: 0,
+          reason: "การกระจายความเสี่ยง (เช่น แบ่งเงินลงในเงินฝาก พันธบัตร กองทุนรวม และหุ้น) ช่วยให้หากตลาดใดตกต่ำ สินทรัพย์อื่นยังช่วยพยุงพอร์ตการลงทุนไว้ได้",
+          recap: "Diversification = กระจายเงินลงทุนในสินทรัพย์หลากหลายประเภทเพื่อลดความเสี่ยงรวม",
+          trick: "ไข่หลายตะกร้า = ลงทุนหลายอย่าง = กระจายความเสี่ยง!",
+          tip: "กองทุนรวม (Mutual Fund) เป็นเครื่องมือที่ช่วยรายย่อยกระจายความเสี่ยงได้ดี"
+        },
+        {
+          id: 14, unit: 1, diff: "ปานกลาง", solSvg: "sol_save",
+          q: "หากประชาชนทั้งประเทศมีนิสัยการออมเพิ่มขึ้นและนำเงินไปฝากไว้กับสถาบันการเงิน จะส่งผลดีต่อ 'ระบบเศรษฐกิจโดยรวมของประเทศ' อย่างไร",
+          options: [
+            "สถาบันการเงินมีแหล่งเงินทุนหมุนเวียนมากขึ้น สามารถปล่อยสินเชื่อให้ภาคธุรกิจนำไปลงทุนขยายกิจการและสร้างงานได้",
+            "ทำให้ธนาคารต้องปิดกิจการเพราะมีเงินฝากมากเกินไป",
+            "ทำให้ราคาสินค้าทุกชนิดในประเทศพุ่งสูงขึ้นอย่างรวดเร็ว",
+            "ทำให้รัฐบาลไม่สามารถจัดเก็บภาษีได้"
+          ],
+          ans: 0,
+          reason: "เงินออมของภาคครัวเรือนคือแหล่งเงินทุนสำคัญในระบบเศรษฐกิจ ธนาคารจะทำหน้าที่เป็นตัวกลางนำเงินออมไปปล่อยกู้เพื่อการลงทุน (I) ก่อให้เกิดการจ้างงานและการเติบโตทางเศรษฐกิจ",
+          recap: "วงจรเศรษฐกิจ: การออมครัวเรือน (S) → สถาบันการเงิน → เงินลงทุนภาคธุรกิจ (I) → การจ้างงานและรายได้",
+          trick: "ออมในธนาคาร = เพิ่มแหล่งเงินทุนหมุนเวียนให้เศรษฐกิจประเทศ!",
+          tip: "ระวัง! การเก็บเงินไว้ใต้หมอน/ฝังดิน ไม่ช่วยหมุนเวียนในระบบเศรษฐกิจ"
+        },
+        {
+          id: 15, unit: 1, diff: "ยาก", solSvg: "sol_save",
+          q: "สมมติว่าอัตราเงินเฟ้ออยู่ที่ร้อยละ 3 ต่อปี แต่อัตราดอกเบี้ยเงินฝากออมทรัพย์อยู่ที่ร้อยละ 0.5 ต่อปี หากนางสาวเมย์เก็บเงินทั้งหมดไว้ในบัญชีออมทรัพย์นาน 10 ปีโดยไม่ลงทุนเพิ่ม จะเกิดผลกระทบใด",
+          options: [
+            "อำนาจซื้อที่แท้จริงของเงินออมจะลดลง เพราะราคาสินค้าแพงขึ้นเร็วกว่าดอกเบี้ยที่ได้รับ",
+            "อำนาจซื้อของเงินออมจะเพิ่มขึ้นอย่างรวดเร็วกว่าอัตราเงินเฟ้อ",
+            "จำนวนเงินต้นในสมุดบัญชีจะถูกธนาคารหักออกปีละ 3%",
+            "เงินเฟ้อไม่มีผลกระทบใด ๆ ต่อมูลค่าของเงินออม"
+          ],
+          ans: 0,
+          reason: "เมื่อผลตอบแทนจากการออม (0.5%) ต่ำกว่าอัตราเงินเฟ้อ (3%) แม้ตัวเลขเงินในบัญชีจะเพิ่มขึ้นเล็กน้อย แต่ของที่ซื้อได้จริง (อำนาจซื้อ) จะลดลงเรื่อย ๆ จึงควรแบ่งเงินส่วนเกินฉุกเฉินไปลงทุนให้ชนะเงินเฟ้อ",
+          recap: "ผลตอบแทนที่แท้จริง ≈ อัตราดอกเบี้ย − อัตราเงินเฟ้อ (ถ้าติดลบ = อำนาจซื้อลดลง)",
+          trick: "เงินเฟ้อ 3% > ดอกเบี้ย 0.5% → ของแพงขึ้นไวกว่าเงินงอก → อำนาจซื้อลดลง!",
+          tip: "นี่คือเหตุผลสำคัญว่าทำไมคนยุคใหม่ต้องรู้จักทั้ง 'การออม' และ 'การลงทุน'"
+        },
+        {
+          id: 16, unit: 1, diff: "ยาก", solSvg: "sol_save",
+          q: "คุณยายสมศรีอายุ 68 ปี เกษียณแล้ว มีเงินก้อนสุดท้ายสำหรับใช้จ่ายตลอดชีวิต ต้องการความมั่นคงของเงินต้นสูงสุดและรับดอกเบี้ยสม่ำเสมอ คุณยายควรเลือกลงทุนในสินทรัพย์ใดมากที่สุด",
+          options: [
+            "พันธบัตรรัฐบาลและเงินฝากประจำ (ความเสี่ยงต่ำมาก รักษาเงินต้นได้ดี)",
+            "คริปโทเคอร์เรนซีและหุ้นเก็งกำไรขนาดเล็กทั้งหมด 100%",
+            "นำเงินทั้งหมดไปลงทุนธุรกิจสตาร์ตอัปที่ยังไม่มีรายได้",
+            "ปล่อยกู้นอกระบบโดยไม่ทำสัญญา"
+          ],
+          ans: 0,
+          reason: "ผู้สูงอายุวัยเกษียณรับความเสี่ยงได้ต่ำเพราะไม่มีรายได้ประจำใหม่มาชดเชยหากขาดทุน จึงต้องเน้นสินทรัพย์ปลอดภัยสูง เช่น พันธบัตรรัฐบาล สลากออมสิน หรือเงินฝากประจำ",
+          recap: "การเลือกลงทุนต้องเหมาะกับ 'ช่วงวัย เป้าหมาย และระดับความเสี่ยงที่รับได้'",
+          trick: "วัยเกษียณ = ห้ามเงินต้นหาย → พันธบัตรรัฐบาล / เงินฝากประจำ!",
+          tip: "โจทย์วางแผนการเงินตามช่วงวัยเป็นแนววิเคราะห์ระดับ SMTE ที่ออกบ่อย"
+        },
+
+        // ==================== หน่วย 3: ปรัชญาของเศรษฐกิจพอเพียง (7 ข้อ: 2E, 3M, 2H) ====================
+        {
+          id: 17, unit: 2, diff: "ง่าย", visual: "econ_sep_3h2e", layout: "stacked", solSvg: "sol_sep",
+          q: "จากแผนภาพปรัชญาของเศรษฐกิจพอเพียง องค์ประกอบ '3 ห่วง' หมายถึงข้อใด",
+          options: [
+            "ความพอประมาณ, ความมีเหตุผล, และการมีภูมิคุ้มกันที่ดีในตัว",
+            "ความรู้, คุณธรรม, และความร่ำรวย",
+            "ความประหยัด, ความอดทน, และความสามัคคี",
+            "การผลิต, การบริโภค, และการแลกเปลี่ยน"
+          ],
+          ans: 0,
+          reason: "ปรัชญาของเศรษฐกิจพอเพียงประกอบด้วย 3 ห่วง (พอประมาณ, มีเหตุผล, มีภูมิคุ้มกันที่ดีในตัว) บนพื้นฐาน 2 เงื่อนไข (ความรู้ และคุณธรรม)",
+          recap: "3 ห่วง: พอประมาณ + มีเหตุผล + มีภูมิคุ้มกัน | 2 เงื่อนไข: ความรู้ + คุณธรรม",
+          trick: "จำง่าย ๆ: 3 ห่วง = 'พอ – เหตุ – ภูมิ' | 2 เงื่อนไข = 'รู้ – ธรรม'",
+          tip: "อย่าสลับเอา 'ความรู้' กับ 'คุณธรรม' มาตอบเป็น 3 ห่วง"
+        },
+        {
+          id: 18, unit: 2, diff: "ง่าย", solSvg: "sol_sep",
+          q: "ข้อใดกล่าวถึง 'เงื่อนไขคุณธรรม' ในปรัชญาของเศรษฐกิจพอเพียงได้ถูกต้องที่สุด",
+          options: [
+            "มีความตระหนักในคุณธรรม มีความซื่อสัตย์สุจริต มีความอดทน มีความเพียร และใช้สติปัญญาในการดำเนินชีวิต",
+            "มีความรอบรู้ในวิชาการต่าง ๆ อย่างรอบด้านและระมัดระวังในการนำความรู้มาเชื่อมโยง",
+            "การรู้จักประหยัดเงินเพื่อนำไปซื้อของฟุ่มเฟือยในภายหลัง",
+            "การทำเกษตรกรรมเพียงอย่างเดียวโดยไม่ประกอบอาชีพอื่น"
+          ],
+          ans: 0,
+          reason: "2 เงื่อนไขแยกชัดเจน: เงื่อนไขความรู้ (รอบรู้ รอบคอบ ระมัดระวัง) ส่วนเงื่อนไขคุณธรรม (ซื่อสัตย์สุจริต อดทน เพียร มีสติปัญญา ไม่โลภ ไม่เบียดเบียน)",
+          recap: "ความรู้ = รอบรู้ รอบคอบ ระมัดระวัง | คุณธรรม = ซื่อสัตย์ อดทน เพียร มีสติ",
+          trick: "เห็น 'ซื่อสัตย์ อดทน เพียร' = เงื่อนไขคุณธรรม | เห็น 'รอบรู้ รอบคอบ' = เงื่อนไขความรู้!",
+          tip: "เศรษฐกิจพอเพียงประยุกต์ใช้ได้กับ 'ทุกอาชีพ' ไม่ใช่เฉพาะเกษตรกรเท่านั้น"
+        },
+        {
+          id: 19, unit: 2, diff: "ปานกลาง", solSvg: "sol_sep",
+          q: "นักเรียนคนใดประยุกต์ใช้หลัก 'ความพอประมาณ' ในการซื้อของออนไลน์ได้เหมาะสมที่สุด",
+          options: [
+            "น้ำหวานซื้อรองเท้าผ้าใบคู่ใหม่เมื่อคู่เก่าชำรุด โดยเลือกราคาที่เหมาะสมกับเงินออมของตนเองโดยไม่ก่อหนี้",
+            "แพรวากดสั่งซื้อสินค้าทุกชิ้นที่มีโปรโมชัน Flash Sale 9.9 แม้จะไม่ได้ใช้งาน",
+            "ต้นกล้ายืมเงินเพื่อนเพื่อซื้อสกินเกมราคาแพงจะได้ไม่น้อยหน้าใคร",
+            "เมฆไม่ยอมซื้ออุปกรณ์การเรียนที่จำเป็นเลยเพราะกลัวเสียเงิน"
+          ],
+          ans: 0,
+          reason: "ความพอประมาณคือความพอดีที่ไม่น้อยเกินไป (ตระหนี่จนเดือดร้อน) และไม่มากเกินไป (ฟุ่มเฟือยเกินตัว) โดยไม่เบียดเบียนตนเองและผู้อื่น",
+          recap: "พอประมาณ = พอดี (ไม่มากเกินไป ไม่น้อยเกินไป ไม่เบียดเบียนตนและผู้อื่น)",
+          trick: "ตัด 'ตระหนี่เกินไป' (เมฆ) และ 'ฟุ่มเฟือย/ก่อหนี้' (แพรวา/ต้นกล้า) ออก → เหลือน้ำหวาน!",
+          tip: "ความพอประมาณไม่ได้แปลว่า 'ห้ามซื้อของ' แต่คือการซื้ออย่างพอดีกับฐานะและความจำเป็น"
+        },
+        {
+          id: 20, unit: 2, diff: "ปานกลาง", solSvg: "sol_sep",
+          q: "เกษตรกรผู้ปลูกทุเรียนตัดสินใจแบ่งพื้นที่บางส่วนมาปลูกพืชหมุนเวียนและเลี้ยงปลาร่วมด้วย เพื่อป้องกันความเสี่ยงหากราคาทุเรียนตกต่ำหรือเกิดภัยแล้ง การกระทำนี้สอดคล้องกับห่วงใดมากที่สุด",
+          options: ["การมีภูมิคุ้มกันที่ดีในตัว", "ความพอประมาณ", "เงื่อนไขคุณธรรม", "ความโลภในผลกำไร"],
+          ans: 0,
+          reason: "การเตรียมตัวให้พร้อมรับผลกระทบและการเปลี่ยนแปลงในอนาคต (ราคาตกต่ำ/ภัยแล้ง) ด้วยการทำเกษตรผสมผสาน คือ 'การมีภูมิคุ้มกันที่ดีในตัว'",
+          recap: "ภูมิคุ้มกันที่ดี = การเตรียมพร้อมรับความเสี่ยงและการเปลี่ยนแปลงในอนาคต",
+          trick: "เห็นคำว่า 'ป้องกันความเสี่ยง / เตรียมพร้อมรับอนาคต / ปลูกหลายอย่างเผื่อราคาตก' = มีภูมิคุ้มกัน!",
+          tip: "การออมเงินฉุกเฉินและการทำประกันสุขภาพก็ถือเป็นการสร้างภูมิคุ้มกันที่ดีเช่นกัน"
+        },
+        {
+          id: 21, unit: 2, diff: "ปานกลาง", solSvg: "sol_sep",
+          q: "ข้อใด 'ไม่ใช่' ความหมายที่ถูกต้องของห่วง 'ความมีเหตุผล' ตามปรัชญาของเศรษฐกิจพอเพียง",
+          options: [
+            "การตัดสินใจทำทุกอย่างเพื่อผลประโยชน์ส่วนตนให้ได้มากที่สุดโดยไม่สนใจผลกระทบต่อผู้อื่น",
+            "การตัดสินใจอย่างรอบคอบโดยพิจารณาจากเหตุปัจจัยที่เกี่ยวข้องอย่างครบถ้วน",
+            "การคำนึงถึงผลที่คาดว่าจะเกิดขึ้นจากการกระทำนั้น ๆ ทั้งต่อตนเองและสังคม",
+            "การเปรียบเทียบความคุ้มค่าและข้อมูลก่อนตัดสินใจซื้อสินค้าหรือลงทุน"
+          ],
+          ans: 0,
+          reason: "ความมีเหตุผลในเศรษฐกิจพอเพียงต้องพิจารณาเหตุปัจจัยและผลกระทบอย่างรอบคอบโดยไม่เบียดเบียนผู้อื่น ไม่ใช่ทำเพื่อประโยชน์ส่วนตนฝ่ายเดียว",
+          recap: "ความมีเหตุผล = ตัดสินใจจากเหตุปัจจัยที่แท้จริง + คำนึงถึงผลที่จะตามมาอย่างรอบคอบ",
+          trick: "ระวังคำลวง 'เพื่อประโยชน์ส่วนตน' หรือ 'ไม่สนผู้อื่น' ขัดกับหลักเศรษฐกิจพอเพียงทันที!",
+          tip: "โจทย์แนวนี้มักถามหาข้อที่ 'ไม่ใช่' อ่านคำถามให้ละเอียดก่อนตอบ"
+        },
+        {
+          id: 22, unit: 2, diff: "ยาก", solSvg: "sol_sep",
+          q: "เจ้าของร้านกาแฟขนาดเล็กต้องการขยายสาขาเพิ่มอีก 1 แห่ง จึงศึกษาทำเลและกำลังซื้อลูกค้าอย่างละเอียด ใช้เงินกำไรสะสมแทนการกู้หนี้เกินตัว และคัดเลือกเมล็ดกาแฟคุณภาพดีไม่หลอกลวงลูกค้า การกระทำนี้สะท้อนองค์ประกอบใดครบถ้วนที่สุด",
+          options: [
+            "เงื่อนไขความรู้ (ศึกษาทำเล), พอประมาณและมีภูมิคุ้มกัน (ใช้กำไรสะสมไม่กู้เกินตัว), และเงื่อนไขคุณธรรม (ซื่อสัตย์ไม่หลอกลูกค้า)",
+            "เฉพาะห่วงความพอประมาณเพียงอย่างเดียว",
+            "ขัดต่อหลักเศรษฐกิจพอเพียงเพราะการขยายธุรกิจถือว่าไม่พอเพียง",
+            "ใช้เฉพาะเงื่อนไขคุณธรรมโดยไม่ได้ใช้ความรู้เลย"
+          ],
+          ans: 0,
+          reason: "เศรษฐกิจพอเพียงไม่ได้ห้ามการขยายธุรกิจหรือการเติบโต แต่ส่งเสริมให้เติบโตอย่างมั่นคงบนฐานความรู้ (ศึกษาตลาด) พอประมาณ–มีภูมิคุ้มกัน (ไม่ก่อหนี้เกินตัว) และคุณธรรม (ซื่อสัตย์)",
+          recap: "ความเข้าใจผิดที่พบบ่อย: เศรษฐกิจพอเพียง ≠ ห้ามรวย/ห้ามขยายกิจการ แต่คือ 'เติบโตอย่างสมดุลและยั่งยืน'",
+          trick: "ตัดช้อยส์ที่บอกว่า 'ขยายธุรกิจ = ไม่พอเพียง' ทิ้งทันที!",
+          tip: "นี่คือคำถามวิเคราะห์ระดับ SMTE ที่ตรวจสอบความเข้าใจแก่นแท้ของปรัชญาเศรษฐกิจพอเพียง"
+        },
+        {
+          id: 23, unit: 2, diff: "ยาก", solSvg: "sol_sep",
+          q: "ในยุคดิจิทัล นักเรียนชั้น ม.2 สามารถนำหลักปรัชญาของเศรษฐกิจพอเพียงมาประยุกต์ใช้กับ 'การใช้โซเชียลมีเดียและ AI ช่วยเรียน' ได้ตรงประเด็นที่สุดในข้อใด",
+          options: [
+            "แบ่งเวลาใช้โซเชียลอย่างพอดีไม่กระทบการเรียน (พอประมาณ), ตรวจสอบแหล่งข่าวและใช้ AI ช่วยทบทวนแทนการลอกงาน (ความรู้และคุณธรรม), และตั้งรหัสผ่านปลอดภัยป้องกันมิจฉาชีพ (มีภูมิคุ้มกัน)",
+            "เลิกใช้อินเทอร์เน็ตและเทคโนโลยีทุกชนิดโดยเด็ดขาดเพื่อความพอเพียง",
+            "ใช้ AI ทำการบ้านส่งครูทั้งหมดเพื่อประหยัดเวลาและได้คะแนนสูง",
+            "ติดตามทุกกระแสไวรัลและซื้อสินค้าตามอินฟลูเอนเซอร์ทุกคน"
+          ],
+          ans: 0,
+          reason: "การประยุกต์เศรษฐกิจพอเพียงในโลกดิจิทัลคือการใช้เทคโนโลยีอย่างสมดุล มีวิจารณญาณ ซื่อสัตย์ทางวิชาการ และรู้เท่าทันภัยไซเบอร์",
+          recap: "เศรษฐกิจพอเพียงประยุกต์ได้กับทุกบริบทสมัยใหม่ ทั้งการเงิน เทคโนโลยี และการใช้สื่อออนไลน์",
+          trick: "จับคู่ครบทุกห่วง–เงื่อนไข: แบ่งเวลาพอดี + เช็กข่าว/ไม่ลอก AI + กันภัยไซเบอร์!",
+          tip: "การปฏิเสธเทคโนโลยีทั้งหมดไม่ใช่เศรษฐกิจพอเพียง เพราะขาดความพอดีและความรู้ทันโลก"
+        },
+
+        // ==================== หน่วย 4: การคุ้มครองผู้บริโภค (7 ข้อ: 2E, 3M, 2H) ====================
+        {
+          id: 24, unit: 3, diff: "ง่าย", visual: "econ_consumer5", layout: "stacked", solSvg: "sol_cons",
+          q: "กฎหมายหลักที่บัญญัติ 'สิทธิผู้บริโภค 5 ประการ' ในประเทศไทย และหมายเลขสายด่วนของสำนักงานคณะกรรมการคุ้มครองผู้บริโภค (สคบ.) คือข้อใด",
+          options: [
+            "พ.ร.บ. คุ้มครองผู้บริโภค พ.ศ. 2522 (และฉบับแก้ไขเพิ่มเติม) — สายด่วน 1166",
+            "พ.ร.บ. คุ้มครองเด็ก พ.ศ. 2546 — สายด่วน 191",
+            "พ.ร.บ. การศึกษาแห่งชาติ พ.ศ. 2542 — สายด่วน 1669",
+            "พ.ร.บ. จราจรทางบก พ.ศ. 2522 — สายด่วน 1112"
+          ],
+          ans: 0,
+          reason: "กฎหมายแม่บทด้านการคุ้มครองผู้บริโภคของไทยคือ พ.ร.บ. คุ้มครองผู้บริโภค พ.ศ. 2522 (แก้ไขเพิ่มเติมถึงปัจจุบัน) โดยมี สคบ. เป็นหน่วยงานหลัก รับเรื่องร้องเรียนทางสายด่วน 1166",
+          recap: "จำเลขสำคัญ: พ.ร.บ. คุ้มครองผู้บริโภค 2522 | สคบ. = 1166 | อย. = 1556",
+          trick: "สคบ. = 1166 (จำง่าย: หนึ่ง-หนึ่ง-หก-หก ปกป้องผู้บริโภค!)",
+          tip: "แยกสายด่วนให้ชัด: 191 (ตำรวจ), 1669 (การแพทย์ฉุกเฉิน), 1166 (สคบ.)"
+        },
+        {
+          id: 25, unit: 3, diff: "ง่าย", choiceType: "visual", solSvg: "sol_cons",
+          q: "หากนักเรียนต้องการเลือกซื้อ 'ปลั๊กพ่วงไฟฟ้าและหมวกกันน็อก' ให้ได้รับความปลอดภัยตามสิทธิผู้บริโภค ควรสังเกตเครื่องหมายรับรองมาตรฐานในภาพใด",
+          options: [
+            { svg: "opt_std_tis", label: "เครื่องหมาย มอก. (มาตรฐานอุตสาหกรรม)" },
+            { svg: "opt_std_fda", label: "เครื่องหมาย อย. (อาหารและยา)" },
+            { svg: "opt_std_q",   label: "เครื่องหมาย Q (สินค้าเกษตร)" },
+            { svg: "opt_std_no5", label: "ฉลากประหยัดไฟเบอร์ 5" }
+          ],
+          ans: 0,
+          reason: "ปลั๊กพ่วงไฟฟ้าและหมวกกันน็อกเป็นผลิตภัณฑ์อุตสาหกรรมควบคุมความปลอดภัย ต้องมีเครื่องหมาย มอก. (สำนักงานมาตรฐานผลิตภัณฑ์อุตสาหกรรม) ส่วน อย. ใช้กับอาหาร/ยา/เครื่องสำอาง และ Q ใช้กับสินค้าเกษตร",
+          recap: "อย. = อาหาร/ยา/เครื่องสำอาง | มอก. = เครื่องใช้ไฟฟ้า/อุตสาหกรรม | Q = สินค้าเกษตร | เบอร์ 5 = ประหยัดพลังงาน",
+          trick: "ปลั๊กไฟ/หมวกกันน็อก = สินค้าอุตสาหกรรม → มอก.!",
+          tip: "เครื่องหมายเหล่านี้ช่วยคุ้มครอง 'สิทธิที่จะได้รับความปลอดภัยจากการใช้สินค้าหรือบริการ'"
+        },
+        {
+          id: 26, unit: 3, diff: "ปานกลาง", visual: "econ_online_ad", layout: "side", solSvg: "sol_cons",
+          q: "จากภาพหน้าจอโฆษณาครีมหน้าขาวออนไลน์ที่ระบุว่า 'ขาวถาวรใน 3 ชม. ไม่มีเลข อย. และเขียนเงื่อนไขห้ามเปลี่ยนคืนทุกกรณีแม้สินค้าชำรุด' ร้านค้านี้ละเมิดสิทธิผู้บริโภคข้อใดบ้าง",
+          options: [
+            "ละเมิดสิทธิได้รับข่าวสารที่ถูกต้อง (โฆษณาเกินจริง), สิทธิได้รับความปลอดภัย (ไม่มี อย.), และสิทธิได้รับความเป็นธรรมในการทำสัญญา (ห้ามคืนแม้ชำรุด)",
+            "ละเมิดเฉพาะสิทธิที่จะมีอิสระในการเลือกซื้อสินค้าเท่านั้น",
+            "ไม่ละเมิดสิทธิใดเลย เพราะร้านค้าเขียนแจ้งเงื่อนไขไว้ล่วงหน้าแล้ว",
+            "ละเมิดเฉพาะกฎหมายจราจรเท่านั้น"
+          ],
+          ans: 0,
+          reason: "โฆษณาเกินจริงละเมิดสิทธิข้อ 1 (ข่าวสารถูกต้อง), ไม่มี อย. เสี่ยงสารปรอทละเมิดสิทธิข้อ 3 (ความปลอดภัย), และเงื่อนไข 'ห้ามคืนแม้ชำรุด' เป็นข้อสัญญาที่ไม่เป็นธรรมละเมิดสิทธิข้อ 4",
+          recap: "ข้อตกลงที่เอาเปรียบผู้บริโภค เช่น 'ซื้อแล้วไม่รับคืนแม้สินค้าชำรุด' ไม่มีผลบังคับใช้ตามกฎหมาย",
+          trick: "แม้ว่าร้านค้าจะเขียนดักไว้ แต่ถ้าขัดกฎหมายคุ้มครองผู้บริโภค ข้อความนั้นถือว่า 'ไม่เป็นธรรม'!",
+          tip: "กรณีนี้ผู้บริโภคสามารถแคปหน้าจอเก็บหลักฐานร้องเรียน อย. และ สคบ. 1166 ได้ทันที"
+        },
+        {
+          id: 27, unit: 3, diff: "ปานกลาง", solSvg: "sol_cons",
+          q: "ห้างสรรพสินค้าแห่งหนึ่งบังคับว่า 'หากลูกค้าต้องการซื้อน้ำตาลทราย จะต้องซื้อน้ำปลาราคาแพงพ่วงไปด้วย 1 ขวด จึงจะยอมขายให้' การกระทำนี้ละเมิดสิทธิผู้บริโภคประการใดโดยตรง",
+          options: [
+            "สิทธิที่จะมีอิสระในการเลือกหาสินค้าหรือบริการ",
+            "สิทธิที่จะได้รับความปลอดภัยจากการใช้สินค้าหรือบริการ",
+            "สิทธิที่จะได้รับการพิจารณาและชดเชยความเสียหาย",
+            "สิทธิที่จะได้รับความเป็นธรรมในการทำสัญญา"
+          ],
+          ans: 0,
+          reason: "การบังคับขายพ่วงทำให้ผู้บริโภคไม่มีอิสระในการตัดสินใจเลือกซื้อเฉพาะสินค้าที่ตนเองต้องการ ถือเป็นการละเมิดสิทธิข้อที่ 2 (อิสระในการเลือก)",
+          recap: "สิทธิข้อ 2 (อิสระในการเลือก): ผู้บริโภคต้องเลือกซื้อได้ตามความสมัครใจ ไม่ถูกบังคับขายพ่วงหรือข่มขู่",
+          trick: "เห็นคำว่า 'บังคับซื้อพ่วง' → ละเมิดสิทธิ 'อิสระในการเลือก' ทันที!",
+          tip: "จำคีย์เวิร์ด 5 สิทธิให้แม่น: 1.ข่าวสาร/ฉลาก 2.เลือกอิสระ 3.ปลอดภัย 4.สัญญาเป็นธรรม 5.ชดเชยเสียหาย"
+        },
+        {
+          id: 28, unit: 3, diff: "ปานกลาง", solSvg: "sol_cons",
+          q: "กานดาสั่งซื้อหูฟังไร้สายผ่านแพลตฟอร์มออนไลน์ เมื่อได้รับพัสดุและถ่ายวิดีโอขณะแกะกล่องพบว่าหูฟังแตกหักใช้งานไม่ได้ เธอจึงยื่นคำร้องขอคืนสินค้าและรับเงินคืนเต็มจำนวน การดำเนินการนี้เป็นการใช้สิทธิผู้บริโภคข้อใด",
+          options: [
+            "สิทธิที่จะได้รับการพิจารณาและชดเชยความเสียหาย",
+            "สิทธิที่จะได้รับข่าวสารรวมทั้งคำพรรณนาคุณภาพ",
+            "สิทธิที่จะมีอิสระในการเลือกหาสินค้าหรือบริการ",
+            "สิทธิที่จะได้รับความปลอดภัยจากการใช้สินค้า"
+          ],
+          ans: 0,
+          reason: "เมื่อสินค้าชำรุดเสียหายและผู้บริโภคเรียกร้องให้เปลี่ยนสินค้าใหม่หรือคืนเงินเต็มจำนวน เป็นการใช้สิทธิข้อที่ 5 (สิทธิที่จะได้รับการพิจารณาและชดเชยความเสียหาย)",
+          recap: "สิทธิข้อ 5 (ชดเชยความเสียหาย): ใช้เมื่อเกิดความเสียหายแล้วและผู้บริโภคเรียกร้องค่าชดเชย/คืนเงิน/เปลี่ยนของ",
+          trick: "ได้ของพัง → ขอคืนเงิน/เปลี่ยนใหม่ = สิทธิได้รับการพิจารณาและชดเชยความเสียหาย!",
+          tip: "การถ่ายวิดีโอขณะแกะกล่องพัสดุเป็นหลักฐานสำคัญมากในการใช้สิทธิคุ้มครองผู้บริโภคยุคออนไลน์"
+        },
+        {
+          id: 29, unit: 3, diff: "ยาก", solSvg: "sol_cons",
+          q: "ตามประกาศ สคบ. เรื่องมาตรการ 'ส่งดี (Dee-Delivery)' สำหรับบริการเก็บเงินปลายทาง (COD) ที่บังคับใช้เพื่อคุ้มครองผู้บริโภคยุคช้อปออนไลน์ ข้อใดคือสิทธิสำคัญที่ผู้บริโภคได้รับเพิ่มขึ้น",
+          options: [
+            "ผู้บริโภคมีสิทธิเปิดดูสินค้าก่อนชำระเงินได้ (โดยถ่ายวิดีโอไว้เป็นหลักฐาน) และหากพบว่าสินค้าไม่ตรงปกหรือไม่ได้สั่ง สามารถปฏิเสธการรับและไม่ต้องจ่ายเงินได้",
+            "ผู้บริโภคต้องจ่ายเงินให้พนักงานส่งของก่อนเสมอ ห้ามเปิดดูสินค้าเด็ดขาด",
+            "ผู้บริโภคสามารถนำสินค้าไปทดลองใช้ 7 วันแล้วค่อยจ่ายเงิน",
+            "ห้ามร้านค้าออนไลน์ทุกร้านใช้บริการเก็บเงินปลายทางอีกต่อไป"
+          ],
+          ans: 0,
+          reason: "มาตรการ 'ส่งดี' ของ สคบ. แก้ปัญหามิจฉาชีพส่งพัสดุ COD ยัดไส้ โดยให้สิทธิผู้รับเปิดดูสินค้าต่อหน้าพนักงานขนส่งก่อนจ่ายเงิน และให้บริษัทขนส่งถือเงินไว้ 5 วันเพื่อคุ้มครองผู้ซื้อ",
+          recap: "กฎหมายคุ้มครองผู้บริโภคมีการออกประกาศเพิ่มเติมให้ทันต่อปัญหาการซื้อขายออนไลน์ในปัจจุบัน",
+          trick: "มาตรการส่งดี (COD) = เปิดดูของก่อนจ่ายเงินได้ ถ้าไม่ตรงปกปฏิเสธได้ทันที!",
+          tip: "เป็นความรู้กฎหมายคุ้มครองผู้บริโภคทันเหตุการณ์ที่นักเรียนใช้ได้จริงในชีวิตประจำวัน"
+        },
+        {
+          id: 30, unit: 3, diff: "ยาก", solSvg: "sol_cons",
+          q: "คลินิกเสริมความงามแห่งหนึ่งให้ลูกค้าเซ็นสัญญาคอร์สเลเซอร์มูลค่า 50,000 บาท โดยมีตัวอักษรขนาดเล็กมากซ่อนอยู่ท้ายหน้าว่า 'หากลูกค้าแพ้หรือคลินิกปิดกิจการ ลูกค้าสละสิทธิเรียกร้องเงินคืนทุกกรณี' ข้อสัญญานี้มีผลทางกฎหมายอย่างไร",
+          options: [
+            "เป็นข้อสัญญาที่ไม่เป็นธรรมตามกฎหมาย ละเมิดสิทธิผู้บริโภคข้อที่ 4 จึงไม่มีผลบังคับใช้ และผู้บริโภคสามารถร้องเรียน สคบ. เพื่อขอเงินคืนได้",
+            "มีผลบังคับใช้เด็ดขาดเพราะลูกค้าลงลายมือชื่อไปแล้ว",
+            "คลินิกมีสิทธิยึดเงินทั้งหมดได้เพราะพิมพ์แจ้งไว้ในสัญญาแล้ว",
+            "ผู้บริโภคต้องจ่ายค่าปรับเพิ่มให้คลินิกอีก 50,000 บาท"
+          ],
+          ans: 0,
+          reason: "พ.ร.บ. ข้อสัญญาที่ไม่เป็นธรรมและ พ.ร.บ. คุ้มครองผู้บริโภค คุ้มครองไม่ให้ผู้ประกอบธุรกิจเขียนเงื่อนไขตัดสิทธิพื้นฐานหรือปัดความรับผิดชอบของตน แม้ลูกค้าจะเซ็นไปแล้ว ข้อความที่เอาเปรียบเกินสมควรย่อมใช้บังคับไม่ได้",
+          recap: "สิทธิข้อ 4 (ความเป็นธรรมในการทำสัญญา): ป้องกันสัญญาเอาเปรียบในธุรกิจคอร์สความงาม ฟิตเนส เช่าซื้อ และซื้อขายบ้าน",
+          trick: "สัญญาที่ปัดความรับผิดชอบทุกกรณีแม้ตัวเองผิด = ข้อสัญญาไม่เป็นธรรม → บังคับใช้ไม่ได้!",
+          tip: "ก่อนเซ็นสัญญาใด ๆ ควรอ่านให้ครบและเก็บสำเนาคู่ฉบับไว้เสมอ"
+        },
+
+        // ==================== หน่วย 5: ระบบเศรษฐกิจ (6 ข้อ: 2E, 2M, 2H) ====================
+        {
+          id: 31, unit: 4, diff: "ง่าย", visual: "econ_systems_spec", layout: "stacked", solSvg: "sol_sys",
+          q: "จากสเปกตรัมระบบเศรษฐกิจ 3 ระบบ ข้อใดคือลักษณะเด่นของ 'ระบบเศรษฐกิจแบบทุนนิยม (Capitalism)'",
+          options: [
+            "เอกชนมีเสรีภาพในการเป็นเจ้าของปัจจัยการผลิต ใช้กลไกราคาและแรงจูงใจด้านกำไรเป็นตัวขับเคลื่อน รัฐแทรกแซงน้อยมาก",
+            "รัฐเป็นเจ้าของและควบคุมปัจจัยการผลิตหลักทั้งหมดเพื่อจัดสรรให้ประชาชนอย่างเท่าเทียม",
+            "ประชาชนผลิตสินค้าเพื่อบริโภคเองตามจารีตประเพณี ไม่ใช้เงินตรา",
+            "รัฐบาลเป็นผู้กำหนดราคาสินค้าทุกชนิดในตลาดโดยห้ามเอกชนแข่งขัน"
+          ],
+          ans: 0,
+          reason: "ระบบทุนนิยม (หรือระบบตลาดเสรี) เน้นกรรมสิทธิ์ส่วนบุคคล เสรีภาพในการแข่งขัน และใช้กลไกราคา (อุปสงค์–อุปทาน) จัดสรรทรัพยากร โดยมีกำไรเป็นแรงจูงใจ",
+          recap: "ทุนนิยม = เอกชนเสรี + กลไกราคา + กำไร | สังคมนิยม = รัฐคุมปัจจัยหลัก + สวัสดิการ | ผสม = เอกชน + รัฐร่วมดูแล",
+          trick: "ทุนนิยม = เสรีภาพเอกชน + กลไกราคา + กำไร (รัฐยุ่งน้อยสุด)",
+          tip: "ข้อเสียสำคัญของทุนนิยมคือ อาจเกิดความเหลื่อมล้ำทางรายได้และการผูกขาด"
+        },
+        {
+          id: 32, unit: 4, diff: "ง่าย", choiceType: "visual", solSvg: "sol_sys",
+          q: "แผนภาพสัดส่วนบทบาทระหว่างภาคเอกชนกับภาครัฐในข้อใด ที่สอดคล้องกับ 'ระบบเศรษฐกิจแบบผสม' ของประเทศไทยมากที่สุด",
+          options: [
+            { svg: "opt_sys_mix", label: "เอกชนทำธุรกิจหลัก + รัฐดูแลสาธารณูปโภค/สวัสดิการ" },
+            { svg: "opt_sys_cap", label: "เอกชนเกือบทั้งหมด รัฐแทบไม่แทรกแซง" },
+            { svg: "opt_sys_soc", label: "รัฐควบคุมปัจจัยการผลิตหลักเกือบทั้งหมด" },
+            { svg: "opt_sys_trd", label: "ผลิตตามจารีตประเพณี 100%" }
+          ],
+          ans: 0,
+          reason: "ประเทศไทยใช้ระบบเศรษฐกิจแบบผสม (Mixed Economy) ที่เปิดเสรีให้ภาคเอกชนแข่งขันทางธุรกิจเป็นหลัก ขณะที่ภาครัฐเข้าไปดูแลกิจการสาธารณูปโภคพื้นฐาน (ไฟฟ้า ประปา รถไฟ) ควบคุมราคาสินค้าจำเป็น และจัดสวัสดิการสังคม",
+          recap: "ประเทศไทย = ระบบเศรษฐกิจแบบผสม (ค่อนไปทางทุนนิยม + รัฐกำกับดูแลสวัสดิการและสาธารณูปโภค)",
+          trick: "ไทย = แบบผสม → เอกชนทำธุรกิจหลัก (เช่น 65%) + รัฐดูแลสาธารณูปโภคและสวัสดิการ (เช่น 35%)!",
+          tip: "ปัจจุบันประเทศส่วนใหญ่ในโลกล้วนใช้ระบบเศรษฐกิจแบบผสมในสัดส่วนที่ต่างกัน"
+        },
+        {
+          id: 33, unit: 4, diff: "ปานกลาง", solSvg: "sol_sys",
+          q: "ข้อใดกล่าวถึง 'จุดเด่น' และ 'ข้อจำกัด' ของระบบเศรษฐกิจแบบสังคมนิยม (Socialism) ได้ถูกต้องที่สุด",
+          options: [
+            "จุดเด่น: ลดความเหลื่อมล้ำและจัดสวัสดิการพื้นฐานทั่วถึง | ข้อจำกัด: ขาดแรงจูงใจในการแข่งขันและพัฒนาสินค้านวัตกรรมใหม่ ๆ",
+            "จุดเด่น: เอกชนแข่งขันเสรีสูงสุด | ข้อจำกัด: รัฐไม่มีบทบาทดูแลประชาชนเลย",
+            "จุดเด่น: เกิดมหาเศรษฐีจำนวนมากอย่างรวดเร็ว | ข้อจำกัด: ไม่มีสวัสดิการรักษาพยาบาล",
+            "จุดเด่น: ไม่ต้องมีการวางแผนจากส่วนกลาง | ข้อจำกัด: ใช้กลไกราคา 100%"
+          ],
+          ans: 0,
+          reason: "ระบบสังคมนิยมให้รัฐคุมอุตสาหกรรมหลักและกระจายสวัสดิการ (การศึกษา สาธารณสุข) ทำให้ช่องว่างคนรวย–คนจนแคบลง แต่เพราะเอกชนมีเสรีภาพจำกัด จึงขาดแรงจูงใจในการคิดค้นนวัตกรรมและการทำงานให้มีประสิทธิภาพสูงสุด",
+          recap: "เทียบข้อดี–ข้อเสีย: ทุนนิยม (นวัตกรรมไว แต่เหลื่อมล้ำสูง) vs สังคมนิยม (เหลื่อมล้ำน้อย สวัสดิการดี แต่ขาดแรงจูงใจแข่งขัน)",
+          trick: "สังคมนิยม = รัฐดูแลทั่วถึง (เหลื่อมล้ำต่ำ) แต่เอกชนไม่ค่อยกระตือรือร้นแข่งกัน!",
+          tip: "การรู้ข้อดี–ข้อเสียของแต่ละระบบช่วยให้เข้าใจว่าทำไมโลกจึงนิยม 'ระบบแบบผสม'"
+        },
+        {
+          id: 34, unit: 4, diff: "ปานกลาง", solSvg: "sol_sys",
+          q: "การที่รัฐบาลไทยออกนโยบาย 'กำหนดราคาควบคุมน้ำตาลทรายและไข่ไก่' รวมถึงจัดโครงการ 'บัตรสวัสดิการแห่งรัฐและหลักประกันสุขภาพถ้วนหน้า' ขณะที่ยังเปิดเสรีให้เอกชนเปิดร้านค้าและโรงงานแข่งขันกัน สะท้อนลักษณะของระบบเศรษฐกิจใด",
+          options: [
+            "ระบบเศรษฐกิจแบบผสม",
+            "ระบบเศรษฐกิจแบบทุนนิยมเสรีสมบูรณ์",
+            "ระบบเศรษฐกิจแบบคอมมิวนิสต์",
+            "ระบบเศรษฐกิจแบบจารีตประเพณี"
+          ],
+          ans: 0,
+          reason: "เอกชนยังแข่งขันผลิตและขายสินค้าได้เสรี แต่รัฐเข้ามาแทรกแซงกลไกราคาในสินค้าจำเป็นเพื่อคุ้มครองผู้บริโภคและจัดสวัสดิการให้ผู้มีรายได้น้อย นี่คือหัวใจของระบบเศรษฐกิจแบบผสม",
+          recap: "บทบาทรัฐในระบบผสม: คุมสินค้าจำเป็น, ป้องกันการผูกขาด, จัดสาธารณูปโภค และดูแลสวัสดิการ",
+          trick: "เอกชนแข่งเสรี + รัฐคุมราคาสินค้าจำเป็น/แจกสวัสดิการ = แบบผสม!",
+          tip: "ถ้าเป็นทุนนิยมเสรีแท้ รัฐจะไม่เข้ามาควบคุมราคาสินค้าเลย"
+        },
+        {
+          id: 35, unit: 4, diff: "ยาก", solSvg: "sol_sys",
+          q: "หากประเทศ A เดิมใช้ระบบเศรษฐกิจแบบทุนนิยมเสรีมากจนเกิดปัญหา 'บริษัทยักษ์ใหญ่ผูกขาดตลาดและช่องว่างระหว่างคนรวยกับคนจนกว้างขึ้นมาก' รัฐบาลประเทศ A ควรปรับนโยบายอย่างไรเพื่อให้เกิดความสมดุลแบบระบบเศรษฐกิจผสม",
+          options: [
+            "ออกกฎหมายป้องกันการผูกขาด เก็บภาษีอัตราก้าวหน้าจากผู้มีรายได้สูง และนำงบประมาณมาจัดสวัสดิการการศึกษาและสาธารณสุขให้ประชาชน",
+            "ยกเลิกการเก็บภาษีทั้งหมดเพื่อให้บริษัทยักษ์ใหญ่ขยายกิจการได้เร็วขึ้น",
+            "ยึดทรัพย์สินของประชาชนทุกคนมาเป็นของรัฐ 100% และห้ามเอกชนค้าขาย",
+            "ปล่อยให้กลไกราคาจัดการเองโดยไม่เข้าไปกำกับดูแลใด ๆ"
+          ],
+          ans: 0,
+          reason: "การแก้จุดอ่อนของทุนนิยมด้วยแนวทางระบบผสมคือ รัฐต้องใช้กฎหมายแข่งขันทางการค้าป้องกันการผูกขาด และใช้ระบบภาษีก้าวหน้าช่วยกระจายรายได้ผ่านสวัสดิการสังคม โดยยังคงเปิดให้เอกชนทำธุรกิจได้",
+          recap: "ภาษีก้าวหน้า (รายได้มากเสียอัตราสูงกว่า) + กฎหมายกันผูกขาด = เครื่องมือลดความเหลื่อมล้ำของระบบผสม",
+          trick: "แก้ปัญหาทุนนิยมให้เป็น 'แบบผสม' = รัฐเข้ากำกับกันผูกขาด + กระจายสวัสดิการ (ไม่ใช่ยึดทุกอย่าง 100%!)",
+          tip: "โจทย์วิเคราะห์นโยบายเศรษฐกิจระดับ SMTE มักให้เลือกทางออกที่สมดุลไม่สุดโต่ง"
+        },
+        {
+          id: 36, unit: 4, diff: "ยาก", solSvg: "sol_sys",
+          q: "เพราะเหตุใดกิจการบางประเภท เช่น การผลิตไฟฟ้าหลัก การประปา และระบบรางรถไฟ จึงมักให้ 'ภาครัฐหรือรัฐวิสาหกิจ' เข้ามามีบทบาทหลักในการกำกับดูแลแม้อยู่ในระบบเศรษฐกิจแบบผสม",
+          options: [
+            "เพราะเป็นสาธารณูปโภคขั้นพื้นฐานที่ต้องใช้เงินลงทุนสูงมาก หากปล่อยให้เอกชนผูกขาดโดยไร้การกำกับ อาจตั้งราคาสูงจนประชาชนผู้มีรายได้น้อยเข้าไม่ถึง",
+            "เพราะภาคเอกชนไม่มีความรู้ด้านวิศวกรรมในการสร้างโรงไฟฟ้า",
+            "เพราะกิจการเหล่านี้ไม่จำเป็นต่อการดำรงชีวิตของประชาชน",
+            "เพราะต้องการให้เกิดการผูกขาดเพื่อทำกำไรสูงสุดให้แก่รัฐ"
+          ],
+          ans: 0,
+          reason: "สาธารณูปโภคขั้นพื้นฐานเป็นสิ่งจำเป็นต่อคนทั้งประเทศและมีลักษณะผูกขาดโดยธรรมชาติ (Natural Monopoly) รัฐจึงต้องกำกับดูแลเพื่อให้ประชาชนเข้าถึงได้ทั่วถึงในราคาที่เป็นธรรม",
+          recap: "เหตุผลที่รัฐดูแลสาธารณูปโภค: 1) ลงทุนสูงมาก 2) จำเป็นต่อทุกคน 3) ป้องกันการผูกขาดตั้งราคาแพง",
+          trick: "สาธารณูปโภค (น้ำ-ไฟ-รถไฟ) = จำเป็นต่อทุกคน → รัฐต้องคุมเพื่อให้ราคาเป็นธรรมและทั่วถึง!",
+          tip: "ตัวอย่างรัฐวิสาหกิจไทย: กฟผ., กปน., การรถไฟแห่งประเทศไทย"
+        },
+
+        // ==================== หน่วย 6: โครงสร้างและสาระสำคัญของพระไตรปิฎก (8 ข้อ: 3E, 3M, 2H) ====================
+        {
+          id: 37, unit: 5, diff: "ง่าย", visual: "bud_tripitaka", layout: "stacked", solSvg: "sol_tri",
+          q: "จากแผนภูมิโครงสร้างพระไตรปิฎก ข้อใดจับคู่ 'ปิฎกทั้ง 3' กับ 'จำนวนพระธรรมขันธ์' ได้ถูกต้อง (รวม 84,000 พระธรรมขันธ์)",
+          options: [
+            "พระวินัยปิฎก 21,000 • พระสุตตันตปิฎก 21,000 • พระอภิธรรมปิฎก 42,000",
+            "พระวินัยปิฎก 42,000 • พระสุตตันตปิฎก 21,000 • พระอภิธรรมปิฎก 21,000",
+            "พระวินัยปิฎก 28,000 • พระสุตตันตปิฎก 28,000 • พระอภิธรรมปิฎก 28,000",
+            "พระวินัยปิฎก 21,000 • พระสุตตันตปิฎก 42,000 • พระอภิธรรมปิฎก 21,000"
+          ],
+          ans: 0,
+          reason: "พระไตรปิฎกมีทั้งหมด 84,000 พระธรรมขันธ์ แบ่งเป็น พระวินัยปิฎก 21,000 + พระสุตตันตปิฎก 21,000 + พระอภิธรรมปิฎก 42,000 (มากที่สุดคิดเป็นครึ่งหนึ่งพอดี)",
+          recap: "84,000 = 21,000 (วินัย) + 21,000 (สุตตันตะ) + 42,000 (อภิธรรม)",
+          trick: "ท่องสัดส่วน 1 : 1 : 2 → อภิธรรมเยอะสุด (42,000) เท่ากับอีก 2 ปิฎกรวมกัน!",
+          tip: "คำว่า 'ปิฎก' แปลว่า ตะกร้า หรือ คัมภีร์ที่รวบรวมคำสอน (ไตรปิฎก = 3 ตะกร้า)"
+        },
+        {
+          id: 38, unit: 5, diff: "ง่าย", solSvg: "sol_tri",
+          q: "หากนักเรียนต้องการศึกษาเรื่อง 'ศีล 227 ข้อของพระภิกษุ ศีล 311 ข้อของพระภิกษุณี และระเบียบการทำสังฆกรรม (เช่น การอุปสมบท)' ควรเปิดค้นคว้าจากปิฎกใด",
+          options: ["พระวินัยปิฎก", "พระสุตตันตปิฎก", "พระอภิธรรมปิฎก", "อรรถกถา"],
+          ans: 0,
+          reason: "พระวินัยปิฎกรวบรวมพุทธบัญญัติ ข้อห้าม ข้ออนุญาต ระเบียบปฏิบัติของภิกษุ–ภิกษุณี และพิธีสังฆกรรมต่าง ๆ",
+          recap: "วินัยปิฎก = กฎระเบียบ/ศีล/สังฆกรรม | สุตตันตปิฎก = เรื่องเล่า/ชาดก/เทศนา | อภิธรรมปิฎก = วิชาการล้วน",
+          trick: "เห็น 'ศีล / ข้อห้าม / ระเบียบสงฆ์ / สังฆกรรม' → พระวินัยปิฎก ทันที!",
+          tip: "จำง่าย ๆ: วินัย = ระเบียบวินัยของสงฆ์"
+        },
+        {
+          id: 39, unit: 5, diff: "ง่าย", choiceType: "visual", solSvg: "sol_tri",
+          q: "แผนภูมิแท่งในภาพใดแสดงสัดส่วนจำนวน 'พระธรรมขันธ์' ของพระวินัยปิฎก พระสุตตันตปิฎก และพระอภิธรรมปิฎก ได้ถูกต้อง",
+          options: [
+            { svg: "opt_tri_ok",  label: "วินัย 21k : สุตฯ 21k : อภิฯ 42k" },
+            { svg: "opt_tri_no1", label: "วินัย 42k : สุตฯ 21k : อภิฯ 21k" },
+            { svg: "opt_tri_no2", label: "เท่ากันทั้ง 3 ปิฎก" },
+            { svg: "opt_tri_no3", label: "วินัย 21k : สุตฯ 42k : อภิฯ 21k" }
+          ],
+          ans: 0,
+          reason: "พระอภิธรรมปิฎกมี 42,000 พระธรรมขันธ์ จึงมีแท่งสูงเป็น 2 เท่าของพระวินัยปิฎก (21,000) และพระสุตตันตปิฎก (21,000)",
+          recap: "สัดส่วนความสูงแท่ง: วินัย (1 ส่วน) : สุตตันตะ (1 ส่วน) : อภิธรรม (2 ส่วน)",
+          trick: "มองหาภาพที่ 'แท่งขวาสุด (อภิธรรม) สูงเป็น 2 เท่า' ของสองแท่งแรก!",
+          tip: "แม้พระอภิธรรมปิฎกจะมีพระธรรมขันธ์มากที่สุด แต่จำนวนเล่ม (ฉบับสยามรัฐ 45 เล่ม) คือ วินัย 8, สุตตันตะ 25, อภิธรรม 12 เล่ม"
+        },
+        {
+          id: 40, unit: 5, diff: "ปานกลาง", solSvg: "sol_tri",
+          q: "ชาดกเรื่อง 'พระมหาชนก' ที่สอนเรื่องความเพียร และพระธรรมเทศนาที่พระพุทธเจ้าทรงแสดงแก่บุคคลต่าง ๆ โดยอ้างอิงสถานที่และเหตุการณ์ประกอบ ถูกจัดรวมไว้ในปิฎกใด",
+          options: ["พระสุตตันตปิฎก", "พระวินัยปิฎก", "พระอภิธรรมปิฎก", "พระไตรสิกขา"],
+          ans: 0,
+          reason: "พระสุตตันตปิฎก (พระสูตร) รวบรวมพระธรรมเทศนาที่ตรัสสอนโดยอิงบุคคล เหตุการณ์ เรื่องเล่า อุปมาอุปไมย และชาดก ทำให้เข้าใจง่ายเหมาะแก่คนทั่วไป",
+          recap: "พระสุตตันตปิฎกแบ่งเป็น 5 นิกาย (ทีฆะ, มัชฌิมะ, สังยุตตะ, อังคุตตระ, ขุททกะ — ชาดกอยู่ในขุททกนิกาย)",
+          trick: "เห็น 'เรื่องเล่า / บุคคล / เหตุการณ์ / ชาดก / อุปมา' = พระสุตตันตปิฎก!",
+          tip: "ปฐมเทศนา 'ธัมมจักกัปปวัตตนสูตร' ก็อยู่ในพระสุตตันตปิฎกเช่นกัน"
+        },
+        {
+          id: 41, unit: 5, diff: "ปานกลาง", solSvg: "sol_tri",
+          q: "ข้อใดอธิบายลักษณะเด่นของ 'พระอภิธรรมปิฎก' ได้ถูกต้องที่สุด",
+          options: [
+            "เป็นหลักธรรมทางวิชาการล้วน ๆ จำแนกสภาวะธรรมเป็นหมวดหมู่และปัจจัยอย่างละเอียด (เช่น จิต เจตสิก รูป นิพพาน) โดยไม่กล่าวอ้างบุคคลหรือเหตุการณ์ประกอบ",
+            "เป็นเรื่องเล่านิทานชาดก 500 ชาติเพื่อให้เด็กอ่านเข้าใจง่าย",
+            "เป็นข้อบังคับลงโทษพระสงฆ์ที่ทำผิดพระวินัย",
+            "เป็นบทสวดมนต์ทำวัตรเช้า–เย็นของฆราวาส"
+          ],
+          ans: 0,
+          reason: "พระอภิธรรมปิฎก (7 คัมภีร์ เช่น ธัมมสังคณี, วิภังค์, ปัฏฐาน) เป็นธรรมะขั้นสูงเชิงวิชาการล้วน ๆ อธิบายปรมัตถธรรม 4 (จิต เจตสิก รูป นิพพาน) โดยไม่อิงบุคคลหรือสถานที่",
+          recap: "7 คัมภีร์อภิธรรม (หัวใจอภิธรรม): สัง-วิ-ธา-ปุ-กะ-ยะ-ปะ (ธัมมสังคณี, วิภังค์, ธาตุกถา, ปุคคลบัญญัติ, กถาวัตถุ, ยมก, ปัฏฐาน)",
+          trick: "อภิธรรม = วิชาการล้วน ไม่อิงบุคคล/เรื่องเล่า (สัง-วิ-ธา-ปุ-กะ-ยะ-ปะ)!",
+          tip: "คำว่า 'อภิ' แปลว่า ยิ่งใหญ่/ละเอียดลึกซึ้ง"
+        },
+        {
+          id: 42, unit: 5, diff: "ปานกลาง", solSvg: "sol_tri",
+          q: "พระพุทธเจ้าตรัสไว้ก่อนเสด็จดับขันธปรินิพพานว่า 'ธรรมและวินัยที่เราแสดงแล้วและบัญญัติไว้ดีแล้ว จักเป็นศาสดาของพวกเธอเมื่อเราล่วงลับไป' พุทธพจน์นี้ชี้ให้เห็นความสำคัญของพระไตรปิฎกในข้อใด",
+          options: [
+            "พระไตรปิฎกคือแหล่งรวบรวมพระธรรมวินัยซึ่งเป็นตัวแทนพระศาสดา และเป็นหลักฐานอ้างอิงสูงสุดในการตัดสินความถูก–ผิดทางพระพุทธศาสนา",
+            "พระไตรปิฎกเป็นเพียงหนังสือประวัติศาสตร์ที่ไม่ต้องนำมาปฏิบัติ",
+            "พระไตรปิฎกมีไว้ให้เฉพาะพระภิกษุอ่านเท่านั้น ฆราวาสห้ามศึกษา",
+            "พระไตรปิฎกสามารถแก้ไขดัดแปลงเนื้อหาได้ตามความนิยมของสังคม"
+          ],
+          ans: 0,
+          reason: "พระไตรปิฎกทำหน้าที่รักษาพระธรรมวินัยอันเป็นตัวแทนพระพุทธเจ้าให้บริสุทธิ์สืบทอดมาจนปัจจุบัน เป็นมาตรฐานกลางในการตรวจสอบคำสอน",
+          recap: "คุณค่าพระไตรปิฎก: 1) แทนพระศาสดา 2) มาตรฐานอ้างอิงคำสอน 3) แหล่งศึกษาพัฒนาชีวิตและสังคม",
+          trick: "พระธรรมวินัย = ตัวแทนพระศาสดา → รวบรวมไว้ใน 'พระไตรปิฎก'!",
+          tip: "ข้อสอบเก่าศึกษานารีออกถามบ่อยว่า 'เมื่อเรานิพพานแล้ว สิ่งใดจักเป็นตัวแทนของเรา' → พระธรรมวินัย"
+        },
+        {
+          id: 43, unit: 5, diff: "ยาก", solSvg: "sol_tri",
+          q: "หากเปรียบเทียบความสัมพันธ์ระหว่าง 'พระไตรปิฎก 3 ปิฎก' กับ 'ไตรสิกขา (ศีล สมาธิ ปัญญา)' ข้อใดจับคู่ได้สอดคล้องกันมากที่สุด",
+          options: [
+            "พระวินัยปิฎก (เน้นศีล) • พระสุตตันตปิฎก (เน้นสมาธิและหลักปฏิบัติ) • พระอภิธรรมปิฎก (เน้นปัญญาขั้นลึกซึ้ง)",
+            "พระวินัยปิฎก (เน้นปัญญา) • พระสุตตันตปิฎก (เน้นศีล) • พระอภิธรรมปิฎก (เน้นสมาธิ)",
+            "ทั้ง 3 ปิฎกเน้นเฉพาะเรื่องศีลเพียงอย่างเดียว",
+            "พระไตรปิฎกไม่เกี่ยวข้องกับไตรสิกขาเลย"
+          ],
+          ans: 0,
+          reason: "พระวินัยปิฎกวางกรอบพฤติกรรมกายวาจา (อธิศีลสิกขา), พระสุตตันตปิฎกสอนการฝึกจิตและดำเนินชีวิต (อธิจิตตสิกขา), และพระอภิธรรมปิฎกวิเคราะห์สภาวะธรรมตามความเป็นจริง (อธิปัญญาสิกขา)",
+          recap: "ไตรปิฎก ↔ ไตรสิกขา: วินัย–ศีล | สุตตันตะ–สมาธิ | อภิธรรม–ปัญญา",
+          trick: "จำคู่ตรงลำดับ: วินัย(ศีล) → สุตฯ(สมาธิ) → อภิธรรม(ปัญญา)!",
+          tip: "การเชื่อมโยงโครงสร้างพระไตรปิฎกกับไตรสิกขาเป็นโจทย์วิเคราะห์ระดับ SMTE"
+        },
+        {
+          id: 44, unit: 5, diff: "ยาก", solSvg: "sol_tri",
+          q: "เหตุการณ์ใดที่นำไปสู่การทำ 'ปฐมสังคายนา' (การสังคายนาพระไตรปิฎกครั้งแรก) หลังพุทธปรินิพพาน 3 เดือน เพื่อรักษามาตรฐานคำสอนให้คงอยู่",
+          options: [
+            "พระมหากัสสปะได้ยินพระสุภัททะกล่าวจาบจ้วงพระธรรมวินัย จึงชักชวนพระอรหันต์ 500 รูปมาร่วมร้อยกรองและทบทวนพระธรรมวินัยไว้เป็นหมวดหมู่",
+            "เพราะคัมภีร์ใบลานถูกไฟไหม้เสียหายทั้งหมด",
+            "เพราะต้องการแปลพระไตรปิฎกเป็นภาษาอังกฤษ",
+            "เพราะพระเจ้าอโศกมหาราชทรงสั่งให้จัดทำขึ้นทันทีในวันปรินิพพาน"
+          ],
+          ans: 0,
+          reason: "หลังพุทธปรินิพพาน 7 วัน พระสุภัททะ (ผู้บวชเมื่อแก่) กล่าวดีใจว่าจะไม่มีใครคอยห้ามปรามอีก พระมหากัสสปะเกรงว่าพระธรรมวินัยจะเสื่อม จึงจัดทำปฐมสังคายนาที่ถ้ำสัตตบรรณคูหา กรุงราชคฤห์ (พระเจ้าอชาตศัตรูอุปถัมภ์)",
+          recap: "ปฐมสังคายนา: ประธาน = พระมหากัสสปะ | วิสัชนาพระวินัย = พระอุบาลี | วิสัชนาพระธรรม = พระอานนท์",
+          trick: "จำ 3 พระอรหันต์ปฐมสังคายนา: ประธาน-กัสสปะ | วินัย-อุบาลี | ธรรม-อานนท์!",
+          tip: "ในครั้งแรกยังใช้การท่องจำสืบต่อกัน (มุขปาฐะ) เพิ่งมาจารึกลงใบลานเป็นลายลักษณ์อักษรในครั้งที่ 5 ที่ศรีลังกา"
+        },
+
+        // ==================== หน่วย 7: หลักธรรมทางพระพุทธศาสนา (9 ข้อ: 3E, 4M, 2H) ====================
+        {
+          id: 45, unit: 6, diff: "ง่าย", visual: "bud_dhammakun6", layout: "stacked", solSvg: "sol_dham",
+          q: "จากแผนผังธรรมคุณ 6 ประการ ข้อความที่ว่า 'หลักธรรมของพระพุทธเจ้าเป็นความจริงแท้ที่ใช้ได้ทุกยุคทุกสมัย ไม่ล้าสมัยแม้ผ่านไปกว่า 2,500 ปี' ตรงกับธรรมคุณข้อใด",
+          options: ["อกาลิโก (ไม่จำกัดกาลเวลา)", "สวากขาโต (ตรัสไว้ดีแล้ว)", "เอหิปัสสิโก (ควรเรียกให้มาพิสูจน์)", "โอปนยิโก (ควรน้อมนำเข้ามาใส่ตัว)"],
+          ans: 0,
+          reason: "'อกาลิโก' (อะ + กาล + อิกะ) แปลว่า ไม่ประกอบด้วยกาลเวลา คือเป็นจริงเสมอทุกยุคสมัยและให้ผลไม่จำกัดเวลาเมื่อลงมือปฏิบัติ",
+          recap: "ธรรมคุณ 6: สวากขาโต(ดีแล้ว), สันทิฏฐิโก(เห็นเอง), อกาลิโก(ไม่จำกัดเวลา), เอหิปัสสิโก(ท้าพิสูจน์), โอปนยิโก(น้อมใส่ตัว), ปัจจัตตัง(รู้เฉพาะตน)",
+          trick: "เห็นคำว่า 'กาล' ใน อกาลิโก = กาลเวลา (ไม่จำกัดเวลา/ไม่ล้าสมัย)!",
+          tip: "ธรรมคุณ 'เอหิปัสสิโก' (ท้าให้มาพิสูจน์ได้) สอดคล้องกับกระบวนการทางวิทยาศาสตร์มากที่สุด"
+        },
+        {
+          id: 46, unit: 6, diff: "ง่าย", visual: "bud_ariyasaj4", layout: "stacked", solSvg: "sol_dham",
+          q: "จากแผนภาพกรอบอริยสัจ 4 หากนักเรียน ม.2 กำลังประสบปัญหา 'สอบกลางภาคได้คะแนนตกต่ำ' แล้วพบว่าสาเหตุเกิดจากการ 'ติดเกมและไม่ทบทวนบทเรียน' จากนั้นจึง 'จัดตารางอ่านหนังสือและตั้งใจเรียนในห้อง' การจัดตารางอ่านหนังสือตรงกับข้อใดในอริยสัจ 4",
+          options: ["มรรค (หนทางแห่งการดับทุกข์ — ควรเจริญ)", "ทุกข์ (สภาพปัญหา — ควรรู้)", "สมุทัย (สาเหตุของปัญหา — ควรละ)", "นิโรธ (เป้าหมายความสำเร็จ — ควรทำให้แจ้ง)"],
+          ans: 0,
+          reason: "คะแนนตกต่ำ = ทุกข์ | ติดเกมไม่ทบทวน = สมุทัย | สอบได้คะแนนดีขึ้น = นิโรธ | จัดตารางอ่านหนังสือตั้งใจเรียน = มรรค (วิธีแก้ปัญหา)",
+          recap: "อริยสัจ 4 แบบปัญหา–ทางแก้: ทุกข์(ปัญหา) ← สมุทัย(สาเหตุ) | นิโรธ(เป้าหมาย) ← มรรค(วิธีลงมือแก้)",
+          trick: "ลงมือทำวิธีแก้ปัญหา (อ่านหนังสือ/ติวกับเพื่อน) = มรรค ทันที!",
+          tip: "ข้อสอบเก่าศึกษานารีออกวิเคราะห์อริยสัจ 4 จากสถานการณ์การเรียนของนักเรียนบ่อยมาก"
+        },
+        {
+          id: 47, unit: 6, diff: "ง่าย", solSvg: "sol_dham",
+          q: "พระรัตนตรัยประกอบด้วย พระพุทธ พระธรรม และพระสงฆ์ ข้อใดคือ 'หน้าที่สำคัญของพระสงฆ์' ในฐานะองค์ประกอบหนึ่งของพระรัตนตรัย",
+          options: [
+            "เป็นผู้ปฏิบัติดีปฏิบัติชอบตามพระธรรมวินัย และสืบทอดเผยแผ่คำสอนของพระพุทธเจ้าให้ดำรงอยู่",
+            "เป็นผู้ตรัสรู้หลักธรรมอริยสัจ 4 ด้วยพระองค์เองเป็นพระองค์แรก",
+            "เป็นคำสอนที่จารึกไว้ในพระไตรปิฎก",
+            "เป็นผู้บัญญัติกฎหมายคุ้มครองผู้บริโภค"
+          ],
+          ans: 0,
+          reason: "พระพุทธ = ผู้ตรัสรู้และสั่งสอน | พระธรรม = คำสอนอันประเสริฐ | พระสงฆ์ = ผู้ฟังคำสอน ปฏิบัติตาม และสืบทอดเผยแผ่พระพุทธศาสนา",
+          recap: "พระรัตนตรัยครบทั้ง 3 องค์ครั้งแรกใน 'วันอาสาฬหบูชา' (เมื่อพระอัญญาโกณฑัญญะบรรลุธรรมและบวชเป็นพระสงฆ์รูปแรก)",
+          trick: "พระพุทธ(ผู้สอน) + พระธรรม(คำสอน) + พระสงฆ์(ผู้ปฏิบัติและสืบทอด)!",
+          tip: "พุทธบริษัท 4 (ภิกษุ ภิกษุณี อุบาสก อุบาสิกา) ล้วนมีส่วนช่วยกันธำรงพระพุทธศาสนา"
+        },
+        {
+          id: 48, unit: 6, diff: "ปานกลาง", solSvg: "sol_dham",
+          q: "ธรรมคุณข้อ 'เอหิปัสสิโก' (ควรเรียกให้มาดู/มาพิสูจน์) มีความสอดคล้องกับ 'กระบวนการทางวิทยาศาสตร์' ในประเด็นใดมากที่สุด",
+          options: [
+            "เปิดกว้างให้ทดลองปฏิบัติและพิสูจน์ความจริงด้วยเหตุผลและประสบการณ์ตรง ไม่บังคับให้เชื่ออย่างงมงาย",
+            "บังคับให้เชื่อตามตำราเก่าโดยห้ามตั้งคำถาม",
+            "ต้องใช้กล้องจุลทรรศน์ส่องดูพระธรรมเท่านั้น",
+            "เชื่อเฉพาะเรื่องที่มองเห็นด้วยตาเปล่าแต่ไม่ใช้เหตุผล"
+          ],
+          ans: 0,
+          reason: "พระพุทธศาสนาเป็นศาสนาแห่งเหตุผลและปัญญา (เอหิปัสสิโก + กาลามสูตร) ท้าให้ผู้ศึกษาเข้ามาทดลองปฏิบัติและตรวจสอบด้วยตนเอง คล้ายกับวิธีการทดลองพิสูจน์สมมติฐานทางวิทยาศาสตร์",
+          recap: "เอหิปัสสิโก = ท้าพิสูจน์ได้ | สันทิฏฐิโก = ผู้ปฏิบัติเห็นผลเอง | ปัจจัตตัง = รู้ได้เฉพาะตน",
+          trick: "เอหิปัสสิโก = Come and see (มาดูมาพิสูจน์ด้วยตัวเอง) → ตรงกับวิทยาศาสตร์!",
+          tip: "หลักธรรมนี้เชื่อมโยงได้ดีมากกับอัตลักษณ์ห้องเรียนพิเศษวิทยาศาสตร์ SMTE"
+        },
+        {
+          id: 49, unit: 6, diff: "ปานกลาง", solSvg: "sol_dham",
+          q: "ในกรอบ 'สมุทัย' (สาเหตุแห่งทุกข์) ข้อใดจัดอยู่ในหลัก 'อบายมุข 6' (หนทางแห่งความเสื่อม) ที่ส่งผลเสียต่อวัยรุ่นและครอบครัวในสังคมปัจจุบันมากที่สุด",
+          options: [
+            "การเสพสิ่งเสพติด–ดื่มสุรา, การเล่นพนันออนไลน์, การคบคนชั่วเป็นมิตร และความเกียจคร้านการงาน",
+            "การรักการอ่าน การออกกำลังกาย และการออมเงิน",
+            "การให้ทาน การพูดไพเราะ และการช่วยเหลือกิจกรรมชุมชน",
+            "การตั้งใจเรียน การรู้จักแบ่งเวลา และการฝึกสมาธิ"
+          ],
+          ans: 0,
+          reason: "อบายมุข 6 (ทางแห่งความฉิบหาย) ได้แก่ 1) ติดน้ำเมา/สิ่งเสพติด 2) เที่ยวกลางคืน 3) เที่ยวดูการละเล่น 4) ติดการพนัน 5) คบคนชั่วเป็นมิตร 6) เกียจคร้านการทำงาน",
+          recap: "อบายมุข 6 จัดอยู่ในหมวด 'สมุทัย' (สิ่งที่ควรละ) เพราะนำความเสื่อมมาสู่ชีวิตและทรัพย์สิน",
+          trick: "จำอบายมุข 6: เมา – เที่ยวดึก – ดูเล่น – พนัน – คบชั่ว – ขี้เกียจ!",
+          tip: "พนันออนไลน์และบุหรี่ไฟฟ้าเป็นรูปแบบอบายมุขร่วมสมัยที่มักถูกนำมาออกเป็นโจทย์สถานการณ์"
+        },
+        {
+          id: 50, unit: 6, diff: "ปานกลาง", solSvg: "sol_dham",
+          q: "นักเรียนชั้น ม.2 ต้องการเตรียมตัวสอบกลางภาคให้ประสบความสำเร็จ จึงสร้างความรักความพอใจในวิชาที่เรียน (ฉันทะ), ขยันทบทวนสม่ำเสมอ (วิริยะ), เอาใจใส่จดจ่อ (จิตตะ), และหมั่นวิเคราะห์ทบทวนจุดผิดพลาดของตน (วิมังสา) หลักธรรมนี้จัดอยู่ในกลุ่มใดของอริยสัจ 4",
+          options: ["อิทธิบาท 4 — จัดอยู่ในกลุ่ม 'มรรค' (ธรรมที่ควรเจริญ)", "อบายมุข 6 — จัดอยู่ในกลุ่ม 'สมุทัย'", "ขันธ์ 5 — จัดอยู่ในกลุ่ม 'ทุกข์'", "นิพพาน — จัดอยู่ในกลุ่ม 'นิโรธ'"],
+          ans: 0,
+          reason: "อิทธิบาท 4 (ฉันทะ วิริยะ จิตตะ วิมังสา) คือหลักธรรมแห่งความสำเร็จ เป็นข้อปฏิบัติที่ควรลงมือทำ จึงจัดอยู่ในกรอบ 'มรรค' ของอริยสัจ 4",
+          recap: "อิทธิบาท 4 (หัวใจความสำเร็จ): ฉันทะ(รัก) + วิริยะ(เพียร) + จิตตะ(ใส่ใจ) + วิมังสา(ไตร่ตรองตรวจสอบ)",
+          trick: "เห็น 'ฉันทะ-วิริยะ-จิตตะ-วิมังสา' = อิทธิบาท 4 (อยู่ฝั่งมรรค!)",
+          tip: "วิมังสา (การวิเคราะห์ตรวจจุดอ่อนของตน) คือสิ่งที่นักเรียนกำลังทำเมื่อดูเฉลยข้อที่ผิด!"
+        },
+        {
+          id: 51, unit: 6, diff: "ปานกลาง", solSvg: "sol_dham",
+          q: "หลักธรรม 'สังคหวัตถุ 4' (ทาน ปิยวาจา อัตถจริยา สมานัตตตา) มีบทบาทสำคัญต่อการแก้ปัญหาในห้องเรียนและชุมชนอย่างไร",
+          options: [
+            "เป็นเครื่องยึดเหนี่ยวจิตใจ สร้างความรัก ความสามัคคี และการอยู่ร่วมกันอย่างสันติสุขในหมู่คณะ",
+            "เป็นหลักธรรมสำหรับใช้แข่งขันเอาชนะผู้อื่นให้ได้มากที่สุด",
+            "เป็นกฎระเบียบลงโทษผู้กระทำผิดกฎหมายอาญา",
+            "เป็นวิธีคำนวณดอกเบี้ยเงินฝากในธนาคาร"
+          ],
+          ans: 0,
+          reason: "สังคหวัตถุ 4 (1.ทาน-แบ่งปัน 2.ปิยวาจา-พูดจาไพเราะ 3.อัตถจริยา-บำเพ็ญประโยชน์ 4.สมานัตตตา-วางตนเสมอต้นเสมอปลายไม่ถือตัว) เป็นธรรมะสร้างความสามัคคีในสังคม",
+          recap: "สังคหวัตถุ 4: ทาน(ให้) • ปิยวาจา(พูดดี) • อัตถจริยา(ช่วยงานส่วนรวม) • สมานัตตตา(เสมอต้นเสมอปลาย)",
+          trick: "สังคหวัตถุ = ธรรมะ 'ผูกใจคน' สร้างความสามัคคีในห้องเรียนและชุมชน!",
+          tip: "จัดอยู่ในกลุ่ม 'มรรค' ในกรอบอริยสัจ 4 เช่นเดียวกัน"
+        },
+        {
+          id: 52, unit: 6, diff: "ยาก", solSvg: "sol_dham",
+          q: "หลักธรรม 'ทิฏฐธัมมิกัตถประโยชน์ 4' (อุฏฐานสัมปทา-ขยันหา, อารักขสัมปทา-รู้จักเก็บ, กัลยาณมิตตตา-คบคนดี, สมชีวิตา-เลี้ยงชีพพอดี) เชื่อมโยงกับเนื้อหาวิชาเศรษฐศาสตร์ในหน่วยใดมากที่สุด",
+          options: [
+            "การออมและการลงทุน และปรัชญาของเศรษฐกิจพอเพียง (ความขยันหาทรัพย์ รู้จักออมรักษา และใช้จ่ายพอดีกับรายได้)",
+            "ระบบเศรษฐกิจแบบสังคมนิยมที่รัฐยึดทรัพย์สินทั้งหมด",
+            "การโฆษณาเกินจริงในสื่อออนไลน์",
+            "การกู้หนี้นอกระบบเพื่อซื้อสินค้าฟุ่มเฟือย"
+          ],
+          ans: 0,
+          reason: "ทิฏฐธัมมิกัตถประโยชน์ 4 (หัวใจเศรษฐี: อุ อา กะ สะ) สอนให้ขยันทำมาหากิน (อุ), รู้จักเก็บรักษาออมทรัพย์ (อา), คบมิตรดีชวนทำดี (กะ), และใช้จ่ายสมดุลกับรายได้ไม่ฟุ่มเฟือย (สะ) ซึ่งสอดคล้องโดยตรงกับการออมและเศรษฐกิจพอเพียง",
+          recap: "หัวใจเศรษฐี (อุ อา กะ สะ): ขยันหา – รักษาดี – มีกัลยาณมิตร – เลี้ยงชีวิตเหมาะสม",
+          trick: "อุ อา กะ สะ = หลักธรรมเศรษฐศาสตร์ชาวพุทธ (เชื่อมโยงการออม + พอเพียง)!",
+          tip: "นี่คือโจทย์บูรณาการข้ามสาระ (เศรษฐศาสตร์ + พระพุทธศาสนา) สไตล์ห้อง SMTE"
+        },
+        {
+          id: 53, unit: 6, diff: "ยาก", solSvg: "sol_dham",
+          q: "ชุมชนแห่งหนึ่งประสบปัญหาขยะพลาสติกล้นคลองและน้ำเน่าเสีย ผู้นำชุมชนจึงวิเคราะห์สาเหตุพบว่าชาวบ้านขาดวินัยและไม่มีจุดคัดแยกขยะ จึงจัดทำโครงการ 'ธนาคารขยะรีไซเคิล' จนคลองกลับมาใสสะอาดอีกครั้ง ข้อใดจับคู่เหตุการณ์นี้กับ 'อริยสัจ 4' ได้ถูกต้องครบทุกข้อ",
+          options: [
+            "ทุกข์=คลองเน่าเสียขยะล้น | สมุทัย=ขาดวินัยและไร้จุดคัดแยก | นิโรธ=คลองกลับมาใสสะอาด | มรรค=จัดทำโครงการธนาคารขยะรีไซเคิล",
+            "ทุกข์=ธนาคารขยะ | สมุทัย=คลองใสสะอาด | นิโรธ=ขยะล้นคลอง | มรรค=ขาดวินัย",
+            "ทุกข์=ขาดวินัย | สมุทัย=คลองเน่าเสีย | นิโรธ=ธนาคารขยะ | มรรค=คลองใสสะอาด",
+            "ทุกข์=คลองใสสะอาด | สมุทัย=ธนาคารขยะ | นิโรธ=ขาดวินัย | มรรค=ขยะล้นคลอง"
+          ],
+          ans: 0,
+          reason: "ปัญหาที่ปรากฏ = ทุกข์ (คลองเน่า) | ต้นเหตุของปัญหา = สมุทัย (ขาดวินัย/ไม่มีถังแยก) | วิธีการลงมือแก้ = มรรค (ธนาคารขยะ) | ผลสำเร็จที่ปัญหาดับไป = นิโรธ (คลองใสสะอาด)",
+          recap: "ทุกข์ (ผลเสีย) ← สมุทัย (ต้นเหตุ) | นิโรธ (ผลดี/เป้าหมาย) ← มรรค (วิธีแก้)",
+          trick: "จับคู่ให้ไว: คลองเน่า=ทุกข์ | ธนาคารขยะ(ลงมือทำ)=มรรค | คลองใส(สำเร็จ)=นิโรธ!",
+          tip: "อริยสัจ 4 เป็นเครื่องมือแก้ปัญหาได้ทั้งระดับบุคคล ชุมชน และสังคม"
+        },
+
+        // ==================== หน่วย 8: พุทธศาสนสุภาษิต (7 ข้อ: 3E, 3M, 1H) ====================
+        {
+          id: 54, unit: 7, diff: "ง่าย", visual: "bud_proverb_boat", layout: "stacked", solSvg: "sol_prov",
+          q: "จากภาพอุปมาเรือที่มีหางเสือคุมทิศทาง พุทธศาสนสุภาษิต 'จิตฺตํ ทนฺตํ สุขาวหํ' มีความหมายตรงกับข้อใด",
+          options: [
+            "จิตที่ฝึกดีแล้วย่อมนำสุขมาให้",
+            "ตนแลเป็นที่พึ่งแห่งตน",
+            "ความไม่ประมาทเป็นทางแห่งความไม่ตาย",
+            "แสงสว่างเสมอด้วยปัญญาไม่มี"
+          ],
+          ans: 0,
+          reason: "จิตฺตํ (จิต) + ทนฺตํ (ที่ฝึกดีแล้ว) + สุขาวหํ (ย่อมนำสุขมาให้) สอนให้ฝึกควบคุมอารมณ์และความคิดให้มีสติมั่นคง ซึ่งจะนำความสงบสุขมาสู่ชีวิต",
+          recap: "จิตฺตํ ทนฺตํ สุขาวหํ = จิตที่ฝึกดีแล้วย่อมนำสุขมาให้",
+          trick: "เห็น 'จิตฺตํ' = จิต | 'สุขาวหํ' = นำสุขมาให้ → จิตที่ฝึกดีแล้วย่อมนำสุขมาให้!",
+          tip: "พุทธศาสนสุภาษิตบทนี้ออกสอบ ม.2 แทบทุกปี จำทั้งบาลีและคำแปลให้แม่น"
+        },
+        {
+          id: 55, unit: 7, diff: "ง่าย", solSvg: "sol_prov",
+          q: "พุทธศาสนสุภาษิต 'อปฺปมาโท อมตํ ปทํ' (ความไม่ประมาทเป็นทางแห่งความไม่ตาย) และ 'ปมาโท มจฺจุโน ปทํ' (ความประมาทเป็นทางแห่งความตาย) สอดคล้องกับการปฏิบัติตนในข้อใดมากที่สุด",
+          options: [
+            "สวมหมวกกันน็อกทุกครั้งที่ซ้อนจักรยานยนต์ ไม่เล่นมือถือขณะข้ามถนน และเตรียมตัวอ่านหนังสือก่อนสอบล่วงหน้า",
+            "ขับรถเร็วเกินกำหนดเพราะคิดว่าถนนโล่งไม่น่าเกิดอุบัติเหตุ",
+            "รออ่านหนังสือเฉพาะคืนก่อนวันสอบเพราะมั่นใจว่าจำได้ทัน",
+            "ตั้งรหัสผ่านบัญชีธนาคารเป็นวันเดือนปีเกิดของตนเองจะได้จำง่าย"
+          ],
+          ans: 0,
+          reason: "ความไม่ประมาท (อัปปมาทะ) คือการมีสติรอบคอบอยู่เสมอ ไม่ชะล่าใจ ทั้งในเรื่องความปลอดภัยบนท้องถนน การเรียน และความปลอดภัยทางไซเบอร์",
+          recap: "อปฺปมาโท (ความไม่ประมาท) เป็นปัจฉิมโอวาท (คำสอนสุดท้าย) ของพระพุทธเจ้าก่อนปรินิพพาน",
+          trick: "ปมาโท = ประมาท | อปฺปมาโท = ไม่ประมาท → รอบคอบ ปลอดภัย เตรียมพร้อมล่วงหน้า!",
+          tip: "ความประมาทนำไปสู่ความเสียหายทั้งชีวิตและอนาคต เปรียบเหมือนคนตายแล้ว"
+        },
+        {
+          id: 56, unit: 7, diff: "ง่าย", solSvg: "sol_prov",
+          q: "นักเรียนที่ตั้งใจฝึกฝนทำการบ้านด้วยตนเอง ไม่คอยลอกเพื่อน และหาวิธีแก้โจทย์ที่สงสัยจนเข้าใจด้วยความพยายามของตน สอดคล้องกับพุทธศาสนสุภาษิตข้อใดมากที่สุด",
+          options: [
+            "อตฺตา หิ อตฺตโน นาโถ (ตนแลเป็นที่พึ่งแห่งตน)",
+            "ปมาโท มจฺจุโน ปทํ (ความประมาทเป็นทางแห่งความตาย)",
+            "นตฺถิ สนฺติ ปรํ สุขํ (สุขอื่นยิ่งกว่าความสงบไม่มี)",
+            "โลโภ ธมฺมานํ ปริปนฺโถ (ความโลภเป็นอันตรายแห่งธรรม)"
+          ],
+          ans: 0,
+          reason: "อตฺตา (ตน) + หิ (แล) + อตฺตโน (ของตน) + นาโถ (เป็นที่พึ่ง) สอนให้พึ่งพาตนเอง พัฒนาความรู้ความสามารถของตน ไม่หวังพึ่งพาผู้อื่นเพียงฝ่ายเดียว",
+          recap: "อตฺตา หิ อตฺตโน นาโถ = ตนแลเป็นที่พึ่งแห่งตน",
+          trick: "เห็น 'อตฺตา' = ตนเอง → ตนแลเป็นที่พึ่งแห่งตน!",
+          tip: "คำว่า 'อตฺตา' ยังพบในสุภาษิต 'อตฺตานํ ทมยนฺติ ปณฺฑิตา' (บัณฑิตย่อมฝึกตน)"
+        },
+        {
+          id: 57, unit: 7, diff: "ปานกลาง", solSvg: "sol_prov",
+          q: "เมื่อเพื่อนโพสต์ข้อความแซะเสียดสีในโซเชียลมีเดีย แทนที่ปิ่นจะรีบพิมพ์ด่าตอบโต้ด้วยความโกรธ เธอกลับสูดลมหายใจลึก ๆ ควบคุมอารมณ์ให้สงบแล้วค่อยสื่อสารกันอย่างมีเหตุผล การกระทำของปิ่นตรงกับพุทธศาสนสุภาษิตใดมากที่สุด",
+          options: [
+            "จิตฺตํ ทนฺตํ สุขาวหํ (จิตที่ฝึกดีแล้วย่อมนำสุขมาให้)",
+            "วิริเยน ทุกฺขมจฺเจติ (บุคคลจะล่วงทุกข์ได้เพราะความเพียร)",
+            "อตฺตา หิ อตฺตโน นาโถ (ตนแลเป็นที่พึ่งแห่งตน)",
+            "ปมาโท มจฺจุโน ปทํ (ความประมาทเป็นทางแห่งความตาย)"
+          ],
+          ans: 0,
+          reason: "การควบคุมอารมณ์โกรธไม่ให้ไหลไปตามความวู่วามบนโซเชียลมีเดีย คือการฝึกจิตให้สงบมั่นคง ซึ่งช่วยป้องกันปัญหาลุกลามและนำความสุขมาให้ทั้งสองฝ่าย",
+          recap: "การฝึกจิต (จิตฺตํ ทนฺตํ) ในชีวิตวัยรุ่น = รู้เท่าทันอารมณ์โกรธ–เครียด และควบคุมสติได้ก่อนตอบสนอง",
+          trick: "ควบคุมอารมณ์โกรธ/ฝึกใจให้สงบ = จิตฺตํ ทนฺตํ สุขาวหํ!",
+          tip: "ช่วยลดปัญหา Cyberbullying และการทะเลาะวิวาทในโลกออนไลน์ได้จริง"
+        },
+        {
+          id: 58, unit: 7, diff: "ปานกลาง", solSvg: "sol_prov",
+          q: "พุทธศาสนสุภาษิต 'สติ โลกสฺมิ ชาคโร' (สติเป็นเครื่องตื่นในโลก) ให้ข้อคิดในการดำเนินชีวิตประจำวันของนักเรียน ม.2 ตรงกับข้อใดมากที่สุด",
+          options: [
+            "การมีสติรู้ตัวอยู่เสมอว่ากำลังทำอะไรอยู่ ไม่เผลอไผลตกเป็นเหยื่อมิจฉาชีพออนไลน์หรือข่าวปลอม",
+            "การอดนอนตลอดทั้งคืนเพื่อเล่นเกมและแชตกับเพื่อน",
+            "การตื่นนอนตอนเที่ยงวันในวันหยุดสุดสัปดาห์",
+            "การทำตามคำชักชวนของคนแปลกหน้าโดยไม่ไตร่ตรอง"
+          ],
+          ans: 0,
+          reason: "'เครื่องตื่นในโลก' ไม่ได้หมายถึงการอดนอน แต่หมายถึงการมีสติรู้เท่าทันสิ่งรอบตัว ไม่หลงมัวเมา ไม่เผลอไผล ทำให้รอดพ้นจากอันตรายและมิจฉาชีพ",
+          recap: "สติ โลกสฺมิ ชาคโร = สติเป็นเครื่องตื่นในโลก (ตื่นรู้เท่าทัน ไม่หลงใหลประมาท)",
+          trick: "เห็น 'สติ' + 'ชาคโร(ตื่น)' = มีสติรู้เท่าทันโลก ไม่ตกเป็นเหยื่อข่าวปลอม/มิจฉาชีพ!",
+          tip: "ระวังตัวลวงที่แปลคำว่า 'ตื่น' แบบตรงตัวว่า 'อดนอน'"
+        },
+        {
+          id: 59, unit: 7, diff: "ปานกลาง", solSvg: "sol_prov",
+          q: "นัทเรียนวิชาคณิตศาสตร์ไม่ค่อยเข้าใจในตอนแรก แต่เขาไม่ยอมแพ้ หมั่นฝึกทำโจทย์วันละ 5 ข้อและสอบถามครูทุกครั้งที่สงสัย จนสามารถสอบผ่านได้คะแนนดี พฤติกรรมของนัทตรงกับพุทธศาสนสุภาษิตใด",
+          options: [
+            "วิริเยน ทุกฺขมจฺเจติ (บุคคลจะล่วงทุกข์ได้เพราะความเพียร)",
+            "นตฺถิ ปญฺญาสมา อาภา (แสงสว่างเสมอด้วยปัญญาไม่มี)",
+            "ปมาโท มจฺจุโน ปทํ (ความประมาทเป็นทางแห่งความตาย)",
+            "สติ โลกสฺมิ ชาคโร (สติเป็นเครื่องตื่นในโลก)"
+          ],
+          ans: 0,
+          reason: "วิริเยน (เพราะความเพียร) + ทุกฺขมจฺเจติ (ย่อมล่วงพ้นทุกข์/อุปสรรคไปได้) ตรงกับการไม่ย่อท้อหมั่นฝึกฝนจนก้าวข้ามความไม่เข้าใจในการเรียนได้สำเร็จ",
+          recap: "วิริเยน ทุกฺขมจฺเจติ = บุคคลจะล่วงทุกข์ได้เพราะความเพียร",
+          trick: "เห็น 'วิริเยน' (วิริยะ = ความเพียร) → ตรงกับคนไม่ยอมแพ้ ขยันฝึกฝน!",
+          tip: "สุภาษิตบทนี้เชื่อมโยงโดยตรงกับเรื่อง 'พระมหาชนก' และหลัก 'อิทธิบาท 4 (วิริยะ)'"
+        },
+        {
+          id: 60, unit: 7, diff: "ยาก", solSvg: "sol_prov",
+          q: "ข้อใดจับคู่ 'พุทธศาสนสุภาษิต' กับ 'การประยุกต์ใช้ในชีวิตจริง' ได้เหมาะสมและสอดคล้องกันมากที่สุด",
+          options: [
+            "อตฺตานํ ทมยนฺติ ปณฺฑิตา (บัณฑิตย่อมฝึกตน) — การรับฟังคำติชมจากครูและเพื่อนแล้วนำมาปรับปรุงพฤติกรรมตนเองให้ดีขึ้นเสมอ",
+            "นตฺถิ ปญฺญาสมา อาภา (แสงสว่างเสมอด้วยปัญญาไม่มี) — การเปิดไฟส่องสว่างในห้องนอนตลอดทั้งคืน",
+            "อปฺปมาโท อมตํ ปทํ (ความไม่ประมาทเป็นทางแห่งความไม่ตาย) — การไม่ยอมออกจากบ้านเลยเพราะกลัวอุบัติเหตุ",
+            "อตฺตา หิ อตฺตโน นาโถ (ตนแลเป็นที่พึ่งแห่งตน) — การไม่ยอมช่วยเหลืองานกลุ่มและไม่คบค้าสมาคมกับใคร"
+          ],
+          ans: 0,
+          reason: "บัณฑิตย่อมฝึกตน (อตฺตานํ ทมยนฺติ ปณฺฑิตา) คือการรู้จักพัฒนาและขัดเกลาตนเองอยู่เสมอเมื่อได้รับคำแนะนำ ส่วนช้อยส์อื่นล้วนตีความสุภาษิตผิดเพี้ยนแบบสุดโต่งหรือตรงตัวเกินไป",
+          recap: "การประยุกต์พุทธศาสนสุภาษิตต้องตีความเชิงปัญญาและทางสายกลาง ไม่สุดโต่ง",
+          trick: "ตัดช้อยส์แปลตรงตัว/สุดโต่ง (เปิดไฟทั้งคืน / ไม่ออกจากบ้าน / ไม่คบใคร) → เหลือ 'บัณฑิตย่อมฝึกตน'!",
+          tip: "ข้อสอบ SMTE มักวัดความสามารถในการแยกแยะ 'การตีความที่ถูกต้อง' ออกจากการตีความแบบผิดเพี้ยน"
+        }
+      ];
+
+      /* ===================================================================
+         5. APP STATE & CONFIG
+         =================================================================== */
+      var TOTAL_SECONDS = 60 * 60; // 60 minutes (08:10 - 09:10)
+      var MODE_ORDER = ["set1", "set2", "random"];
+
+      // Exact quotas per unit to guarantee 40 items (24 Econ + 16 Bud) & 14E / 16M / 10H
+      var UNIT_QUOTAS = [
+        { e: 2, m: 2, h: 1 }, // Unit 0: 5
+        { e: 2, m: 2, h: 1 }, // Unit 1: 5
+        { e: 2, m: 2, h: 1 }, // Unit 2: 5
+        { e: 1, m: 2, h: 2 }, // Unit 3: 5
+        { e: 1, m: 2, h: 1 }, // Unit 4: 4  -> Econ = 24 (8E, 10M, 6H)
+        { e: 2, m: 2, h: 1 }, // Unit 5: 5
+        { e: 2, m: 2, h: 2 }, // Unit 6: 6
+        { e: 2, m: 2, h: 1 }  // Unit 7: 5  -> Bud  = 16 (6E, 6M, 4H)
+      ];
+
+      var currentMode = "set1";
+      var activeQuestions = [];
+      var userAnswers = {};
+      var examState = "idle"; // "idle" | "running" | "submitted"
+      var currentFilter = "all";
+
+      var secondsLeft = TOTAL_SECONDS;
+      var timerInterval = null;
+
+      /* ===================================================================
+         6. DOM REFERENCES
+         =================================================================== */
+      var statusChip = document.getElementById("statusChip");
+      var topActionBtn = document.getElementById("topActionBtn");
+      var headerResetBtn = document.getElementById("headerResetBtn");
+      var startExamHeroBtn = document.getElementById("startExamHeroBtn");
+      var startGateCard = document.getElementById("startGateCard");
+      var setSelectorGrid = document.getElementById("setSelectorGrid");
+      var examWorkspace = document.getElementById("examWorkspace");
+      var timeoutBanner = document.getElementById("timeoutBanner");
+
+      var timerPill = document.getElementById("timerPill");
+      var timerText = document.getElementById("timerText");
+      var navToggleBtn = document.getElementById("navToggleBtn");
+      var navDrawer = document.getElementById("navDrawer");
+      var navGrid = document.getElementById("navGrid");
+      var progressText = document.getElementById("progressText");
+      var progressFill = document.getElementById("progressFill");
+      var questionsContainer = document.getElementById("questionsContainer");
+      var submitExamBottomBtn = document.getElementById("submitExamBottomBtn");
+      var scoreDashboard = document.getElementById("scoreDashboard");
+      var filterBar = document.getElementById("filterBar");
+      var emptyFilterMsg = document.getElementById("emptyFilterMsg");
+
+      var confirmModal = document.getElementById("confirmModal");
+      var modalTitle = document.getElementById("modalTitle");
+      var modalDesc = document.getElementById("modalDesc");
+      var unansweredList = document.getElementById("unansweredList");
+      var modalCancelBtn = document.getElementById("modalCancelBtn");
+      var modalConfirmBtn = document.getElementById("modalConfirmBtn");
+
+      var lightboxModal = document.getElementById("lightboxModal");
+      var lightboxTitle = document.getElementById("lightboxTitle");
+      var lightboxContent = document.getElementById("lightboxContent");
+      var lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+
+      var nextSetBtn = document.getElementById("nextSetBtn");
+      var retrySameBtn = document.getElementById("retrySameBtn");
+
+      /* ===================================================================
+         7. UTILITIES
+         =================================================================== */
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function formatTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = sec % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function getDiffClass(diff) {
+        if (diff === "ง่าย") return "diff-easy";
+        if (diff === "ปานกลาง") return "diff-med";
+        return "diff-hard";
+      }
+
+      /* ===================================================================
+         8. BUILD 40-QUESTION BALANCED SET (8 UNITS, 14E / 16M / 10H)
+         =================================================================== */
+      function buildExamSet(mode) {
+        var selected = [];
+        for (var u = 0; u < 8; u++) {
+          var pool = QUESTION_BANK.filter(function (q) { return q.unit === u; });
+          var easy = pool.filter(function (q) { return q.diff === "ง่าย"; });
+          var med  = pool.filter(function (q) { return q.diff === "ปานกลาง"; });
+          var hard = pool.filter(function (q) { return q.diff === "ยาก"; });
+          var qt = UNIT_QUOTAS[u];
+
+          if (mode === "set1") {
+            selected = selected.concat(easy.slice(0, qt.e), med.slice(0, qt.m), hard.slice(0, qt.h));
+          } else if (mode === "set2") {
+            selected = selected.concat(
+              easy.slice(Math.max(0, easy.length - qt.e)),
+              med.slice(Math.max(0, med.length - qt.m)),
+              hard.slice(Math.max(0, hard.length - qt.h))
+            );
+          } else {
+            selected = selected.concat(
+              shuffleArray(easy).slice(0, qt.e),
+              shuffleArray(med).slice(0, qt.m),
+              shuffleArray(hard).slice(0, qt.h)
+            );
+          }
+        }
+
+        return selected.map(function (qItem, idx) {
+          var indexed = qItem.options.map(function (opt, origIdx) {
+            return { data: opt, isCorrect: origIdx === qItem.ans };
+          });
+          var shuffled = shuffleArray(indexed);
+          var correctIdx = 0;
+          for (var k = 0; k < shuffled.length; k++) {
+            if (shuffled[k].isCorrect) { correctIdx = k; break; }
+          }
+          return {
+            id: qItem.id,
+            unit: qItem.unit,
+            diff: qItem.diff,
+            visual: qItem.visual || null,
+            layout: qItem.layout || "stacked",
+            choiceType: qItem.choiceType || "text",
+            solSvg: qItem.solSvg || "sol_prod",
+            q: qItem.q,
+            reason: qItem.reason,
+            recap: qItem.recap,
+            trick: qItem.trick,
+            tip: qItem.tip,
+            num: idx + 1,
+            shuffledOptions: shuffled.map(function (o) { return o.data; }),
+            correctIdx: correctIdx
+          };
+        });
+      }
+
+      /* ===================================================================
+         9. GATED TIMER
+         =================================================================== */
+      function stopTimer() {
+        if (timerInterval !== null) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        secondsLeft = TOTAL_SECONDS;
+        timerPill.classList.remove("warning");
+        timerText.textContent = formatTime(secondsLeft);
+
+        timerInterval = setInterval(function () {
+          if (examState !== "running") { stopTimer(); return; }
+          if (secondsLeft > 0) {
+            secondsLeft--;
+            timerText.textContent = formatTime(secondsLeft);
+            if (secondsLeft <= 300) timerPill.classList.add("warning");
+          }
+          if (secondsLeft <= 0) {
+            stopTimer();
+            timeoutBanner.classList.add("show");
+            gradeAndLockExam();
+          }
+        }, 1000);
+      }
+
+      /* ===================================================================
+         10. STATE TRANSITIONS
+         =================================================================== */
+      function prepareExam(mode) {
+        currentMode = mode;
+        examState = "idle";
+        stopTimer();
+        secondsLeft = TOTAL_SECONDS;
+        timerText.textContent = formatTime(secondsLeft);
+        timerPill.classList.remove("warning");
+
+        var cards = setSelectorGrid.querySelectorAll(".set-card-btn");
+        for (var i = 0; i < cards.length; i++) {
+          cards[i].classList.toggle("active", cards[i].getAttribute("data-mode") === mode);
+        }
+
+        statusChip.textContent = "รอเริ่มทำข้อสอบ";
+        statusChip.className = "status-chip";
+        topActionBtn.textContent = "▶ เริ่มทำข้อสอบ";
+        topActionBtn.className = "btn-top-action";
+        navToggleBtn.disabled = true;
+        navDrawer.classList.remove("open");
+
+        startGateCard.classList.remove("hidden");
+        examWorkspace.classList.add("locked");
+        timeoutBanner.classList.remove("show");
+        scoreDashboard.classList.remove("show");
+        filterBar.classList.remove("show");
+        emptyFilterMsg.classList.remove("show");
+        submitExamBottomBtn.classList.remove("hidden");
+
+        activeQuestions = buildExamSet(mode);
+        userAnswers = {};
+        currentFilter = "all";
+
+        renderQuestions();
+        renderNavGrid();
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function startExamNow() {
+        if (examState !== "idle") return;
+        examState = "running";
+
+        statusChip.textContent = "กำลังทำข้อสอบ";
+        statusChip.className = "status-chip running";
+        topActionBtn.textContent = "✓ ยืนยันส่งข้อสอบ";
+        topActionBtn.className = "btn-top-action mode-submit";
+        navToggleBtn.disabled = false;
+
+        startGateCard.classList.add("hidden");
+        examWorkspace.classList.remove("locked");
+
+        startTimer();
+
+        var firstCard = document.getElementById("q-card-0");
+        if (firstCard) firstCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      /* ===================================================================
+         11. RENDER QUESTIONS & NAVIGATOR
+         =================================================================== */
+      function renderQuestions() {
+        var html = activeQuestions.map(function (q, qIdx) {
+          var uMeta = UNITS[q.unit];
+          var hasSide = q.visual && q.layout === "side";
+
+          var visualBlock = "";
+          if (q.visual && SVG_BANK[q.visual]) {
+            visualBlock =
+              '<figure class="visual-figure" tabindex="0" role="button" aria-label="ขยายภาพประกอบข้อที่ ' + q.num + '" data-zoom-key="' + q.visual + '" data-zoom-title="ภาพประกอบข้อที่ ' + q.num + '">' +
+                SVG_BANK[q.visual] +
+                '<span class="zoom-hint">🔍 แตะ/คลิกที่ภาพเพื่อขยายเต็มจอ</span>' +
+              '</figure>';
+          }
+
+          var isVisualChoice = q.choiceType === "visual";
+          var optionsHtml = q.shuffledOptions.map(function (opt, optIdx) {
+            var penSvg =
+              '<span class="choice-letter-wrap">' +
+                '<span class="choice-letter">' + THAI_LETTERS[optIdx] + '</span>' +
+                '<svg class="pen-circle-svg" viewBox="0 0 44 44" aria-hidden="true">' +
+                  '<path class="pen-circle-path" d="M23,4 C11,3 4,12 4,22 C4,33 13,40 24,39 C35,38 41,30 40,19 C39,9 31,4 20,6" />' +
+                '</svg>' +
+              '</span>';
+
+            if (isVisualChoice) {
+              return (
+                '<button type="button" class="option-btn" data-q="' + qIdx + '" data-opt="' + optIdx + '">' +
+                  '<div class="visual-opt-head">' + penSvg + '<span class="status-pill" style="display:none;"></span></div>' +
+                  '<div class="visual-opt-svg">' + (SVG_BANK[opt.svg] || "") + '</div>' +
+                  '<div class="visual-opt-caption">' + opt.label + '</div>' +
+                '</button>'
+              );
+            }
+
+            return (
+              '<button type="button" class="option-btn" data-q="' + qIdx + '" data-opt="' + optIdx + '">' +
+                penSvg +
+                '<span class="option-content">' + opt + '</span>' +
+                '<span class="status-pill" style="display:none;"></span>' +
+              '</button>'
+            );
+          }).join("");
+
+          var solDiagram = SOL_SVG[q.solSvg] || SOL_SVG.sol_prod;
+
+          return (
+            '<article class="question-card" id="q-card-' + qIdx + '" data-q="' + qIdx + '">' +
+              '<div class="q-header">' +
+                '<div class="q-badges-left">' +
+                  '<span class="q-num-badge">ข้อที่ ' + q.num + ' (0.5 คะแนน)</span>' +
+                  '<span class="diff-badge ' + getDiffClass(q.diff) + '">ระดับ: ' + q.diff + '</span>' +
+                '</div>' +
+                '<span class="q-unit-tag ' + (uMeta.part === 2 ? "buddha" : "") + '">' + uMeta.short + '</span>' +
+              '</div>' +
+              '<div class="q-body-adaptive ' + (hasSide ? "has-side-visual" : "") + '">' +
+                '<p class="q-text">' + q.q + '</p>' +
+                visualBlock +
+              '</div>' +
+              '<div class="options-list ' + (isVisualChoice ? "visual-grid-2x2" : "") + '">' + optionsHtml + '</div>' +
+              '<button type="button" class="tutor-toggle-btn" data-toggle="' + qIdx + '">เปิดดูเฉลยติวเข้ม 4 มิติ</button>' +
+              '<div class="tutor-box" id="tutor-box-' + qIdx + '">' +
+                '<div class="tutor-title">เฉลยติวเข้ม 4 มิติ SMTE (ข้อที่ ' + q.num + ')</div>' +
+                '<div class="tutor-item"><strong>1. เหตุผลและวิธีคิด</strong><span>' + q.reason + '</span></div>' +
+                '<div class="tutor-item t-recap"><strong>2. สรุปติวเสริม (แก่นสำคัญ)</strong><span>' + q.recap + '</span></div>' +
+                '<div class="tutor-item t-trick"><strong>3. ทริคตัดช้อยส์ / สูตรจำ SMTE</strong><span>' + q.trick + '</span></div>' +
+                '<div class="tutor-item t-tip"><strong>4. คำแนะนำและจุดระวังในห้องสอบ</strong><span>' + q.tip + '</span><div class="tutor-visual-wrap">' + solDiagram + '</div></div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        questionsContainer.innerHTML = html;
+      }
+
+      function renderNavGrid() {
+        navGrid.innerHTML = activeQuestions.map(function (q, idx) {
+          return '<button type="button" class="nav-num" data-jump="' + idx + '" id="nav-num-' + idx + '">' + q.num + '</button>';
+        }).join("");
+      }
+
+      function updateProgress() {
+        var doneCount = Object.keys(userAnswers).length;
+        progressText.textContent = "ตอบแล้ว " + doneCount + " / 40 ข้อ";
+        progressFill.style.width = ((doneCount / 40) * 100) + "%";
+      }
+
+      /* ===================================================================
+         12. INTERACTIONS (CIRCLING, LIGHTBOX, KEYBOARD)
+         =================================================================== */
+      function openLightbox(key, title) {
+        if (key && SVG_BANK[key]) {
+          lightboxTitle.textContent = title;
+          lightboxContent.innerHTML = SVG_BANK[key];
+          lightboxModal.classList.add("open");
+        }
+      }
+
+      questionsContainer.addEventListener("click", function (e) {
+        var fig = e.target.closest(".visual-figure");
+        if (fig) {
+          openLightbox(fig.getAttribute("data-zoom-key"), fig.getAttribute("data-zoom-title"));
+          return;
+        }
+
+        var toggleBtn = e.target.closest(".tutor-toggle-btn");
+        if (toggleBtn) {
+          var idx = toggleBtn.getAttribute("data-toggle");
+          var box = document.getElementById("tutor-box-" + idx);
+          var isOpen = box.classList.toggle("open");
+          toggleBtn.textContent = isOpen ? "ซ่อนเฉลยติวเข้ม" : "เปิดดูเฉลยติวเข้ม 4 มิติ";
+          return;
+        }
+
+        var btn = e.target.closest(".option-btn");
+        if (!btn || examState !== "running") return;
+
+        var qIdx = Number(btn.getAttribute("data-q"));
+        var optIdx = Number(btn.getAttribute("data-opt"));
+        userAnswers[qIdx] = optIdx;
+
+        var card = document.getElementById("q-card-" + qIdx);
+        card.classList.remove("highlight-missing");
+
+        var allBtns = card.querySelectorAll(".option-btn");
+        for (var i = 0; i < allBtns.length; i++) {
+          if (i === optIdx) {
+            allBtns[i].classList.remove("selected");
+            void allBtns[i].offsetWidth;
+            allBtns[i].classList.add("selected");
+          } else {
+            allBtns[i].classList.remove("selected");
+          }
+        }
+
+        var navNum = document.getElementById("nav-num-" + qIdx);
+        if (navNum) navNum.classList.add("answered");
+
+        updateProgress();
+      });
+
+      questionsContainer.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          var fig = e.target.closest(".visual-figure");
+          if (fig) {
+            e.preventDefault();
+            openLightbox(fig.getAttribute("data-zoom-key"), fig.getAttribute("data-zoom-title"));
+          }
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          lightboxModal.classList.remove("open");
+          confirmModal.classList.remove("open");
+        }
+      });
+
+      lightboxCloseBtn.addEventListener("click", function () { lightboxModal.classList.remove("open"); });
+      lightboxModal.addEventListener("click", function (e) {
+        if (e.target === lightboxModal) lightboxModal.classList.remove("open");
+      });
+
+      /* ===================================================================
+         13. SUBMIT CONFIRMATION, LOCK & 2D GRADING
+         =================================================================== */
+      function requestSubmit() {
+        if (examState !== "running") return;
+        var unanswered = [];
+        for (var i = 0; i < activeQuestions.length; i++) {
+          if (userAnswers[i] === undefined) unanswered.push(i);
+        }
+
+        var answeredCount = 40 - unanswered.length;
+        if (unanswered.length > 0) {
+          modalTitle.textContent = "ตอบแล้ว " + answeredCount + "/40 ข้อ (เว้นว่าง " + unanswered.length + " ข้อ)";
+          modalDesc.textContent = "ข้อที่เว้นว่างจะได้ 0 คะแนน แตะเลขข้อด้านล่างเพื่อกระโดดไปทำต่อ หรือกดยืนยันส่งข้อสอบได้เลย (หลังส่งจะล็อกคำตอบทันที)";
+          unansweredList.innerHTML = unanswered.map(function (idx) {
+            return '<button type="button" class="jump-chip" data-jump-miss="' + idx + '">ข้อ ' + (idx + 1) + '</button>';
+          }).join("");
+          unansweredList.style.display = "flex";
+        } else {
+          modalTitle.textContent = "ยืนยันส่งข้อสอบทั้ง 40 ข้อหรือไม่?";
+          modalDesc.textContent = "คุณทำครบทั้ง 40 ข้อแล้ว! หลังกดยืนยันระบบจะล็อกคำตอบทั้งหมด หยุดเวลา และแสดงคะแนนเต็ม 20.0 พร้อมเฉลยติวเข้ม 4 มิติทันที";
+          unansweredList.innerHTML = "";
+          unansweredList.style.display = "none";
+        }
+
+        confirmModal.classList.add("open");
+      }
+
+      unansweredList.addEventListener("click", function (e) {
+        var chip = e.target.closest(".jump-chip");
+        if (!chip) return;
+        var idx = Number(chip.getAttribute("data-jump-miss"));
+        confirmModal.classList.remove("open");
+        var card = document.getElementById("q-card-" + idx);
+        if (card) {
+          card.classList.add("highlight-missing");
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+
+      modalCancelBtn.addEventListener("click", function () { confirmModal.classList.remove("open"); });
+      modalConfirmBtn.addEventListener("click", function () {
+        confirmModal.classList.remove("open");
+        gradeAndLockExam();
+      });
+
+      function gradeAndLockExam() {
+        examState = "submitted";
+        stopTimer();
+
+        statusChip.textContent = "ส่งข้อสอบแล้ว";
+        statusChip.className = "status-chip finished";
+        topActionBtn.textContent = "↻ เปลี่ยนชุดใหม่";
+        topActionBtn.className = "btn-top-action mode-reset";
+        submitExamBottomBtn.classList.add("hidden");
+
+        var correctCount = 0;
+        var unitStats = UNITS.map(function (u) { return { name: u.full, part: u.part, correct: 0, total: 0 }; });
+        var diffStats = {
+          "ง่าย":     { name: "ง่าย (พื้นฐาน)", correct: 0, total: 0 },
+          "ปานกลาง": { name: "ปานกลาง (ประยุกต์)", correct: 0, total: 0 },
+          "ยาก":     { name: "ยาก (วิเคราะห์ SMTE)", correct: 0, total: 0 }
+        };
+
+        activeQuestions.forEach(function (q, qIdx) {
+          var chosen = userAnswers[qIdx];
+          var isRight = chosen === q.correctIdx;
+
+          unitStats[q.unit].total++;
+          diffStats[q.diff].total++;
+          if (isRight) {
+            correctCount++;
+            unitStats[q.unit].correct++;
+            diffStats[q.diff].correct++;
+          }
+
+          var card = document.getElementById("q-card-" + qIdx);
+          card.classList.remove("highlight-missing");
+          card.setAttribute("data-result", isRight ? "correct" : "wrong");
+
+          var btns = card.querySelectorAll(".option-btn");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].disabled = true;
+            btns[i].classList.remove("selected");
+            var pill = btns[i].querySelector(".status-pill");
+
+            if (i === q.correctIdx) {
+              btns[i].classList.add("state-correct");
+              pill.textContent = "✓ เฉลย";
+              pill.className = "status-pill pill-correct";
+              pill.style.display = "inline-block";
+            } else if (i === chosen && !isRight) {
+              btns[i].classList.add("state-wrong");
+              pill.textContent = "✗ ที่เลือก";
+              pill.className = "status-pill pill-wrong";
+              pill.style.display = "inline-block";
+            }
+          }
+
+          var tutorBox = document.getElementById("tutor-box-" + qIdx);
+          var toggleBtn = card.querySelector(".tutor-toggle-btn");
+          if (!isRight) {
+            tutorBox.classList.add("open");
+          } else {
+            toggleBtn.classList.add("show");
+          }
+
+          var navNum = document.getElementById("nav-num-" + qIdx);
+          if (navNum) {
+            navNum.classList.remove("answered");
+            navNum.classList.add(isRight ? "correct" : "wrong");
+          }
+        });
+
+        renderScoreDashboard(correctCount, unitStats, [diffStats["ง่าย"], diffStats["ปานกลาง"], diffStats["ยาก"]]);
+        setupFilterTabs(correctCount);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderBarItem(st) {
+        var ratio = st.total > 0 ? st.correct / st.total : 1;
+        var pct = Math.round(ratio * 100);
+        var color = pct >= 80 ? "#15803D" : (pct >= 55 ? "#B45309" : "#B91C1C");
+        return (
+          '<div class="u-row">' +
+            '<div class="u-label-row">' +
+              '<span>' + st.name + '</span>' +
+              '<span style="color:' + color + '; white-space:nowrap;">' + st.correct + '/' + st.total + ' ข้อ (' + pct + '%)</span>' +
+            '</div>' +
+            '<div class="u-bar-bg"><div class="u-bar-fill" style="width:' + pct + '%; background:' + color + ';"></div></div>' +
+          '</div>'
+        );
+      }
+
+      function renderScoreDashboard(correctCount, unitStats, diffList) {
+        var score = (correctCount * 0.5).toFixed(1);
+        var pct = Math.round((correctCount / 40) * 100);
+        var usedSec = TOTAL_SECONDS - secondsLeft;
+
+        document.getElementById("scoreNum").textContent = score;
+        var gradeBadge = document.getElementById("gradeBadge");
+        var scoreHeadline = document.getElementById("scoreHeadline");
+        var scoreSubtext = document.getElementById("scoreSubtext");
+
+        var gText = "", gClass = "", msg = "";
+        if (correctCount >= 36) {
+          gText = "ระดับ SMTE: ดีเยี่ยม (A+)";
+          gClass = "grade-excellent";
+          msg = "ยอดเยี่ยมมากครับ! แม่นยำทั้งเศรษฐศาสตร์และพระพุทธศาสนา ม.2 พร้อมคว้าคะแนนเต็มในห้องสอบจริงแล้ว!";
+        } else if (correctCount >= 30) {
+          gText = "ระดับ SMTE: ดีมาก (A)";
+          gClass = "grade-verygood";
+          msg = "ทำได้ดีมากครับ! เก็บรายละเอียดทริคในข้อที่พลาดอีกเล็กน้อยก็จะได้คะแนนเต็ม 20.0 แน่นอน";
+        } else if (correctCount >= 24) {
+          gText = "ระดับ SMTE: ดี (B)";
+          gClass = "grade-good";
+          msg = "พื้นฐานดีแล้วครับ แนะนำให้อ่านกล่องเฉลยติวเข้ม 4 มิติในข้อที่ผิดและลองเปลี่ยนเป็นชุดที่ 2 เพื่อเพิ่มความแม่นยำ";
+        } else {
+          gText = "ระดับ SMTE: ควรเร่งทบทวน";
+          gClass = "grade-review";
+          msg = "ไม่เป็นไรเลยครับ! การซ้อมก่อนสอบช่วยให้เห็นจุดอ่อนชัดเจน อ่านเฉลยพร้อมภาพสรุป Mini-SVG ด้านล่างแล้วสู้ใหม่อีกรอบครับ";
+        }
+
+        gradeBadge.textContent = gText;
+        gradeBadge.className = "grade-badge " + gClass;
+        scoreHeadline.textContent = "ได้ " + score + " / 20.0 คะแนน (" + pct + "%) • ถูก " + correctCount + "/40 ข้อ • ใช้เวลา " + formatTime(usedSec) + " นาที";
+        scoreSubtext.textContent = msg;
+
+        var econHtml = '<div class="part-group-title econ">ส่วนที่ 1: เศรษฐศาสตร์ ม.2 (24 ข้อ)</div>' +
+          unitStats.filter(function (s) { return s.part === 1; }).map(renderBarItem).join("");
+        var budHtml = '<div class="part-group-title">ส่วนที่ 2: พระพุทธศาสนา ม.2 (16 ข้อ)</div>' +
+          unitStats.filter(function (s) { return s.part === 2; }).map(renderBarItem).join("");
+
+        document.getElementById("unitBars").innerHTML = econHtml + budHtml;
+        document.getElementById("diffBars").innerHTML = diffList.map(renderBarItem).join("");
+
+        var weakest = unitStats[0];
+        var lowestRatio = 2;
+        for (var i = 0; i < unitStats.length; i++) {
+          var r = unitStats[i].total > 0 ? unitStats[i].correct / unitStats[i].total : 1;
+          if (r < lowestRatio) { lowestRatio = r; weakest = unitStats[i]; }
+        }
+
+        var priorityTip = document.getElementById("priorityTip");
+        if (correctCount === 40) {
+          priorityTip.innerHTML = "<strong>คำแนะนำ:</strong> ทำถูกครบทั้ง 40 ข้อ! ลองกดเปลี่ยนเป็น <strong>ชุดที่ 2 (เข้มข้นเปลี่ยนชุดใหม่)</strong> เพื่อฝึกโจทย์ใหม่อีก 20 ข้อในคลังได้เลยครับ";
+        } else {
+          priorityTip.innerHTML = "<strong>หน่วยที่ควรเร่งทบทวนด่วนที่สุด:</strong> <u>" + weakest.name + "</u> (ถูก " + weakest.correct + "/" + weakest.total + " ข้อ) แนะนำให้ดูเฉลยติวเข้ม 4 มิติในข้อที่ผิดด้านล่างและจำทริคตัดช้อยส์ให้แม่นครับ";
+        }
+
+        scoreDashboard.classList.add("show");
+      }
+
+      function setupFilterTabs(correctCount) {
+        var wrongCount = 40 - correctCount;
+        document.getElementById("tabWrong").textContent = "เฉพาะข้อที่ผิด (" + wrongCount + ")";
+        document.getElementById("tabAll").textContent = "ดูทั้งหมด (40 ข้อ)";
+        document.getElementById("tabCorrect").textContent = "เฉพาะข้อที่ถูก (" + correctCount + ")";
+        filterBar.classList.add("show");
+        applyFilter(wrongCount > 0 ? "wrong" : "all");
+      }
+
+      function applyFilter(filterType) {
+        currentFilter = filterType;
+        var tabs = document.querySelectorAll(".filter-tab");
+        for (var i = 0; i < tabs.length; i++) {
+          tabs[i].classList.toggle("active", tabs[i].getAttribute("data-filter") === filterType);
+        }
+
+        var visibleCount = 0;
+        var cards = document.querySelectorAll(".question-card");
+        for (var j = 0; j < cards.length; j++) {
+          var res = cards[j].getAttribute("data-result");
+          var show = (filterType === "all") || (filterType === res);
+          cards[j].classList.toggle("hidden-by-filter", !show);
+          if (show) visibleCount++;
+        }
+
+        emptyFilterMsg.classList.toggle("show", visibleCount === 0 && filterType === "wrong");
+      }
+
+      /* ===================================================================
+         14. EVENT LISTENERS
+         =================================================================== */
+      topActionBtn.addEventListener("click", function () {
+        if (examState === "idle") {
+          startExamNow();
+        } else if (examState === "running") {
+          requestSubmit();
+        } else {
+          var nextIdx = (MODE_ORDER.indexOf(currentMode) + 1) % MODE_ORDER.length;
+          prepareExam(MODE_ORDER[nextIdx]);
+        }
+      });
+
+      headerResetBtn.addEventListener("click", function () { prepareExam(currentMode); });
+      startExamHeroBtn.addEventListener("click", startExamNow);
+      submitExamBottomBtn.addEventListener("click", requestSubmit);
+
+      setSelectorGrid.addEventListener("click", function (e) {
+        var btn = e.target.closest(".set-card-btn");
+        if (!btn) return;
+        prepareExam(btn.getAttribute("data-mode"));
+      });
+
+      filterBar.addEventListener("click", function (e) {
+        var tab = e.target.closest(".filter-tab");
+        if (!tab) return;
+        applyFilter(tab.getAttribute("data-filter"));
+      });
+
+      navToggleBtn.addEventListener("click", function () {
+        if (examState === "idle") return;
+        navDrawer.classList.toggle("open");
+      });
+
+      navGrid.addEventListener("click", function (e) {
+        var btn = e.target.closest(".nav-num");
+        if (!btn) return;
+        var idx = Number(btn.getAttribute("data-jump"));
+        if (examState === "submitted" && currentFilter !== "all") applyFilter("all");
+        navDrawer.classList.remove("open");
+        var card = document.getElementById("q-card-" + idx);
+        if (card) card.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      nextSetBtn.addEventListener("click", function () {
+        var nextIdx = (MODE_ORDER.indexOf(currentMode) + 1) % MODE_ORDER.length;
+        prepareExam(MODE_ORDER[nextIdx]);
+      });
+
+      retrySameBtn.addEventListener("click", function () {
+        prepareExam(currentMode);
+      });
+
+      window.addEventListener("DOMContentLoaded", function () {
+        prepareExam("set1");
+      });
+    })();
+  </script>
+</body>
+</html>
